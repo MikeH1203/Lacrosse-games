@@ -1362,6 +1362,16 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
   background:radial-gradient(circle at 35% 30%,#fff,#cfd8dc);
   box-shadow:0 4px 10px rgba(0,0,0,.4);transform:translate(-50%,-50%) scale(.55);
   left:50%;top:104%;pointer-events:none}
+.pk-corner.motion-sel{background:rgba(255,217,77,.5);border-style:solid;border-color:#ffd94d;
+  box-shadow:0 0 0 4px rgba(255,217,77,.35)}
+/* PK 體感射門瞄準十字：傾斜移動，角落亮起後輕揮出手 */
+.pk-aim{position:absolute;z-index:7;width:34px;height:34px;margin:-17px 0 0 -17px;
+  left:50%;top:50%;pointer-events:none;display:none;border:3px solid rgba(255,217,77,.95);
+  border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.pk-aim.on{display:block}
+.pk-aim::before,.pk-aim::after{content:"";position:absolute;background:#ffd94d}
+.pk-aim::before{left:50%;top:2px;bottom:2px;width:3px;margin-left:-1.5px}
+.pk-aim::after{top:50%;left:2px;right:2px;height:3px;margin-top:-1.5px}
 .pk-cover{position:absolute;inset:0;z-index:8;background:rgba(7,25,45,.94);color:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   padding:22px;text-align:center}
@@ -1369,6 +1379,10 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 .pk-cover p{margin:0;font-size:17px;font-weight:900;line-height:1.65}
 #pk-msg{min-height:44px}
 .pk-game-actions{justify-content:center;margin-top:4px}
+.pk-ctrl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 2px}
+#screen-challenge .pk-ctrl-row .control-label{display:inline;font-weight:900;font-size:14.5px}
+.pk-game-actions .control-switch button{padding:6px 14px;min-height:34px;font-size:13.5px}
+html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
 /* PK 面板內部可捲（大廳表單），舞台拖曳不捲頁 */
 #panel-pk,#panel-pk *{touch-action:pan-y;overscroll-behavior:contain;
   -webkit-user-select:text;user-select:text}
@@ -1449,7 +1463,8 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
   <path d="M-24 -40Q0 -47 24 -40Q36 -35 35 -21C34 -6 27 10 18 24C12.5 32 8 38 7 44L-7 44C-8 38 -12.5 32 -18 24C-27 10 -34 -6 -35 -21Q-36 -35 -24 -40Z" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.5"/>
 </symbol>
 <!-- 挑戰圖示用簡化球桿符號（#ico-lax-stick 射手桿／#ico-lax-goalie 守門寬桿頭）：
-     桿頭 scoop 頂＋兩側 sidewall 收窄到喉部、網繩＋射門繩、球在 pocket、桿身同軸延伸。
+     桿頭 scoop 頂＋兩側 sidewall 收窄到喉部、網繩＋射門繩、桿身同軸延伸。
+     射手桿球在 pocket；守門桿 pocket 是空的——等著擋球，裡面不該有球。
      線條 currentColor，首頁卡（白）、底部導覽與頁籤（跟隨選中色）共用同一支。 -->
 <symbol id="ico-lax-stick" viewBox="0 0 24 24">
   <g transform="rotate(-18 12 12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -1472,7 +1487,6 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
       <path d="M8.6 2.8C8.9 5.9 9.8 9.3 10.8 12.4M15.4 2.8C15.1 5.9 14.2 9.3 13.2 12.4"/>
       <path d="M5.6 5.8Q12 7.2 18.4 5.8M6.9 9Q12 10.1 17.1 9"/>
     </g>
-    <circle cx="12" cy="7.4" r="1.55" fill="currentColor" stroke="none"/>
   </g>
 </symbol>
 </defs></svg>
@@ -1756,7 +1770,7 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
       </svg>
       <div>
         <h3>統一握法：手機就是球桿</h3>
-        <p><b>右手握住手機下半部</b>（桿身下段），手機直立、螢幕朝自己，<b>手機上端就是桿頭</b>；左手可輕扶輔助。射門、守門、運球全部同一握法，不用換手。</p>
+        <p><b>右手握住手機下半部</b>（桿身下段），手機直立、螢幕朝自己，<b>手機上端就是桿頭</b>；左手可輕扶輔助。射門、守門、運球、PK 全部同一握法，不用換手。</p>
         <p class="grip-dirs">手機往右，畫面就往右 · 手機往左，畫面就往左 · 抬高桿頭＝高球 · 壓低＝低球（方向不相反）</p>
         <p><b>安全提醒：</b>握緊手機、確認周圍有空間，輕揮輕傾就好，<b>不要甩出手機</b>。力量依揮速估算，不用拚命用力。</p>
         <button class="btn green" id="grip-close" style="margin-top:10px">知道了</button>
@@ -1767,7 +1781,7 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
       <div class="calib-head"><h3>體感校正</h3>
         <button class="btn ghost" id="calib-to-tap" type="button">改用點按</button>
         <details class="calib-fold"><summary>說明</summary><div class="calib-fold-body">
-          <p><b>握法：</b>右手握手機下半部、手機直立螢幕朝自己、上端是桿頭，左手輔助可選。校正和射門、守門、運球都用這個握法，不要換。</p>
+          <p><b>握法：</b>右手握手機下半部、手機直立螢幕朝自己、上端是桿頭，左手輔助可選。校正和射門、守門、運球、PK 都用這個握法，不要換。</p>
           <p><b>方向：</b>手機往右十字往右、往左往左、抬高往上、壓低往下，同方向不相反；裝置感應正負號相反會在方向測試自動補償。</p>
           <p><b>反向開關：</b>覺得方向相反就打開，例如往右傾十字卻往左，開「左右反向」馬上對調；校正中途也能切換，不用重校，三模式共用。</p>
           <p><b>敏感度：</b>預設中低，十字移動較穩、容易停在角落附近；覺得要傾很多才動，再往右調高。</p>
@@ -2102,6 +2116,14 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
         <div class="pk-card">
           <h3>即時 PK：兩支手機對戰</h3>
           <p>一人射門、一人守門，<b>每球交換攻守</b>，每人射 5 球；平手進入驟死輪。房主先射第一球。兩支手機都打開這一頁，選一種配對方式：</p>
+          <div class="pk-ctrl-row"><span class="control-label">操作方式</span>
+            <div class="control-switch" role="group" aria-label="PK 操作方式切換">
+              <button type="button" class="pk-ctrl-btn sel" data-ctrl="tap" aria-pressed="true">點按</button>
+              <button type="button" class="pk-ctrl-btn" data-ctrl="motion" aria-pressed="false">體感</button>
+            </div>
+            <button type="button" class="btn ghost pk-small" id="pk-calib" hidden>體感校正</button>
+          </div>
+          <p class="pk-note" id="pk-ctrl-hint">點按：射門點角落，守門滑動移桿。也可切體感：射門揮手機、守門傾斜移桿。</p>
           <p class="pk-note">這是遊戲對決模式，不是正式 Sixes 規則。正式比賽平手是打滿 3 分鐘延長賽、時間到領先者勝，不用點球決勝。</p>
           <div class="pk-actions">
             <button class="btn" id="pk-create" type="button">建立房間</button>
@@ -2139,7 +2161,7 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
         </details>
         <div class="pk-card">
           <h3>回合制：同一支手機輪流</h3>
-          <p>連線失敗或只有一支手機時用這個：射門員先秘密選角落，把手機交給守門員選站位，再一起揭曉。每球交換攻守，每人射 5 球，平手驟死輪。</p>
+          <p>連線失敗或只有一支手機時用這個：射門員先秘密選角落，把手機交給守門員選站位，再一起揭曉。每球交換攻守，每人射 5 球，平手驟死輪。體感也可用：射門傾斜瞄角落輕揮、守門傾斜移桿。</p>
           <button class="btn green" id="pk-local" type="button">開始回合制 PK</button>
         </div>
       </div>
@@ -2160,6 +2182,7 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
             <svg viewBox="0 0 24 24"><use href="#ico-lax-goalie"/></svg><span>守門</span>
           </div>
           <div class="pk-ball" id="pk-ball" aria-hidden="true"></div>
+          <div class="pk-aim" id="pk-aim" aria-hidden="true"></div>
           <div class="pk-cover" id="pk-cover" hidden>
             <p id="pk-cover-text"></p>
             <button class="btn" id="pk-cover-go" type="button">我準備好了</button>
@@ -2169,6 +2192,10 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
         <div class="pk-actions pk-game-actions">
           <button class="btn green" id="pk-confirm" type="button" hidden>確定站位</button>
           <button class="btn green" id="pk-rematch" type="button" hidden>再戰一場</button>
+          <div class="control-switch" role="group" aria-label="PK 操作方式切換">
+            <button type="button" class="pk-ctrl-btn sel" data-ctrl="tap" aria-pressed="true">點按</button>
+            <button type="button" class="pk-ctrl-btn" data-ctrl="motion" aria-pressed="false">體感</button>
+          </div>
           <button class="btn ghost" id="pk-leave" type="button">離開 PK</button>
         </div>
       </div>
@@ -2947,7 +2974,7 @@ function switchTab(t){
   $("#panel-cradle").style.display=t==="cradle"?"":"none";
   $("#panel-quiz").style.display=t==="quiz"?"":"none";
   $("#panel-pk").style.display=t==="pk"?"":"none";
-  if(t==="pk"){stopPlay();stopQuizTimer();hideStartOverlay();return}
+  if(t==="pk"){stopPlay();stopQuizTimer();hideStartOverlay();setControlUI();pkRefreshView();return}
   if(t==="quiz"){stopPlay();
     if(!quiz.started)showQuizStart();
     else{hideStartOverlay(); /* 問答進行中/已結算：開始條不出現 */
@@ -3967,6 +3994,7 @@ var calibUI=1,calibWrongTimer=null;
 var CALIB_STATUS=["第 1 步：先把手機握對。","第 2 步：靜止一下，讓手機記住正中央。",
   "第 3 步：跟著箭頭做，做對自動下一步。","第 4 步：設定可跳過，順手就開始。"];
 function calibPlayLabel(done){
+  if($("#screen-challenge").dataset.tab==="pk")return (done?"校正完成，":"調整完成，")+"回到 PK";
   return (done?"校正完成，":"調整完成，")+(playMode==="cradle"?"開始運球":playMode==="goalie"?"開始守門":"開始射門");
 }
 function setCalibStep(n){
@@ -4054,6 +4082,11 @@ $("#grip-close").addEventListener("click",function(){$("#motion-safety").classLi
 $("#calib-play").addEventListener("click",function(){
   $("#calib-panel").classList.remove("on");
   if(controlMode==="motion")$("#calib-reopen").classList.add("on");
+  if($("#screen-challenge").dataset.tab==="pk"){
+    pkSyncCtrlUI();pkRefreshView();
+    toast("體感校正完成：PK 射門傾斜瞄角落輕揮，守門傾斜移桿");
+    return;
+  }
   if(playMode==="cradle")$("#cradle-start").click();
   else $("#shoot-start").click();
 });
@@ -4139,7 +4172,7 @@ function calibDone(){
   calibState="idle";calib.done=true;
   if(calibTestTimer)clearTimeout(calibTestTimer);
   if(calibWrongTimer)clearTimeout(calibWrongTimer);
-  $("#motion-status").textContent="體感已校正（統一握法，手機往右畫面往右）：射門瞄準角落再輕揮，守門移向來球，運球手腕搖桿頭畫小弧。";
+  $("#motion-status").textContent="體感已校正（統一握法，手機往右畫面往右）：射門瞄準角落再輕揮，守門移向來球，運球手腕搖桿頭畫小弧，PK 射門揮手機、守門傾斜移桿。";
   setCalibStep(4);
   $("#calib-play").textContent=calibPlayLabel(true);
   $("#calib-status").textContent="校正完成！設定不用改也可以，順手就按開始。";
@@ -4212,6 +4245,7 @@ function setControlUI(){
   $("#grip-open").style.display=controlMode==="motion"?"":"none";
   if(controlMode!=="motion")$("#motion-safety").classList.remove("on");
   syncCtrlSeg(); /* 開始條展開裡的大選擇器跟著同步 */
+  pkSyncCtrlUI(); /* PK 大廳與遊戲中的點按/體感切換同步 */
 }
 /* 玩家是否已親自選過操作方式：選過後「先選操作方式」提示與脈衝消失 */
 var ctrlChosen=false;
@@ -4226,6 +4260,7 @@ function motionFallback(msg){
   $("#calib-reopen").classList.remove("on");
   $("#motion-status").textContent=msg+"已退回點按模式。";toast(msg+"已退回點按模式");
   if(playMode==="cradle")setupCradle();else setupMode();
+  pkRefreshView();
 }
 /* 操作方式統一入口：開始條展開裡的大按鈕與上方小切換走同一條路、互相同步。
    差別只在體感的下一步：在開始條選體感先停在展開設定（選難度、看開始文字變成
@@ -4235,17 +4270,18 @@ function chooseControl(mode,fromStartCard){
   if(mode==="tap"){
     if(controlMode==="tap"){
       $("#calib-panel").classList.remove("on");
-      refreshStartOverlay();return;
+      refreshStartOverlay();pkRefreshView();return;
     }
     controlMode="tap";setControlUI();saveProgress();
     $("#calib-panel").classList.remove("on");
     $("#calib-reopen").classList.remove("on");
-    $("#motion-status").textContent="點按：射門選角落鎖力量與準度，守門滑動移動，運球節奏點按。";
+    $("#motion-status").textContent="點按：射門選角落鎖力量與準度，守門滑動移動，運球節奏點按，PK 射門點角落、守門滑動移桿。";
     if(playMode==="cradle")setupCradle();else setupMode();
+    pkRefreshView();
     return;
   }
   if(isNoMotion()){controlMode="tap";setControlUI();refreshStartOverlay();return}
-  if(controlMode==="motion"&&motionReady){refreshStartOverlay();return}
+  if(controlMode==="motion"&&motionReady){refreshStartOverlay();pkRefreshView();return}
   /* controlMode 已是體感但 motionReady=false＝上次存的偏好，繼續往下在這次
      點按的手勢裡重新請求感測授權（iOS 每次都要），授權後進校正 */
   if(typeof DeviceMotionEvent==="undefined"&&typeof DeviceOrientationEvent==="undefined"){
@@ -4322,6 +4358,21 @@ window.addEventListener("deviceorientation",function(e){
     goalie.headTY=Math.max(11,Math.min(83,58+rb*(rb>0?2.1:1.7)*sensGain()));
     if(rb>9)goalie.pressHoldUntil=performance.now()+420;
   }
+  /* PK 體感（統一握法、同方向）：射門傾斜移十字瞄角落（輕揮判讀在 devicemotion）；
+     守門傾斜移桿封角。點按角落／滑動移桿仍可同時用，隨時可切回點按 */
+  var pkRole=(typeof pkMotionRole==="function")?pkMotionRole():null;
+  if(pkRole==="shoot"){
+    var ptx=.5+softOff(relGamma()*1.5*sensGain(),33,24)/100;
+    var pty=.5+softOff(relBeta()*1.35*sensGain(),34,24)/100;
+    pkAim.x+=(ptx-pkAim.x)*0.2;pkAim.y+=(pty-pkAim.y)*0.2;
+    var nowP=performance.now();
+    pkAimHist.push({t:nowP,x:pkAim.x,y:pkAim.y});
+    while(pkAimHist.length&&nowP-pkAimHist[0].t>700)pkAimHist.shift();
+    pkUpdateAimUI();
+  }else if(pkRole==="goalie"){
+    pkApplyGoalie({x:pkClamp(.5+relGamma()*1.7*sensGain()/100,.12,.88),
+                   y:pkClamp(.5+relBeta()*1.7*sensGain()/100,.14,.86)});
+  }
 });
 window.addEventListener("devicemotion",function(e){
   if(controlMode!=="motion")return;
@@ -4363,6 +4414,37 @@ window.addEventListener("devicemotion",function(e){
       }
     }else if(mag2>9&&now3-cradle.lastCycle>330){
       cradle.lastCycle=now3;cradleRock("motion",mag2); /* 幅度進判定：小弧最穩 */
+    }
+    return;
+  }
+  /* PK 體感射門：傾斜瞄準的角落亮起後，往那邊握緊輕揮出手；
+     落點取揮桿前約 120ms 的十字位置，避免揮動旋轉帶偏 */
+  if(typeof pkMotionRole==="function"&&pkMotionRole()==="shoot"){
+    if(performance.now()-(pk.aimSince||0)<700)return; /* 換攻守/揭曉後先穩住，避免誤觸 */
+    var pa=e.acceleration,pax,pay,paz;
+    if(pa&&pa.x!==null){pax=pa.x;pay=pa.y;paz=pa.z}
+    else{
+      var pg=e.accelerationIncludingGravity;
+      if(!pg||pg.x===null)return;
+      pax=pg.x-calib.ax;pay=pg.y-calib.ay;paz=pg.z-calib.az;
+    }
+    var pmag=Math.max(0,Math.hypot(pax,pay,paz)-calib.noise*1.5);
+    var pnow=performance.now();
+    if(!swing){
+      if(pmag<14)return; /* 輕揮門檻，同射門模式 */
+      var psnap={x:pkAim.x,y:pkAim.y};
+      for(var pi=pkAimHist.length-1;pi>=0;pi--){
+        if(pnow-pkAimHist[pi].t>=120){psnap=pkAimHist[pi];break}
+      }
+      swing={start:pnow,peak:pmag,last:pnow,samples:[],dirSamples:[],
+        aimX:psnap.x,aimY:psnap.y,pk:true};
+    }
+    if(!swing.pk)return;
+    swing.last=pnow;
+    if(pmag>swing.peak)swing.peak=pmag;
+    swing.samples.push(pmag);
+    if(pnow-swing.start>=380||(pnow-swing.start>160&&pmag<6)){
+      var pdone=swing;swing=null;pkMotionShoot(pdone);
     }
     return;
   }
@@ -4808,8 +4890,109 @@ var PK_BROKERS=["wss://broker.emqx.io:8084/mqtt",
   "wss://test.mosquitto.org:8081/mqtt"];
 var pk={mode:null,side:null,pc:null,dc:null,mqtt:null,code:"",sid:"",
   manualSide:null,H:null,hostTimer:null,lastBroadcast:0,goalieSendAt:0,
-  local:null,localTimer:null,scanStream:null,scanRaf:0,pairTimer:null,mqttTimer:null};
+  local:null,localTimer:null,scanStream:null,scanRaf:0,pairTimer:null,mqttTimer:null,
+  aimSince:0,_roleKey:""};
+var pkAim={x:.5,y:.5},pkAimHist=[]; /* PK 體感射門十字（舞台比例，傾斜控制） */
 function pkStatus(t){$("#pk-status").textContent=t||""}
+/* PK 體感：與射門/守門/運球共用統一握法校正（右手握下半部、上端是桿頭、同方向）。
+   射門＝傾斜瞄角落＋輕揮出手；守門＝傾斜移桿。點按角落/滑動移桿永遠保留可切換。 */
+function pkMotionRole(){ /* "shoot" | "goalie" | null：目前這支手機的體感角色 */
+  if(controlMode!=="motion"||!calib.done)return null;
+  if($("#screen-challenge").dataset.tab!=="pk")return null;
+  if($("#pk-game").hidden)return null;
+  if(pk.mode==="online"&&pk.H&&(pk.H.phase==="aim"||pk.H.phase==="flight")){
+    if(pkShooterOf(pk.H.shot)===pk.side)return pk.H.phase==="aim"?"shoot":null;
+    return"goalie"; /* 瞄準期先站位、球飛來繼續封角 */
+  }
+  if(pk.mode==="local"&&pk.local){
+    if(pk.local.phase==="aim")return"shoot";
+    if(pk.local.phase==="goalie")return"goalie";
+  }
+  return null;
+}
+function pkAimCorner(x,y){ /* 十字所在象限＝目標角落；太靠近中央不選，避免亂射 */
+  if(Math.abs(x-.5)<.09&&Math.abs(y-.5)<.09)return -1;
+  return (y>=.5?2:0)+(x>=.5?1:0);
+}
+function pkUpdateAimUI(){
+  var role=pkMotionRole(),aim=$("#pk-aim");
+  if(!aim)return;
+  aim.classList.toggle("on",role==="shoot");
+  if(role==="shoot"){
+    aim.style.left=(pkAim.x*100)+"%";aim.style.top=(pkAim.y*100)+"%";
+  }
+  var sel=role==="shoot"?pkAimCorner(pkAim.x,pkAim.y):-1;
+  $$(".pk-corner").forEach(function(b){
+    b.classList.toggle("motion-sel",+b.dataset.corner===sel)});
+}
+function pkSyncCtrlUI(){
+  $$(".pk-ctrl-btn").forEach(function(b){
+    var on=b.dataset.ctrl===controlMode;
+    b.classList.toggle("sel",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  var motion=controlMode==="motion",calibBtn=$("#pk-calib"),hint=$("#pk-ctrl-hint");
+  if(calibBtn){
+    calibBtn.hidden=!motion||isNoMotion();
+    calibBtn.textContent=calib.done?"重新校正":"體感校正";
+  }
+  if(hint){
+    hint.textContent=isNoMotion()
+      ?"桌機用滑鼠點按：射門點角落，守門滑動移桿。體感揮手機請用手機開啟。"
+      :motion&&(!motionReady||!calib.done)
+      ?"體感尚未校正：先點「體感校正」完成統一握法校正（建議配對前先做），或切回點按。"
+      :motion
+      ?"體感（統一握法：右手握下半部、上端是桿頭）：射門傾斜瞄角落再輕揮出手，守門傾斜移桿。點按/滑動仍可同時用，隨時可切回點按。"
+      :"點按：射門點角落，守門滑動移桿。也可切體感：射門揮手機、守門傾斜移桿。";
+  }
+}
+function pkRefreshView(){ /* 切換操作方式後，角色文案立刻跟著換 */
+  if(typeof pk==="undefined"||!pk)return;
+  if($("#screen-challenge").dataset.tab!=="pk")return;
+  if(pk.mode==="local"&&pk.local)pkLocalRender();
+  else if(pk.mode==="online"&&pk.H)pkRender(pkOnlineView(pk.H,pk.side));
+  pkSyncCtrlUI();
+}
+function pkShootCorner(idx){ /* 點按角落與體感輕揮共用同一個出手入口 */
+  if(pk.mode==="local"&&pk.local&&pk.local.phase==="aim"){
+    pk.local.target=PK_CORNERS[idx];
+    pk.local.phase="cover-goalie";
+    pk.local.goalie={x:.5,y:.5};
+    pkLocalRender();
+  }else if(pk.mode==="online"&&pk.H&&pk.H.phase==="aim"
+    &&pkShooterOf(pk.H.shot)===pk.side){
+    if(pk.side==="host")pkHostShoot(idx);
+    else pkSend({t:"shoot",corner:idx});
+  }
+}
+function pkMotionShoot(sw){
+  var idx=pkAimCorner(sw.aimX,sw.aimY);
+  if(idx<0){ /* 還沒瞄到角落就揮：不亂射，提示先瞄準 */
+    pk.aimSince=performance.now();
+    $("#pk-msg").textContent="先傾斜手機瞄準一個角落（角落亮起），再往那邊輕揮。";
+    return;
+  }
+  pkShootCorner(idx);
+}
+function pkApplyGoalie(p){ /* 滑動與體感傾斜共用同一個守門移桿入口 */
+  if(pk.mode==="local"&&pk.local&&pk.local.phase==="goalie"){
+    pk.local.goalie=p;pkLocalRender();return true;
+  }
+  if(pk.mode==="online"&&pk.H&&pk.H.phase!=="done"
+    &&pkShooterOf(pk.H.shot)!==pk.side){
+    if(pk.side==="host"){
+      pk.H.goalie=p;pkBroadcast(false);pkHostRender();
+    }else{
+      pk.H.goalie=p;pkRender(pkOnlineView(pk.H,"guest"));
+      var now=performance.now();
+      if(now-pk.goalieSendAt>50){
+        pk.goalieSendAt=now;pkSend({t:"goalie",x:p.x,y:p.y});
+      }
+    }
+    return true;
+  }
+  return false;
+}
 function pkClamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
 function pkShooterOf(shot){return shot%2===1?"host":"guest"} /* 每球交換，房主先射 */
 function pkShotLabel(shot){
@@ -4851,6 +5034,15 @@ function pkRender(v){
   $("#pk-confirm").hidden=!v.confirmText;
   if(v.confirmText)$("#pk-confirm").textContent=v.confirmText;
   $("#pk-rematch").hidden=!v.rematch;
+  var roleKey=pk.mode+"|"+(pk.mode==="local"&&pk.local
+    ?pk.local.shot+"|"+pk.local.phase
+    :pk.H?pk.H.shot+"|"+pk.H.phase+"|"+pk.side:"");
+  if(roleKey!==pk._roleKey){
+    pk._roleKey=roleKey;pk.aimSince=performance.now();
+    if(typeof swing!=="undefined")swing=null;
+    pkAim.x=.5;pkAim.y=.5;pkAimHist.length=0;
+  }
+  pkUpdateAimUI();
 }
 function pkOnlineView(H,side){
   var shooter=pkShooterOf(H.shot),mine=shooter===side;
@@ -4860,11 +5052,20 @@ function pkOnlineView(H,side){
     msg=(H.winner===side?"你贏了！":"對手獲勝。")
       +"最終比分 房主 "+H.scoreH+" : "+H.scoreG+" 客人。";
   }else if(H.phase==="aim"){
-    roleText=mine?"你是射門員：點一個角落出手":"你是守門員：滑動移桿擋住角落";
+    roleText=mine
+      ?(controlMode==="motion"
+        ?(calib.done?"你是射門員：傾斜瞄角落，往那邊輕揮手機出手"
+                    :"你是射門員：體感未校正，先校正或切點按點角落")
+        :"你是射門員：點一個角落出手")
+      :(controlMode==="motion"
+        ?(calib.done?"你是守門員：傾斜手機移桿擋住角落"
+                    :"你是守門員：體感未校正，先校正或切點按滑動移桿")
+        :"你是守門員：滑動移桿擋住角落");
     if(!msg)msg=H.shot>10?"驟死輪：兩人各射一球，只有一人進球者勝。"
       :"第 "+H.shot+" 球，"+(shooter==="host"?"房主":"客人")+"射門。";
   }else if(H.phase==="flight"){
-    roleText=mine?"球已出手！":"球來了，快移桿封角！";
+    roleText=mine?"球已出手！"
+      :(controlMode==="motion"&&calib.done?"球來了，快傾斜移桿封角！":"球來了，快移桿封角！");
   }else{
     roleText=mine?"射門結果":"守門結果";
   }
@@ -4961,6 +5162,7 @@ function pkCleanupConn(){
   if(pk.mqtt){try{pk.mqtt.end(true)}catch(e){}pk.mqtt=null}
 }
 function pkLeave(toLobby){
+  if(typeof swing!=="undefined")swing=null;
   pkCleanupConn();
   clearInterval(pk.localTimer);pk.localTimer=null;
   pk.mode=null;pk.side=null;pk.H=null;pk.local=null;pk.manualSide=null;
@@ -5309,16 +5511,23 @@ function pkLocalView(L){
     v.coverText="第 "+L.shot+" 球：把手機交給射門員（"+shooterName+"）";
     v.msg="守門員先不要看畫面。";
   }else if(L.phase==="aim"){
-    v.roleText=shooterName+" 射門：秘密點一個角落";
-    v.msg="選好後畫面會遮住，再交給守門員。";
+    v.roleText=shooterName+(controlMode==="motion"
+      ?(calib.done?" 射門：傾斜瞄角落，輕揮手機出手":" 射門：體感未校正，先校正或切點按")
+      :" 射門：秘密點一個角落");
+    v.msg=controlMode==="motion"&&calib.done
+      ?"角落亮起後輕揮，畫面會遮住，再交給守門員。"
+      :"選好後畫面會遮住，再交給守門員。";
     v.cornersOn=true;
   }else if(L.phase==="cover-goalie"){
     v.roleText="回合制 PK";
     v.coverText="已選好角落。把手機交給守門員（"+goalieName+"）";
     v.msg="射門員不要提示方向。";
   }else if(L.phase==="goalie"){
-    v.roleText=goalieName+" 守門：滑動或點位置選站位";
-    v.msg="選好站位按「確定站位」揭曉。";
+    v.roleText=goalieName+(controlMode==="motion"&&calib.done
+      ?" 守門：傾斜手機選站位":" 守門：滑動或點位置選站位");
+    v.msg=controlMode==="motion"&&calib.done
+      ?"傾斜移桿選好站位，按「確定站位」揭曉。"
+      :"選好站位按「確定站位」揭曉。";
     v.confirmText="確定站位";
   }else if(L.phase==="flight"){
     v.roleText="揭曉！";v.msg="球飛向角落…";
@@ -5379,6 +5588,24 @@ $("#pk-copy-manual").addEventListener("click",function(){
 });
 $("#pk-scan").addEventListener("click",pkScan);
 $("#pk-local").addEventListener("click",pkStartLocal);
+/* PK 操作方式切換：點按保留、隨時可切；體感共用統一握法校正 */
+$$(".pk-ctrl-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    var mode=b.dataset.ctrl;
+    if(mode==="motion"&&controlMode==="motion"){
+      if(!motionReady)chooseControl("motion",false); /* 存的體感偏好：先授權＋校正 */
+      else if(!calib.done)openCalibration();
+      else{pkSyncCtrlUI();pkRefreshView()}
+      return;
+    }
+    chooseControl(mode,false);
+    pkSyncCtrlUI();pkRefreshView();
+  });
+});
+$("#pk-calib").addEventListener("click",function(){
+  if(!motionReady)chooseControl("motion",false);
+  else openCalibration();
+});
 $("#pk-leave").addEventListener("click",function(){pkLeave(true)});
 $("#pk-rematch").addEventListener("click",function(){
   if(pk.mode==="local")pkStartLocal();
@@ -5399,17 +5626,7 @@ $("#pk-confirm").addEventListener("click",function(){
 $$(".pk-corner").forEach(function(btn){
   btn.addEventListener("click",function(e){
     e.stopPropagation();
-    var idx=parseInt(btn.dataset.corner,10);
-    if(pk.mode==="local"&&pk.local&&pk.local.phase==="aim"){
-      pk.local.target=PK_CORNERS[idx];
-      pk.local.phase="cover-goalie";
-      pk.local.goalie={x:.5,y:.5};
-      pkLocalRender();
-    }else if(pk.mode==="online"&&pk.H&&pk.H.phase==="aim"
-      &&pkShooterOf(pk.H.shot)===pk.side){
-      if(pk.side==="host")pkHostShoot(idx);
-      else pkSend({t:"shoot",corner:idx});
-    }
+    pkShootCorner(parseInt(btn.dataset.corner,10));
   });
 });
 (function(){
@@ -5419,25 +5636,7 @@ $$(".pk-corner").forEach(function(btn){
     return{x:pkClamp((e.clientX-r.left)/r.width,.12,.88),
            y:pkClamp((e.clientY-r.top)/r.height,.14,.86)};
   }
-  function applyGoalie(p){
-    if(pk.mode==="local"&&pk.local&&pk.local.phase==="goalie"){
-      pk.local.goalie=p;pkLocalRender();return true;
-    }
-    if(pk.mode==="online"&&pk.H&&pk.H.phase!=="done"
-      &&pkShooterOf(pk.H.shot)!==pk.side){
-      if(pk.side==="host"){
-        pk.H.goalie=p;pkBroadcast(false);pkHostRender();
-      }else{
-        pk.H.goalie=p;pkRender(pkOnlineView(pk.H,"guest"));
-        var now=performance.now();
-        if(now-pk.goalieSendAt>50){
-          pk.goalieSendAt=now;pkSend({t:"goalie",x:p.x,y:p.y});
-        }
-      }
-      return true;
-    }
-    return false;
-  }
+  var applyGoalie=pkApplyGoalie; /* 滑動移桿（點按保留）；體感傾斜走同一個入口 */
   stage.addEventListener("pointerdown",function(e){
     if(e.target.closest(".pk-corner")||e.target.closest(".pk-cover"))return;
     if(applyGoalie(posFromEvent(e))){
