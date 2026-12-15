@@ -1,4 +1,4 @@
-# 袋棍球新手村 Lacrosse Games
+# 來玩袋棍球 Let's Lacrosse Lacrosse Games
 
 互動式袋棍球入門遊戲，讓一般人玩著了解袋棍球與 Sixes 規則。
 
