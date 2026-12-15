@@ -49,6 +49,16 @@
        解鎖時 syncScrollLock 會再觸發一次 resize 補回正確高度。 */
     if(document.body&&document.body.classList.contains("game-lock")
       &&lastH>0&&w===lastW&&Math.abs(h-lastH)<140)return;
+    /* 輸入房間碼/配對碼時鍵盤彈出會讓可見高驟減 300px 上下（超過上方
+       工具列凍結門檻）：跟著縮 --app-h 會把一屏版面壓扁、輸入框跳走，
+       鍵盤收起又跳回來。打字中（kb-typing）與收鍵盤後 700ms 內，
+       同寬度一律凍結高度；轉向（寬度改變）才更新。 */
+    var ae=document.activeElement;
+    var typing=root.classList.contains("kb-typing")
+      ||(ae&&(ae.tagName==="TEXTAREA"
+        ||(ae.tagName==="INPUT"&&ae.type!=="range")));
+    var kbFreezeUntil=+root.dataset.kbFreezeUntil||0;
+    if(lastH>0&&w===lastW&&(typing||Date.now()<kbFreezeUntil))return;
     if(h>0){lastW=w;lastH=Math.round(h);
       root.style.setProperty("--app-h",lastH+"px");}
   }
@@ -1387,7 +1397,8 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 .pk-manual{margin-top:8px}
 .pk-label{display:block;font-weight:900;font-size:13.5px;margin:12px 0 5px}
 .pk-text{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;
-  font-size:12px;line-height:1.5;background:var(--surface2);color:var(--ink);
+  /* 16px：iOS 對 <16px 輸入框聚焦會自動放大整頁，畫面就像跳掉 */
+  font-size:16px;line-height:1.5;background:var(--surface2);color:var(--ink);
   word-break:break-all;resize:vertical}
 #pk-qr{display:block;margin:10px auto;background:#fff;border-radius:12px;padding:6px}
 #pk-qr[hidden]{display:none}
@@ -1475,7 +1486,12 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
 #panel-pk,#panel-pk *{touch-action:pan-y;overscroll-behavior:contain;
   -webkit-user-select:text;user-select:text}
 #panel-pk .pk-stage,#panel-pk .pk-stage *{touch-action:none;-webkit-user-select:none;user-select:none}
-#panel-pk input,#panel-pk textarea{touch-action:manipulation}
+#panel-pk input,#panel-pk textarea{touch-action:manipulation;
+  scroll-margin-top:96px;scroll-margin-bottom:28px}
+/* 打字中：底部導覽先收起（不浮在鍵盤上跳），PK 面板底部留白讓輸入框
+   能捲到鍵盤上方；版面高度由 --app-h 凍結，不跟鍵盤縮放 */
+body.kb-typing .bottom-nav{display:none}
+body.kb-typing .pk-lobby{padding-bottom:42vh}
 /* ===== PK 房間：一個人創建邀請大家，進房後選主隊/客隊/觀眾（像選搖桿）===== */
 .pk-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
 .pk-steps li{font-size:12.5px;font-weight:900;color:var(--muted);background:var(--surface2);
@@ -2354,7 +2370,8 @@ body.watch-on .bottom-nav{display:none}
               <button class="btn" id="pk-create" type="button">創建房間，邀請大家</button>
               <span class="pk-or">或</span>
               <input id="pk-join-code" class="pk-code-input" type="text" inputmode="text"
-                autocomplete="off" autocapitalize="characters" maxlength="8" placeholder="輸入房間碼" aria-label="房間碼">
+                autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"
+                autocapitalize="characters" maxlength="8" placeholder="輸入房間碼" aria-label="房間碼">
               <button class="btn green" id="pk-join" type="button">加入房間</button>
             </div>
             <p class="pk-note">收到邀請連結或 QR 的人，點開就會進到同一個房間，再自己選主隊、客隊或觀眾。房間碼只給要邀請的人，不要公開貼出。這是遊戲對決模式，不是正式 Sixes 規則（正式比賽平手打滿 3 分鐘延長賽，不用點球決勝）。</p>
@@ -2978,6 +2995,7 @@ var current="home";
    一開就全解鎖，正是守門拖曳仍拉到視窗的漏鎖處之一。離開挑戰區才解鎖，
    首頁/闖關/球場/速查照常捲動。 */
 var scrollLockY=null;
+var kbTyping=false; /* 文字輸入聚焦中：暫解 body 鎖定讓鍵盤正常推版面 */
 function scrollTopInstant(y){
   var de=document.documentElement,prev=de.style.scrollBehavior;
   de.style.scrollBehavior="auto"; /* 蓋掉 CSS smooth，鎖定/還原不動畫位移 */
@@ -2985,7 +3003,7 @@ function scrollTopInstant(y){
   de.style.scrollBehavior=prev;
 }
 function syncScrollLock(){
-  var lock=current==="challenge";
+  var lock=current==="challenge"&&!kbTyping;
   var locked=document.body.classList.contains("game-lock");
   if(lock&&!locked){
     /* 鎖定前記住捲動位置並以負 top 固定：直接 fixed inset:0 會跳回頁首，
@@ -3007,6 +3025,51 @@ function syncScrollLock(){
 function challengeLocked(){
   return current==="challenge"&&document.body.classList.contains("game-lock");
 }
+/* 手機輸入房間碼跳掉修復：挑戰區 body fixed 鎖定＋鍵盤彈出縮可見高，
+   舊版 --app-h 跟著縮、版面壓扁、輸入框被鍵盤蓋住像跳走。修法三件：
+   (1) 打字中凍結 --app-h（head setH 看 kb-typing）；(2) 打字中暫解
+   body fixed，瀏覽器能正常把輸入框捲到鍵盤上方，失焦捲回頂再上鎖；
+   (3) 鍵盤動畫後檢查輸入框是否在可見範圍外，是才捲到中央。 */
+function isTextField(el){
+  return !!el&&(el.tagName==="TEXTAREA"
+    ||(el.tagName==="INPUT"&&el.type!=="range"
+      &&el.type!=="checkbox"&&el.type!=="radio"));
+}
+function revealTextField(el){
+  if(document.activeElement!==el)return;
+  var vv=window.visualViewport;
+  var viewH=vv?vv.height:window.innerHeight;
+  var r=el.getBoundingClientRect();
+  if(r.bottom>viewH-12||r.top<8){
+    try{el.scrollIntoView({block:"center",behavior:"auto"})}
+    catch(e){el.scrollIntoView()}
+  }
+}
+document.addEventListener("focusin",function(e){
+  if(!isTextField(e.target))return;
+  kbTyping=true;
+  document.documentElement.classList.add("kb-typing");
+  document.body.classList.add("kb-typing");
+  syncScrollLock();
+  var el=e.target;
+  setTimeout(function(){revealTextField(el)},350);
+  setTimeout(function(){revealTextField(el)},700);
+});
+document.addEventListener("focusout",function(e){
+  if(!isTextField(e.target))return;
+  setTimeout(function(){
+    if(isTextField(document.activeElement))return; /* 直接切到另一個欄位 */
+    kbTyping=false;
+    document.documentElement.classList.remove("kb-typing");
+    document.body.classList.remove("kb-typing");
+    /* 收鍵盤動畫中可見高逐步長回：先凍結 700ms 免版面縮了又長，
+       時間到再觸發 resize 補回正確高度 */
+    document.documentElement.dataset.kbFreezeUntil=String(Date.now()+700);
+    if(current==="challenge")scrollTopInstant(0);
+    syncScrollLock();
+    setTimeout(function(){window.dispatchEvent(new Event("resize"))},760);
+  },80);
+});
 function show(name){
   if(current==="challenge"&&name!=="challenge"){stopPlay();stopQuizTimer()}
   if(name!=="field"&&typeof stopFlow==="function")stopFlow();
@@ -7024,9 +7087,12 @@ document.addEventListener("visibilitychange",function(){
 
 /* PK 操作綁定 */
 $("#pk-create").addEventListener("click",function(){if(!pkGateSetup())pkCreateRoom()});
-$("#pk-join").addEventListener("click",function(){if(!pkGateSetup())pkJoinRoom()});
+$("#pk-join").addEventListener("click",function(){
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  if(!pkGateSetup())pkJoinRoom();
+});
 $("#pk-join-code").addEventListener("keydown",function(e){
-  if(e.key==="Enter"&&!pkGateSetup())pkJoinRoom();
+  if(e.key==="Enter"&&!pkGateSetup()){e.target.blur();pkJoinRoom()}
 });
 $$(".pk-slot").forEach(function(btn){
   btn.addEventListener("click",function(){pkClaimTeam(btn.dataset.role)});
