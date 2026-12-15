@@ -314,7 +314,9 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
   transform-origin:58.1% 105%} /* 前層網線蓋在球上 */
 .goal-stage.goalie-mode .pocket-wrap,.goal-stage.goalie-mode .fg-mesh{display:none}
 /* 你的守門大桿（前景）：桿頭寬約 30 公分、比射手桿寬，預設在畫面下方中央（50%, 61.9%），
-   桿身往右下延伸出畫面。滑動／傾斜移動桿頭，來球往你的哪邊就往哪邊擋。
+   桿身往右下延伸出畫面。滑動／傾斜移動桿頭，來球往你的哪邊就往哪邊擋；
+   往下擋低球時整支桿繞桿頭中心翻轉、桿頭朝下貼地封低角（JS 依軸線重繪，
+   桿頭／桿身／雙手永遠同一軸線），不是只把桿頭平移下去。
    後層在球後面、前層網線在球前面，擋下時球看起來被收進網裡。 */
 .gk-stick-fg,.gk-stick-front{display:none;position:absolute;inset:0;width:100%;height:100%;
   pointer-events:none;transform-origin:60.8% 93.6%}
@@ -1505,18 +1507,18 @@ html.no-motion #panel-shoot.start-on,html.no-motion #panel-cradle.start-on{--res
         <!-- 你的守門大桿（前景）：viewBox 與舞台同比例 20:21，桿頭中心 (200,260)＝舞台 (50%, 61.9%)，
              桿頭寬 120/400＝30% 舞台寬（前景放大），桿身往右下延伸出畫面，雙手握桿 -->
         <svg class="gk-stick-fg gk-stick-move" id="gk-stick-fg" viewBox="0 0 400 420" aria-hidden="true">
-          <path d="M168 478 L243.3 393.1" stroke="#075e63" stroke-width="36" stroke-linecap="round"/>
-          <path d="M352 486 L260.3 445.5" stroke="#075e63" stroke-width="36" stroke-linecap="round"/>
-          <path d="M217.3 313.3 L271.1 478.7" stroke="#42525e" stroke-width="13" stroke-linecap="round"/>
-          <path d="M217.3 313.3 L271.1 478.7" stroke="#d7e2e8" stroke-width="9" stroke-linecap="round"/>
-          <path d="M215.3 312.3 L269.1 477.7" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
-          <g transform="rotate(-18 200 260)"><use href="#lax-goalie-back" x="140" y="188" width="120" height="144"/></g>
-          <circle cx="243.3" cy="393.1" r="17" fill="#f5b301" stroke="#fff" stroke-width="4"/>
-          <circle cx="260.3" cy="445.5" r="17" fill="#f5b301" stroke="#fff" stroke-width="4"/>
+          <path id="gk-arm-a" d="M168 478 L243.3 393.1" fill="none" stroke="#075e63" stroke-width="36" stroke-linecap="round"/>
+          <path id="gk-arm-b" d="M352 486 L260.3 445.5" fill="none" stroke="#075e63" stroke-width="36" stroke-linecap="round"/>
+          <path id="gk-shaft-ol" d="M217.3 313.3 L271.1 478.7" stroke="#42525e" stroke-width="13" stroke-linecap="round"/>
+          <path id="gk-shaft" d="M217.3 313.3 L271.1 478.7" stroke="#d7e2e8" stroke-width="9" stroke-linecap="round"/>
+          <path id="gk-shaft-hl" d="M215.3 312.3 L269.1 477.7" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+          <g id="gk-head-back" transform="translate(200 260) rotate(-18)"><use href="#lax-goalie-back" x="-60" y="-72" width="120" height="144"/></g>
+          <circle id="gk-glove-a" cx="243.3" cy="393.1" r="17" fill="#f5b301" stroke="#fff" stroke-width="4"/>
+          <circle id="gk-glove-b" cx="260.3" cy="445.5" r="17" fill="#f5b301" stroke="#fff" stroke-width="4"/>
         </svg>
         <!-- 大桿前層網線：蓋在來球上，擋下時球收進網裡；與桿身同步移動 -->
         <svg class="gk-stick-front gk-stick-move" id="gk-stick-front" viewBox="0 0 400 420" aria-hidden="true">
-          <g transform="rotate(-18 200 260)"><use href="#lax-goalie-front" x="140" y="188" width="120" height="144"/></g>
+          <g id="gk-head-front" transform="translate(200 260) rotate(-18)"><use href="#lax-goalie-front" x="-60" y="-72" width="120" height="144"/></g>
         </svg>
         <div class="react-flash" id="react-flash"></div>
         <button class="corner" data-corner="tl" style="left:17.5%;top:12.5%" aria-label="射左上角">左上</button>
@@ -2025,11 +2027,11 @@ function switchTab(t){
    射門：守門員移動／撲救速度、換桿速度、判定嚴格度。運球：防守者速度。 */
 var difficulty="rookie";
 var DIFF={
-  rookie:{label:"新手",goalieFlight:1.20,goalieKmh:0.84,windup:1.12,feintFrom:5,feintRate:0.30,feintReal:0.55,
+  rookie:{label:"新手",goalieFlight:1.20,goalieKmh:0.84,windup:1.12,feintFrom:5,feintRate:0.30,feintReal:0.55,lowRate:0.30,highRate:0.40,
     gkSpeed:0.72,stickMul:1.55,saveAdj:-0.13,diveReach:0.75,defSpeed:0.78},
-  advanced:{label:"進階",goalieFlight:1.00,goalieKmh:1.00,windup:1.00,feintFrom:4,feintRate:0.55,feintReal:0.82,
+  advanced:{label:"進階",goalieFlight:1.00,goalieKmh:1.00,windup:1.00,feintFrom:4,feintRate:0.55,feintReal:0.82,lowRate:0.42,highRate:0.34,
     gkSpeed:1.00,stickMul:1.00,saveAdj:0,diveReach:1.00,defSpeed:1.00},
-  elite:{label:"菁英",goalieFlight:0.78,goalieKmh:1.18,windup:0.88,feintFrom:2,feintRate:0.80,feintReal:1.00,
+  elite:{label:"菁英",goalieFlight:0.78,goalieKmh:1.18,windup:0.88,feintFrom:2,feintRate:0.80,feintReal:1.00,lowRate:0.52,highRate:0.30,
     gkSpeed:1.38,stickMul:0.60,saveAdj:0.13,diveReach:1.30,defSpeed:1.32}
 };
 function setDifficulty(d){
@@ -2054,9 +2056,9 @@ function startInfo(mode){
   var calibNote=motion&&!calib.done;
   var desk=isNoMotion(); /* 桌機滑鼠文案，不提體感/手指 */
   if(mode==="goalie")return{title:"守門模式",
-    line:motion?"你是守門員！傾斜手機移大桿，球往左邊來就往左擋，擋下 10 球。"
-      :desk?"你是守門員！用滑鼠滑動移動大桿，球往左邊來就往左擋，擋下 10 球。"
-      :"你是守門員！滑動移動大桿，球往左邊來就往左擋，擋下 10 球。",
+    line:motion?"你是守門員！傾斜手機移大桿，低球壓低手機讓桿頭朝下貼地封角，擋下 10 球。"
+      :desk?"你是守門員！用滑鼠滑動移動大桿，低球往下滑讓桿頭朝下貼地封角，擋下 10 球。"
+      :"你是守門員！滑動移動大桿，低球往下滑讓桿頭朝下貼地封角，擋下 10 球。",
     btn:calibNote?"體感：先校正，再開始守門":motion?"體感開始 10 球守門":desk?"開始 10 球守門":"點按開始 10 球守門"};
   if(mode==="cradle")return{title:"運球模式",
     line:motion?"桿頭在肩旁，手腕小弧搖桿護球，傾斜閃防守跑完 250 公尺。"
@@ -2201,16 +2203,48 @@ var GK_HEAD_HOME={x:50,y:68}; /* 預設低位守中央，上角來球再舉高 *
 var goalie={playing:false,left:10,saves:0,streak:0,headX:GK_HEAD_HOME.x,headY:GK_HEAD_HOME.y,
   headTX:GK_HEAD_HOME.x,headTY:GK_HEAD_HOME.y,raf:null,timers:[],phase:"idle",
   shot:null,releaseAt:0,reactMs:null,reactSum:0,reactCount:0,lastPointerX:50,lastPointerY:50,
-  fastestSave:0,speedSum:0,shotsFaced:0};
+  fastestSave:0,speedSum:0,shotsFaced:0,
+  press:0,pressTarget:0,pressDir:-1,pressHoldUntil:0,lastLoopTs:0,lowCount:0,highCount:0};
+/* 低角下壓姿勢的桿身方向角：桿頭翻到朝下貼地，桿身往上收向身體中央
+   （左低角桿身往右上、右低角往左上、正下方桿身直上），與射門模式守門員低位同理 */
+function gkLowAng(headX){
+  return -90+Math.max(-36,Math.min(36,50-headX))*1.05;
+}
+/* 依桿頭中心＋桿身方向角重繪前景大桿：桿頭、桿身、雙手、雙臂全在同一軸線上。
+   press 0＝桿頭朝上待發（桿身往右下），press 1＝桿頭朝下貼地封低角；
+   下壓時桿身透視縮短（往身體收），手套不衝出畫面擋住射手。 */
 function applyGkStick(){
-  var dx=goalie.headX-GK_HEAD_HOME.x,dy=goalie.headY-GK_HEAD_HOME.y;
-  var rot=Math.max(-9,Math.min(9,dx*0.28));
-  var t="translate("+dx+"%, "+dy+"%) rotate("+rot+"deg)";
-  $$(".gk-stick-move").forEach(function(el){el.style.transform=t});
+  var press=goalie.press||0;
+  var p=1-(1-press)*(1-press); /* ease-out：下壓一開始桿頭就先往下翻，封角不遲到 */
+  var hx=goalie.headX*4,hy=(goalie.headY-6.1)*4.2; /* viewBox 400×420，home＝(200,260) */
+  var baseAng=72+Math.max(-9,Math.min(9,(goalie.headX-50)*0.28));
+  var dir=goalie.pressDir||-1;
+  var delta=((dir*(gkLowAng(goalie.headX)-baseAng))%360+360)%360;
+  var ang=baseAng+dir*delta*p;
+  var a=ang*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a);
+  var shrink=1-0.38*p;
+  function pt(d){return{x:hx+ux*d,y:hy+uy*d}}
+  var throat=pt(48),end=pt(48+182*shrink),gA=pt(140*shrink),gB=pt(195*shrink);
+  ["#gk-shaft-ol","#gk-shaft","#gk-shaft-hl"].forEach(function(sel,i){
+    var shaft=$(sel),off=i===2?-2.4:0; /* 高光線略偏軸線一側，軸線本身不歪 */
+    shaft.setAttribute("d","M"+(throat.x-uy*off)+" "+(throat.y+ux*off)+
+      " L"+(end.x-uy*off)+" "+(end.y+ux*off));
+  });
+  var headT="translate("+hx+" "+hy+") rotate("+(ang-90)+")";
+  $("#gk-head-back").setAttribute("transform",headT);
+  $("#gk-head-front").setAttribute("transform",headT);
+  var ga=$("#gk-glove-a"),gb=$("#gk-glove-b");
+  ga.setAttribute("cx",gA.x);ga.setAttribute("cy",gA.y);
+  gb.setAttribute("cx",gB.x);gb.setAttribute("cy",gB.y);
+  /* 雙臂從畫面下方兩側伸向手套，控制點壓低，下壓時手臂貼著下緣不橫掃畫面 */
+  $("#gk-arm-a").setAttribute("d","M168 478 Q"+((168+gA.x)/2)+" "+((478+gA.y)/2+34)+" "+gA.x+" "+gA.y);
+  $("#gk-arm-b").setAttribute("d","M352 486 Q"+((352+gB.x)/2)+" "+((486+gB.y)/2+34)+" "+gB.x+" "+gB.y);
 }
 function resetGkStick(){
   goalie.headX=goalie.headTX=GK_HEAD_HOME.x;
   goalie.headY=goalie.headTY=GK_HEAD_HOME.y;
+  goalie.press=goalie.pressTarget=0;goalie.pressDir=-1;
+  goalie.pressHoldUntil=0;goalie.lastLoopTs=0;
   applyGkStick();
 }
 function later(fn,ms){
@@ -2269,10 +2303,10 @@ function setupMode(){
     updateGoalieBoard();
     $("#shoot-msg").textContent="你就是守門員！射手在正前方，擋下他的 10 球。";
     $("#shoot-tip").textContent=controlMode==="motion"
-      ?"這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向。體感守門（統一握法）：傾斜手機移動你的大桿——手機往右大桿往你的右邊、往左往左邊、抬高護上角、壓低貼地護低角（同方向、不相反）。球往你的左邊來就往左擋。越後面球速越快。"
-      :"這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向，不要被假晃騙。用手指或滑鼠在畫面上滑動／點選，你的大桿就移到那裡：球往你的左邊來就往左擋、上角舉高、低角放低貼地。越後面球速越快。";
+      ?"這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向。體感守門（統一握法）：傾斜手機移動你的大桿——手機往右大桿往你的右邊、往左往左邊、抬高護上角；低球把手機壓低，桿頭會翻朝下貼地封住低角（同方向、不相反）。越後面球速越快，低球也越多。"
+      :"這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向，不要被假晃騙。用手指或滑鼠在畫面上滑動／點選，你的大桿就移到那裡：球往你的左邊來就往左擋、上角舉高；低球往那一側往下滑，桿頭會翻朝下貼地封住低角。越後面球速越快，低球也越多。";
     $("#aim-title").textContent="守門";
-    $("#aim-hint").textContent=controlMode==="motion"?"傾斜手機移動你的大桿，球往哪邊來就往哪邊擋":"滑動移動你的大桿，球往哪邊來就往哪邊擋";
+    $("#aim-hint").textContent=controlMode==="motion"?"傾斜移大桿，低球壓低手機桿頭朝下封角":"滑動移大桿，低球往下滑桿頭朝下封角";
     $("#power-track").style.visibility="hidden";
     $("#shoot-start").textContent="開始 10 球守門挑戰";
     $(".goal-dim").innerHTML='你的球門 <span class="num">1.83 m × 1.83 m</span>，框內都要守';
@@ -2629,16 +2663,32 @@ function updateGoalieBoard(){
   $("#sb-streak").textContent=goalie.streak;
   $("#sb-best").textContent=state.goalieBest;
 }
-function goalieLoop(){
+function goalieLoop(ts){
   if(!goalie.playing)return;
-  /* 你的大桿以有限速度跟上你指的位置，不能瞬移——太晚動就來不及 */
+  var now=ts||performance.now();
+  var dt=Math.min(50,Math.max(0,now-(goalie.lastLoopTs||now)));
+  goalie.lastLoopTs=now;
+  /* 低角下壓：目標越低桿頭翻得越朝下（64% 開始下壓、80% 全壓貼地）。
+     快速往下擋（目標遠在目前位置下方）或剛下滑／壓低手機時先全壓封角，
+     不等桿頭平移到位才翻——下壓機會與時間窗都保留。 */
+  var depth=Math.max(0,Math.min(1,(goalie.headTY-64)/16));
+  if(goalie.headTY-goalie.headY>9)depth=Math.max(depth,0.9);
+  if(now<(goalie.pressHoldUntil||0))depth=Math.max(depth,0.85);
+  if(depth>0.05&&(goalie.press||0)<0.05)
+    goalie.pressDir=goalie.headTX<=58?-1:1; /* 鎖定翻轉方向，中途換邊不甩桿 */
+  goalie.pressTarget=depth;
+  var pressRate=depth>goalie.press?dt/170:dt/340; /* 下壓快、收桿慢，封角多停一會 */
+  goalie.press+=Math.max(-pressRate,Math.min(pressRate,depth-goalie.press));
+  /* 你的大桿以有限速度跟上你指的位置，不能瞬移——太晚動就來不及；
+     往下壓低角時移動略加速，低球反應窗不被平移吃掉 */
   var dx=goalie.headTX-goalie.headX,dy=goalie.headTY-goalie.headY;
-  var dist=Math.hypot(dx,dy*1.05),maxStep=1.5;
+  var dist=Math.hypot(dx,dy*1.05);
+  var maxStep=1.5*(dt?dt/16.7:1)*(dy>0&&depth>0.5?1.35:1);
   if(dist>0.01){
     var step=Math.min(dist,maxStep)/dist;
     goalie.headX+=dx*step;goalie.headY+=dy*step;
-    applyGkStick();
   }
+  applyGkStick();
   goalie.raf=requestAnimationFrame(goalieLoop);
 }
 /* 來球落點以守門員自己方向為準：x 小＝你的左邊、x 大＝你的右邊，貼著邊緣門框打 */
@@ -2656,11 +2706,25 @@ function nextGoalieShot(){
   if(goalie.left<=0){endGoalie();return}
   goalie.phase="windup";goalie.reactMs=null;
   var round=11-goalie.left; /* 1..10，難度漸進 */
-  var target=GOALIE_TARGETS[Math.floor(Math.random()*GOALIE_TARGETS.length)];
   var D=DIFF[difficulty];
+  /* 高低球都要有：低球比例依難度（菁英更常打低角考下壓），
+     且一局 10 球保證至少一顆低球、一顆高球，不會整局沒機會練下壓 */
+  var lowT=GOALIE_TARGETS.filter(function(t){return t.y>62});
+  var highT=GOALIE_TARGETS.filter(function(t){return t.y<30});
+  var midT=GOALIE_TARGETS.filter(function(t){return t.y>=30&&t.y<=62});
+  var pool;
+  if(round>=8&&goalie.lowCount===0&&(goalie.highCount>0||round>=9))pool=lowT;
+  else if(round>=8&&goalie.highCount===0)pool=highT;
+  else{
+    var roll=Math.random();
+    pool=roll<D.lowRate?lowT:roll<D.lowRate+D.highRate?highT:midT;
+  }
+  var target=pool[Math.floor(Math.random()*pool.length)];
+  if(target.y>62)goalie.lowCount++;else if(target.y<30)goalie.highCount++;
   var feint=round>=D.feintFrom&&Math.random()<D.feintRate; /* 難度越高假動作越早、越常出現 */
   var fakeSide=target.x<50?1:-1;
-  var flight=Math.round(Math.max(600,960-round*36)*D.goalieFlight); /* 來球飛行時間＝你的反應時間 */
+  /* 低球多給一點飛行時間，讓桿頭下壓封角來得及完成（下壓動畫約 170 毫秒） */
+  var flight=Math.round(Math.max(600,960-round*36)*D.goalieFlight)+(target.y>62?70:0);
   var speedKmh=Math.round((52+round*9+Math.random()*14)*D.goalieKmh);
   var windup=Math.round(Math.max(650,1050-round*40)*D.windup);
   goalie.shot={target:target,flight:flight,speedKmh:speedKmh};
@@ -2712,11 +2776,22 @@ function judgeGoalieShot(){
   if(!goalie.playing||goalie.phase!=="flight")return;
   goalie.phase="judged";
   var t=goalie.shot.target;
-  /* 覆蓋判定：你的大桿桿頭半徑內，或身體站中央護住的範圍，都算擋下 */
-  var dStick=Math.hypot(t.x-goalie.headX,(t.y-goalie.headY)*1.05);
+  /* 覆蓋判定：你的大桿桿頭半徑內，或身體站中央護住的範圍，都算擋下。
+     低球下壓封角：桿頭朝下時 scoop 尖端往低角外側貼地延伸，覆蓋中心跟著尖端走、
+     半徑也變大；已啟動下壓（pressTarget）但動畫還沒壓完的，也算進封角時間窗。 */
+  var lowShot=t.y>62;
+  var pressEff=Math.max(goalie.press||0,(goalie.pressTarget||0)*0.8);
+  var sealX=goalie.headX,sealY=goalie.headY;
+  if(lowShot&&pressEff>0.15){
+    var scoopA=(gkLowAng(goalie.headX)+180)*Math.PI/180;
+    sealX+=Math.cos(scoopA)*pressEff*10;
+    sealY+=Math.sin(scoopA)*pressEff*10;
+  }
+  var dStick=Math.hypot(t.x-sealX,(t.y-sealY)*1.05);
+  var coverR=15+(lowShot?pressEff*5:0);
   var bodyCover=Math.pow((t.x-50)/14,2)+Math.pow((t.y-68)/26,2)<=1;
-  var saved=bodyCover||dStick<=15;
-  if(!saved&&dStick<=20&&Math.random()<0.5)saved=true; /* 桿邊擦到，半數撥出 */
+  var saved=bodyCover||dStick<=coverR;
+  if(!saved&&dStick<=coverR+5&&Math.random()<0.5)saved=true; /* 桿邊擦到，半數撥出 */
   var dirLabel=goalieDirLabel(t);
   var ball=$("#ball");
   goalie.left--;goalie.shotsFaced++;goalie.speedSum+=goalie.shot.speedKmh;
@@ -2737,7 +2812,9 @@ function judgeGoalieShot(){
     if(goalie.shot.speedKmh>goalie.fastestSave)goalie.fastestSave=goalie.shot.speedKmh;
     $("#shoot-msg").innerHTML=(goalie.streak>=3?"連續撲救 "+goalie.streak+" 球！":"擋下了！")
       +'攔下往你'+dirLabel+'來的 <span class="speed-tag"><span class="num">'+goalie.shot.speedKmh+'</span> km/h</span> 射門，'
-      +(dStick<=15&&!bodyCover?"大桿正擋在那裡，把球撥出去。":"身體站位正確，球打在護具上。")+reactText;
+      +(lowShot&&pressEff>0.5&&!bodyCover?"桿頭下壓貼地封住低角，把球撥出去。"
+        :dStick<=coverR&&!bodyCover?"大桿正擋在那裡，把球撥出去。"
+        :"身體站位正確，球打在護具上。")+reactText;
   }else{
     goalie.streak=0;
     /* 球從你身邊飛進門：越過鏡頭放大消失 */
@@ -2745,7 +2822,7 @@ function judgeGoalieShot(){
     ball.style.width="19%";ball.style.opacity="0";
     $("#shoot-msg").innerHTML='這球 '+goalie.shot.speedKmh+' km/h 往你的'+dirLabel+'進了——'
       +(t.y<30?"上角要把大桿舉高到那一側，提早看射手拉桿方向。"
-      :t.y>62?"低角要把大桿放低貼地往那一側擋，別只舉高。"
+      :t.y>62?"低角要往那一側往下壓桿頭貼地封角（滑到低角／壓低手機），只平移或只舉高都來不及。"
       :"先守中央，看球離網方向再往那邊撲，別被假動作帶走。");
   }
   updateGoalieBoard();
@@ -2770,8 +2847,8 @@ function endGoalie(){
       :"")
     +(avg!==null?"平均反應時間約 "+avg+" 毫秒。":"")
     +(goalie.saves>=6?"守得漂亮！你已經抓到訣竅：站中央、大桿護住一側，看射手拉桿與球離網方向再撲，不被假動作騙走。正式比賽撲救後還要立刻第一傳發動反擊。"
-      :goalie.saves>=4?"不錯的開始。記住三件事：站球門中央、大桿護住一側（上角舉高、低角放低貼地）、看球離網方向不看假動作。"
-      :"守門本來就難，球門 1.83 公尺見方、球速又快，球還直朝你飛來。先站中央、大桿護住一側，等球出手再往那邊撲，不要被射手的假動作帶走，再試一次。")+'</p>'
+      :goalie.saves>=4?"不錯的開始。記住三件事：站球門中央、大桿護住一側（上角舉高、低角往下壓桿頭貼地封角）、看球離網方向不看假動作。"
+      :"守門本來就難，球門 1.83 公尺見方、球速又快，球還直朝你飛來。先站中央、大桿護住一側，等球出手再往那邊撲，低球記得往下壓桿頭貼地封角，不要被射手的假動作帶走，再試一次。")+'</p>'
     +'<span class="rank-badge">稱號：'+rank+'</span></div>';
   $("#shoot-start").textContent="再挑戰一次";showResult("shoot-result","shoot-start");
 }
@@ -2784,6 +2861,8 @@ function goaliePointer(e){
   if(goalie.phase==="flight"&&goalie.reactMs===null&&
      Math.hypot(px-goalie.lastPointerX,py-goalie.lastPointerY)>3)
     goalie.reactMs=performance.now()-goalie.releaseAt;
+  /* 下滑或直接點低角＝下壓封角意圖：先翻桿頭貼地，保留封角時間窗 */
+  if(py-goalie.lastPointerY>6||py>=68)goalie.pressHoldUntil=performance.now()+420;
   goalie.lastPointerX=px;goalie.lastPointerY=py;
   goalie.headTX=Math.max(13,Math.min(87,px));
   goalie.headTY=Math.max(11,Math.min(83,py));
@@ -2807,6 +2886,7 @@ document.addEventListener("keydown",function(e){
     goalie.reactMs=performance.now()-goalie.releaseAt;
   goalie.headTX=Math.max(13,Math.min(87,goalie.headTX+dx));
   goalie.headTY=Math.max(11,Math.min(83,goalie.headTY+dy));
+  if(dy>0&&goalie.headTY>=64)goalie.pressHoldUntil=performance.now()+420; /* ↓ 下壓封低角 */
 });
 
 
@@ -3220,7 +3300,9 @@ window.addEventListener("deviceorientation",function(e){
     if(goalie.phase==="flight"&&goalie.reactMs===null&&(Math.abs(rg)>9||Math.abs(rb)>9))
       goalie.reactMs=performance.now()-goalie.releaseAt;
     goalie.headTX=Math.max(13,Math.min(87,50+rg*1.7*sensGain()));
-    goalie.headTY=Math.max(11,Math.min(83,58+rb*1.7*sensGain()));
+    /* 壓低手機（rb>0）增益較大：不用壓到極限就能全壓桿頭貼地封低角 */
+    goalie.headTY=Math.max(11,Math.min(83,58+rb*(rb>0?2.1:1.7)*sensGain()));
+    if(rb>9)goalie.pressHoldUntil=performance.now()+420;
   }
 });
 window.addEventListener("devicemotion",function(e){
@@ -3339,7 +3421,8 @@ $("#shoot-start").addEventListener("click",function(){
     goalie={playing:true,left:10,saves:0,streak:0,headX:GK_HEAD_HOME.x,headY:GK_HEAD_HOME.y,
       headTX:GK_HEAD_HOME.x,headTY:GK_HEAD_HOME.y,raf:null,timers:[],phase:"idle",
       shot:null,releaseAt:0,reactMs:null,reactSum:0,reactCount:0,lastPointerX:50,lastPointerY:50,
-      fastestSave:0,speedSum:0,shotsFaced:0};
+      fastestSave:0,speedSum:0,shotsFaced:0,
+      press:0,pressTarget:0,pressDir:-1,pressHoldUntil:0,lastLoopTs:0,lowCount:0,highCount:0};
     resetGkStick();ensureShooterLoop();
     $("#goal-stage").classList.add("goalie-live");
     updateGoalieBoard();goalieLoop();nextGoalieShot();
