@@ -1138,6 +1138,20 @@ body.game-lock{position:fixed;inset:0;width:100%}
 @keyframes laneIdle{from{background-position:0 0}to{background-position:0 128px}}
 #panel-cradle.start-on .cradle-fg-move{animation:cradleIdle 1.7s ease-in-out infinite}
 @keyframes cradleIdle{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+
+/* ===== P0：新手路徑下一步＋成績分享 ===== */
+.next-step{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:10px;
+  background:rgba(14,122,69,.10);border:1.5px solid var(--green);color:var(--ink);
+  border-radius:14px;padding:9px 14px;font-size:14px;line-height:1.45}
+.next-step span{flex:1;min-width:0}
+.next-step b{color:var(--orange);white-space:nowrap;font-size:14.5px}
+.mode-card.recommended{border-color:var(--orange);box-shadow:0 0 0 2px rgba(242,106,27,.35),var(--shadow)}
+.result-actions .btn{padding:11px 18px;font-size:15px}
+@media(max-width:639px){
+  .next-step{padding:8px 12px;font-size:13px;margin-top:8px}
+  .next-step b{font-size:13.5px}
+  #screen-home .progress-card{padding:9px 14px}
+}
 </style>
 </head>
 <body>
@@ -1239,11 +1253,12 @@ body.game-lock{position:fixed;inset:0;width:100%}
       </div>
       <div class="bar"><i id="xp-bar"></i></div>
       <p class="progress-note" id="progress-note">完成 6 個關卡，集滿星星，成為「看得懂比賽的人」。</p>
+      <button class="next-step" id="next-step" type="button"><span id="next-step-text">新手推薦：先闖關學規則，再進挑戰區驗收。</span><b id="next-step-go">開始第 1 關 →</b></button>
     </div>
 
     <div class="section home-modes">
       <h2>選一種玩法開始</h2>
-      <p class="lead">不用先讀規則書。先玩，規則會在遊戲裡一關一關出現。</p>
+      <p class="lead">新手推薦路徑：先闖關學規則，再進挑戰區驗收。進度會存在這台裝置，下次打開接著玩。</p>
       <div class="mode-grid">
         <button class="mode-card" data-go="levels">
           <span class="mode-ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h13l-2.5 4L17 12H4"/></svg></span>
@@ -1967,19 +1982,188 @@ var FIELD_SPOTS=[
 
 /* ---------- state ---------- */
 var state={stars:[0,0,0,0,0,0],done:[false,false,false,false,false,false],quizBest:0,shootBest:0,goalieBest:0,cradleBest:0};
+/* 進度保存：星星/完成關卡/最佳紀錄（XP 由這些推算）＋操作偏好（操作方式/難度/
+   方向反向/敏感度）存 localStorage，重整或下次打開接著玩。隱私模式或儲存被擋時
+   靜默退回本次遊玩，不擋遊戲。 */
+var SAVE_KEY="lets-lacrosse-v1";
+var prefs={controlMode:"tap",difficulty:"rookie",invertX:false,invertY:false,sensVal:35,ctrlChosen:false};
+var prefsReady=false; /* applySavedPrefs 前不從全域變數回寫，避免預設值蓋掉存檔 */
+function clampInt(v,lo,hi){v=Math.floor(+v);return isFinite(v)?Math.max(lo,Math.min(hi,v)):lo}
+(function loadSave(){
+  try{
+    var raw=window.localStorage&&localStorage.getItem(SAVE_KEY);
+    if(!raw)return;
+    var d=JSON.parse(raw);if(!d||typeof d!=="object")return;
+    if(Array.isArray(d.state&&d.state.stars))
+      state.stars=d.state.stars.slice(0,6).map(function(v){return clampInt(v,0,3)});
+    while(state.stars.length<6)state.stars.push(0);
+    if(Array.isArray(d.state&&d.state.done))
+      state.done=d.state.done.slice(0,6).map(Boolean);
+    while(state.done.length<6)state.done.push(false);
+    /* 有星星的關卡視為完成（舊存檔或中途關閉的保險） */
+    state.stars.forEach(function(v,i){if(v>0)state.done[i]=true});
+    state.quizBest=clampInt(d.state&&d.state.quizBest,0,99);
+    state.shootBest=clampInt(d.state&&d.state.shootBest,0,10);
+    state.goalieBest=clampInt(d.state&&d.state.goalieBest,0,10);
+    state.cradleBest=clampInt(d.state&&d.state.cradleBest,0,250);
+    var pf=d.prefs||{};
+    if(pf.controlMode==="motion"||pf.controlMode==="tap")prefs.controlMode=pf.controlMode;
+    if(["rookie","advanced","elite"].indexOf(pf.difficulty)>=0)prefs.difficulty=pf.difficulty;
+    prefs.invertX=!!pf.invertX;prefs.invertY=!!pf.invertY;
+    prefs.sensVal=clampInt(pf.sensVal===undefined?35:pf.sensVal,0,100);
+    prefs.ctrlChosen=!!pf.ctrlChosen;
+  }catch(e){/* 存檔損壞/被擋：用預設值照常玩 */}
+})();
+function saveProgress(){
+  try{
+    if(prefsReady&&typeof controlMode!=="undefined"){
+      prefs={controlMode:controlMode,
+        difficulty:typeof difficulty!=="undefined"?difficulty:prefs.difficulty,
+        invertX:typeof invertX!=="undefined"?!!invertX:prefs.invertX,
+        invertY:typeof invertY!=="undefined"?!!invertY:prefs.invertY,
+        sensVal:typeof sensVal!=="undefined"?sensVal:prefs.sensVal,
+        ctrlChosen:typeof ctrlChosen!=="undefined"?!!ctrlChosen:prefs.ctrlChosen};
+    }
+    if(window.localStorage)
+      localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,state:state,prefs:prefs}));
+  }catch(e){/* 儲存不可用就只記本次 */}
+}
+document.addEventListener("visibilitychange",function(){if(document.hidden)saveProgress()});
+window.addEventListener("pagehide",saveProgress);
+/* 洗牌（Fisher-Yates）：問答題序與所有題目的選項順序每次隨機，背答案位置沒用 */
+function shuffled(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
 function totalStars(){return state.stars.reduce(function(a,b){return a+b},0)}
 function renderProgress(){
   var s=totalStars(),xp=s*60+state.quizBest*10+state.shootBest*10+state.goalieBest*10+Math.floor(state.cradleBest/25)*10;
   $("#xp-num").textContent=xp;$("#star-num").textContent=s;
   $("#xp-bar").style.width=Math.round(s/18*100)+"%";
   var doneCount=state.done.filter(Boolean).length;
-  $("#progress-note").textContent = doneCount===6
+  var bests=[];
+  if(state.shootBest)bests.push("射門最佳 "+state.shootBest+" 球");
+  if(state.goalieBest)bests.push("守門最佳 "+state.goalieBest+" 球");
+  if(state.cradleBest)bests.push("運球最佳 "+state.cradleBest+" 公尺");
+  if(state.quizBest)bests.push("問答最佳 "+state.quizBest+" 題");
+  $("#progress-note").textContent=(doneCount===6
     ? "6 關全部完成！你已經看得懂 Sixes 比賽了，去挑戰區刷紀錄吧。"
-    : "已完成 "+doneCount+" / 6 關。完成全部關卡，成為「看得懂比賽的人」。";
+    : "已完成 "+doneCount+" / 6 關。完成全部關卡，成為「看得懂比賽的人」。")
+    +(bests.length?"　"+bests.join("・")+"。":"");
+  /* 新手路徑：下一步永遠指向還沒走完的那一步——先闖關、後挑戰 */
+  var nextIdx=state.done.indexOf(false);
+  var nsText=$("#next-step-text"),nsGo=$("#next-step-go");
+  if(nsText&&nsGo){
+    if(doneCount===0){
+      nsText.textContent="新手推薦：先闖關學規則，再進挑戰區驗收。";
+      nsGo.textContent="開始第 1 關 →";
+    }else if(nextIdx>=0){
+      nsText.textContent="闖關進度 "+doneCount+" / 6 關，繼續把規則學完。";
+      nsGo.textContent="繼續第 "+(nextIdx+1)+" 關 →";
+    }else{
+      nsText.textContent="6 關完成！去挑戰區射門、守門、運球刷紀錄。";
+      nsGo.textContent="去挑戰區 →";
+    }
+  }
+  $$(".mode-card[data-go]").forEach(function(c){
+    c.classList.toggle("recommended",
+      c.dataset.go===(nextIdx>=0?"levels":"challenge"));
+  });
+  saveProgress();
 }
+$("#next-step").addEventListener("click",function(){
+  var nextIdx=state.done.indexOf(false);
+  if(nextIdx>=0)startLevel(nextIdx);else show("challenge");
+});
 var toastTimer=null;
 function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+
+/* ---------- 成績分享圖：結算一鍵產生 1200×630 圖 ----------
+   支援 Web Share 檔案分享就開系統分享面板，不支援（桌機多數瀏覽器）直接下載 PNG。 */
+var lastResult=null;
+function setLastResult(mode,headline,detail,rank){
+  lastResult={mode:mode,headline:headline,detail:detail,rank:rank};
+}
+function drawShareCard(){
+  var r=lastResult||{mode:"挑戰區",headline:"來玩袋棍球",detail:"",rank:""};
+  var cv=document.createElement("canvas");cv.width=1200;cv.height=630;
+  var x=cv.getContext("2d");
+  var g=x.createLinearGradient(0,0,1200,630);
+  g.addColorStop(0,"#0b2a4a");g.addColorStop(.62,"#0d4a63");g.addColorStop(1,"#0e7a45");
+  x.fillStyle=g;x.fillRect(0,0,1200,630);
+  /* 球場草皮條紋（下半部） */
+  x.save();x.beginPath();x.rect(0,430,1200,200);x.clip();
+  for(var i=0;i<8;i++){x.fillStyle=i%2?"rgba(20,154,78,.55)":"rgba(29,138,76,.55)";
+    x.fillRect(i*150,430,150,200)}
+  x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=5;
+  x.beginPath();x.arc(600,640,190,Math.PI,0);x.stroke();x.restore();
+  /* 右側橘色球門框＋球 */
+  x.strokeStyle="#f26a1b";x.lineWidth=16;
+  x.strokeRect(880,120,240,240);
+  x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=2;
+  for(var gx=904;gx<1120;gx+=24){x.beginPath();x.moveTo(gx,120);x.lineTo(gx,360);x.stroke()}
+  for(var gy=144;gy<360;gy+=24){x.beginPath();x.moveTo(880,gy);x.lineTo(1120,gy);x.stroke()}
+  var bg=x.createRadialGradient(828,318,6,845,335,34);
+  bg.addColorStop(0,"#ffffff");bg.addColorStop(1,"#cfd8dc");
+  x.fillStyle=bg;x.beginPath();x.arc(845,335,32,0,Math.PI*2);x.fill();
+  /* 文字 */
+  x.fillStyle="#f26a1b";
+  x.beginPath();
+  if(x.roundRect)x.roundRect(64,56,430,46,23);else x.rect(64,56,430,46);
+  x.fill();
+  x.fillStyle="#fff";x.font="900 26px 'Noto Sans TC',sans-serif";
+  x.fillText("2028 洛杉磯奧運項目 · SIXES",88,88);
+  x.font="900 64px 'Noto Sans TC',sans-serif";
+  x.fillText("來玩袋棍球",64,182);
+  x.fillStyle="#9be15d";x.font="900 34px Archivo,'Noto Sans TC',sans-serif";
+  x.fillText("Let's Lacrosse",470,182);
+  x.fillStyle="#cfe6d8";x.font="700 32px 'Noto Sans TC',sans-serif";
+  x.fillText(r.mode,64,248);
+  var hs=96;x.font="900 "+hs+"px 'Noto Sans TC',sans-serif";
+  while(x.measureText(r.headline).width>760&&hs>44){hs-=6;
+    x.font="900 "+hs+"px 'Noto Sans TC',sans-serif"}
+  x.fillStyle="#fff";x.fillText(r.headline,64,248+hs+26);
+  var y=248+hs+92;
+  if(r.rank){
+    x.font="900 34px 'Noto Sans TC',sans-serif";
+    var rw=x.measureText("稱號："+r.rank).width+56;
+    x.fillStyle="#f26a1b";x.beginPath();
+    if(x.roundRect)x.roundRect(64,y-44,rw,58,29);else x.rect(64,y-44,rw,58);
+    x.fill();x.fillStyle="#fff";x.fillText("稱號："+r.rank,92,y-4);
+    y+=44;
+  }
+  x.fillStyle="#e6f2ea";x.font="700 30px 'Noto Sans TC',sans-serif";
+  if(r.detail)x.fillText(r.detail,64,y+34);
+  x.fillStyle="rgba(255,255,255,.92)";x.font="700 27px 'Noto Sans TC',sans-serif";
+  x.fillText("星星 "+totalStars()+" / 18 ★　·　mikeh1203.github.io/Lacrosse-games",64,588);
+  return cv;
+}
+function shareResult(){
+  var r=lastResult||{mode:"挑戰",headline:"來玩袋棍球",rank:""};
+  var text="我在「來玩袋棍球 Let's Lacrosse」"+r.mode+"："+r.headline
+    +(r.rank?"，稱號「"+r.rank+"」":"")+"！Sixes 六人制，2028 洛杉磯奧運項目。";
+  drawShareCard().toBlob(function(blob){
+    if(!blob){toast("成績圖產生失敗，再試一次");return}
+    var file=null;
+    try{file=new File([blob],"lets-lacrosse-score.png",{type:"image/png"})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+      navigator.share({files:[file],title:"來玩袋棍球 Let's Lacrosse",text:text})
+        .catch(function(err){
+          if(err&&err.name==="AbortError")return; /* 使用者取消分享，不下載 */
+          downloadShare(blob);
+        });
+    }else downloadShare(blob);
+  },"image/png");
+}
+function downloadShare(blob){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="lets-lacrosse-score.png";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  toast("成績圖已下載，分享給朋友吧");
+}
 
 /* ---------- navigation ---------- */
 var current="home";
@@ -2158,6 +2342,10 @@ function renderPlay(){
   }
 }
 function renderQuestion(body,q,label,onNext){
+  /* 選項順序每次隨機（原題庫正解多在 B），正解位置跟著重算 */
+  var order=shuffled(q.opts.map(function(_,i){return i}));
+  q={scen:q.scen,q:q.q,ex:q.ex,
+     opts:order.map(function(i){return q.opts[i]}),a:order.indexOf(q.a)};
   var letters=["A","B","C","D"];
   var html='<div class="q-card"><span class="tag">'+label+'</span>'
     +(q.scen?'<div class="scenario" style="margin-top:12px">'+q.scen+'</div>':"")
@@ -2187,6 +2375,7 @@ function renderQuestion(body,q,label,onNext){
       nx.onclick=function(){onNext(ok)};
     });
   });
+  return q; /* 回傳洗牌後的題目，問答逾時判讀用同一份 */
 }
 function finishLevel(){
   var i=play.level,stars=play.correct;
@@ -2200,8 +2389,14 @@ function finishLevel(){
   $("#play-body").innerHTML='<div class="result-card"><div class="result-stars">'+starStr(stars)+'</div>'
     +'<h3>第 '+(i+1)+' 關完成！答對 '+play.correct+' / 3 題</h3><p>'+msgs[stars]+'</p>'
     +'<div class="btn-row" style="justify-content:center">'+nextBtn
+    +'<button class="btn green" id="share-level">分享成績圖</button>'
     +'<button class="btn ghost" id="replay-level">重玩本關</button>'
     +'<button class="btn ghost" id="back-map">回地圖</button></div></div>';
+  setLastResult("闖關學習・第 "+(i+1)+" 關「"+LEVELS[i].title+"」",
+    "答對 "+play.correct+" / 3 題",
+    "本關 "+"★★★".slice(0,stars)+"☆☆☆".slice(0,3-stars)+"　星星總計 "+totalStars()+" / 18",
+    stars===3?"滿星通關":stars===2?"穩健過關":stars===1?"順利過關":"入門學員");
+  $("#share-level").addEventListener("click",shareResult);
   if(i<5)$("#go-next-level").addEventListener("click",function(){startLevel(i+1)});
   else $("#go-challenge").addEventListener("click",function(){show("challenge")});
   $("#replay-level").addEventListener("click",function(){startLevel(i)});
@@ -2274,6 +2469,7 @@ function setDifficulty(d){
   $("#sb-diff").textContent=DIFF[d].label;
   $("#cb-diff").textContent=DIFF[d].label;
   updateStartSummary();
+  saveProgress();
 }
 $$(".diff-btn").forEach(function(b){
   b.addEventListener("click",function(){
@@ -2304,7 +2500,9 @@ function startInfo(mode){
       :"桿頭在肩旁，照節奏點「搖桿」護球，閃防守跑完 250 公尺。",
     btn:calibNote?"體感：先校正，再開始運球":motion?"體感開始運球":desk?"開始運球":"點按開始運球"};
   if(mode==="quiz")return{title:"規則問答",
-    line:QUIZ.length+" 題 Sixes 規則，每題 20 秒，答對越多稱號越高。先看下方示意題，長得就像正式題目。",
+    line:QUIZ.length+" 題 Sixes 規則隨機抽題排序、選項也隨機，每題 20 秒，答對越多稱號越高。"
+      +(state.quizBest?"你的最佳紀錄 "+state.quizBest+" / "+QUIZ.length+" 題。":"")
+      +"先看下方示意題，長得就像正式題目。",
     btn:desk?"開始問答":"點按開始問答"};
   return{title:"射門模式",
     line:motion?"傾斜瞄準角落，往那邊輕揮，10 球進 1.83 公尺球門。"
@@ -2392,6 +2590,9 @@ $("#start-calib").addEventListener("click",function(){
 $("#start-go").addEventListener("click",function(){
   collapseStartSettings();
   var mode=startBarMode();
+  if(mode!=="quiz"&&controlMode==="motion"&&!motionReady){
+    chooseControl("motion",false);return; /* 存的體感偏好：先授權＋校正再開打 */
+  }
   if(mode==="quiz")startQuiz();
   else if(mode==="cradle")$("#cradle-start").click();
   else $("#shoot-start").click();
@@ -2925,6 +3126,10 @@ function endShoot(){
       :shoot.goals>=3?"這正是新手的合理成績。訣竅是先看桿子在哪一邊、舉高還是放低，再打反側或高低錯位的貼柱角落。"
       :"別灰心，球門只有 1.83 公尺見方、守門員幾乎同高，桿子還會換邊護住一側。避開桿子那一邊，桿子放低打上角、舉高打低角，再試一次。")+'</p>'
     +'<span class="rank-badge">稱號：'+rank+'</span></div>';
+  setLastResult("射門挑戰・"+DIFF[difficulty].label+"難度",
+    "10 球進了 "+shoot.goals+" 球",
+    "最佳紀錄 "+state.shootBest+" 球"+(shoot.fastestGoal?"　最快進球 "+shoot.fastestGoal+" km/h":""),
+    rank);
   $("#shoot-start").textContent="再挑戰一次";showResult("shoot-result","shoot-start");
   syncScrollLock();
 }
@@ -3123,6 +3328,10 @@ function endGoalie(){
       :goalie.saves>=4?"不錯的開始。記住三件事：站球門中央、大桿護住一側（上角舉高、低角往下壓桿頭貼地封角）、看球離網方向不看假動作。"
       :"守門本來就難，球門 1.83 公尺見方、球速又快，球還直朝你飛來。先站中央、大桿護住一側，等球出手再往那邊撲，低球記得往下壓桿頭貼地封角，不要被射手的假動作帶走，再試一次。")+'</p>'
     +'<span class="rank-badge">稱號：'+rank+'</span></div>';
+  setLastResult("守門挑戰・"+DIFF[difficulty].label+"難度",
+    "10 球擋下 "+goalie.saves+" 球",
+    "最佳紀錄 "+state.goalieBest+" 球"+(goalie.fastestSave?"　攔下最快 "+goalie.fastestSave+" km/h":""),
+    rank);
   $("#shoot-start").textContent="再挑戰一次";showResult("shoot-result","shoot-start");
   syncScrollLock();
 }
@@ -3342,10 +3551,14 @@ function showResult(id,startId){
   var rc=document.getElementById(id);
   if(!rc||!rc.innerHTML||rc.querySelector(".result-actions"))return;
   var bar=document.createElement("div");bar.className="result-actions";
-  bar.innerHTML='<button class="btn" type="button">再挑戰一次</button><button class="btn ghost" type="button">關閉</button>';
+  bar.innerHTML='<button class="btn" type="button">再挑戰一次</button>'
+    +'<button class="btn green" type="button">分享成績圖</button>'
+    +'<button class="btn ghost" type="button">關閉</button>';
   rc.querySelector(".result-card").appendChild(bar);
   bar.children[0].addEventListener("click",function(){rc.innerHTML="";document.getElementById(startId).click()});
-  bar.children[1].addEventListener("click",function(){rc.innerHTML="";showStartOverlay()});
+  bar.children[1].addEventListener("click",shareResult);
+  bar.children[2].addEventListener("click",function(){rc.innerHTML="";showStartOverlay()});
+  saveProgress();
 }
 function mean(a){return a.reduce(function(x,y){return x+y},0)/Math.max(1,a.length)}
 function std(a){var m=mean(a);return Math.sqrt(mean(a.map(function(v){return (v-m)*(v-m)})))}
@@ -3472,7 +3685,7 @@ function syncInvertUI(){
 }
 function setInvert(axis,on){
   if(axis==="x"){invertX=on;tiltF.x*=-1}else{invertY=on;tiltF.up*=-1}
-  syncInvertUI();
+  syncInvertUI();saveProgress();
   calibLiveUpdate(); /* 十字立刻反映：原本往左，開反向馬上往右 */
   calibTestCheck(); /* 校正步驟中切換後若方向已符合，立即進下一步，不必重校 */
 }
@@ -3480,6 +3693,7 @@ $("#invert-x").addEventListener("click",function(){setInvert("x",!invertX)});
 $("#invert-y").addEventListener("click",function(){setInvert("y",!invertY)});
 $("#sens-range").addEventListener("input",function(){
   sensVal=+this.value;$("#sens-label").textContent=sensLabel(sensVal);
+  saveProgress();
   calibLiveUpdate(); /* 校正頁十字立刻反映新敏感度，可當場試 */
 });
 function setControlUI(){
@@ -3494,9 +3708,10 @@ var ctrlChosen=false;
 function markCtrlChosen(){
   ctrlChosen=true;
   $("#screen-challenge").classList.add("ctrl-chosen");
+  saveProgress();
 }
 function motionFallback(msg){
-  controlMode="tap";setControlUI();
+  controlMode="tap";setControlUI();saveProgress();
   $("#calib-panel").classList.remove("on");
   $("#calib-reopen").classList.remove("on");
   $("#motion-status").textContent=msg+"已退回點按模式。";toast(msg+"已退回點按模式");
@@ -3512,7 +3727,7 @@ function chooseControl(mode,fromStartCard){
       $("#calib-panel").classList.remove("on");
       refreshStartOverlay();return;
     }
-    controlMode="tap";setControlUI();
+    controlMode="tap";setControlUI();saveProgress();
     $("#calib-panel").classList.remove("on");
     $("#calib-reopen").classList.remove("on");
     $("#motion-status").textContent="點按：射門選角落鎖力量與準度，守門滑動移動，運球節奏點按。";
@@ -3520,7 +3735,9 @@ function chooseControl(mode,fromStartCard){
     return;
   }
   if(isNoMotion()){controlMode="tap";setControlUI();refreshStartOverlay();return}
-  if(controlMode==="motion"){refreshStartOverlay();return}
+  if(controlMode==="motion"&&motionReady){refreshStartOverlay();return}
+  /* controlMode 已是體感但 motionReady=false＝上次存的偏好，繼續往下在這次
+     點按的手勢裡重新請求感測授權（iOS 每次都要），授權後進校正 */
   if(typeof DeviceMotionEvent==="undefined"&&typeof DeviceOrientationEvent==="undefined"){
     motionFallback("這台裝置不支援體感感測（Android／鴻蒙瀏覽器可能擋下感測器）。");return;
   }
@@ -3530,7 +3747,7 @@ function chooseControl(mode,fromStartCard){
   if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function")
     requests.push(DeviceOrientationEvent.requestPermission());
   var enable=function(){
-    controlMode="motion";motionReady=true;motionSeen=false;setControlUI();
+    controlMode="motion";motionReady=true;motionSeen=false;setControlUI();saveProgress();
     $("#motion-status").textContent="體感已開啟，請先完成校正再開始遊戲。";
     if(playMode==="cradle")setupCradle();else setupMode(); /* 回到開始條，選擇器已選中體感、設定保持展開 */
     if(fromStartCard){
@@ -3696,6 +3913,7 @@ function motionShoot(sw){
 }
 
 $("#shoot-start").addEventListener("click",function(){
+  if(controlMode==="motion"&&!motionReady){chooseControl("motion",false);return}
   if(controlMode==="motion"&&!calib.done){
     openCalibration();
     $("#shoot-msg").textContent="先完成體感校正，再開始挑戰。";
@@ -3980,10 +4198,15 @@ function endCradle(finished){
     +'<p>'+(finished?"你已經抓到搖桿護球的感覺：規律搖桿讓球靠離心力留在網裡，跑動中還能換邊護球。"
       :"下次記住三件事：規律搖桿不要停、穩定度保持綠色區、防守者來了提早換跑道。太慢就加快搖，太用力就放輕。")
     +'</p><span class="rank-badge">稱號：'+rank+'</span></div>';
+  setLastResult("運球挑戰・"+DIFF[difficulty].label+"難度",
+    "運球 "+dist+" 公尺",
+    "掉球 "+cradle.drops+" 次　閃過 "+cradle.dodges+" 名防守者　最佳 "+state.cradleBest+" 公尺",
+    rank);
   $("#cradle-start").textContent="再挑戰一次";showResult("cradle-result","cradle-start");
   syncScrollLock();
 }
 $("#cradle-start").addEventListener("click",function(){
+  if(controlMode==="motion"&&!motionReady){chooseControl("motion",false);return}
   if(controlMode==="motion"&&!calib.done){
     openCalibration();
     $("#cradle-msg").textContent="先完成體感校正，再開始運球。";
@@ -4042,22 +4265,24 @@ bindCradleTap("#cradle-right",function(){cradleLane(1)});
 })();
 
 /* ---------- quiz ---------- */
-var quiz={started:false,idx:0,score:0,timer:null,left:20,answered:true};
+var quiz={started:false,idx:0,score:0,timer:null,left:20,answered:true,order:[],current:null};
 function stopQuizTimer(){if(quiz.timer)clearInterval(quiz.timer);quiz.timer=null}
 function startQuiz(){
   hideStartOverlay(); /* 開始條收起，題目區完整露出 */
-  quiz={started:true,idx:0,score:0,timer:null,left:20,answered:true};
+  /* 每次隨機抽題排序（12 題全出、順序隨機），選項順序在 renderQuestion 再洗一次 */
+  quiz={started:true,idx:0,score:0,timer:null,left:20,answered:true,
+    order:shuffled(QUIZ.map(function(_,i){return i})),current:null};
   renderQuizQ();
 }
 function renderQuizQ(){
   var body=$("#quiz-body");
   if(quiz.idx>=QUIZ.length){finishQuiz();return}
-  var q=QUIZ[quiz.idx];quiz.answered=false;quiz.left=20;
+  var q=QUIZ[quiz.order[quiz.idx]];quiz.answered=false;quiz.left=20;
   body.innerHTML='<div class="scoreboard"><div class="sb"><b class="num">'+(quiz.idx+1)+' / '+QUIZ.length+'</b><span>題目</span></div>'
     +'<div class="sb"><b class="num">'+quiz.score+'</b><span>答對</span></div>'
     +'<div class="sb"><b class="num" id="quiz-clock">20</b><span>剩餘秒數</span></div></div>'
     +'<div id="quiz-q"></div>';
-  renderQuestion($("#quiz-q"),q,"規則問答",function(ok){
+  quiz.current=renderQuestion($("#quiz-q"),q,"規則問答",function(ok){
     if(ok)quiz.score++;
     quiz.idx++;renderQuizQ();
   });
@@ -4072,7 +4297,7 @@ function renderQuizQ(){
 }
 function quizTimeout(){
   if(quiz.answered)return;quiz.answered=true;
-  var q=QUIZ[quiz.idx],letters=["A","B","C","D"];
+  var q=quiz.current||QUIZ[quiz.order[quiz.idx]],letters=["A","B","C","D"];
   $$("#quiz-q .opt").forEach(function(b){
     b.disabled=true;
     if(parseInt(b.dataset.i,10)===q.a)b.classList.add("correct");
@@ -4095,7 +4320,12 @@ function finishQuiz(){
       :"建議回去重玩闖關學習，特別是射門計時與犯規那兩關，再來挑戰。")+'</p>'
     +'<span class="rank-badge">稱號：'+rank+'</span>'
     +'<div class="btn-row" style="justify-content:center"><button class="btn" id="quiz-again">再挑戰一次</button>'
+    +'<button class="btn green" id="share-quiz">分享成績圖</button>'
     +'<button class="btn ghost" id="quiz-levels">去闖關學習</button></div></div>';
+  setLastResult("規則問答","答對 "+quiz.score+" / "+QUIZ.length+" 題",
+    "最佳紀錄 "+state.quizBest+" / "+QUIZ.length+" 題",rank);
+  saveProgress();
+  $("#share-quiz").addEventListener("click",shareResult);
   $("#quiz-again").addEventListener("click",startQuiz);
   $("#quiz-levels").addEventListener("click",function(){show("levels")});
 }
@@ -4104,7 +4334,20 @@ function finishQuiz(){
 /* ---------- init ---------- */
 renderLevels();renderField();renderProgress();updateShootBoard();
 $("#gk").style.left="50%";drawStick();
-setDifficulty("rookie");
+/* 套用存的操作偏好：難度/反向/敏感度直接生效；體感只還原選擇，
+   感測授權與校正等玩家按開始時在手勢裡處理（motionReady 保持 false） */
+(function applySavedPrefs(){
+  setDifficulty(prefs.difficulty);
+  sensVal=prefs.sensVal;
+  $("#sens-range").value=sensVal;$("#sens-label").textContent=sensLabel(sensVal);
+  invertX=prefs.invertX;invertY=prefs.invertY;syncInvertUI();
+  if(prefs.ctrlChosen)markCtrlChosen();
+  if(prefs.controlMode==="motion"&&!isNoMotion()){
+    controlMode="motion";setControlUI();
+    $("#motion-status").textContent="已記住上次的體感操作：按開始先授權並校正，再開打。";
+  }
+  prefsReady=true;saveProgress();
+})();
 
 /* 說明面板：注入明顯關閉鈕、同時只開一個，展開不蓋住開始按鈕找不到出口。
    setupMode/setupCradle 會用 innerHTML/textContent 重寫說明內容（洗掉關閉鈕），
