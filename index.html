@@ -28,19 +28,26 @@
 /* 跨平台高度：鴻蒙/Android 瀏覽器工具列會吃掉高度、舊 WebView 不支援 dvh，
    用 visualViewport 實際可見高寫入 --app-h，CSS 以 vh→svh→dvh 為 fallback。 */
 (function(){
-  var root=document.documentElement,raf=0;
+  var root=document.documentElement,raf=0,lastW=0,lastH=0;
   function setH(){
     raf=0;
     /* 桌機（滑鼠為主指標）不用體感：寬螢幕或無觸控就隱藏體感選項，手機保留 */
     var fine=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
     var noTouch=!(navigator.maxTouchPoints>0)&&!("ontouchstart" in window);
     root.classList.toggle("no-motion",!!(fine&&(window.innerWidth>=760||noTouch)));
-    var vv=window.visualViewport,h=window.innerHeight||0;
+    var vv=window.visualViewport,h=window.innerHeight||0,w=window.innerWidth||0;
     /* 已被雙擊/雙指縮放時不改 --app-h：縮放中改版面高度會讓舞台再位移一次，
        視窗看起來像跑掉；等倍率回 1 再依實際可見高更新。 */
     if(vv&&vv.scale&&vv.scale>1.01)return;
     if(vv&&vv.height)h=Math.min(h||vv.height,vv.height);
-    if(h>0)root.style.setProperty("--app-h",Math.round(h)+"px");
+    /* 挑戰區鎖定中凍結高度：拖曳守門/運球時瀏覽器工具列收放會改可見高，
+       跟著改 --app-h 舞台就跳高跳低，像視窗被拉動。寬度沒變、高度只差
+       工具列量級（<140px）就不更新；轉向/視窗寬度改變或大幅高度變化才更新，
+       解鎖時 syncScrollLock 會再觸發一次 resize 補回正確高度。 */
+    if(document.body&&document.body.classList.contains("game-lock")
+      &&lastH>0&&w===lastW&&Math.abs(h-lastH)<140)return;
+    if(h>0){lastW=w;lastH=Math.round(h);
+      root.style.setProperty("--app-h",lastH+"px");}
   }
   function queue(){if(!raf)raf=requestAnimationFrame(setH)}
   setH();
@@ -1044,47 +1051,50 @@ html.no-motion #panel-shoot.start-on,html.no-motion #panel-cradle.start-on{--res
   .diff-btn{font-size:14px}
 }
 
-/* ===== 手滑防拉動視窗（射門／守門／運球）=====
-   根因：射門舞台沒有 touch-action（守門/運球也只在進行中才鎖），
-   手指在舞台上滑動被瀏覽器當成捲頁/下拉刷新，整個視窗被拉動。
-   修法三層：① 舞台永遠 touch-action:none，滑動只進遊戲不捲頁；
-   ② 只在射門/守門/運球實際進行中鎖 body（fixed＋overflow hidden，
-   iOS Safari 舊版不吃 overscroll 時 fixed 擋橡皮筋）；開始卡、說明面板、
-   結算、問答與速查都不鎖，矮螢幕仍捲得到下方按鈕。全站 overscroll-y:none
-   只擋下拉刷新/橡皮筋，不擋正常捲動；
-   ③ 說明面板/開始卡/結算/問答卡等內部捲動區保留 pan-y＋contain，
-   捲到底不把捲動傳給外層。 */
-html,body{overscroll-behavior-y:none}
-.goal-stage,.cradle-stage,.goal-stage .corner,.cradle-stage button{
+/* ===== 挑戰區防拉動視窗（射門／守門／運球／問答／開始卡／校正／結算）=====
+   逐畫面檢查後的漏鎖處：舊版只在「實際進行中」鎖 body、touchmove 只攔舞台，
+   所以開始卡/問答/結算/校正時、說明面板開啟時（舊版面板一開就全解鎖）、
+   手指起點落在舞台外（計分列、判定訊息、力量/穩定度條、頁籤、操作列、
+   說明按鈕列、舞台邊距、底部導覽、螢幕邊緣）時，滑動/連點都被瀏覽器
+   當捲頁、下拉刷新或雙擊縮放；守門拖曳滑出舞台也會被瀏覽器接管手勢。
+   修法：挑戰區是一屏版面、根本不需要捲 body，所以只要在挑戰區就全程
+   鎖定（body fixed，JS syncScrollLock），挑戰區＋底部導覽全面
+   touch-action:none，滑動/連點/邊緣手勢都不進瀏覽器；只有面板內部
+   （開始卡、說明、握法、校正說明、結算、問答卡）保留 pan-y 捲動，
+   且 overscroll contain＋JS 邊界守衛，捲到頂/底不把手勢傳給外層拉動視窗。
+   面板開啟只解除面板自己的捲動，不解除 body 鎖定。離開挑戰區才解鎖，
+   首頁/闖關/球場/速查照常捲動。全站 overscroll-behavior:none 擋下拉
+   刷新與橡皮筋；viewport maximum-scale 擋 Android/鴻蒙縮放，iOS 靠
+   touch-action＋JS gesturestart/touchmove preventDefault。 */
+html,body{overscroll-behavior:none}
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#screen-challenge,#screen-challenge *,
+.bottom-nav,.bottom-nav *,
+body.game-lock,body.game-lock *{
   touch-action:none;overscroll-behavior:none;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.start-overlay{touch-action:none;overscroll-behavior:none}
-.start-card{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-html.game-lock,body.game-lock{overflow:hidden;overscroll-behavior:none}
+html.game-lock,body.game-lock{overflow:hidden}
 body.game-lock{position:fixed;inset:0;width:100%}
-.fold[open]>.fold-body,.calib-fold-body,.grip-card.on,
-#shoot-result:not(:empty),#cradle-result:not(:empty),
-#screen-challenge .q-card,#screen-field .info-panel,
+/* 面板內部捲動區（含裡面的按鈕，拖曳起點在按鈕上也能捲面板；點按照常觸發） */
+#screen-challenge .start-card,#screen-challenge .start-card *,
+#screen-challenge .fold-body,#screen-challenge .fold-body *,
+#screen-challenge .calib-fold-body,#screen-challenge .calib-fold-body *,
+#screen-challenge .grip-card.on,#screen-challenge .grip-card.on *,
+#shoot-result:not(:empty),#shoot-result:not(:empty) *,
+#cradle-result:not(:empty),#cradle-result:not(:empty) *,
+#screen-challenge .q-card,#screen-challenge .q-card *,
+#quiz-body .result-card,#quiz-body .result-card *{
+  touch-action:pan-y;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text}
+#quiz-body .result-card{overflow-y:auto;max-height:100%;min-height:0}
+/* 敏感度滑桿：橫拖只調數值，不捲頁也不被 JS 守衛擋（JS 對 range 放行） */
+#screen-challenge input[type=range]{touch-action:none}
+/* 挑戰區外的內部捲動區維持原樣 */
+#screen-field .info-panel,
 #play-body .lesson-card,#play-body .q-card,#play-body .result-card,
 .home-fold-body{
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .table-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
-
-/* ===== 連點防雙擊縮放（運球點按節奏區為主，全站一致）=====
-   根因：運球「搖桿/左閃/右閃」按鈕在舞台外，上一版只鎖舞台；照節奏連點
-   按鈕（或點偏到穩定度儀表/訊息）被 iOS/Android/鴻蒙當雙擊縮放，視窗
-   放大跑掉。修法：① 全站按鈕 touch-action:manipulation（擋雙擊縮放、
-   保留捲動）；② 運球節奏區（按鈕列＋儀表＋訊息）touch-action:none，
-   連點與微滑都不進瀏覽器手勢；③ 遊戲進行中（body.game-lock）挑戰區
-   全面 none，點偏任何地方都不縮放/捲動，面板開啟時自動解鎖不影響
-   說明捲動；④ viewport maximum-scale/user-scalable 擋 Android/鴻蒙，
-   iOS 靠 touch-action＋JS gesturestart/touch preventDefault。 */
-button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.cradle-actions,.cradle-actions .btn,#panel-cradle .stability-wrap,#cradle-msg{
-  touch-action:none;overscroll-behavior:none;
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-body.game-lock #screen-challenge,body.game-lock #screen-challenge *{
-  touch-action:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -1935,24 +1945,26 @@ function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
 
 /* ---------- navigation ---------- */
 var current="home";
-/* 遊戲中鎖定 body 捲動與下拉刷新：只在射門/守門/運球實際進行中鎖；
-   開始卡、說明/握法/校正面板、結算、規則問答、速查都不鎖（矮螢幕捲得到下方內容），
-   面板內部捲動靠 CSS pan-y+contain 保留。 */
+/* 挑戰區全程鎖定 body：射門/守門/運球/問答、開始卡、校正、結算都是一屏
+   版面，不需要捲 body；只要在挑戰區就 fixed＋overflow hidden，滑動、連點、
+   邊緣手勢、下拉刷新都不拉動視窗。說明/握法/校正/結算面板開啟時只解除
+   面板內部捲動（CSS pan-y＋下方邊界守衛），不解除 body 鎖定——舊版面板
+   一開就全解鎖，正是守門拖曳仍拉到視窗的漏鎖處之一。離開挑戰區才解鎖，
+   首頁/闖關/球場/速查照常捲動。 */
 var scrollLockY=null;
+function scrollTopInstant(y){
+  var de=document.documentElement,prev=de.style.scrollBehavior;
+  de.style.scrollBehavior="auto"; /* 蓋掉 CSS smooth，鎖定/還原不動畫位移 */
+  window.scrollTo(0,y);
+  de.style.scrollBehavior=prev;
+}
 function syncScrollLock(){
-  var playing=(typeof shoot!=="undefined"&&shoot&&shoot.playing)
-    ||(typeof goalie!=="undefined"&&goalie&&goalie.playing)
-    ||(typeof cradle!=="undefined"&&cradle&&cradle.playing);
-  /* 面板只看挑戰區：其他頁面留著的展開說明不能把進行中的 body 解鎖 */
-  var challenge=document.querySelector("#screen-challenge");
-  var panelOpen=!!(challenge&&challenge.querySelector(
-    "details.fold[open],details.calib-fold[open],.grip-card.on,#calib-panel.on,"
-    +"#shoot-result:not(:empty),#cradle-result:not(:empty)"));
-  var lock=current==="challenge"&&playing&&!panelOpen;
+  var lock=current==="challenge";
   var locked=document.body.classList.contains("game-lock");
   if(lock&&!locked){
     /* 鎖定前記住捲動位置並以負 top 固定：直接 fixed inset:0 會跳回頁首，
-       舞台瞬間位移就是「視窗跑掉」；解鎖時還原同一位置。 */
+       舞台瞬間位移就是「視窗跑掉」；解鎖時還原同一位置。
+       進挑戰區時 show() 已先瞬間捲到頂，這裡通常是 0。 */
     scrollLockY=window.scrollY||window.pageYOffset||0;
     document.body.style.top=(-scrollLockY)+"px";
   }
@@ -1960,53 +1972,103 @@ function syncScrollLock(){
   document.body.classList.toggle("game-lock",lock);
   if(!lock&&locked){
     document.body.style.top="";
-    if(scrollLockY!==null)window.scrollTo(0,scrollLockY);
+    if(scrollLockY!==null)scrollTopInstant(scrollLockY);
     scrollLockY=null;
+    /* 鎖定中凍結的 --app-h 補回目前工具列高度 */
+    window.dispatchEvent(new Event("resize"));
   }
 }
-/* 面板開關（說明/握法/校正/結算）都改 DOM，觀察到就重算鎖定，不漏任何開關路徑；
-   sync 本身只在狀態改變時改 body class，不會無限觸發。 */
-new MutationObserver(function(){syncScrollLock()})
-  .observe(document.body,{attributes:true,attributeFilter:["class","open"],childList:true,subtree:true});
+function challengeLocked(){
+  return current==="challenge"&&document.body.classList.contains("game-lock");
+}
 function show(name){
   if(current==="challenge"&&name!=="challenge"){stopPlay();stopQuizTimer()}
   current=name;
   $$(".screen").forEach(function(el){el.classList.toggle("active",el.id==="screen-"+name)});
   var navName=(name==="play")?"levels":name;
   $$(".nav-btn").forEach(function(b){b.classList.toggle("sel",b.dataset.nav===navName)});
-  syncScrollLock();
-  window.scrollTo(0,0);
+  if(name==="challenge"){
+    /* 先瞬間捲到頂再鎖定，body top=0，舞台不位移 */
+    if(!document.body.classList.contains("game-lock"))scrollTopInstant(0);
+    syncScrollLock();
+  }else{
+    syncScrollLock(); /* 先解鎖還原位置，再捲到新頁面頂部 */
+    scrollTopInstant(0);
+  }
 }
-/* 舞台滑動只進遊戲：touchmove preventDefault 只限射門/守門與運球舞台
-   （非 passive 才擋得住 iOS Safari 捲頁）；開始卡內部捲動放行，
-   舞台外的說明面板/速查完全不攔。 */
-["#goal-stage","#cradle-stage"].forEach(function(sel){
-  var el=$(sel);if(!el)return;
-  el.addEventListener("touchmove",function(e){
-    if(e.target.closest&&e.target.closest(".start-card"))return;
-    if(e.cancelable)e.preventDefault();
-  },{passive:false});
+/* 面板內部捲動區：與 CSS pan-y 豁免同一份清單。守衛只放行「面板真的
+   捲得動、且還沒捲到邊界」的單指拖曳；捲到頂/底繼續拉、內容剛好一屏
+   捲不動、雙指縮放、或起點在面板外（舞台、計分列、訊息、力量/穩定度條、
+   頁籤、操作列、說明按鈕、按鈕列、底部導覽、螢幕邊緣）一律 preventDefault，
+   手勢只進遊戲、不進瀏覽器。敏感度滑桿放行給原生橫拖（CSS touch-action
+   none 已擋捲頁）。document 層攔截，不漏任何挑戰畫面與舞台外區域。 */
+var PANEL_SCROLL=".start-card,.fold-body,.calib-fold-body,.grip-card.on,"
+  +"#shoot-result,#cradle-result,#screen-challenge .q-card,#quiz-body .result-card";
+var touchTrack={};
+document.addEventListener("touchstart",function(e){
+  if(!challengeLocked())return;
+  for(var i=0;i<e.changedTouches.length;i++){
+    var t=e.changedTouches[i];
+    touchTrack[t.identifier]={y:t.clientY,
+      panel:(e.target.closest&&e.target.closest(PANEL_SCROLL))||null};
+  }
+},{passive:true});
+document.addEventListener("touchmove",function(e){
+  if(!challengeLocked())return;
+  if(e.touches.length>1){ /* 雙指縮放/旋轉：挑戰區一律擋 */
+    if(e.cancelable)e.preventDefault();return;
+  }
+  if(e.target.closest&&e.target.closest("input[type=range]"))return;
+  var t=e.changedTouches[0],tr=t&&touchTrack[t.identifier];
+  var panel=tr?tr.panel:((e.target.closest&&e.target.closest(PANEL_SCROLL))||null);
+  if(panel&&panel.scrollHeight>panel.clientHeight+1){
+    var dy=t.clientY-(tr?tr.y:t.clientY); /* 手指往下＝內容往回捲到頂 */
+    var max=panel.scrollHeight-panel.clientHeight;
+    if((dy>0&&panel.scrollTop>0)||(dy<0&&panel.scrollTop<max-1))return;
+  }
+  if(e.cancelable)e.preventDefault();
+},{passive:false});
+["touchend","touchcancel"].forEach(function(type){
+  document.addEventListener(type,function(e){
+    for(var i=0;i<e.changedTouches.length;i++)
+      delete touchTrack[e.changedTouches[i].identifier];
+  },{passive:true});
 });
-/* 連點防縮放（iOS 不吃 user-scalable，靠這層）：gesturestart 是 iOS 雙指
-   縮放手勢，全站擋下與 viewport 設定一致；運球進行中，節奏區（舞台＋
-   搖桿/閃避按鈕列）的 touchstart/move/end 全 preventDefault，連點只進
-   遊戲（pointerdown 處理），不觸發雙擊縮放、捲動、長按選單或焦點捲動。
-   非進行中不攔，開始卡與說明照常點按捲動。 */
+/* 桌機滾輪同理：鎖定中只放行面板內部捲動，其餘不捲頁 */
+document.addEventListener("wheel",function(e){
+  if(!challengeLocked()||e.ctrlKey)return;
+  var panel=e.target.closest&&e.target.closest(PANEL_SCROLL);
+  if(panel&&panel.scrollHeight>panel.clientHeight+1){
+    var max=panel.scrollHeight-panel.clientHeight;
+    if((e.deltaY<0&&panel.scrollTop>0)||(e.deltaY>0&&panel.scrollTop<max-1))return;
+  }
+  if(e.cancelable)e.preventDefault();
+},{passive:false});
+/* 連點防縮放（iOS 不吃 user-scalable）：gesturestart 是 iOS 雙指縮放手勢，
+   全站擋下與 viewport 設定一致；挑戰區雙擊、長按選單、圖片拖曳一律擋，
+   連點只進遊戲（運球節奏、射門鎖定、問答作答），不放大視窗。
+   運球進行中節奏區再加一層 touchstart/end preventDefault，連點不觸發
+   焦點捲動或長按；非進行中不攔，開始卡與說明照常點按。 */
 ["gesturestart","gesturechange","gestureend"].forEach(function(type){
   document.addEventListener(type,function(e){e.preventDefault()},{passive:false});
 });
+document.addEventListener("dblclick",function(e){
+  if(challengeLocked())e.preventDefault();
+});
+document.addEventListener("contextmenu",function(e){
+  if(challengeLocked())e.preventDefault();
+});
+document.addEventListener("dragstart",function(e){
+  if(challengeLocked())e.preventDefault();
+});
 ["#cradle-stage",".cradle-actions"].forEach(function(sel){
   var el=$(sel);if(!el)return;
-  ["touchstart","touchmove","touchend"].forEach(function(type){
+  ["touchstart","touchend"].forEach(function(type){
     el.addEventListener(type,function(e){
       if(typeof cradle==="undefined"||!cradle.playing)return;
       if(e.target.closest&&e.target.closest(".start-card"))return;
       if(e.cancelable)e.preventDefault();
     },{passive:false});
-  });
-  el.addEventListener("dblclick",function(e){e.preventDefault()});
-  el.addEventListener("contextmenu",function(e){
-    if(typeof cradle!=="undefined"&&cradle.playing)e.preventDefault();
   });
 });
 $$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.nav)})});
@@ -3001,11 +3063,28 @@ function goaliePointer(e){
   goalie.headTX=Math.max(13,Math.min(87,px));
   goalie.headTY=Math.max(11,Math.min(83,py));
 }
-$("#goal-stage").addEventListener("pointerdown",function(e){
-  if(playMode==="goalie"&&goalie.playing){e.preventDefault();goaliePointer(e)}
+/* 守門拖曳面＝整個射門/守門面板的非按鈕區（舞台＋計分列＋判定訊息＋
+   守門提示條）：手指追球滑出舞台、或起點落在舞台外，桿頭照樣跟著移，
+   不會變成拉動視窗；頁籤/操作列/說明/開始等按鈕與面板內部不搶手勢。
+   pointerdown 立刻 setPointerCapture＋pointermove preventDefault，
+   拖曳全程歸遊戲，瀏覽器不接管成捲頁/下拉刷新/邊緣返回。 */
+function goalieDragTarget(e){
+  if(playMode!=="goalie"||!goalie.playing||controlMode!=="tap")return false;
+  if(e.target.closest&&e.target.closest(
+    "button,summary,a,input,details,.start-card,.fold-body,#shoot-result"))return false;
+  return true;
+}
+$("#panel-shoot").addEventListener("pointerdown",function(e){
+  if(!goalieDragTarget(e))return;
+  e.preventDefault();
+  try{e.currentTarget.setPointerCapture(e.pointerId)}catch(err){}
+  goaliePointer(e);
 });
-$("#goal-stage").addEventListener("pointermove",function(e){
-  if(playMode==="goalie"&&goalie.playing&&(e.buttons>0||e.pointerType==="touch"))goaliePointer(e);
+$("#panel-shoot").addEventListener("pointermove",function(e){
+  if(!goalieDragTarget(e))return;
+  if(e.buttons>0||e.pointerType==="touch"){
+    e.preventDefault();goaliePointer(e);
+  }
 });
 document.addEventListener("keydown",function(e){
   if(playMode!=="goalie"||!goalie.playing)return;
@@ -3862,7 +3941,10 @@ bindCradleTap("#cradle-right",function(){cradleLane(1)});
   var startX=null,startY=null;
   var stage=$("#cradle-stage");
   stage.addEventListener("pointerdown",function(e){
-    if(cradle.playing)e.preventDefault();
+    if(cradle.playing){
+      e.preventDefault();
+      try{stage.setPointerCapture(e.pointerId)}catch(err){}
+    }
     startX=e.clientX;startY=e.clientY;
   });
   stage.addEventListener("pointerup",function(e){
