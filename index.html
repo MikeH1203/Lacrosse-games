@@ -1023,6 +1023,32 @@ html.no-motion #panel-shoot.start-on,html.no-motion #panel-cradle.start-on{--res
   .control-row-note{font-size:12.5px}
   .diff-btn{font-size:14px}
 }
+
+/* ===== 手滑防拉動視窗（射門／守門／運球）=====
+   根因：射門舞台沒有 touch-action（守門/運球也只在進行中才鎖），
+   手指在舞台上滑動被瀏覽器當成捲頁/下拉刷新，整個視窗被拉動。
+   修法三層：① 舞台永遠 touch-action:none，滑動只進遊戲不捲頁；
+   ② 只在射門/守門/運球實際進行中鎖 body（fixed＋overflow hidden，
+   iOS Safari 舊版不吃 overscroll 時 fixed 擋橡皮筋）；開始卡、說明面板、
+   結算、問答與速查都不鎖，矮螢幕仍捲得到下方按鈕。全站 overscroll-y:none
+   只擋下拉刷新/橡皮筋，不擋正常捲動；
+   ③ 說明面板/開始卡/結算/問答卡等內部捲動區保留 pan-y＋contain，
+   捲到底不把捲動傳給外層。 */
+html,body{overscroll-behavior-y:none}
+.goal-stage,.cradle-stage,.goal-stage .corner,.cradle-stage button{
+  touch-action:none;overscroll-behavior:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.start-overlay{touch-action:none;overscroll-behavior:none}
+.start-card{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.game-lock,body.game-lock{overflow:hidden;overscroll-behavior:none}
+body.game-lock{position:fixed;inset:0;width:100%}
+.fold[open]>.fold-body,.calib-fold-body,.grip-card.on,
+#shoot-result:not(:empty),#cradle-result:not(:empty),
+#screen-challenge .q-card,#screen-field .info-panel,
+#play-body .lesson-card,#play-body .q-card,#play-body .result-card,
+.home-fold-body{
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.table-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 </style>
 </head>
 <body>
@@ -1870,14 +1896,43 @@ function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
 
 /* ---------- navigation ---------- */
 var current="home";
+/* 遊戲中鎖定 body 捲動與下拉刷新：只在射門/守門/運球實際進行中鎖；
+   開始卡、說明/握法/校正面板、結算、規則問答、速查都不鎖（矮螢幕捲得到下方內容），
+   面板內部捲動靠 CSS pan-y+contain 保留。 */
+function syncScrollLock(){
+  var playing=(typeof shoot!=="undefined"&&shoot&&shoot.playing)
+    ||(typeof goalie!=="undefined"&&goalie&&goalie.playing)
+    ||(typeof cradle!=="undefined"&&cradle&&cradle.playing);
+  var panelOpen=!!document.querySelector(
+    "details.fold[open],details.calib-fold[open],.grip-card.on,#calib-panel.on,"
+    +"#shoot-result:not(:empty),#cradle-result:not(:empty)");
+  var lock=current==="challenge"&&playing&&!panelOpen;
+  document.documentElement.classList.toggle("game-lock",lock);
+  document.body.classList.toggle("game-lock",lock);
+}
+/* 面板開關（說明/握法/校正/結算）都改 DOM，觀察到就重算鎖定，不漏任何開關路徑；
+   sync 本身只在狀態改變時改 body class，不會無限觸發。 */
+new MutationObserver(function(){syncScrollLock()})
+  .observe(document.body,{attributes:true,attributeFilter:["class","open"],childList:true,subtree:true});
 function show(name){
   if(current==="challenge"&&name!=="challenge"){stopPlay();stopQuizTimer()}
   current=name;
   $$(".screen").forEach(function(el){el.classList.toggle("active",el.id==="screen-"+name)});
   var navName=(name==="play")?"levels":name;
   $$(".nav-btn").forEach(function(b){b.classList.toggle("sel",b.dataset.nav===navName)});
+  syncScrollLock();
   window.scrollTo(0,0);
 }
+/* 舞台滑動只進遊戲：touchmove preventDefault 只限射門/守門與運球舞台
+   （非 passive 才擋得住 iOS Safari 捲頁）；開始卡內部捲動放行，
+   舞台外的說明面板/速查完全不攔。 */
+["#goal-stage","#cradle-stage"].forEach(function(sel){
+  var el=$(sel);if(!el)return;
+  el.addEventListener("touchmove",function(e){
+    if(e.target.closest&&e.target.closest(".start-card"))return;
+    if(e.cancelable)e.preventDefault();
+  },{passive:false});
+});
 $$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.nav)})});
 $$("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go)})});
 
@@ -2266,6 +2321,7 @@ function stopPlay(){
   $("#goal-stage").classList.remove("goalie-live");
   if(typeof cradle!=="undefined")stopCradle();
   showStartOverlay(); /* 停下就回到開始介面，不留半局畫面讓人找不到開始 */
+  syncScrollLock();
 }
 function setupMode(){
   stopPlay();
@@ -2654,6 +2710,7 @@ function endShoot(){
       :"別灰心，球門只有 1.83 公尺見方、守門員幾乎同高，桿子還會換邊護住一側。避開桿子那一邊，桿子放低打上角、舉高打低角，再試一次。")+'</p>'
     +'<span class="rank-badge">稱號：'+rank+'</span></div>';
   $("#shoot-start").textContent="再挑戰一次";showResult("shoot-result","shoot-start");
+  syncScrollLock();
 }
 
 /* ----- 守門模式 ----- */
@@ -2851,6 +2908,7 @@ function endGoalie(){
       :"守門本來就難，球門 1.83 公尺見方、球速又快，球還直朝你飛來。先站中央、大桿護住一側，等球出手再往那邊撲，低球記得往下壓桿頭貼地封角，不要被射手的假動作帶走，再試一次。")+'</p>'
     +'<span class="rank-badge">稱號：'+rank+'</span></div>';
   $("#shoot-start").textContent="再挑戰一次";showResult("shoot-result","shoot-start");
+  syncScrollLock();
 }
 /* 玩家移動自己的大桿：滑動或點選畫面位置，桿頭就往那裡擋（以你的左右為準） */
 function goaliePointer(e){
@@ -3427,6 +3485,7 @@ $("#shoot-start").addEventListener("click",function(){
     $("#goal-stage").classList.add("goalie-live");
     updateGoalieBoard();goalieLoop();nextGoalieShot();
   }
+  syncScrollLock(); /* 實際開打才鎖 body */
 });
 
 
@@ -3684,6 +3743,7 @@ function endCradle(finished){
       :"下次記住三件事：規律搖桿不要停、穩定度保持綠色區、防守者來了提早換跑道。太慢就加快搖，太用力就放輕。")
     +'</p><span class="rank-badge">稱號：'+rank+'</span></div>';
   $("#cradle-start").textContent="再挑戰一次";showResult("cradle-result","cradle-start");
+  syncScrollLock();
 }
 $("#cradle-start").addEventListener("click",function(){
   if(controlMode==="motion"&&!calib.done){
@@ -3700,6 +3760,7 @@ $("#cradle-start").addEventListener("click",function(){
   $("#cradle-tutorial").classList.add("compact");
   $("#cradle-msg").textContent=controlMode==="motion"?"開始！手腕規律搖桿頭畫小弧護球，看儀表保持綠色區，桿頭傾斜換邊閃防守。":"開始！規律點搖桿護球，看儀表保持綠色區，左右閃開防守者。";
   cradle.raf=requestAnimationFrame(cradleLoop);
+  syncScrollLock(); /* 實際開打才鎖 body */
 });
 $("#cradle-rock").addEventListener("click",function(){if(controlMode==="tap")cradleRock("tap")});
 $("#cradle-left").addEventListener("click",function(){cradleLane(-1)});
