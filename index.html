@@ -450,21 +450,51 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
 .shoot-msg{text-align:center;font-weight:900;font-size:19px;min-height:30px;margin:14px 0 4px}
 .shoot-tip{text-align:center;color:var(--muted);line-height:1.65;margin:0 auto;max-width:560px;font-size:14.5px}
 
-/* 開始介面：四模式一致（射門／守門／運球／問答），點按與體感都有。
-   卡片壓在舞台下半部，模式名＋一句玩法＋開始按鈕，一屏看完、不用捲找按鈕；
-   舞台畫面（球門、射手、你的大桿）留在卡片上方先讓玩家看懂視角。 */
+/* 開始介面：四模式一致（射門／守門／運球／問答）。
+   操作方式選擇放在開始卡裡做成大按鈕（難度上方），玩家在按開始前就看得到、
+   選得到，不會沒切到上方小按鈕就直接開始；開始卡顯示時上方小切換隱藏，
+   遊戲中才出現（與卡片選擇同步）。卡片壓在舞台下半部，一屏看完。 */
 .start-overlay{position:absolute;inset:0;z-index:12;display:flex;align-items:flex-end;
   justify-content:center;padding:10px;
-  background:linear-gradient(180deg,rgba(7,25,45,0) 34%,rgba(7,25,45,.52) 78%)}
+  background:linear-gradient(180deg,rgba(7,25,45,0) 30%,rgba(7,25,45,.52) 72%)}
 .start-overlay.off{display:none}
-.start-card{width:100%;max-width:440px;text-align:center;color:#fff;
-  background:rgba(11,42,63,.90);border:1.5px solid rgba(255,255,255,.35);
-  border-radius:20px;padding:10px 14px 12px;box-shadow:0 18px 44px rgba(0,0,0,.4)}
-.start-chip{display:inline-block;background:var(--green);color:#fff;font-weight:900;
-  font-size:12px;letter-spacing:.06em;padding:2px 11px;border-radius:999px}
-.start-card h3{margin:4px 0 3px;font-size:21px;font-weight:900;line-height:1.25}
-.start-card p{margin:0 auto 8px;max-width:380px;color:#d9ecdf;font-size:13.5px;line-height:1.55}
-.start-card .btn{width:100%;padding:12px 20px;font-size:17px}
+.start-card{width:100%;max-width:440px;max-height:100%;overflow-y:auto;text-align:center;color:#fff;
+  background:rgba(11,42,63,.92);border:1.5px solid rgba(255,255,255,.35);
+  border-radius:20px;padding:9px 14px 12px;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.start-card h3{margin:2px 0 7px;font-size:20px;font-weight:900;line-height:1.25}
+.start-card p{margin:6px auto 7px;max-width:380px;color:#d9ecdf;font-size:13px;line-height:1.5;min-height:20px}
+.start-card .btn{width:100%;padding:11px 20px;font-size:17px}
+/* 步驟標籤：① 操作方式 → ② 難度 → 開始，順序一眼看懂 */
+.pick-label{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  text-align:left;font-size:12.5px;font-weight:900;color:#cfe6d8;margin:0 2px 5px}
+.ctrl-first-hint{background:var(--gold);color:#0b2a3f;border-radius:999px;
+  padding:1px 10px;font-size:12px;white-space:nowrap}
+#screen-challenge.ctrl-chosen .ctrl-first-hint{display:none}
+/* 大型點按／體感分段選擇器：兩顆大按鈕，選中綠底白框＋勾 */
+.ctrl-seg{display:flex;gap:6px;background:rgba(255,255,255,.10);
+  border:1.5px solid rgba(255,255,255,.28);border-radius:16px;padding:5px;margin:0 0 4px}
+#screen-challenge:not(.ctrl-chosen) .ctrl-seg{animation:ctrlPulse 1.6s ease-in-out infinite}
+@keyframes ctrlPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,179,1,.55)}
+  50%{box-shadow:0 0 0 5px rgba(245,179,1,0)}}
+.ctrl-seg-btn{position:relative;flex:1;border:2px solid transparent;background:transparent;
+  color:#d9ecdf;border-radius:12px;padding:6px 4px 5px;min-height:52px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ctrl-seg-btn .ctrl-main{display:inline-flex;align-items:center;gap:7px;
+  font-size:17px;font-weight:900;line-height:1.2}
+.ctrl-seg-btn .ctrl-main svg{width:20px;height:20px;flex:none}
+.ctrl-seg-btn small{font-size:11.5px;font-weight:700;opacity:.85;line-height:1.25}
+.ctrl-seg-btn.sel{background:var(--green);border-color:#fff;color:#fff;
+  box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ctrl-seg-btn.sel::after{content:"✓";position:absolute;top:3px;right:8px;
+  font-size:13px;font-weight:900;color:#fff}
+.ctrl-single{cursor:default}
+/* 開始卡顯示時，上方小切換隱藏避免兩個地方都能選、互相混淆；
+   保留列高不跳版，改顯示一句提示指回開始卡 */
+.control-row-note{display:none;font-weight:900;font-size:13.5px;color:var(--muted);white-space:nowrap}
+#screen-challenge.start-on .control-switch{display:none}
+#screen-challenge.start-on .control-row-note{display:inline}
+#screen-challenge .control-row{min-height:40px}
+#calib-to-tap{padding:6px 14px;font-size:13.5px;min-height:34px}
 /* 難度選擇：新手／進階／菁英，預設新手 */
 .diff-row{display:flex;gap:6px;margin:0 0 8px}
 .diff-btn{flex:1;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#d9ecdf;
@@ -1031,6 +1061,7 @@ body{padding-bottom:var(--navh)}
         <button id="ctrl-tap" class="sel">點按</button>
         <button id="ctrl-motion">體感</button>
       </div>
+      <span class="control-row-note">操作方式在開始卡選 ↓</span>
       <span class="motion-status" id="motion-status">點按：射門選角落鎖力量與準度，守門滑動移動。</span>
       <button class="btn ghost" id="grip-open" style="display:none">握法</button>
       <button class="btn ghost" id="calib-reopen">重新校正</button>
@@ -1060,6 +1091,7 @@ body{padding-bottom:var(--navh)}
 
     <div class="calib-panel" id="calib-panel">
       <div class="calib-head"><h3>體感校正</h3>
+        <button class="btn ghost" id="calib-to-tap" type="button">改用點按</button>
         <details class="calib-fold"><summary>說明</summary><div class="calib-fold-body">
           <p><b>握法：</b>右手握手機下半部、手機直立螢幕朝自己、上端是桿頭，左手輔助可選。校正和射門、守門、運球都用這個握法，不要換。</p>
           <p><b>方向：</b>手機往右十字往右、往左往左、抬高往上、壓低往下，同方向不相反；裝置感應正負號相反會在方向測試自動補償。</p>
@@ -1236,15 +1268,26 @@ body{padding-bottom:var(--navh)}
         <!-- 開始介面（射門／守門共用，內容依模式與操作方式切換） -->
         <div class="start-overlay" id="start-overlay">
           <div class="start-card">
-            <span class="start-chip" id="start-chip">點按模式</span>
             <h3 id="start-title">射門模式</h3>
-            <p id="start-line">點角落瞄準，再點按鎖力量與準度，10 球打進 1.83 公尺球門。</p>
+            <div class="pick-label"><span>① 操作方式</span><span class="ctrl-first-hint">先選操作方式</span></div>
+            <div class="ctrl-seg" role="group" aria-label="操作方式選擇">
+              <button type="button" class="ctrl-seg-btn sel" data-ctrl="tap" aria-pressed="true">
+                <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.5 3"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>點按</span>
+                <small>手指點按／滑動</small>
+              </button>
+              <button type="button" class="ctrl-seg-btn" data-ctrl="motion" aria-pressed="false">
+                <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="3" width="7" height="18" rx="2" transform="rotate(14 12 12)"/><path d="M3 8a10 10 0 0 1 2-3M21 16a10 10 0 0 1-2 3"/></svg>體感</span>
+                <small>傾斜手機操作</small>
+              </button>
+            </div>
+            <p id="start-line">點角落瞄準，鎖力量與準度，10 球進 1.83 公尺球門。</p>
+            <div class="pick-label"><span>② 難度</span></div>
             <div class="diff-row" role="group" aria-label="難度選擇">
               <button class="diff-btn sel" data-diff="rookie">新手</button>
               <button class="diff-btn" data-diff="advanced">進階</button>
               <button class="diff-btn" data-diff="elite">菁英</button>
             </div>
-            <button class="btn" id="start-go">開始 10 球射門</button>
+            <button class="btn" id="start-go">點按開始 10 球射門</button>
           </div>
         </div>
       </div>
@@ -1341,15 +1384,26 @@ body{padding-bottom:var(--navh)}
         <!-- 開始介面（運球） -->
         <div class="start-overlay" id="cradle-start-overlay">
           <div class="start-card">
-            <span class="start-chip" id="cradle-start-chip">點按模式</span>
             <h3>運球模式</h3>
-            <p id="cradle-start-line">照節奏點「搖桿」護球，左右閃防守，跑完 250 公尺。</p>
+            <div class="pick-label"><span>① 操作方式</span><span class="ctrl-first-hint">先選操作方式</span></div>
+            <div class="ctrl-seg" role="group" aria-label="操作方式選擇">
+              <button type="button" class="ctrl-seg-btn sel" data-ctrl="tap" aria-pressed="true">
+                <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.5 3"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>點按</span>
+                <small>手指點按／滑動</small>
+              </button>
+              <button type="button" class="ctrl-seg-btn" data-ctrl="motion" aria-pressed="false">
+                <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="3" width="7" height="18" rx="2" transform="rotate(14 12 12)"/><path d="M3 8a10 10 0 0 1 2-3M21 16a10 10 0 0 1-2 3"/></svg>體感</span>
+                <small>傾斜手機操作</small>
+              </button>
+            </div>
+            <p id="cradle-start-line">桿頭在肩旁，照節奏點「搖桿」護球，閃防守跑完 250 公尺。</p>
+            <div class="pick-label"><span>② 難度</span></div>
             <div class="diff-row" role="group" aria-label="難度選擇">
               <button class="diff-btn sel" data-diff="rookie">新手</button>
               <button class="diff-btn" data-diff="advanced">進階</button>
               <button class="diff-btn" data-diff="elite">菁英</button>
             </div>
-            <button class="btn" id="cradle-start-go">開始運球</button>
+            <button class="btn" id="cradle-start-go">點按開始運球</button>
           </div>
         </div>
       </div>
@@ -1729,39 +1783,50 @@ $$(".diff-btn").forEach(function(b){
   b.addEventListener("click",function(){setDifficulty(b.dataset.diff)});
 });
 
-/* ---------- 開始介面：四模式一致，點按與體感都有 ----------
-   進模式／切操作方式先看到模式名、一句玩法、開始按鈕，按下才開打；
-   體感版按下開始會先走校正（校正完成自動開打），點按版直接開始。 */
+/* ---------- 開始介面：四模式一致，操作方式就在開始卡裡選 ----------
+   流程固定：① 選操作方式（大按鈕）→ 玩法一句跟著變 → ② 選難度 →
+   開始按鈕文字明寫「點按開始／體感：先校正再開始」，不會沒選就誤按開始。
+   第一次進挑戰預設點按，選擇器旁提示「先選操作方式」並輕脈衝，
+   玩家點過任一顆（或遊戲中用上方小切換）後提示消失。 */
 function startInfo(mode){
   var motion=controlMode==="motion";
   var calibNote=motion&&!calib.done;
-  if(mode==="goalie")return{chip:motion?"體感模式":"點按模式",title:"守門模式",
-    line:motion?"你是守門員！傾斜手機移動大桿，球往你的左邊來就往左擋，擋下 10 球。"
-      :"你是守門員！滑動移動大桿，球往你的左邊來就往左擋，擋下 10 球。",
-    btn:calibNote?"先校正，再開始守門":"開始 10 球守門"};
-  if(mode==="cradle")return{chip:motion?"體感模式":"點按模式",title:"運球模式",
+  if(mode==="goalie")return{title:"守門模式",
+    line:motion?"你是守門員！傾斜手機移大桿，球往左邊來就往左擋，擋下 10 球。"
+      :"你是守門員！滑動移動大桿，球往左邊來就往左擋，擋下 10 球。",
+    btn:calibNote?"體感：先校正，再開始守門":motion?"體感開始 10 球守門":"點按開始 10 球守門"};
+  if(mode==="cradle")return{title:"運球模式",
     line:motion?"桿頭在肩旁，手腕小弧搖桿護球，傾斜閃防守跑完 250 公尺。"
-      :"桿頭在肩旁，照節奏點「搖桿」小弧護球，閃防守跑完 250 公尺。",
-    btn:calibNote?"先校正，再開始運球":"開始運球"};
-  return{chip:motion?"體感模式":"點按模式",title:"射門模式",
-    line:motion?"傾斜手機瞄準角落，往那邊輕揮，10 球打進 1.83 公尺球門。"
-      :"點角落瞄準，鎖力量與準度，10 球打進 1.83 公尺球門。",
-    btn:calibNote?"先校正，再開始射門":"開始 10 球射門"};
+      :"桿頭在肩旁，照節奏點「搖桿」護球，閃防守跑完 250 公尺。",
+    btn:calibNote?"體感：先校正，再開始運球":motion?"體感開始運球":"點按開始運球"};
+  return{title:"射門模式",
+    line:motion?"傾斜瞄準角落，往那邊輕揮，10 球進 1.83 公尺球門。"
+      :"點角落瞄準，鎖力量與準度，10 球進 1.83 公尺球門。",
+    btn:calibNote?"體感：先校正，再開始射門":motion?"體感開始 10 球射門":"點按開始 10 球射門"};
+}
+function syncCtrlSeg(){
+  /* 開始卡大選擇器與目前操作方式同步（上方小切換改了，這裡跟著改） */
+  var mode=(typeof controlMode!=="undefined"&&controlMode==="motion")?"motion":"tap";
+  $$(".ctrl-seg-btn[data-ctrl]").forEach(function(b){
+    var on=b.dataset.ctrl===mode;
+    b.classList.toggle("sel",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
 }
 function refreshStartOverlay(){
   /* 每張卡依自己模式取文案，運球卡永遠是運球說明 */
+  syncCtrlSeg();
   var info=startInfo(playMode==="goalie"?"goalie":"shoot");
-  $("#start-chip").textContent=info.chip;
   $("#start-title").textContent=info.title;
   $("#start-line").textContent=info.line;
   $("#start-go").textContent=info.btn;
   var cinfo=startInfo("cradle");
-  $("#cradle-start-chip").textContent=cinfo.chip;
   $("#cradle-start-line").textContent=cinfo.line;
   $("#cradle-start-go").textContent=cinfo.btn;
 }
 function showStartOverlay(){
   refreshStartOverlay();
+  $("#screen-challenge").classList.add("start-on"); /* 上方小切換隱藏，只留開始卡選 */
   if(playMode==="cradle"){
     $("#cradle-start-overlay").classList.remove("off");
     $("#panel-cradle").classList.add("start-on");
@@ -1771,6 +1836,7 @@ function showStartOverlay(){
   }
 }
 function hideStartOverlay(){
+  $("#screen-challenge").classList.remove("start-on"); /* 遊戲中上方小切換回來，可切換且同步 */
   $("#start-overlay").classList.add("off");
   $("#cradle-start-overlay").classList.add("off");
   $("#panel-shoot").classList.remove("start-on");
@@ -1781,9 +1847,12 @@ $("#cradle-start-go").addEventListener("click",function(){$("#cradle-start").cli
 /* 問答開始介面：同一張卡，按下才開始計時 */
 function showQuizStart(){
   $("#quiz-body").innerHTML='<div class="quiz-start"><div class="start-card">'
-    +'<span class="start-chip">規則問答</span><h3>規則問答</h3>'
-    +'<p>'+QUIZ.length+' 題 Sixes 規則，每題 20 秒。答對越多，稱號越高。</p>'
-    +'<button class="btn" id="quiz-start-go">開始問答</button></div></div>';
+    +'<h3>規則問答</h3>'
+    +'<div class="pick-label"><span>操作方式</span></div>'
+    +'<div class="ctrl-seg"><div class="ctrl-seg-btn sel ctrl-single">'
+    +'<span class="ctrl-main">點按作答</span><small>點選答案</small></div></div>'
+    +'<p>'+QUIZ.length+' 題 Sixes 規則，每題 20 秒，答對越多稱號越高。</p>'
+    +'<button class="btn" id="quiz-start-go">點按開始問答</button></div></div>';
   $("#quiz-start-go").addEventListener("click",startQuiz);
 }
 
@@ -2698,6 +2767,13 @@ function setControlUI(){
   $("#ctrl-motion").classList.toggle("sel",controlMode==="motion");
   $("#grip-open").style.display=controlMode==="motion"?"":"none";
   if(controlMode!=="motion")$("#motion-safety").classList.remove("on");
+  syncCtrlSeg(); /* 開始卡大選擇器跟著同步 */
+}
+/* 玩家是否已親自選過操作方式：選過後「先選操作方式」提示與脈衝消失 */
+var ctrlChosen=false;
+function markCtrlChosen(){
+  ctrlChosen=true;
+  $("#screen-challenge").classList.add("ctrl-chosen");
 }
 function motionFallback(msg){
   controlMode="tap";setControlUI();
@@ -2706,16 +2782,24 @@ function motionFallback(msg){
   $("#motion-status").textContent=msg+"已退回點按模式。";toast(msg+"已退回點按模式");
   if(playMode==="cradle")setupCradle();else setupMode();
 }
-$("#ctrl-tap").addEventListener("click",function(){
-  if(controlMode==="tap")return;
-  controlMode="tap";setControlUI();
-  $("#calib-panel").classList.remove("on");
-  $("#calib-reopen").classList.remove("on");
-  $("#motion-status").textContent="點按：射門選角落鎖力量與準度，守門滑動移動，運球節奏點按。";
-  if(playMode==="cradle")setupCradle();else setupMode();
-});
-$("#ctrl-motion").addEventListener("click",function(){
-  if(controlMode==="motion")return;
+/* 操作方式統一入口：開始卡大按鈕與上方小切換走同一條路、互相同步。
+   差別只在體感的下一步：開始卡選體感先停在卡片（選難度、看開始文字變成
+   「先校正再開始」），按下開始才進校正；遊戲中用上方切換則直接進校正。 */
+function chooseControl(mode,fromStartCard){
+  markCtrlChosen();
+  if(mode==="tap"){
+    if(controlMode==="tap"){
+      $("#calib-panel").classList.remove("on");
+      refreshStartOverlay();return;
+    }
+    controlMode="tap";setControlUI();
+    $("#calib-panel").classList.remove("on");
+    $("#calib-reopen").classList.remove("on");
+    $("#motion-status").textContent="點按：射門選角落鎖力量與準度，守門滑動移動，運球節奏點按。";
+    if(playMode==="cradle")setupCradle();else setupMode();
+    return;
+  }
+  if(controlMode==="motion"){refreshStartOverlay();return}
   if(typeof DeviceMotionEvent==="undefined"&&typeof DeviceOrientationEvent==="undefined"){
     motionFallback("這台裝置不支援體感感測。");return;
   }
@@ -2727,14 +2811,16 @@ $("#ctrl-motion").addEventListener("click",function(){
   var enable=function(){
     controlMode="motion";motionReady=true;motionSeen=false;setControlUI();
     $("#motion-status").textContent="體感已開啟，請先完成校正再開始遊戲。";
-    if(playMode==="cradle")setupCradle();else setupMode();
-    openCalibration();
-    /* 桌機或感測器沒回應時自動退回點按 */
+    if(playMode==="cradle")setupCradle();else setupMode(); /* 回到開始卡，選擇器已選中體感 */
+    if(fromStartCard){
+      toast(calib.done?"已選體感，選好難度就開始":"已選體感，選好難度按開始先校正");
+    }else openCalibration();
+    /* 桌機或感測器沒回應時自動退回點按（開始卡上給多一點時間看卡片） */
     if(motionCheckTimer)clearTimeout(motionCheckTimer);
     motionCheckTimer=setTimeout(function(){
       if(controlMode==="motion"&&!motionSeen)
         motionFallback("沒有收到體感感測訊號（桌機或未授權）。");
-    },3000);
+    },fromStartCard?6000:3000);
   };
   if(requests.length){
     Promise.all(requests).then(function(results){
@@ -2742,7 +2828,13 @@ $("#ctrl-motion").addEventListener("click",function(){
       else motionFallback("體感權限未授權。");
     }).catch(function(){motionFallback("體感權限請求失敗。")});
   }else enable();
+}
+$("#ctrl-tap").addEventListener("click",function(){chooseControl("tap",false)});
+$("#ctrl-motion").addEventListener("click",function(){chooseControl("motion",false)});
+$$(".ctrl-seg-btn[data-ctrl]").forEach(function(b){
+  b.addEventListener("click",function(){chooseControl(b.dataset.ctrl,true)});
 });
+$("#calib-to-tap").addEventListener("click",function(){chooseControl("tap",true)});
 window.addEventListener("deviceorientation",function(e){
   if(controlMode!=="motion")return;
   motionSeen=true;
