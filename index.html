@@ -1476,6 +1476,111 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
   -webkit-user-select:text;user-select:text}
 #panel-pk .pk-stage,#panel-pk .pk-stage *{touch-action:none;-webkit-user-select:none;user-select:none}
 #panel-pk input,#panel-pk textarea{touch-action:manipulation}
+/* ===== 觀眾投影：第三個螢幕唯讀看主隊/客隊賽況（投影/電視大字）===== */
+.pk-watch-room{margin-top:10px;border:1.5px dashed var(--gold);border-radius:14px;
+  padding:12px 14px;background:var(--surface);text-align:center}
+.pk-watch-room h4{margin:0 0 4px;font-size:16px;font-weight:900}
+.pk-watch-room p{margin:0 0 8px!important}
+#pk-watch-qr,#pk-watch-share-qr{display:block;margin:2px auto;background:#fff;
+  border-radius:12px;padding:6px;max-width:100%}
+#pk-watch-qr[hidden],#pk-watch-share-qr[hidden]{display:none}
+.pk-watch-share{position:fixed;left:12px;right:12px;z-index:110;max-width:480px;margin:0 auto;
+  bottom:calc(var(--navh) + 10px);background:var(--surface);color:var(--ink);
+  border:1.5px solid var(--gold);border-radius:20px;padding:18px;text-align:center;
+  box-shadow:0 18px 44px rgba(0,0,0,.45);max-height:calc(var(--app-h)*0.82);overflow-y:auto}
+.pk-watch-share[hidden]{display:none}
+.pk-watch-share h3{margin:0 0 6px;font-size:19px;font-weight:900}
+.pk-watch-share p{margin:0 0 10px;color:var(--muted);line-height:1.65;font-size:14px}
+.watch-screen{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;
+  background:radial-gradient(120% 90% at 50% 0%,#123a5e 0%,#0b2a4a 55%,#071a2e 100%);
+  color:#fff;padding:14px 18px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  overflow-y:auto}
+body.watch-on .watch-screen{display:flex}
+body.watch-on .bottom-nav{display:none}
+.watch-top{display:flex;align-items:center;gap:10px;flex:none;flex-wrap:wrap}
+.watch-live{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:14px;
+  background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px}
+.watch-live i{width:10px;height:10px;border-radius:50%;background:#9be15d;flex:none}
+.watch-live[data-state="waiting"] i,.watch-live[data-state="stale"] i{background:#f5b301}
+.watch-live[data-state="ended"] i,.watch-live[data-state="error"] i{background:#d64545}
+.watch-code{font-weight:900;color:#cfe6d8;font-size:14px;letter-spacing:.12em}
+.watch-top .spacer{flex:1}
+.watch-top button{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4);
+  border-radius:999px;padding:8px 18px;font-weight:900;font-size:14px;min-height:40px}
+.watch-main{flex:1;min-height:0;display:grid;align-items:center;gap:14px;
+  grid-template-columns:1fr auto 1fr;grid-template-areas:"home stage guest";
+  max-width:1500px;width:100%;margin:0 auto}
+.watch-team{text-align:center;min-width:0}
+.watch-team.home{grid-area:home}.watch-team.guest{grid-area:guest}
+.watch-team .tname{font-size:clamp(24px,4.5vw,44px);font-weight:900;letter-spacing:.06em}
+.watch-team.home .tname{color:#9be15d}.watch-team.guest .tname{color:#ffb27a}
+.watch-score{font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:900;line-height:1;
+  font-size:clamp(76px,15vw,190px);text-shadow:0 10px 34px rgba(0,0,0,.45)}
+.watch-role{display:inline-block;font-weight:900;font-size:clamp(14px,2vw,20px);
+  border-radius:999px;padding:6px 18px;background:rgba(255,255,255,.14);color:#d9ecdf}
+.watch-role.shooting{background:#f26a1b;color:#fff}
+.watch-role.keeping{background:#0e8a8a;color:#fff}
+.watch-dots{display:flex;gap:7px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.watch-dot{width:clamp(16px,2.4vw,26px);aspect-ratio:1;border-radius:50%;
+  border:2.5px solid rgba(255,255,255,.55);display:grid;place-items:center;
+  font-size:clamp(10px,1.4vw,15px);font-weight:900;color:#071a2e}
+.watch-dot.goal{background:#9be15d;border-color:#9be15d}
+.watch-dot.save{background:rgba(255,255,255,.85)}
+.watch-dot.timeout{background:transparent;color:#ffb27a;border-color:#f26a1b}
+.watch-stats{margin-top:10px;color:#cfe6d8;font-weight:700;font-size:clamp(13px,1.8vw,18px)}
+.watch-stage-wrap{grid-area:stage;text-align:center}
+.watch-stage{position:relative;margin:0 auto;aspect-ratio:1;border-radius:20px;overflow:hidden;
+  width:min(44vw,64vh,620px);min-width:230px;
+  background:linear-gradient(180deg,#1d6391 0%,#149a4e 86%);
+  box-shadow:0 16px 44px rgba(0,0,0,.5)}
+.watch-corner{position:absolute;width:21%;aspect-ratio:1;border-radius:50%;z-index:4;
+  border:3px dashed rgba(255,217,77,.95);background:rgba(255,217,77,.14);transform:translate(-50%,-50%)}
+.watch-corner[data-corner="0"]{left:17%;top:16%}.watch-corner[data-corner="1"]{left:83%;top:16%}
+.watch-corner[data-corner="2"]{left:17%;top:84%}.watch-corner[data-corner="3"]{left:83%;top:84%}
+.watch-banner{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;
+  text-align:center;padding:20px;background:rgba(7,25,45,.55);
+  font-size:clamp(30px,6vw,64px);font-weight:900;line-height:1.3;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+.watch-banner.on{display:flex;animation:watchPop .45s ease}
+@keyframes watchPop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.watch-bottom{flex:none;text-align:center;padding-top:10px}
+.watch-phase{font-size:clamp(20px,3.6vw,38px);font-weight:900;line-height:1.35}
+.watch-sub{color:#cfe6d8;font-weight:700;font-size:clamp(14px,2vw,20px);margin-top:4px}
+/* 兩邊動作：射門方在前景搖桿蓄勢、守門方在門前準備；
+   瞄準期只給中立姿態（不露瞄準角落、不露守門站位），出手飛行才揭曉 */
+.watch-shooter{position:absolute;left:50%;bottom:0;width:30%;aspect-ratio:1;z-index:7;
+  transform:translateX(-50%);display:grid;place-items:center;color:#fff;pointer-events:none;
+  filter:drop-shadow(0 10px 18px rgba(7,25,45,.55));transform-origin:50% 88%}
+.watch-shooter svg{width:78%;height:78%}
+.watch-shooter span{position:absolute;bottom:9%;background:var(--navy);color:#fff;
+  font-size:clamp(11px,1.6vw,15px);font-weight:900;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.watch-shooter.team-home{color:#9be15d}.watch-shooter.team-guest{color:#ffb27a}
+#watch-gk{transition:left .45s ease,top .45s ease}
+#watch-gk.team-home{color:#9be15d}#watch-gk.team-guest{color:#ffb27a}
+#watch-ball{transition:left .12s linear,top .12s linear,opacity .2s}
+.watch-stage[data-phase="waiting"] .watch-corner,
+.watch-stage[data-phase="aim"] .watch-corner{display:none} /* 揭曉前不顯示角落 */
+.watch-corner.target{background:rgba(255,217,77,.55);border-style:solid;border-color:#ffd94d;
+  box-shadow:0 0 0 5px rgba(255,217,77,.35)}
+.watch-stage[data-phase="aim"] .watch-shooter,
+.watch-stage[data-phase="waiting"] .watch-shooter{animation:watchCradle 1.15s ease-in-out infinite}
+.watch-stage[data-phase="aim"] #watch-gk,
+.watch-stage[data-phase="waiting"] #watch-gk{animation:watchReady 1.15s ease-in-out infinite}
+.watch-shooter.swing{animation:watchSwing .55s ease-out both}
+.watch-stage[data-phase="result"] .watch-shooter{transform:translateX(-50%) rotate(-30deg)}
+@keyframes watchCradle{0%,100%{transform:translateX(-50%) rotate(-6deg) translateY(0)}
+  50%{transform:translateX(-50%) rotate(6deg) translateY(-2.5%)}}
+@keyframes watchReady{0%,100%{transform:translate(-50%,-50%) translateY(0)}
+  50%{transform:translate(-50%,-50%) translateY(-3%)}}
+@keyframes watchSwing{0%{transform:translateX(-50%) rotate(10deg)}
+  55%{transform:translateX(-50%) rotate(-42deg)}
+  100%{transform:translateX(-50%) rotate(-30deg)}}
+@media (prefers-reduced-motion:reduce){
+  .watch-shooter,#watch-gk{animation:none!important}}
+@media(max-width:760px){
+  .watch-main{grid-template-columns:1fr 1fr;grid-template-areas:"home guest" "stage stage";align-content:center}
+  .watch-stage{width:min(92vw,52vh)}
+  .watch-score{font-size:clamp(64px,20vw,110px)}
+}
 </style>
 </head>
 <body>
@@ -2229,6 +2334,25 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
               <button class="btn green pk-small" id="pk-share-invite" type="button">分享邀請連結</button>
               <button class="btn ghost pk-small" id="pk-copy-link" type="button">複製邀請連結</button>
             </div>
+            <div class="pk-watch-room">
+              <h4>觀眾投影（第三個螢幕）</h4>
+              <p class="pk-note">投影機、電視或另一台電腦掃這個 QR，就能大字看主隊／客隊比分與每一球。觀眾只能看、不能加入比賽（觀眾碼與客場比賽碼不同）；<b>不要把上面的客場邀請給觀眾</b>，那會讓他變成客場。</p>
+              <canvas id="pk-watch-qr" width="160" height="160" hidden></canvas>
+              <p class="pk-invite-link" id="pk-watch-link"></p>
+              <div class="pk-actions">
+                <button class="btn green pk-small" id="pk-share-watch" type="button">分享觀眾連結</button>
+                <button class="btn ghost pk-small" id="pk-copy-watch" type="button">複製觀眾連結</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pk-card">
+          <h3>觀眾席：投影看比賽</h3>
+          <p>主場開賽後，把觀眾連結在投影機、電視或另一台電腦打開，就能大字看主隊／客隊比分與兩邊動作（射門搖桿、守門準備），每一球進球還是被撲下，不用操作。瞄準時不顯示射門角落與守門站位，出手後才揭曉，觀眾席不會洩漏戰術。也可以在這裡輸入主場給的觀眾碼直接進觀眾席（觀眾碼和客場比賽碼不同，只能看、不能加入比賽）。（手動配對與回合制沒有觀眾投影。）</p>
+          <div class="pk-actions">
+            <input id="pk-watch-code" class="pk-code-input" type="text" inputmode="text"
+              autocomplete="off" autocapitalize="characters" maxlength="8" placeholder="輸入觀眾碼" aria-label="觀眾席觀眾碼">
+            <button class="btn green" id="pk-watch-join" type="button">進觀眾席</button>
           </div>
         </div>
         <details class="fold pk-manual-fold"><summary>進階：連不上時的手動配對（長配對碼）</summary>
@@ -2296,6 +2420,7 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
           </div>
           <button class="btn green pk-small" id="pk-reconnect" type="button" hidden>重新連線</button>
           <button class="btn ghost pk-small" id="pk-game-local" type="button" hidden>改玩回合制</button>
+          <button class="btn ghost pk-small" id="pk-watch-open" type="button" hidden>觀眾投影</button>
           <button class="btn ghost" id="pk-leave" type="button">離開 PK</button>
         </div>
       </div>
@@ -2366,6 +2491,65 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
     </div>
   </div>
 </section>
+
+<div class="pk-watch-share" id="pk-watch-share" hidden role="dialog" aria-label="觀眾投影連結">
+  <h3>觀眾投影</h3>
+  <p>投影機、電視或另一台電腦掃 QR 或開連結，就能大字看主隊／客隊賽況。觀眾只能看，不會影響比賽。</p>
+  <canvas id="pk-watch-share-qr" width="200" height="200" hidden></canvas>
+  <p class="pk-invite-link" id="pk-watch-share-link"></p>
+  <div class="pk-actions" style="justify-content:center">
+    <button class="btn green pk-small" id="pk-share-watch2" type="button">分享觀眾連結</button>
+    <button class="btn ghost pk-small" id="pk-copy-watch2" type="button">複製觀眾連結</button>
+    <button class="btn ghost pk-small" id="pk-watch-share-close" type="button">關閉</button>
+  </div>
+</div>
+
+<div class="watch-screen" id="watch-screen" aria-label="PK 觀眾投影">
+  <div class="watch-top">
+    <span class="watch-live" id="watch-live" data-state="waiting"><i></i><span id="watch-live-text">連線中…</span></span>
+    <span class="watch-code num" id="watch-code"></span>
+    <span class="spacer"></span>
+    <button type="button" id="watch-fullscreen">全螢幕投影</button>
+    <button type="button" id="watch-exit">離開觀眾席</button>
+  </div>
+  <div class="watch-main">
+    <div class="watch-team home">
+      <div class="tname">主隊</div>
+      <div class="watch-score num" id="watch-score-h">0</div>
+      <span class="watch-role" id="watch-role-h">等待開賽</span>
+      <div class="watch-dots" id="watch-dots-h" aria-label="主隊每一球結果"></div>
+      <div class="watch-stats" id="watch-stats-h"></div>
+    </div>
+    <div class="watch-stage-wrap">
+      <div class="watch-stage" id="watch-stage">
+        <div class="pk-goal" aria-hidden="true"></div>
+        <div class="watch-corner" data-corner="0"></div>
+        <div class="watch-corner" data-corner="1"></div>
+        <div class="watch-corner" data-corner="2"></div>
+        <div class="watch-corner" data-corner="3"></div>
+        <div class="pk-gk" id="watch-gk" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><use href="#ico-lax-goalie"/></svg><span id="watch-gk-label">守門</span>
+        </div>
+        <div class="pk-ball" id="watch-ball" aria-hidden="true"></div>
+        <div class="watch-shooter" id="watch-shooter" aria-hidden="true">
+          <svg viewBox="-40 -54 80 160"><line x1="0" y1="42" x2="17" y2="102" stroke="#d7e3e8" stroke-width="5.5" stroke-linecap="round"/><use href="#lax-field-back" x="-32" y="-54" width="64" height="108"/></svg><span id="watch-shooter-label">射門</span>
+        </div>
+        <div class="watch-banner" id="watch-banner"></div>
+      </div>
+    </div>
+    <div class="watch-team guest">
+      <div class="tname">客隊</div>
+      <div class="watch-score num" id="watch-score-g">0</div>
+      <span class="watch-role" id="watch-role-g">等待開賽</span>
+      <div class="watch-dots" id="watch-dots-g" aria-label="客隊每一球結果"></div>
+      <div class="watch-stats" id="watch-stats-g"></div>
+    </div>
+  </div>
+  <div class="watch-bottom">
+    <div class="watch-phase" id="watch-phase">等待賽況…</div>
+    <div class="watch-sub" id="watch-sub">主場開賽後，這裡會即時顯示每一球。</div>
+  </div>
+</div>
 
 <nav class="bottom-nav" aria-label="主選單"><div class="inner">
   <button class="nav-btn sel" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>首頁</button>
@@ -4973,8 +5157,12 @@ var pk={mode:null,side:null,pc:null,dc:null,mqtt:null,code:"",sid:"",
   /* 連線穩定：gen 擋過期非同步回來搶畫面；心跳判不穩/斷線；斷線暫停＋自動重連 */
   gen:0,viaMqtt:false,topicBase:"",everConnected:false,reconnecting:false,
   connLost:false,pausedAt:0,lastSeen:0,heartbeatTimer:null,watchTimer:null,
-  waitHintTimer:null,reconnectTimer:null,offerTimer:null,answeredSid:"",retryFn:null};
+  waitHintTimer:null,reconnectTimer:null,offerTimer:null,answeredSid:"",retryFn:null,
+  /* 觀眾投影：主場加密廣播賽況到 watch 主題，第三個螢幕唯讀訂閱 */
+  watchSeq:0,watchLastPub:0,watchTimer:null,watchBusy:false,
+  watchCode:"",watchTopicBase:""}; /* 觀眾碼獨立於比賽碼：只能看、不能冒充客場加入 */
 var pkInviteUrl=""; /* 主場邀請短連結（?pk=比賽碼） */
+var pkWatchUrl=""; /* 觀眾投影連結（?watch=觀眾碼，與客場比賽碼不同） */
 var pkAim={x:.5,y:.5},pkAimHist=[]; /* PK 體感射門十字（舞台比例，傾斜控制） */
 function pkStatus(t){$("#pk-status").textContent=t||""}
 function pkSetConn(state,text){
@@ -5203,7 +5391,7 @@ function pkDecided(H){
   return null;
 }
 function pkNewMatch(){
-  return{phase:"aim",shot:1,scoreH:0,scoreG:0,goalie:{x:.5,y:.5},
+  return{phase:"aim",shot:1,scoreH:0,scoreG:0,history:[],goalie:{x:.5,y:.5},
     ball:{x:.5,y:1.04,scale:.55},target:null,msg:"",winner:null,
     deadline:performance.now()+15000,flightAt:0,resultUntil:0,leftSec:15};
 }
@@ -5228,6 +5416,7 @@ function pkRender(v){
   $("#pk-confirm").hidden=!v.confirmText;
   if(v.confirmText)$("#pk-confirm").textContent=v.confirmText;
   $("#pk-rematch").hidden=!v.rematch;
+  $("#pk-watch-open").hidden=!(pk.mode==="online"&&pk.viaMqtt&&pk.watchCode);
   var roleKey=pk.mode+"|"+(pk.mode==="local"&&pk.local
     ?pk.local.shot+"|"+pk.local.phase
     :pk.H?pk.H.shot+"|"+pk.H.phase+"|"+pk.side:"");
@@ -5270,14 +5459,16 @@ function pkOnlineView(H,side){
     rematch:H.phase==="done"};
 }
 function pkBroadcast(force){
+  if(pk.side==="host")pkWatchPublish(force); /* 觀眾投影同步（節流在函式內） */
   if(pk.side!=="host"||!pk.dc||pk.dc.readyState!=="open"||!pk.H)return;
   var now=performance.now();
   if(!force&&now-pk.lastBroadcast<90)return;
   pk.lastBroadcast=now;
   var H=pk.H;
   try{pk.dc.send(JSON.stringify({t:"state",s:{phase:H.phase,shot:H.shot,
-    scoreH:H.scoreH,scoreG:H.scoreG,goalie:H.goalie,ball:H.ball,
-    msg:H.msg,winner:H.winner,leftSec:H.leftSec}}))}catch(e){}
+    scoreH:H.scoreH,scoreG:H.scoreG,history:H.history||[],goalie:H.goalie,ball:H.ball,
+    msg:H.msg,winner:H.winner,leftSec:H.leftSec,
+    watchCode:pk.watchCode}}))}catch(e){} /* 觀眾碼只經點對點給客場，客場也能分享投影 */
 }
 function pkHostRender(){if(pk.H)pkRender(pkOnlineView(pk.H,"host"))}
 function pkHostShoot(cornerIdx){
@@ -5304,6 +5495,7 @@ function pkHostTick(){
     if(left!==H.leftSec){H.leftSec=left;pkBroadcast(true);pkHostRender()}
     if(now>=H.deadline){
       H.phase="result";H.resultUntil=now+1600;
+      (H.history=H.history||[]).push({shot:H.shot,shooter:pkShooterOf(H.shot),result:"timeout"});
       H.msg="射門時間到，這球沒出手。";
       pkBroadcast(true);pkHostRender();
     }
@@ -5314,6 +5506,8 @@ function pkHostTick(){
       var dx=H.goalie.x-H.target.x,dy=H.goalie.y-H.target.y;
       var saved=Math.sqrt(dx*dx+dy*dy)<0.30;
       if(!saved){if(pkShooterOf(H.shot)==="host")H.scoreH++;else H.scoreG++}
+      (H.history=H.history||[]).push({shot:H.shot,shooter:pkShooterOf(H.shot),
+        result:saved?"save":"goal"});
       H.phase="result";H.resultUntil=now+1700;
       H.msg=saved?"被撲下了！守門員封住角落。":"進球！射進角落。";
       pkBroadcast(true);
@@ -5340,6 +5534,7 @@ function pkOnMessage(raw){
   pkNoteSeen();
   if(m.t==="ping")return;
   if(pk.side==="guest"&&m.t==="state"){
+    if(m.s.watchCode)pk.watchCode=m.s.watchCode;
     pk.H=m.s;pkRender(pkOnlineView(m.s,"guest"));
   }else if(pk.side==="host"&&pk.H){
     if(m.t==="shoot"&&pkShooterOf(pk.H.shot)==="guest")pkHostShoot(m.corner|0);
@@ -5352,6 +5547,7 @@ function pkOnMessage(raw){
 }
 function pkCleanupConn(){
   clearInterval(pk.hostTimer);pk.hostTimer=null;
+  clearInterval(pk.watchTimer);pk.watchTimer=null;
   pkClearPairTimers();
   clearInterval(pk.mqttTimer);pk.mqttTimer=null;
   clearInterval(pk.offerTimer);pk.offerTimer=null;
@@ -5364,6 +5560,12 @@ function pkCleanupConn(){
 }
 function pkLeave(toLobby){
   if(typeof swing!=="undefined")swing=null;
+  /* 主場離開先通知觀眾席結束，再斷信令（延遲關閉讓訊息送出） */
+  if(pk.side==="host"&&pk.viaMqtt&&pk.mqtt&&pk.watchTopicBase&&pk.watchCode){
+    pkWatchPublish(true,"ended");
+    var leavingClient=pk.mqtt;pk.mqtt=null;
+    setTimeout(function(){try{leavingClient.end(true)}catch(e){}},500);
+  }
   pk.gen++; /* 之前的配對/連線非同步回來一律作廢，不搶回合制或新一場 */
   pkCleanupConn();
   clearInterval(pk.localTimer);pk.localTimer=null;
@@ -5371,7 +5573,9 @@ function pkLeave(toLobby){
   pk.viaMqtt=false;pk.topicBase="";pk.everConnected=false;pk.reconnecting=false;
   pk.connLost=false;pk.pausedAt=0;pk.lastSeen=0;pk.answeredSid="";
   pkHideWaitActions();pkShowConnActions(false);pkSetConn("idle","");
-  pkInviteUrl="";$("#pk-room").hidden=true;
+  pkInviteUrl="";pkWatchUrl="";pk.watchCode="";pk.watchTopicBase="";
+  $("#pk-room").hidden=true;
+  $("#pk-watch-open").hidden=true;$("#pk-watch-share").hidden=true;
   $("#pk-game").hidden=true;$("#pk-lobby").hidden=false;
   pkSyncCtrlUI();
   if(toLobby)pkStatus("");
@@ -5632,6 +5836,9 @@ function pkShowInvite(code){
   pkInviteUrl=pkBuildInviteUrl(code);
   $("#pk-invite-link").textContent=pkInviteUrl;
   pkDrawQr($("#pk-invite-qr"),pkInviteUrl,200);
+  pkWatchUrl=pkBuildWatchUrl(pk.watchCode||code);
+  $("#pk-watch-link").textContent=pkWatchUrl;
+  pkDrawQr($("#pk-watch-qr"),pkWatchUrl,160);
 }
 function pkAutoJoinFromLink(){ /* 客場點邀請連結／掃 QR 進來：帶入比賽碼自動加入 */
   var code="";
@@ -5655,7 +5862,9 @@ function pkAutoJoinFromLink(){ /* 客場點邀請連結／掃 QR 進來：帶入
 function pkCreateRoom(){
   pkLeave(false);var gen=pk.gen;
   pk.mode="online";pk.side="host";pk.viaMqtt=true;
-  pk.code=pkGenCode();pk.sid=Math.random().toString(36).slice(2,10);
+  pk.code=pkGenCode();
+  do{pk.watchCode=pkGenCode()}while(pk.watchCode===pk.code);
+  pk.sid=Math.random().toString(36).slice(2,10);
   $("#pk-room").hidden=false;$("#pk-room-code").textContent=pk.code;
   pkShowInvite(pk.code);
   pkStatus("主場開賽中…把邀請連結或 QR 給客場，點開就自動加入。");
@@ -5664,16 +5873,19 @@ function pkCreateRoom(){
   setTimeout(function(){$("#pk-room").scrollIntoView({behavior:"smooth",block:"nearest"})},80);
   pkMakeOffer().then(function(offer){
     return Promise.all([pkConnectMqtt(),pkTopicBase(pk.code),
-      pkEncryptPayload(offer,pk.code)]).then(function(r){
+      pkEncryptPayload(offer,pk.code),pkTopicBase(pk.watchCode)]).then(function(r){
       if(gen!==pk.gen){try{r[0].end(true)}catch(e){}return}
       var client=r[0],base=r[1],sealed=r[2];
-      pk.mqtt=client;pk.topicBase=base;
+      pk.mqtt=client;pk.topicBase=base;pk.watchTopicBase=r[3];
       function subscribe(){client.subscribe(base+"guest",{qos:1})}
       function sendOffer(){
         if(gen===pk.gen&&(!pk.everConnected||pk.reconnecting))
           client.publish(base+"host",sealed,{qos:1});
       }
       subscribe();sendOffer();
+      pkWatchPublish(true); /* 觀眾席先看到「等待客隊加入」 */
+      clearInterval(pk.watchTimer);
+      pk.watchTimer=setInterval(function(){pkWatchPublish(true)},2000);
       clearInterval(pk.mqttTimer);
       pk.mqttTimer=setInterval(sendOffer,3000);
       /* 邀請 10 分鐘過期前自動換新邀請重發，客場晚到也進得來 */
@@ -5692,7 +5904,7 @@ function pkCreateRoom(){
       pkPairTimeout("等待客場加入");
       client.on("connect",function(){ /* 信令斷線自動重連後重新訂閱＋重發邀請 */
         if(gen!==pk.gen)return;
-        subscribe();
+        subscribe();pkWatchPublish(true);
         if(!pk.everConnected){
           sendOffer();
           pkStatus("信令已重連，繼續等待客場加入…（比賽碼 "+pk.code+"）");
@@ -6009,6 +6221,368 @@ function pkLocalReveal(){
     pkLocalRender();
   },50);
 }
+/* ---------- 觀眾投影（第三個螢幕）----------
+   主場是唯一發布者：賽況以比賽碼衍生金鑰加密，經原公開信令的 watch 主題廣播；
+   觀眾頁（?watch=觀眾碼）唯讀訂閱，永遠不發布、不佔客場名額、不能影響比賽。
+   觀眾同時連三個免費信令 broker，哪個收到就顯示哪個（以序號去重），
+   避免主場與投影端落到不同 broker 收不到。主場每 2 秒重發一次賽況，
+   觀眾晚進場也立刻同步；逾時沒收到就標示訊號中斷、保留最後賽況。 */
+function pkBuildWatchUrl(code){
+  var meta=document.querySelector('meta[property="og:url"]');
+  var base=meta?(meta.getAttribute("content")||""):"";
+  try{var u=new URL(base);u.search="";u.hash="";
+    u.searchParams.set("watch",code);return u.toString()}
+  catch(e){return "?watch="+code}
+}
+var pkWatchKeyCache={code:"",promise:null};
+function pkWatchKey(code){ /* 金鑰只衍生一次並快取，廣播才跟得上球的飛行 */
+  if(pkWatchKeyCache.code===code&&pkWatchKeyCache.promise)
+    return pkWatchKeyCache.promise;
+  var promise=pkDeriveKey(code,new TextEncoder().encode("laxpk-watch:"+code));
+  pkWatchKeyCache={code:code,promise:promise};
+  return promise;
+}
+function pkWatchSeal(payload,code){
+  if(!(crypto&&crypto.subtle)) /* 非安全環境退明文（主題仍是比賽碼雜湊） */
+    return Promise.resolve(JSON.stringify({enc:0,data:payload}));
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  return pkWatchKey(code).then(function(key){
+    return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,
+      new TextEncoder().encode(JSON.stringify(payload)));
+  }).then(function(buf){
+    return JSON.stringify({enc:2,iv:pkB64UrlEncode(iv),data:pkB64UrlEncode(buf)});
+  });
+}
+function pkWatchUnseal(text,code){
+  var env=JSON.parse(text);
+  if(env&&env.enc===0)return Promise.resolve(env.data);
+  if(!env||env.enc!==2)throw new Error("not-watch");
+  return pkWatchKey(code).then(function(key){
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:pkB64UrlDecode(env.iv)},
+      key,pkB64UrlDecode(env.data));
+  }).then(function(buf){
+    return JSON.parse(new TextDecoder().decode(buf));
+  });
+}
+function pkWatchState(phaseOverride){
+  var H=pk.H;
+  var phase=phaseOverride||(H?H.phase:"waiting");
+  /* 瞄準期不廣播守門員真實站位、也不給目標角落：投影被選手瞄到也不洩漏，
+     出手飛行（flight）起才揭曉站位、球路與目標角落。 */
+  var reveal=phase==="flight"||phase==="result"||phase==="done"||phase==="ended";
+  return{v:1,seq:++pk.watchSeq,ts:Date.now(),
+    phase:phase,
+    shot:H?H.shot:1,scoreH:H?H.scoreH:0,scoreG:H?H.scoreG:0,
+    history:H?(H.history||[]):[],
+    goalie:reveal&&H?H.goalie:{x:.5,y:.5},
+    ball:reveal&&H?H.ball:{x:.5,y:1.04,scale:.55},
+    target:reveal&&H&&H.target?{x:H.target.x,y:H.target.y}:null,
+    msg:H?H.msg:"",winner:H?H.winner:null,
+    leftSec:H?H.leftSec:15,guestIn:!!pk.everConnected,
+    connLost:!!pk.connLost};
+}
+function pkWatchPublish(force,phaseOverride){
+  if(pk.side!=="host"||!pk.viaMqtt||!pk.mqtt||!pk.watchTopicBase||!pk.watchCode)return;
+  var now=performance.now();
+  if(!force&&now-pk.watchLastPub<120)return; /* 球飛行約每 120ms 更新一次 */
+  if(pk.watchBusy&&phaseOverride!=="ended")return;
+  pk.watchLastPub=now;pk.watchBusy=true;
+  var gen=pk.gen,client=pk.mqtt,topic=pk.watchTopicBase+"watch";
+  pkWatchSeal(pkWatchState(phaseOverride),pk.watchCode).then(function(sealed){
+    pk.watchBusy=false;
+    if(gen!==pk.gen&&phaseOverride!=="ended")return;
+    try{client.publish(topic,sealed,{qos:0})}catch(e){}
+  }).catch(function(){pk.watchBusy=false});
+}
+/* 觀眾端狀態 */
+var watch={code:"",clients:[],lastSeq:0,lastSeen:0,enteredAt:0,
+  state:null,timer:null,wakeLock:null,gen:0};
+function watchSetLive(state,text){
+  var el=$("#watch-live");el.dataset.state=state;
+  $("#watch-live-text").textContent=text;
+}
+function watchDots(el,team,history){
+  var mine=history.filter(function(h){return h.shooter===team});
+  var slots=Math.max(5,mine.length),html="";
+  for(var i=0;i<slots;i++){
+    if(i<mine.length){
+      /* 賽況來自公開信令：一律白名單化，不把外部字串拼進 innerHTML */
+      var r=mine[i].result==="goal"?"goal"
+        :mine[i].result==="save"?"save":"timeout";
+      var shotNo=parseInt(mine[i].shot,10)||0;
+      html+='<span class="watch-dot '+r+'" title="第 '+shotNo+' 球：'
+        +(r==="goal"?"進球":r==="save"?"被撲下":"逾時沒出手")+'">'
+        +(r==="goal"?"●":r==="save"?"✕":"!")+"</span>";
+    }else html+='<span class="watch-dot" title="尚未射門"></span>';
+  }
+  el.innerHTML=html;
+}
+function watchRender(s){
+  s.shot=Math.max(1,parseInt(s.shot,10)||1);
+  s.scoreH=Math.max(0,parseInt(s.scoreH,10)||0);
+  s.scoreG=Math.max(0,parseInt(s.scoreG,10)||0);
+  s.leftSec=Math.max(0,parseInt(s.leftSec,10)||0);
+  if(!Array.isArray(s.history))s.history=[];
+  if(!s.goalie||typeof s.goalie.x!=="number"||typeof s.goalie.y!=="number")
+    s.goalie={x:.5,y:.5};
+  if(!s.ball||typeof s.ball.x!=="number"||typeof s.ball.y!=="number")
+    s.ball={x:.5,y:1.04,scale:.55};
+  if(typeof s.ball.scale!=="number")s.ball.scale=.55;
+  watch.state=s;
+  var shooter=pkShooterOf(s.shot),shooterName=shooter==="host"?"主隊":"客隊";
+  var keeperName=shooter==="host"?"客隊":"主隊";
+  var history=s.history||[];
+  $("#watch-score-h").textContent=s.scoreH;
+  $("#watch-score-g").textContent=s.scoreG;
+  watchDots($("#watch-dots-h"),"host",history);
+  watchDots($("#watch-dots-g"),"guest",history);
+  function saves(team){return history.filter(function(h){
+    return h.shooter!==team&&h.result==="save"}).length}
+  $("#watch-stats-h").textContent="進球 "+s.scoreH+" · 撲救 "+saves("host");
+  $("#watch-stats-g").textContent="進球 "+s.scoreG+" · 撲救 "+saves("guest");
+  var stage=$("#watch-stage");
+  stage.dataset.phase=s.phase;
+  var reveal=s.phase==="flight"||s.phase==="result"
+    ||s.phase==="done"||s.phase==="ended";
+  var gk=$("#watch-gk");
+  /* 瞄準期守門員固定中立站位（就算收到異常賽況也不露站位意圖） */
+  var gkPos=reveal?s.goalie:{x:.5,y:.5};
+  gk.style.left=(gkPos.x*100)+"%";gk.style.top=(gkPos.y*100)+"%";
+  gk.className="pk-gk "+(shooter==="host"?"team-guest":"team-home");
+  $("#watch-gk-label").textContent=keeperName+"守門";
+  var shooterEl=$("#watch-shooter");
+  shooterEl.className="watch-shooter "+(shooter==="host"?"team-home":"team-guest")
+    +(shooterEl.classList.contains("swing")?" swing":"");
+  $("#watch-shooter-label").textContent=shooterName+"射門";
+  if(s.phase==="flight"&&watch._swingKey!==s.shot){
+    watch._swingKey=s.shot;
+    shooterEl.classList.remove("swing");void shooterEl.offsetWidth;
+    shooterEl.classList.add("swing"); /* 出手瞬間揮桿，球同時飛出揭曉 */
+  }
+  if(s.phase==="aim"||s.phase==="waiting")shooterEl.classList.remove("swing");
+  var ball=$("#watch-ball");
+  /* 瞄準期球停在射門桿網 pocket；出手後才沿球路飛向揭曉的角落 */
+  var ballPos=reveal?s.ball:{x:.5,y:.81,scale:.62};
+  ball.style.opacity="1";
+  ball.style.left=(ballPos.x*100)+"%";ball.style.top=(ballPos.y*100)+"%";
+  ball.style.transform="translate(-50%,-50%) scale("+ballPos.scale+")";
+  var targetIdx=-1;
+  if(reveal&&s.target&&typeof s.target.x==="number"&&typeof s.target.y==="number"){
+    var best=1e9;
+    PK_CORNERS.forEach(function(c,i){
+      var d=(c.x-s.target.x)*(c.x-s.target.x)+(c.y-s.target.y)*(c.y-s.target.y);
+      if(d<best){best=d;targetIdx=i}
+    });
+  }
+  $$(".watch-corner").forEach(function(c){
+    c.classList.toggle("target",+c.dataset.corner===targetIdx)});
+  var roleH=$("#watch-role-h"),roleG=$("#watch-role-g");
+  function setRoles(hText,hCls,gText,gCls){
+    roleH.textContent=hText;roleH.className="watch-role "+hCls;
+    roleG.textContent=gText;roleG.className="watch-role "+gCls;
+  }
+  var phase=$("#watch-phase"),sub=$("#watch-sub"),banner=$("#watch-banner");
+  banner.className="watch-banner";banner.textContent="";
+  var shotLabel=s.shot>10?"驟死輪":"第 "+s.shot+" 球";
+  if(s.phase==="waiting"){
+    setRoles("等待開賽","","等待加入","");
+    phase.textContent="等待客隊加入…";
+    sub.textContent="主隊已開賽，客隊加入後自動開始。";
+    watchSetLive("waiting","等待開賽");
+  }else if(s.phase==="aim"){
+    if(shooter==="host")setRoles("射門中","shooting","守門中","keeping");
+    else setRoles("守門中","keeping","射門中","shooting");
+    phase.textContent=shotLabel+"："+shooterName+"射門";
+    sub.textContent=keeperName+"守門 · 射門倒數 "+s.leftSec+" 秒"
+      +(s.connLost?" · 選手連線不穩，比賽暫停中":"");
+    watchSetLive(s.connLost?"stale":"ok",s.connLost?"比賽暫停中":"直播中");
+  }else if(s.phase==="flight"){
+    if(shooter==="host")setRoles("已出手","shooting","封角中","keeping");
+    else setRoles("封角中","keeping","已出手","shooting");
+    phase.textContent=shotLabel+"：球飛出去了！";
+    sub.textContent=keeperName+"守門員封角中…";
+    watchSetLive("ok","直播中");
+  }else if(s.phase==="result"){
+    if(shooter==="host")setRoles("本球射門","shooting","本球守門","keeping");
+    else setRoles("本球守門","keeping","本球射門","shooting");
+    var last=history[history.length-1];
+    var text=last&&last.result==="goal"?"進球！"+shooterName+"得分"
+      :last&&last.result==="save"?"被撲下了！"+keeperName+"守住"
+      :"時間到，這球沒出手";
+    phase.textContent=shotLabel+"："+text;
+    sub.textContent="目前比分 主隊 "+s.scoreH+" : "+s.scoreG+" 客隊";
+    banner.textContent=text;banner.className="watch-banner on";
+    watchSetLive("ok","直播中");
+  }else if(s.phase==="done"){
+    var winnerName=s.winner==="host"?"主隊":"客隊";
+    setRoles(s.winner==="host"?"獲勝":"惜敗",s.winner==="host"?"shooting":"",
+      s.winner==="guest"?"獲勝":"惜敗",s.winner==="guest"?"shooting":"");
+    phase.textContent=winnerName+"獲勝！";
+    sub.textContent="最終比分 主隊 "+s.scoreH+" : "+s.scoreG+" 客隊";
+    banner.textContent=winnerName+"獲勝！";banner.className="watch-banner on";
+    watchSetLive("ended","比賽結束");
+  }else{ /* ended */
+    setRoles("比賽結束","","比賽結束","");
+    phase.textContent="比賽結束";
+    sub.textContent="主場已離開。最終比分 主隊 "+s.scoreH+" : "+s.scoreG+" 客隊";
+    watchSetLive("ended","比賽結束");
+  }
+}
+function watchCleanup(){
+  watch.gen++;
+  watch.clients.forEach(function(c){try{c.end(true)}catch(e){}});
+  watch.clients=[];
+  clearInterval(watch.timer);watch.timer=null;
+  if(watch.wakeLock){try{watch.wakeLock.release()}catch(e){}watch.wakeLock=null}
+}
+function watchRequestWakeLock(){
+  if(navigator.wakeLock&&navigator.wakeLock.request){
+    navigator.wakeLock.request("screen").then(function(lock){
+      watch.wakeLock=lock;
+    }).catch(function(){});
+  }
+}
+function pkEnterWatch(code){
+  code=(code||"").trim().toUpperCase();
+  if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6,8}$/.test(code)){
+    pkStatus("請先輸入主場給你的觀眾碼，再進觀眾席。");return;
+  }
+  if(pk.mode==="online"){
+    pkStatus("你正在比賽中。觀眾投影請用另一台裝置開觀眾連結，或先離開目前比賽。");
+    return;
+  }
+  watchCleanup();
+  var gen=watch.gen;
+  watch.code=code;watch.lastSeq=0;watch.lastSeen=0;
+  watch.enteredAt=performance.now();watch.state=null;
+  document.body.classList.add("watch-on");
+  $("#watch-code").textContent="觀眾碼 "+code;
+  watchSetLive("waiting","連線中…");
+  watchRender({phase:"waiting",shot:1,scoreH:0,scoreG:0,history:[],
+    goalie:{x:.5,y:.5},ball:{x:.5,y:1.04,scale:.55},leftSec:15});
+  $("#watch-phase").textContent="連線中，等待賽況…";
+  $("#watch-sub").textContent="主場開賽後，這裡會即時顯示每一球。";
+  watchRequestWakeLock();
+  clearInterval(watch.timer);
+  watch.timer=setInterval(function(){
+    if(gen!==watch.gen)return;
+    var now=performance.now();
+    if(!watch.lastSeen){
+      if(now-watch.enteredAt>12000){
+        watchSetLive("waiting","還沒收到賽況");
+        $("#watch-phase").textContent="還沒收到賽況";
+        $("#watch-sub").textContent="確認觀眾碼正確、主場已按「主場開賽」且頁面保持開啟；收到後會自動顯示。";
+      }
+    }else if(now-watch.lastSeen>7000&&watch.state
+      &&watch.state.phase!=="done"&&watch.state.phase!=="ended"){
+      watchSetLive("stale","訊號中斷・顯示最後賽況");
+    }
+  },1000);
+  (function waitMqtt(tries){
+    if(gen!==watch.gen)return;
+    if(typeof mqtt==="undefined"){
+      if(tries<32)setTimeout(function(){waitMqtt(tries+1)},250);
+      else{watchSetLive("error","連線元件載入失敗");
+        $("#watch-sub").textContent="請檢查網路後重新整理這一頁。";}
+      return;
+    }
+    pkTopicBase(code).then(function(base){
+      if(gen!==watch.gen)return;
+      PK_BROKERS.forEach(function(url){
+        var client;
+        try{
+          client=mqtt.connect(url,{
+            clientId:"laxwatch-"+Math.random().toString(36).slice(2,10),
+            clean:true,connectTimeout:6000,reconnectPeriod:3000});
+        }catch(e){return}
+        watch.clients.push(client);
+        client.on("connect",function(){
+          if(gen===watch.gen)client.subscribe(base+"watch",{qos:0});
+        });
+        client.on("message",function(topic,payload){
+          if(gen!==watch.gen)return;
+          pkWatchUnseal(payload.toString(),code).then(function(s){
+            if(gen!==watch.gen||!s||s.v!==1)return;
+            if(s.seq&&s.seq<=watch.lastSeq)return; /* 多 broker 去重 */
+            if(s.seq)watch.lastSeq=s.seq;
+            watch.lastSeen=performance.now();
+            watchRender(s);
+          }).catch(function(){});
+        });
+        client.on("error",function(){}); /* 單一 broker 失敗不影響其他 */
+      });
+    });
+  })(0);
+}
+function pkExitWatch(){
+  watchCleanup();
+  document.body.classList.remove("watch-on");
+  try{var qs=new URLSearchParams(window.location.search);
+    if(qs.has("watch")){qs.delete("watch");var rest=qs.toString();
+      history.replaceState(null,"",window.location.pathname
+        +(rest?"?"+rest:"")+window.location.hash)}}catch(e){}
+  if(document.fullscreenElement&&document.exitFullscreen)
+    document.exitFullscreen().catch(function(){});
+}
+function pkAutoWatchFromLink(){
+  var code="";
+  try{code=(new URLSearchParams(window.location.search).get("watch")||"")
+    .trim().toUpperCase()}catch(e){}
+  if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6,8}$/.test(code))return;
+  pkEnterWatch(code);
+}
+function pkCopyWatch(){
+  if(!pkWatchUrl)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(pkWatchUrl).then(function(){
+      toast("觀眾連結已複製，在投影裝置打開就能看");
+      pkStatus("觀眾連結已複製，在投影裝置打開就能看。");
+    },function(){pkStatus("複製失敗，請長按觀眾連結手動複製。")});
+  }else pkStatus("請長按觀眾連結手動複製。");
+}
+function pkShareWatch(){
+  if(!pkWatchUrl)return;
+  if(navigator.share){
+    navigator.share({title:"來玩袋棍球 Let's Lacrosse 觀眾席",
+      text:"來玩袋棍球 PK 觀眾席：打開連結看主隊／客隊即時賽況（觀眾碼 "+pk.watchCode+"）",
+      url:pkWatchUrl}).catch(function(){});
+  }else pkCopyWatch();
+}
+$("#pk-copy-watch").addEventListener("click",pkCopyWatch);
+$("#pk-share-watch").addEventListener("click",pkShareWatch);
+$("#pk-copy-watch2").addEventListener("click",pkCopyWatch);
+$("#pk-share-watch2").addEventListener("click",pkShareWatch);
+$("#pk-watch-open").addEventListener("click",function(){
+  if(!pk.watchCode)return;
+  pkWatchUrl=pkBuildWatchUrl(pk.watchCode);
+  $("#pk-watch-share-link").textContent=pkWatchUrl;
+  pkDrawQr($("#pk-watch-share-qr"),pkWatchUrl,200);
+  $("#pk-watch-share").hidden=false;
+});
+$("#pk-watch-share-close").addEventListener("click",function(){
+  $("#pk-watch-share").hidden=true;
+});
+$("#pk-watch-join").addEventListener("click",function(){
+  pkEnterWatch($("#pk-watch-code").value);
+});
+$("#pk-watch-code").addEventListener("keydown",function(e){
+  if(e.key==="Enter")pkEnterWatch($("#pk-watch-code").value);
+});
+$("#watch-exit").addEventListener("click",pkExitWatch);
+$("#watch-fullscreen").addEventListener("click",function(){
+  var el=$("#watch-screen");
+  try{
+    if(document.fullscreenElement)document.exitFullscreen();
+    else if(el.requestFullscreen)el.requestFullscreen().catch(function(){
+      toast("這個瀏覽器不支援全螢幕，直接投影這一頁也可以")});
+    else toast("這個瀏覽器不支援全螢幕，直接投影這一頁也可以");
+  }catch(e){toast("這個瀏覽器不支援全螢幕，直接投影這一頁也可以")}
+});
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden&&document.body.classList.contains("watch-on"))
+    watchRequestWakeLock();
+});
+
 /* PK 操作綁定 */
 $("#pk-create").addEventListener("click",function(){if(!pkGateSetup())pkCreateRoom()});
 $("#pk-join").addEventListener("click",function(){if(!pkGateSetup())pkJoinRoom()});
@@ -6253,6 +6827,7 @@ window.addEventListener("resize",function(){
 });
 setupMode(); /* 進挑戰區先看到場景主體＋上方一行開始條 */
 pkAutoJoinFromLink(); /* 邀請連結 ?pk=比賽碼：客場自動加入 */
+pkAutoWatchFromLink(); /* 觀眾連結 ?watch=觀眾碼：直接進觀眾席投影 */
 </script>
 </body>
 </html>
