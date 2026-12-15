@@ -1317,10 +1317,18 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
   background:var(--surface2);color:var(--ink);text-align:center}
 .pk-note{font-size:12.5px!important;margin-top:10px!important}
 .pk-status{font-weight:900;color:var(--orange);min-height:22px;margin:0!important}
-.pk-room{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;
-  background:var(--surface2);border:1.5px dashed var(--green);border-radius:14px;padding:10px 14px}
+.pk-room{display:flex;flex-direction:column;gap:8px;margin-top:8px;
+  background:var(--surface2);border:1.5px dashed var(--green);border-radius:14px;padding:12px 14px}
 .pk-room[hidden]{display:none}
+.pk-invite-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pk-room b{font-size:26px;letter-spacing:.18em}
+#pk-invite-qr{display:block;margin:2px auto;background:#fff;border-radius:12px;padding:6px;max-width:100%}
+#pk-invite-qr[hidden]{display:none}
+.pk-invite-note{margin:0!important;text-align:center}
+.pk-invite-link{margin:0!important;font-size:12.5px;word-break:break-all;text-align:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.pk-room .pk-actions{justify-content:center}
+.pk-long summary{cursor:pointer;font-weight:900;font-size:13.5px;color:var(--muted);padding:8px 0}
 .pk-small{padding:8px 14px!important;font-size:13.5px!important;min-height:38px}
 .pk-manual-fold summary{min-height:42px}
 .pk-manual{margin-top:8px}
@@ -1383,7 +1391,7 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 #screen-challenge .pk-ctrl-row .control-label{display:inline;font-weight:900;font-size:14.5px}
 .pk-game-actions .control-switch button{padding:6px 14px;min-height:34px;font-size:13.5px}
 html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
-/* PK 面板內部可捲（大廳表單），舞台拖曳不捲頁 */
+/* PK 面板內部可捲（開賽表單），舞台拖曳不捲頁 */
 #panel-pk,#panel-pk *{touch-action:pan-y;overscroll-behavior:contain;
   -webkit-user-select:text;user-select:text}
 #panel-pk .pk-stage,#panel-pk .pk-stage *{touch-action:none;-webkit-user-select:none;user-select:none}
@@ -2115,7 +2123,7 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
       <div class="pk-lobby" id="pk-lobby">
         <div class="pk-card">
           <h3>即時 PK：兩支手機對戰</h3>
-          <p>一人射門、一人守門，<b>每球交換攻守</b>，每人射 5 球；平手進入驟死輪。房主先射第一球。兩支手機都打開這一頁，選一種配對方式：</p>
+          <p>一人射門、一人守門，<b>每球交換攻守</b>，每人射 5 球；平手進入驟死輪。主場先射第一球。兩支手機都打開這一頁：一方選「主場開賽」產生邀請連結與 QR，另一方點連結或掃 QR 就自動以客場加入；也可以輸入比賽碼選「客場加入」。</p>
           <div class="pk-ctrl-row"><span class="control-label">操作方式</span>
             <div class="control-switch" role="group" aria-label="PK 操作方式切換">
               <button type="button" class="pk-ctrl-btn sel" data-ctrl="tap" aria-pressed="true">點按</button>
@@ -2126,34 +2134,49 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
           <p class="pk-note" id="pk-ctrl-hint">點按：射門點角落，守門滑動移桿。也可切體感：射門揮手機、守門傾斜移桿。</p>
           <p class="pk-note">這是遊戲對決模式，不是正式 Sixes 規則。正式比賽平手是打滿 3 分鐘延長賽、時間到領先者勝，不用點球決勝。</p>
           <div class="pk-actions">
-            <button class="btn" id="pk-create" type="button">建立房間</button>
+            <button class="btn" id="pk-create" type="button">主場開賽</button>
             <span class="pk-or">或</span>
             <input id="pk-join-code" class="pk-code-input" type="text" inputmode="text"
-              autocomplete="off" autocapitalize="characters" maxlength="8" placeholder="輸入房間碼" aria-label="房間碼">
-            <button class="btn green" id="pk-join" type="button">加入房間</button>
+              autocomplete="off" autocapitalize="characters" maxlength="8" placeholder="輸入比賽碼" aria-label="比賽碼">
+            <button class="btn green" id="pk-join" type="button">客場加入</button>
           </div>
-          <p class="pk-note">房間碼只給你的對手，不要公開貼出。配對訊息以房間碼加密後經免費公開信令轉交，連上後對戰是兩支手機點對點直連。</p>
+          <p class="pk-note">邀請連結與比賽碼只給你的對手，不要公開貼出。配對訊息以比賽碼加密後經免費公開信令轉交，連上後對戰是兩支手機點對點直連。</p>
           <p class="pk-status" id="pk-status" role="status"></p>
           <div class="pk-room" id="pk-room" hidden>
-            <span>房間碼</span><b class="num" id="pk-room-code"></b>
-            <button class="btn ghost pk-small" id="pk-copy-code" type="button">複製房間碼</button>
+            <div class="pk-invite-head">
+              <span>比賽碼</span><b class="num" id="pk-room-code"></b>
+              <button class="btn ghost pk-small" id="pk-copy-code" type="button">複製比賽碼</button>
+            </div>
+            <canvas id="pk-invite-qr" width="200" height="200" hidden></canvas>
+            <p class="pk-note pk-invite-note">讓客場掃 QR，或傳下面短連結給他，點開就自動以客場加入。</p>
+            <p class="pk-invite-link" id="pk-invite-link"></p>
+            <div class="pk-actions">
+              <button class="btn green pk-small" id="pk-share-invite" type="button">分享邀請連結</button>
+              <button class="btn ghost pk-small" id="pk-copy-link" type="button">複製邀請連結</button>
+            </div>
           </div>
         </div>
-        <details class="fold pk-manual-fold"><summary>連不上？手動交換配對碼（QR／貼上）</summary>
+        <details class="fold pk-manual-fold"><summary>進階：連不上時的手動配對（長配對碼）</summary>
           <div class="pk-card pk-manual">
-            <p>公開信令連不上時改用手動交換：房主產生邀請碼給對手，對手貼上後產生回覆碼，房主再貼回覆碼完成配對。QR 掃不到就複製整段文字傳給對方。</p>
+            <p>一般不用開這裡：主場按「主場開賽」傳短連結或 QR，客場點開就自動加入。只有公開信令連不上時，才用這裡的長配對碼手動交換：主場產生邀請 QR 給客場掃，客場產生回覆 QR，主場再掃或貼回完成配對。</p>
             <div class="pk-actions">
-              <button class="btn" id="pk-manual-host" type="button">我是房主：產生邀請碼</button>
-              <button class="btn green" id="pk-manual-guest" type="button">我加入：貼上邀請碼</button>
+              <button class="btn" id="pk-manual-host" type="button">我是主場：產生邀請 QR</button>
+              <button class="btn green" id="pk-manual-guest" type="button">我是客場：掃／貼邀請碼</button>
             </div>
-            <label class="pk-label" for="pk-manual-out">你的配對碼（給對手）</label>
-            <textarea id="pk-manual-out" class="pk-text" rows="3" readonly placeholder="按上方按鈕後產生"></textarea>
+            <span class="pk-label">你的邀請／回覆 QR（給對手掃）</span>
             <canvas id="pk-qr" width="220" height="220" hidden></canvas>
-            <button class="btn ghost pk-small" id="pk-copy-manual" type="button">複製配對碼</button>
-            <label class="pk-label" for="pk-manual-in">對手的配對碼（貼上或掃 QR）</label>
-            <textarea id="pk-manual-in" class="pk-text" rows="3" placeholder="貼上對手傳來的整段配對碼"></textarea>
             <div class="pk-actions">
-              <button class="btn" id="pk-manual-apply" type="button">套用配對碼</button>
+              <button class="btn ghost pk-small" id="pk-copy-manual" type="button">複製長配對碼</button>
+            </div>
+            <details class="pk-long">
+              <summary>顯示長配對碼（進階，一般不用複製）</summary>
+              <label class="pk-label" for="pk-manual-out">你的長配對碼</label>
+              <textarea id="pk-manual-out" class="pk-text" rows="3" readonly placeholder="按上方按鈕後產生"></textarea>
+            </details>
+            <label class="pk-label" for="pk-manual-in">對手的長配對碼（掃 QR 或貼上）</label>
+            <textarea id="pk-manual-in" class="pk-text" rows="3" placeholder="掃 QR，或貼上對手傳來的長配對碼"></textarea>
+            <div class="pk-actions">
+              <button class="btn" id="pk-manual-apply" type="button">套用長配對碼</button>
               <button class="btn ghost" id="pk-scan" type="button">掃 QR</button>
             </div>
             <video id="pk-scan-video" playsinline muted hidden></video>
@@ -2168,7 +2191,7 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
       <div class="pk-game" id="pk-game" hidden>
         <div class="scoreboard">
           <div class="sb"><b class="num" id="pk-round">1 / 10</b><span>球數</span></div>
-          <div class="sb"><b class="num" id="pk-score">0 : 0</b><span id="pk-score-label">房主 : 客人</span></div>
+          <div class="sb"><b class="num" id="pk-score">0 : 0</b><span id="pk-score-label">主場 : 客場</span></div>
           <div class="sb"><b class="num" id="pk-clock">15</b><span>射門秒數</span></div>
         </div>
         <p class="pk-role" id="pk-role">準備中…</p>
@@ -4245,7 +4268,7 @@ function setControlUI(){
   $("#grip-open").style.display=controlMode==="motion"?"":"none";
   if(controlMode!=="motion")$("#motion-safety").classList.remove("on");
   syncCtrlSeg(); /* 開始條展開裡的大選擇器跟著同步 */
-  pkSyncCtrlUI(); /* PK 大廳與遊戲中的點按/體感切換同步 */
+  pkSyncCtrlUI(); /* PK 開賽畫面與遊戲中的點按/體感切換同步 */
 }
 /* 玩家是否已親自選過操作方式：選過後「先選操作方式」提示與脈衝消失 */
 var ctrlChosen=false;
@@ -4882,8 +4905,8 @@ bindCradleTap("#cradle-right",function(){cradleLane(1)});
    遊戲對決模式（非正式 Sixes 規則）：每球交換攻守、每人射 5 球、
    平手驟死輪（兩人各射一球，只有一人進球者勝）。
    連線：WebRTC DataChannel 點對點；配對訊息先走免費公開 MQTT 信令
-   （房間碼），失敗改手動交換配對碼（QR／貼上）；再連不上退回合制
-   （同一支手機輪流）。房主為權威端判定，客人只送輸入、收狀態。 */
+   （比賽碼／邀請連結 ?pk=比賽碼），失敗改進階手動配對（長配對碼 QR／貼上）；再連不上退回合制
+   （同一支手機輪流）。主場為權威端判定，客場只送輸入、收狀態。 */
 var PK_CORNERS=[{x:.17,y:.16},{x:.83,y:.16},{x:.17,y:.84},{x:.83,y:.84}];
 var PK_BROKERS=["wss://broker.emqx.io:8084/mqtt",
   "wss://broker.hivemq.com:8884/mqtt",
@@ -4892,6 +4915,7 @@ var pk={mode:null,side:null,pc:null,dc:null,mqtt:null,code:"",sid:"",
   manualSide:null,H:null,hostTimer:null,lastBroadcast:0,goalieSendAt:0,
   local:null,localTimer:null,scanStream:null,scanRaf:0,pairTimer:null,mqttTimer:null,
   aimSince:0,_roleKey:""};
+var pkInviteUrl=""; /* 主場邀請短連結（?pk=比賽碼） */
 var pkAim={x:.5,y:.5},pkAimHist=[]; /* PK 體感射門十字（舞台比例，傾斜控制） */
 function pkStatus(t){$("#pk-status").textContent=t||""}
 /* PK 體感：與射門/守門/運球共用統一握法校正（右手握下半部、上端是桿頭、同方向）。
@@ -4994,7 +5018,7 @@ function pkApplyGoalie(p){ /* 滑動與體感傾斜共用同一個守門移桿�
   return false;
 }
 function pkClamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
-function pkShooterOf(shot){return shot%2===1?"host":"guest"} /* 每球交換，房主先射 */
+function pkShooterOf(shot){return shot%2===1?"host":"guest"} /* 每球交換，主場先射 */
 function pkShotLabel(shot){
   return shot<=10?shot+" / 10":"驟死輪 "+Math.ceil((shot-10)/2);
 }
@@ -5050,7 +5074,7 @@ function pkOnlineView(H,side){
   if(H.phase==="done"){
     roleText="比賽結束";
     msg=(H.winner===side?"你贏了！":"對手獲勝。")
-      +"最終比分 房主 "+H.scoreH+" : "+H.scoreG+" 客人。";
+      +"最終比分 主場 "+H.scoreH+" : "+H.scoreG+" 客場。";
   }else if(H.phase==="aim"){
     roleText=mine
       ?(controlMode==="motion"
@@ -5062,7 +5086,7 @@ function pkOnlineView(H,side){
                     :"你是守門員：體感未校正，先校正或切點按滑動移桿")
         :"你是守門員：滑動移桿擋住角落");
     if(!msg)msg=H.shot>10?"驟死輪：兩人各射一球，只有一人進球者勝。"
-      :"第 "+H.shot+" 球，"+(shooter==="host"?"房主":"客人")+"射門。";
+      :"第 "+H.shot+" 球，"+(shooter==="host"?"主場":"客場")+"射門。";
   }else if(H.phase==="flight"){
     roleText=mine?"球已出手！"
       :(controlMode==="motion"&&calib.done?"球來了，快傾斜移桿封角！":"球來了，快移桿封角！");
@@ -5070,7 +5094,7 @@ function pkOnlineView(H,side){
     roleText=mine?"射門結果":"守門結果";
   }
   return{roundLabel:pkShotLabel(H.shot),scoreH:H.scoreH,scoreG:H.scoreG,
-    scoreLabel:"房主 : 客人",clock:H.phase==="aim"?H.leftSec:"—",
+    scoreLabel:"主場 : 客場",clock:H.phase==="aim"?H.leftSec:"—",
     roleText:roleText,msg:msg,goalie:H.goalie,ball:H.ball,
     cornersOn:mine&&H.phase==="aim",coverText:null,confirmText:null,
     rematch:H.phase==="done"};
@@ -5166,6 +5190,7 @@ function pkLeave(toLobby){
   pkCleanupConn();
   clearInterval(pk.localTimer);pk.localTimer=null;
   pk.mode=null;pk.side=null;pk.H=null;pk.local=null;pk.manualSide=null;
+  pkInviteUrl="";$("#pk-room").hidden=true;
   $("#pk-game").hidden=true;$("#pk-lobby").hidden=false;
   if(toLobby)pkStatus("");
 }
@@ -5178,7 +5203,7 @@ function pkWireDC(dc){
     if(pk.mqtt)setTimeout(function(){
       if(pk.mqtt){try{pk.mqtt.end(true)}catch(e){}pk.mqtt=null}},600);
     if(pk.side==="host")pkStartHostGame();
-    else pkStatus("已連線，等待房主開球…");
+    else pkStatus("已連線，等待主場開球…");
   };
   dc.onmessage=function(e){pkOnMessage(e.data)};
   dc.onclose=function(){
@@ -5264,10 +5289,10 @@ function pkConnectMqtt(idx){
 function pkPairTimeout(){
   clearTimeout(pk.pairTimer);
   pk.pairTimer=setTimeout(function(){
-    pkStatus("等太久還沒配對成功。請確認對手輸入相同房間碼，或改用下方手動交換／回合制。");
+    pkStatus("等太久還沒配對成功。請確認對手輸入相同比賽碼，或改用下方進階手動配對／回合制。");
   },90000);
 }
-/* 公開信令只傳密文：金鑰由房間碼衍生（不送上信令），主題用房間碼雜湊，
+/* 公開信令只傳密文：金鑰由比賽碼衍生（不送上信令），主題用比賽碼雜湊，
    不用保留訊息，改每 3 秒重送直到配對完成。 */
 function pkTopicBase(code){
   var fallback="lets-lacrosse-pk/v1/"+code+"/";
@@ -5308,11 +5333,52 @@ function pkDecryptPayload(text,code){
     return JSON.parse(new TextDecoder().decode(buf));
   });
 }
+function pkBuildInviteUrl(code){ /* 短連結：公開頁 ?pk=比賽碼，客場點開自動加入。
+   用 og:url 宣告的公開網址組連結，不用目前頁面位址：
+   在 App 內嵌開啟時目前位址是內部閘道，傳給客場也打不開。 */
+  var meta=document.querySelector('meta[property="og:url"]');
+  var base=meta?(meta.getAttribute("content")||""):"";
+  try{var u=new URL(base);u.search="";u.hash="";
+    u.searchParams.set("pk",code);return u.toString()}
+  catch(e){return "?pk="+code}
+}
+function pkDrawQr(canvas,text,size,tries){ /* QR 函式庫非同步載入，沒到就等一下再畫 */
+  tries=tries||0;
+  if(typeof QRCode!=="undefined"&&QRCode.toCanvas){
+    QRCode.toCanvas(canvas,text,{width:size,margin:2,errorCorrectionLevel:"M"},
+      function(err){canvas.hidden=!!err});
+  }else if(tries<24)setTimeout(function(){pkDrawQr(canvas,text,size,tries+1)},250);
+  else canvas.hidden=true;
+}
+function pkShowInvite(code){
+  pkInviteUrl=pkBuildInviteUrl(code);
+  $("#pk-invite-link").textContent=pkInviteUrl;
+  pkDrawQr($("#pk-invite-qr"),pkInviteUrl,200);
+}
+function pkAutoJoinFromLink(){ /* 客場點邀請連結／掃 QR 進來：帶入比賽碼自動加入 */
+  var code="";
+  try{code=(new URLSearchParams(window.location.search).get("pk")||"")
+    .trim().toUpperCase()}catch(e){}
+  if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6,8}$/.test(code))return;
+  try{var qs=new URLSearchParams(window.location.search);qs.delete("pk");
+    var rest=qs.toString();
+    history.replaceState(null,"",window.location.pathname
+      +(rest?"?"+rest:"")+window.location.hash)}catch(e){}
+  show("challenge");switchTab("pk");
+  $("#pk-join-code").value=code;
+  pkStatus("已從邀請連結帶入比賽碼 "+code+"，客場加入中…");
+  (function waitMqtt(tries){ /* MQTT 非同步載入，等它到再加入，免得搶跑失敗 */
+    if(typeof mqtt!=="undefined"||tries>=32)pkJoinRoom();
+    else setTimeout(function(){waitMqtt(tries+1)},250);
+  })(0);
+}
 function pkCreateRoom(){
   pkLeave(false);pk.mode="online";pk.side="host";
   pk.code=pkGenCode();pk.sid=Math.random().toString(36).slice(2,10);
   $("#pk-room").hidden=false;$("#pk-room-code").textContent=pk.code;
-  pkStatus("建立房間中…把房間碼給對手，請他選「加入房間」。");
+  pkShowInvite(pk.code);
+  pkStatus("主場開賽中…把邀請連結或 QR 給客場，點開就自動加入。");
+  setTimeout(function(){$("#pk-room").scrollIntoView({behavior:"smooth",block:"nearest"})},80);
   pkMakeOffer().then(function(offer){
     return Promise.all([pkConnectMqtt(),pkTopicBase(pk.code),
       pkEncryptPayload(offer,pk.code)]).then(function(r){
@@ -5323,29 +5389,28 @@ function pkCreateRoom(){
       sendOffer();
       clearInterval(pk.mqttTimer);
       pk.mqttTimer=setInterval(sendOffer,3000);
-      pkStatus("房間已建立，等待對手加入…（房間碼 "+pk.code+"）");
+      pkStatus("主場已開賽，等待客場加入…傳邀請連結或讓客場掃 QR（比賽碼 "+pk.code+"）");
       pkPairTimeout();
       client.on("message",function(topic,payload){
         pkDecryptPayload(payload.toString(),pk.code).then(function(ans){
           if(ans.kind==="answer"&&ans.sid===pk.sid){
             clearInterval(pk.mqttTimer);pk.mqttTimer=null;
-            pkStatus("對手已加入，連線中…");
+            pkStatus("客場已加入，連線中…");
             pkAcceptAnswer(ans).catch(function(){
-              pkStatus("配對失敗，請重新建立房間或改用手動交換。")});
+              pkStatus("配對失敗，請重新主場開賽或改用下方進階手動配對。")});
           }
         }).catch(function(){});
       });
     });
   }).catch(function(){
-    pkStatus("公開信令連不上。請展開下方「手動交換配對碼」，或直接玩回合制。");
-    var fold=document.querySelector(".pk-manual-fold");if(fold)fold.open=true;
+    pkStatus("公開信令連不上。可展開下方「進階：連不上時的手動配對」，或直接玩回合制。");
   });
 }
 function pkJoinRoom(){
   var code=($("#pk-join-code").value||"").trim().toUpperCase();
-  if(code.length<6){pkStatus("請先輸入房主給你的房間碼。");return}
+  if(code.length<6){pkStatus("請先輸入主場給你的比賽碼。");return}
   pkLeave(false);pk.mode="online";pk.side="guest";pk.code=code;
-  pkStatus("加入房間中，等待房主的配對訊息…");
+  pkStatus("客場加入中，等待主場的配對訊息…");
   Promise.all([pkConnectMqtt(),pkTopicBase(code)]).then(function(r){
     var client=r[0],base=r[1];
     pk.mqtt=client;
@@ -5357,9 +5422,9 @@ function pkJoinRoom(){
       pkDecryptPayload(payload.toString(),code).then(function(offer){
         if(answered||offer.kind!=="offer")return;
         if(Date.now()-offer.ts>10*60*1000){
-          pkStatus("這個房間已過期，請房主重新建立房間。");return}
+          pkStatus("這場比賽已過期，請主場重新開賽。");return}
         answered=true;pk.sid=offer.sid;
-        pkStatus("找到房間，連線中…");
+        pkStatus("找到比賽，連線中…");
         pkAcceptOffer(offer).then(function(ans){
           return pkEncryptPayload(ans,code);
         }).then(function(sealed){
@@ -5368,12 +5433,11 @@ function pkJoinRoom(){
           clearInterval(pk.mqttTimer);
           pk.mqttTimer=setInterval(sendAns,3000);
         }).catch(function(){
-          pkStatus("配對失敗，請重試或改用手動交換。")});
+          pkStatus("配對失敗，請重試或改用下方進階手動配對。")});
       }).catch(function(){});
     });
   }).catch(function(){
-    pkStatus("公開信令連不上。請展開下方「手動交換配對碼」，或直接玩回合制。");
-    var fold=document.querySelector(".pk-manual-fold");if(fold)fold.open=true;
+    pkStatus("公開信令連不上。可展開下方「進階：連不上時的手動配對」，或直接玩回合制。");
   });
 }
 /* 手動配對碼：JSON → gzip（可用時）→ base64url，前綴標明格式 */
@@ -5408,13 +5472,9 @@ function pkDecodePayload(code){
     .pipeThrough(new DecompressionStream("gzip"));
   return new Response(stream).text().then(function(t){return JSON.parse(t)});
 }
-function pkShowManualCode(text){
+function pkShowManualCode(text){ /* 長配對碼只進進階摺疊的欄位，畫面主體只露 QR */
   $("#pk-manual-out").value=text;
-  var canvas=$("#pk-qr");
-  if(typeof QRCode!=="undefined"&&QRCode.toCanvas){
-    QRCode.toCanvas(canvas,text,{width:220,margin:2,errorCorrectionLevel:"M"},
-      function(err){canvas.hidden=!!err});
-  }else canvas.hidden=true;
+  pkDrawQr($("#pk-qr"),text,220);
 }
 function pkCopyText(text,okMsg){
   function done(){pkStatus(okMsg)}
@@ -5426,21 +5486,21 @@ function pkCopyText(text,okMsg){
 function pkManualHost(){
   pkLeave(false);pk.mode="online";pk.side="host";pk.manualSide="host";
   pk.sid=Math.random().toString(36).slice(2,10);
-  pkStatus("產生邀請碼中…");
+  pkStatus("產生邀請 QR 中…");
   pkMakeOffer().then(pkEncodePayload).then(function(code){
     pkShowManualCode(code);
-    pkStatus("邀請碼已產生：給對手掃 QR 或貼上。對手回覆碼回來後，貼到下方按「套用配對碼」。");
+    pkStatus("邀請 QR 已產生：給客場掃 QR（長配對碼藏在進階摺疊裡，一般不用複製）。客場回覆碼回來後，掃或貼到下方按「套用長配對碼」。");
     pkPairTimeout();
-  }).catch(function(){pkStatus("產生邀請碼失敗，請改玩回合制。")});
+  }).catch(function(){pkStatus("產生邀請 QR 失敗，請改玩回合制。")});
 }
 function pkManualGuestStart(){
   pkLeave(false);pk.mode="online";pk.side="guest";pk.manualSide="guest";
-  pkStatus("把房主的邀請碼貼到下方（或掃 QR），再按「套用配對碼」。");
+  pkStatus("掃主場的邀請 QR，或把長配對碼貼到下方，再按「套用長配對碼」。");
   $("#pk-manual-in").focus();
 }
 function pkManualApply(){
   var code=$("#pk-manual-in").value;
-  if(!code.trim()){pkStatus("請先貼上對手的配對碼。");return}
+  if(!code.trim()){pkStatus("請先掃 QR 或貼上對手的長配對碼。");return}
   pkDecodePayload(code).then(function(payload){
     if(pk.manualSide==="host"){
       if(payload.kind!=="answer"||payload.sid!==pk.sid)
@@ -5451,14 +5511,14 @@ function pkManualApply(){
     if(payload.kind!=="offer")throw new Error("not-offer");
     if(!pk.manualSide){pk.mode="online";pk.side="guest";pk.manualSide="guest"}
     pk.sid=payload.sid;
-    pkStatus("邀請碼正確，產生回覆碼中…");
+    pkStatus("邀請正確，產生回覆 QR 中…");
     return pkAcceptOffer(payload).then(pkEncodePayload).then(function(ans){
       pkShowManualCode(ans);
-      pkStatus("回覆碼已產生：給房主掃 QR 或貼上，房主套用後就連線。");
+      pkStatus("回覆 QR 已產生：給主場掃 QR，主場套用後就連線。");
       pkPairTimeout();
     });
   }).catch(function(){
-    pkStatus("配對碼不正確或已過期，請確認整段複製完整，或重新產生。");
+    pkStatus("長配對碼不正確或已過期，請確認掃描／複製完整，或重新產生。");
   });
 }
 function pkStopScan(){
@@ -5500,10 +5560,10 @@ function pkScan(){
 /* 回合制：同一支手機，射門員秘密選角落 → 交給守門員選站位 → 揭曉 */
 function pkLocalView(L){
   var shooter=pkShooterOf(L.shot);
-  var shooterName=shooter==="host"?"玩家 1":"玩家 2";
-  var goalieName=shooter==="host"?"玩家 2":"玩家 1";
+  var shooterName=shooter==="host"?"主場":"客場";
+  var goalieName=shooter==="host"?"客場":"主場";
   var v={roundLabel:pkShotLabel(L.shot),scoreH:L.scoreH,scoreG:L.scoreG,
-    scoreLabel:"玩家 1 : 玩家 2",clock:"—",goalie:L.goalie,ball:L.ball,
+    scoreLabel:"主場 : 客場",clock:"—",goalie:L.goalie,ball:L.ball,
     cornersOn:false,coverText:null,confirmText:null,rematch:false,
     roleText:"",msg:""};
   if(L.phase==="cover-shooter"){
@@ -5535,7 +5595,7 @@ function pkLocalView(L){
     v.roleText="本球結果";v.msg=L.msg;v.confirmText="下一球";
   }else if(L.phase==="done"){
     v.roleText="比賽結束";
-    v.msg=(L.winner==="host"?"玩家 1":"玩家 2")+" 獲勝！最終比分 "
+    v.msg=(L.winner==="host"?"主場":"客場")+" 獲勝！最終比分 "
       +L.scoreH+" : "+L.scoreG+"。";
     v.rematch=true;
   }
@@ -5577,14 +5637,24 @@ function pkLocalReveal(){
 $("#pk-create").addEventListener("click",pkCreateRoom);
 $("#pk-join").addEventListener("click",pkJoinRoom);
 $("#pk-copy-code").addEventListener("click",function(){
-  pkCopyText(pk.code,"房間碼已複製，傳給對手吧。")});
+  pkCopyText(pk.code,"比賽碼已複製，傳給對手吧。")});
+$("#pk-copy-link").addEventListener("click",function(){
+  if(pkInviteUrl)pkCopyText(pkInviteUrl,"邀請連結已複製，傳給客場點開就自動加入。")});
+$("#pk-share-invite").addEventListener("click",function(){
+  if(!pkInviteUrl)return;
+  var text="來玩袋棍球 PK：點連結以客場加入（比賽碼 "+pk.code+"）";
+  if(navigator.share){
+    navigator.share({title:"來玩袋棍球 Let's Lacrosse PK",text:text,url:pkInviteUrl})
+      .catch(function(){});
+  }else pkCopyText(pkInviteUrl,"邀請連結已複製，傳給客場點開就自動加入。");
+});
 $("#pk-manual-host").addEventListener("click",pkManualHost);
 $("#pk-manual-guest").addEventListener("click",pkManualGuestStart);
 $("#pk-manual-apply").addEventListener("click",pkManualApply);
 $("#pk-copy-manual").addEventListener("click",function(){
   var t=$("#pk-manual-out").value;
-  if(t)pkCopyText(t,"配對碼已複製，傳給對手吧。");
-  else pkStatus("還沒有配對碼，先按上方按鈕產生。");
+  if(t)pkCopyText(t,"長配對碼已複製，傳給對手吧。");
+  else pkStatus("還沒有長配對碼，先按上方按鈕產生。");
 });
 $("#pk-scan").addEventListener("click",pkScan);
 $("#pk-local").addEventListener("click",pkStartLocal);
@@ -5786,6 +5856,7 @@ window.addEventListener("resize",function(){
   platformResizeTimer=setTimeout(syncPlatformWording,180);
 });
 setupMode(); /* 進挑戰區先看到場景主體＋上方開始條（摘要＋開始按鈕） */
+pkAutoJoinFromLink(); /* 邀請連結 ?pk=比賽碼：客場自動加入 */
 </script>
 </body>
 </html>
