@@ -2100,7 +2100,7 @@ body.watch-on .bottom-nav{display:none}
 <section class="screen" id="screen-challenge">
   <div class="wrap section">
     <h2>挑戰區</h2>
-    <p class="lead">射門靠眼力與時機，守門靠站位與反應，運球靠搖桿節奏，問答靠規則，PK 開一場球賽邀請大家進球場，選主隊、客隊或觀賽即時開打。</p>
+    <p class="lead">射門靠眼力與時機，守門靠站位與反應，運球靠搖桿節奏，問答靠規則，開始一場 PK 賽，邀請大家進球場，選主隊、客隊或觀賽即時開打。</p>
     <div class="tabs" role="tablist" aria-label="挑戰模式">
       <button type="button" role="tab" aria-selected="true" aria-controls="panel-shoot" id="tab-shoot" class="sel" aria-label="射門模式"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>射門</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="panel-shoot" id="tab-goalie" aria-label="守門模式"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-goalie"/></svg>守門</button>
@@ -2535,7 +2535,7 @@ body.watch-on .bottom-nav{display:none}
               placeholder="例：藍鵲（不填顯示主隊／客隊）" aria-label="你的名字">
           </div>
           <div id="pk-entry">
-            <button class="btn pk-create-btn" id="pk-create" type="button">開一場球賽</button>
+            <button class="btn pk-create-btn" id="pk-create" type="button">開始一場 PK 賽</button>
             <div class="pk-join-row">
               <span class="pk-join-label">有球場碼？</span>
               <input id="pk-join-code" class="pk-code-input" type="text" inputmode="text"
@@ -2590,7 +2590,7 @@ body.watch-on .bottom-nav{display:none}
         <details class="fold"><summary>玩法說明</summary>
           <div class="pk-card pk-help">
             <ul>
-              <li><b>開賽：</b>一人開球賽，分享邀請或 QR；大家進場後自己選主隊、客隊或觀賽。</li>
+              <li><b>開賽：</b>一人開始 PK 賽，分享邀請或 QR；大家進場後自己選主隊、客隊或觀賽。</li>
               <li><b>上場：</b>主隊、客隊各一人，觀賽不限人數；主隊先射第一球。</li>
               <li><b>每球交換攻守</b>，視角跟著換：射門看球門，守門是第一人稱看射手。</li>
               <li><b>體感</b>要先校正完成才能開球；點按直接就緒，觀賽不擋開球。</li>
@@ -5647,10 +5647,10 @@ bindCradleTap("#cradle-right",function(){cradleLane(1)});
 })();
 
 
-/* ---------- 即時 PK：開一場球賽邀請大家，進球場選邊 ----------
+/* ---------- 即時 PK：開始一場 PK 賽，邀請大家，進球場選邊 ----------
    遊戲對決模式（非正式 Sixes 規則）：每球交換攻守、每人射 5 球、
    平手驟死輪（兩人各射一球，只有一人進球者勝），主隊先射。
-   流程：一個人開一場球賽產生進場邀請/QR/球場碼，大家進到同一個球場後
+   流程：一個人開始一場 PK 賽，產生進場邀請/QR/球場碼，大家進到同一個球場後
    自己選主隊、客隊或觀賽（像選搖桿）；開賽者也選邊，可以選觀賽。
    主隊客隊到齊後由開賽者按開球。開賽者開球前協調名單，開球後由主隊
    裝置作權威判定並廣播觀賽賽況，客隊只送輸入、收狀態；觀賽唯讀，
@@ -6532,11 +6532,11 @@ function pkLeave(toLobby,suppressNotify){
      客隊離開＝釋放客隊上場資格等接替；其他人離開只更新名單。 */
   if(!suppressNotify&&pk.mode==="online"&&pk.viaMqtt&&pk.roomState!=="idle"&&clients.length){
     if(pk.isCreator&&!pk.started){
-      pkPublishRoster({ended:true,endMsg:"開賽者已離場，這場球賽結束了。可以自己開一場新球賽，邀請大家進球場。"},true);
+      pkPublishRoster({ended:true,endMsg:"開賽者已離場，這場球賽結束了。可以自己開始一場新的 PK 賽，邀請大家進球場。"},true);
       delayClose=true;
     }else if(pk.side==="host"&&pk.started){
       pkWatchPublish(true,"ended");
-      pkPublishRoster({ended:true,endMsg:"主隊已離場，比賽結束。可以再開一場新球賽，邀請大家進球場。"},true);
+      pkPublishRoster({ended:true,endMsg:"主隊已離場，比賽結束。可以再開始一場新的 PK 賽，邀請大家進球場。"},true);
       delayClose=true;
     }else if(pk.myId){
       pkMqttPublish("member",{kind:"leave",id:pk.myId,role:pk.myTeam},true);
@@ -7212,7 +7212,7 @@ function pkRoomEnded(msg){
   pkLeave(false,true);
   if(code)$("#pk-join-code").value=code;
   show("challenge");switchTab("pk");
-  pkStatus(msg||"這場球賽已經結束。可以開一場新球賽，邀請大家進球場。");
+  pkStatus(msg||"這場球賽已經結束。可以開始一場新的 PK 賽，邀請大家進球場。");
 }
 function pkOnRoster(m){
   if(!pkRoomActive())return;
@@ -7400,7 +7400,7 @@ function pkStartRoomTimer(gen){
         if(pk.isCreator)pkCreateRoom();else pkJoinRoom(pk.code,pk.autoWatch)});
     }else if(!pk.isCreator&&pk.roomState==="lobby"&&!pk.lastRosterAt
       &&Date.now()-pk.roomEnteredAt>12000){
-      pkStatus("還沒找到這個球場。確認球場碼正確、開賽者頁面保持開啟；也可以重新進場，或自己開一場新球賽。");
+      pkStatus("還沒找到這個球場。確認球場碼正確、開賽者頁面保持開啟；也可以重新進場，或自己開始一場新的 PK 賽。");
       pkShowWaitActions("重新進場",function(){pkJoinRoom(pk.code,pk.autoWatch)});
     }
   },2500);
@@ -8049,7 +8049,7 @@ function pkExitWatch(){
     pkLeave(false,true);
     show("challenge");switchTab("pk");
     if(code)$("#pk-join-code").value=code;
-    pkStatus("已離開觀賽，比賽不受影響。可以重新進球場選邊，或開一場新球賽。");
+    pkStatus("已離開觀賽，比賽不受影響。可以重新進球場選邊，或開始一場新的 PK 賽。");
   }
 }
 function pkAutoWatchFromLink(){ /* 觀賽連結：進同一個球場直接選觀賽，等開賽者開球 */
@@ -8128,7 +8128,7 @@ $("#pk-start").addEventListener("click",pkStartRoomGame);
 $("#pk-room-leave").addEventListener("click",function(){
   var wasCreator=pk.isCreator&&!pk.started;
   pkLeave(true);
-  pkStatus(wasCreator?"已離場，這場球賽結束了。可以開一場新球賽，邀請大家進球場。":"已離開球場。");
+  pkStatus(wasCreator?"已離場，這場球賽結束了。可以開始一場新的 PK 賽，邀請大家進球場。":"已離開球場。");
 });
 $$(".pk-manual-team-btn").forEach(function(btn){
   btn.addEventListener("click",function(){
