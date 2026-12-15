@@ -1551,7 +1551,7 @@ body.kb-typing .pk-lobby{padding-bottom:42vh}
 .pk-slot .slot-desc{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.35}
 .pk-slot .slot-who{margin-top:5px;font-size:12px;font-weight:900;border-radius:999px;
   padding:3px 10px;background:var(--surface2);color:var(--muted);max-width:100%;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  line-height:1.35;text-align:center;overflow-wrap:anywhere}
 .pk-slot[data-role="home"] .slot-name{color:var(--green)}
 .pk-slot[data-role="guest"] .slot-name{color:var(--orange)}
 .pk-slot[data-role="watch"] .slot-name{color:var(--gold)}
@@ -2381,7 +2381,7 @@ body.watch-on .bottom-nav{display:none}
         <div class="pk-card">
           <h3>即時 PK：一個人開賽，邀請大家進球場</h3>
           <div id="pk-intro">
-            <p>一個人先<b>開一場球賽</b>，把進場邀請或 QR 傳給大家；大家進到同一個球場後，自己選邊：<b>主隊、客隊或觀賽</b>，像選搖桿一樣。主隊、客隊各一人上場，觀賽不限人數（看兩邊動作，不顯示想打哪裡）。一人射門、一人守門，<b>每球交換攻守，視角也跟著換</b>（射門時是射門視角看球門與守門員，守門時換守門員第一人稱看射手），每人射 5 球，平手驟死輪，主隊先射第一球。</p>
+            <p>一個人先<b>開一場球賽</b>，把進場邀請或 QR 傳給大家；大家進到同一個球場後，自己選邊：<b>主隊、客隊或觀賽</b>，像選搖桿一樣。主隊、客隊各一人上場，觀賽不限人數（看兩邊動作，不顯示想打哪裡）。一人射門、一人守門，<b>每球交換攻守，視角也跟著換</b>（射門時是射門視角看球門與守門員，守門時換守門員第一人稱看射手），每人射 5 球，平手驟死輪，主隊先射第一球。<b>選體感的選手要先校正完成</b>（主客隊都選體感時，兩邊都要校正好），主客隊都就緒開賽者才能開球；選點按直接就緒，觀賽不擋開球。</p>
             <ol class="pk-steps">
               <li><b>1</b> 開一場球賽</li><li><b>2</b> 邀請大家進球場</li>
               <li><b>3</b> 各自選邊</li><li><b>4</b> 開賽者開球</li>
@@ -4567,6 +4567,7 @@ function openCalibration(){
     $("#calib-status").textContent="已校正：傾斜試十字方向，可調反向與敏感度，順手就按開始。";
     calibLiveUpdate();
   }else setCalibStep(1);
+  pkSyncReadiness();
 }
 function calibFail(msg){
   calibState="idle";calib.done=false;
@@ -4580,6 +4581,7 @@ function calibFail(msg){
   resetCalibRing();
   $("#calib-start").textContent="再試一次：靜止 2 秒";
   $("#calib-status").textContent=msg+"握緊保持靜止再試，或按上方「改用點按」。";
+  pkSyncReadiness();
 }
 $("#calib-next1").addEventListener("click",function(){setCalibStep(2)});
 $("#calib-wrong").addEventListener("click",function(){
@@ -4605,6 +4607,7 @@ $("#calib-start").addEventListener("click",function(){
 });
 $("#calib-again").addEventListener("click",function(){
   calib.done=false;calibState="idle";resetCalibRing();setCalibStep(1);
+  pkSyncReadiness();
 });
 $("#calib-reopen").addEventListener("click",openCalibration);
 $("#grip-open").addEventListener("click",function(){$("#motion-safety").classList.add("on")});
@@ -4706,6 +4709,7 @@ function calibDone(){
   setCalibStep(4);
   $("#calib-play").textContent=calibPlayLabel(true);
   $("#calib-status").textContent="校正完成！設定不用改也可以，順手就按開始。";
+  pkSyncReadiness(); /* 面板還開著先算校正中，按「回到 PK」才正式就緒 */
   calibLiveUpdate();
 }
 function calibTestCheck(){
@@ -5444,6 +5448,8 @@ var pk={mode:null,side:null,pc:null,dc:null,mqtt:null,mqttClients:[],code:"",sid
   rosterEpoch:-1,rosterSeq:0,lastRosterAt:0,roomTimer:null,memberCounter:0,
   offerPayload:null,answerPayload:null,lastOfferAt:0,offerMaking:false,seenMids:{},autoWatch:false,
   enteredStarted:false,roomEnteredAt:0,
+  /* 體感校正把關：peerReady＝對手是否就緒（null＝還沒收到回報，不自動放行） */
+  peerReady:null,peerCtrl:null,pendingStart:false,_readyKey:"",readyFallbackTimer:null,
   /* 觀賽：主隊加密廣播賽況到同一個球場的 watch 主題，觀賽唯讀訂閱 */
   watchSeq:0,watchLastPub:0,watchPubTimer:null,watchBusy:false,
   watchCode:"",watchTopicBase:""}; /* watchCode 就是球場碼：同一個球場，觀賽不另給碼 */
@@ -5596,6 +5602,44 @@ function pkGateSetup(){
   toast("先選操作方式（點按／體感），選完再開賽");
   return true;
 }
+/* 體感校正把關：選體感的選手校正完成（且回到 PK 畫面）才算就緒；
+   選點按直接就緒，觀賽不擋。就緒狀態同步到球場名單與點對點連線，
+   主客隊都選體感時，兩邊都校正完成開賽者才能開球、主隊才開打。 */
+function pkMyCtrl(){return controlMode==="motion"?"motion":"tap"}
+function pkMyReady(){
+  if(controlMode!=="motion")return true;
+  return !!(motionReady&&calib.done
+    &&!$("#calib-panel").classList.contains("on"));
+}
+function pkMemberReady(m){
+  if(!m)return false;
+  if(m.id===pk.myId)return pkMyReady(); /* 自己以本機狀態為準，不等名單回傳 */
+  return m.ctrl!=="motion"||m.ready===true; /* 舊版沒回報操作方式＝視為點按就緒 */
+}
+function pkReadySuffix(m){
+  if(!m||(m.role!=="home"&&m.role!=="guest"))return "";
+  var ctrl=m.id===pk.myId?pkMyCtrl():m.ctrl;
+  if(ctrl!=="motion")return "・點按就緒";
+  return pkMemberReady(m)?"・體感已校正":"・體感校正中";
+}
+function pkSyncReadiness(){
+  if(typeof pk==="undefined"||!pk)return;
+  var ctrl=pkMyCtrl(),ready=pkMyReady();
+  var me=(pk.members||[]).filter(function(m){return m.id===pk.myId})[0];
+  if(me){me.ctrl=ctrl;me.ready=ready}
+  var key=ctrl+"|"+ready+"|"+(pk.myTeam||"");
+  if(key!==pk._readyKey){
+    pk._readyKey=key;
+    if(pkRoomActive()){
+      if(pkIsCoordinator())pkPublishRoster();else pkPublishMember();
+    }
+    if(pk.mode==="online"&&pk.dc&&pk.dc.readyState==="open"){
+      pkSend({t:"ready",ctrl:ctrl,ready:ready});
+      if(pk.side==="host"&&pk.pendingStart)pkTryStartHostGame();
+    }
+  }
+  if(pkRoomActive()&&pk.roomState==="lobby")pkRenderRoom();
+}
 function pkSyncCtrlUI(){
   $$(".pk-ctrl-btn").forEach(function(b){
     var on=b.dataset.ctrl===controlMode;
@@ -5611,7 +5655,7 @@ function pkSyncCtrlUI(){
     hint.textContent=isNoMotion()
       ?"桌機用滑鼠點按：射門點角落，守門滑動移桿。體感揮手機請用手機開啟。"
       :motion&&(!motionReady||!calib.done)
-      ?"體感尚未校正：先點「體感校正」完成統一握法校正（建議配對前先做），或切回點按。"
+      ?"體感尚未校正：校正完成前不能開球（主客隊都選體感時，兩邊都要校正完成）。先點「體感校正」完成統一握法校正，或切回點按直接就緒。"
       :motion
       ?"體感（統一握法：右手握下半部、上端是桿頭）：射門視角傾斜瞄角落再輕揮出手，守門視角傾斜移大桿、低球壓低手機封角。點按/滑動仍可同時用，隨時可切回點按。"
       :"點按：射門視角點角落，守門視角滑動移大桿（低球往下滑，桿頭朝下封角）。也可切體感：射門揮手機、守門傾斜移桿。";
@@ -5619,6 +5663,7 @@ function pkSyncCtrlUI(){
   var setup=$("#pk-setup");
   if(setup)setup.hidden=!pkSetupNeeded()
     ||$("#screen-challenge").dataset.tab!=="pk"||$("#pk-lobby").hidden;
+  pkSyncReadiness(); /* 操作方式/校正狀態一變，立刻同步就緒給球場與對手 */
 }
 function pkRefreshView(){ /* 切換操作方式後，角色文案立刻跟著換 */
   if(typeof pk==="undefined"||!pk)return;
@@ -6154,6 +6199,25 @@ function pkHostTick(){
     pkHostNextShot();
   }
 }
+function pkTryStartHostGame(){
+  if(pk.side!=="host")return false;
+  if(pkMyReady()&&pk.peerReady===true){
+    pk.pendingStart=false;
+    clearTimeout(pk.readyFallbackTimer);pk.readyFallbackTimer=null;
+    pkSetConn("ok","已連線");
+    pkStartHostGame();return true;
+  }
+  pk.pendingStart=true;
+  var who=[],whoGuest=[];
+  if(!pkMyReady()){who.push("主隊（你）");whoGuest.push("主隊")}
+  if(pk.peerReady!==true){who.push("客隊");whoGuest.push("客隊")}
+  pkWaitingRender("等體感校正完成…",
+    "等"+who.join("和")+"體感校正完成，校正好自動開打。"
+    +(!pkMyReady()?"點下方「體感」完成校正，或切回點按。":""));
+  pkSend({t:"hold",
+    msg:"等"+whoGuest.join("和")+"體感校正完成，校正好自動開打。"});
+  return false;
+}
 function pkStartHostGame(){
   pk.H=pkNewMatch();
   clearInterval(pk.hostTimer);
@@ -6171,6 +6235,20 @@ function pkOnMessage(raw){
   var m;try{m=JSON.parse(raw)}catch(e){return}
   pkNoteSeen();
   if(m.t==="ping")return;
+  if(m.t==="ready"){
+    pk.peerCtrl=m.ctrl==="motion"?"motion":"tap";
+    pk.peerReady=m.ready===true;
+    if(pk.side==="host"&&pk.pendingStart)pkTryStartHostGame();
+    return;
+  }
+  if(m.t==="hold"&&pk.side==="guest"){
+    pkSetConn("waiting","等校正完成");
+    var holdMsg=String(m.msg||"等體感校正完成，校正好自動開打。")
+      +(!pkMyReady()?"點「體感校正」完成校正，或切回點按。":"");
+    $("#pk-msg").textContent=holdMsg;
+    if($("#pk-game").hidden)pkStatus(holdMsg); /* 手動配對還在大廳時也看得到 */
+    return;
+  }
   if(pk.side==="guest"&&m.t==="state"){
     if(m.s.watchCode)pk.watchCode=m.s.watchCode;
     pk.H=m.s;pkRender(pkOnlineView(m.s,"guest"));
@@ -6180,7 +6258,7 @@ function pkOnMessage(raw){
       pk.H.goalie={x:pkClamp(+m.x||.5,.12,.88),y:pkClamp(+m.y||.5,.14,.86)};
       pkBroadcast(false);pkHostRender();
     }
-    else if(m.t==="rematch"&&pk.H.phase==="done")pkStartHostGame();
+    else if(m.t==="rematch"&&pk.H.phase==="done")pkTryStartHostGame();
   }
 }
 function pkCleanupConn(keepClients){
@@ -6234,6 +6312,8 @@ function pkLeave(toLobby,suppressNotify){
   pk.members=[];pk.started=false;pk.roomState="idle";pk.coordinatorId="";
   pk.homeId="";pk.guestId="";pk.rosterEpoch=-1;pk.rosterSeq=0;pk.lastRosterAt=0;
   pk.memberCounter=0;pk.seenMids={};pk.autoWatch=false;pk.enteredStarted=false;pk.roomEnteredAt=0;
+  pk.peerReady=null;pk.peerCtrl=null;pk.pendingStart=false;pk._readyKey="";
+  clearTimeout(pk.readyFallbackTimer);pk.readyFallbackTimer=null;
   pk.code="";pk.sid="";
   pkHideWaitActions();pkShowConnActions(false);pkSetConn("idle","");
   pkInviteUrl="";pkWatchUrl="";pk.watchCode="";pk.watchTopicBase="";
@@ -6262,13 +6342,27 @@ function pkWireDC(dc){
        主隊也靠它更新球場名單與觀賽賽況 */
     pkStartHeartbeat();
     if(pk.connLost)pkResumeFromLoss();
+    pkSend({t:"ready",ctrl:pkMyCtrl(),ready:pkMyReady()});
     if(pk.side==="host"){
       if(resumed&&pk.H){ /* 重連恢復同一局，不重開 */
         pkBroadcast(true);pkHostRender();
         pkStatus("已重新連線，比賽繼續。");
       }else{
-        pkStatus("主隊客隊已連線，開打！");
-        pkStartHostGame();
+        pkStatus("主隊客隊已連線，確認兩邊就緒後開打…");
+        if(!pkTryStartHostGame()&&pk.peerReady===null){
+          var gen=pk.gen;
+          clearTimeout(pk.readyFallbackTimer);
+          pk.readyFallbackTimer=setTimeout(function(){
+            if(gen!==pk.gen||!pk.pendingStart||pk.peerReady!==null)return;
+            /* 沒收到就緒回報不自動放行：對手可能是舊版快取，
+               請對方更新並完成校正（或切回點按），收到就緒才開打 */
+            pkWaitingRender("等客隊就緒回報…",
+              "還沒收到客隊的就緒回報。請客隊重新整理到最新版，"
+              +"選體感的先校正完成（或切回點按），收到就緒會自動開打。");
+            pkSend({t:"hold",msg:"請重新整理到最新版，選體感的先校正完成"
+              +"（或切回點按），主客隊都就緒才開打。"});
+          },5000);
+        }
       }
       if(pk.viaMqtt)pkPublishRoster();
     }else pkStatus(resumed?"已重新連線，等待主隊同步…":"已連線，等待主隊開球…");
@@ -6617,8 +6711,11 @@ function pkRenderRoom(){
       btn.disabled=false;
     }else{
       var other=occ.filter(function(m){return m.id!==pk.myId})[0];
-      who.textContent=mine?("你"+(pk.isCreator?"・開賽者":""))
-        :other?(pkMemberLabel(other)+(other.online===false?"・連線中斷":""))
+      var occupant=mine?occ.filter(function(m){return m.id===pk.myId})[0]
+        ||{id:pk.myId,role:role}:other;
+      who.textContent=mine?("你"+(pk.isCreator?"・開賽者":"")+pkReadySuffix(occupant))
+        :other?(pkMemberLabel(other)+pkReadySuffix(other)
+          +(other.online===false?"・連線中斷":""))
         :"待上場";
       btn.disabled=!!other||(pk.started&&role==="home"&&pk.homeId!==pk.myId)
         ||(pk.started&&role==="guest"&&!!pk.guestId&&pk.guestId!==pk.myId);
@@ -6633,15 +6730,20 @@ function pkRenderRoom(){
     var chip=document.createElement("span");
     chip.className="pk-member"+(m.id===pk.myId?" me":"");
     chip.textContent=(m.id===pk.myId?("你"+(m.isCreator?"・開賽者":"")):pkMemberLabel(m))
-      +"・"+pkTeamName(m.role)
+      +"・"+pkTeamName(m.role)+pkReadySuffix(m)
       +(m.online===false?"・連線中斷":"");
     box.appendChild(chip);
   });
   var home=pkSlotOccupants("home")[0],guest=pkSlotOccupants("guest")[0];
   var startBtn=$("#pk-start"),hint=$("#pk-room-hint");
   startBtn.hidden=!pk.isCreator||pk.started;
-  var ready=!!home&&!!guest&&home.online!==false&&guest.online!==false;
+  var present=!!home&&!!guest&&home.online!==false&&guest.online!==false;
+  var calibWaiting=[];
+  if(home&&!pkMemberReady(home))calibWaiting.push("主隊");
+  if(guest&&!pkMemberReady(guest))calibWaiting.push("客隊");
+  var ready=present&&!calibWaiting.length;
   startBtn.disabled=!ready;
+  startBtn.textContent=present&&calibWaiting.length?"等校正完成":"開球";
   if(pk.started){
     hint.textContent=!pk.guestId
       ?"比賽進行中，客隊還沒人上場：選客隊可以接替上場，或選觀賽。"
@@ -6652,9 +6754,22 @@ function pkRenderRoom(){
       :"先選一邊：主隊、客隊各一人上場，觀賽不限人數。";
   }else if(pk.isCreator){
     hint.textContent=ready
-      ?"主隊、客隊都到齊了，按「開球」；觀賽會自動跟上。"
-      :"你選了"+pkTeamName(pk.myTeam)+"。把進場邀請傳給大家，等主隊、客隊到齊就能開球"
+      ?"主隊、客隊都到齊也都就緒了，按「開球」；觀賽會自動跟上。"
+      :present&&calibWaiting.length
+      ?"主隊、客隊都到齊了，還等"+calibWaiting.join("和")
+        +"體感校正完成才能開球。"
+        +(calibWaiting.indexOf(pkTeamName(pk.myTeam))>=0
+          ?"你先點上方「體感校正」完成校正，或切回點按。":"")
+      :"你選了"+pkTeamName(pk.myTeam)+"。把進場邀請傳給大家，等主隊、客隊到齊"
+        +"（選體感的要校正完成）就能開球"
         +(!home?"（還缺主隊）":!guest?"（還缺客隊）":"（等選手連線恢復）")+"。";
+  }else if((pk.myTeam==="home"||pk.myTeam==="guest")&&!pkMyReady()){
+    hint.textContent="你選了"+pkTeamName(pk.myTeam)
+      +"，體感還沒校正完成：先點上方「體感校正」完成校正（或切回點按），"
+      +"主客隊都就緒後開賽者才能開球。";
+  }else if((pk.myTeam==="home"||pk.myTeam==="guest")&&present&&calibWaiting.length){
+    hint.textContent="你已就緒，等"+calibWaiting.join("和")
+      +"體感校正完成，開賽者就能開球。";
   }else{
     hint.textContent="你選了"+pkTeamName(pk.myTeam)+"，等開賽者開球。開球前可以改選其他邊。";
   }
@@ -6674,12 +6789,15 @@ function pkPruneMembers(){
 function pkPublishRoster(extra,allowAfterLeave){
   if(!pkIsCoordinator())return;
   pkPruneMembers();
+  var self=pk.members.filter(function(m){return m.id===pk.myId})[0];
+  if(self){self.ctrl=pkMyCtrl();self.ready=pkMyReady()}
   var now=Date.now();
   var payload={kind:"roster",epoch:pk.rosterEpoch,seq:++pk.rosterSeq,
     creatorId:pk.creatorId,coordinatorId:pk.coordinatorId,
     started:pk.started,homeId:pk.homeId,guestId:pk.guestId,
     members:pk.members.map(function(m){
       return{id:m.id,label:m.label,role:m.role,isCreator:!!m.isCreator,
+        ctrl:m.ctrl==="motion"?"motion":"tap",ready:m.ready===true,
         online:m.id===pk.myId?true:(m.online!==false&&now-(m.lastSeen||0)<=12000)};
     })};
   if(extra)Object.keys(extra).forEach(function(k){payload[k]=extra[k]});
@@ -6688,7 +6806,8 @@ function pkPublishRoster(extra,allowAfterLeave){
 }
 function pkPublishMember(){
   if(!pkRoomActive()||pkIsCoordinator()||!pk.myId)return;
-  pkMqttPublish("member",{kind:"member",id:pk.myId,role:pk.desiredTeam});
+  pkMqttPublish("member",{kind:"member",id:pk.myId,role:pk.desiredTeam,
+    ctrl:pkMyCtrl(),ready:pkMyReady()});
 }
 function pkCoordinatorApplyRole(mem,desired){
   if(desired!=="home"&&desired!=="guest"&&desired!=="watch")desired=null;
@@ -6710,7 +6829,7 @@ function pkCoordinatorHandleMember(m){
     if(!mem)return;
     if(pk.started&&m.id===pk.guestId){
       /* 客隊主動離開：釋放上場資格，球場裡的人或新進來的人可以接替 */
-      mem.role=null;mem.online=false;pk.guestId="";
+      mem.role=null;mem.online=false;pk.guestId="";pk.peerReady=null;pk.peerCtrl=null;
       if(!pk.connLost){pk.connLost=true;pk.pausedAt=pk.lastSeen||performance.now()}
       pkSetConn("waiting","等待新客隊");
       if(!$("#pk-game").hidden)
@@ -6728,6 +6847,10 @@ function pkCoordinatorHandleMember(m){
   }
   mem.lastSeen=Date.now();
   if(mem.online===false){mem.online=true;changed=true}
+  var mCtrl=m.ctrl==="motion"?"motion":"tap",mReady=m.ready===true;
+  if(mem.ctrl!==mCtrl||mem.ready!==mReady){
+    mem.ctrl=mCtrl;mem.ready=mReady;changed=true;
+  }
   var applied=pkCoordinatorApplyRole(mem,m.role);
   var becameGuest=false;
   if(applied!==mem.role){
@@ -6750,6 +6873,11 @@ function pkClaimTeam(role){
   }
   if(pk.started&&role==="guest"&&pk.guestId&&pk.guestId!==pk.myId){
     pkStatus("比賽已經開打，客隊已經有人上場。可以選觀賽。");return;
+  }
+  if(pk.started&&(role==="home"||role==="guest")&&!pkMyReady()){
+    pkStatus("你選了體感，先校正完成再接替上場（或切回點按）。");
+    if(motionReady)openCalibration();else chooseControl("motion",false);
+    return;
   }
   pk.desiredTeam=role;pk.myTeam=role;
   if(pkIsCoordinator()){
@@ -6793,6 +6921,7 @@ function pkOnRoster(m){
     pk.members=m.members.filter(function(x){return x&&x.id}).map(function(x){
       return{id:String(x.id),label:String(x.label||"進場者"),
         role:(x.role==="home"||x.role==="guest"||x.role==="watch")?x.role:null,
+        ctrl:x.ctrl==="motion"?"motion":"tap",ready:x.ready===true,
         isCreator:!!x.isCreator,online:x.online!==false,lastSeen:Date.now()};
     });
   }
@@ -6866,6 +6995,18 @@ function pkStartRoomGame(){
   var home=pkSlotOccupants("home")[0],guest=pkSlotOccupants("guest")[0];
   if(!home||!guest){
     pkStatus("主隊、客隊都到齊才能開球。把進場邀請傳給大家，進球場選邊。");
+    pkRenderRoom();return;
+  }
+  var calibWaiting=[];
+  if(!pkMemberReady(home))calibWaiting.push("主隊");
+  if(!pkMemberReady(guest))calibWaiting.push("客隊");
+  if(calibWaiting.length){
+    pkStatus("還不能開球："+calibWaiting.join("和")
+      +"選了體感，校正完成（或切回點按）後才能開球。");
+    pkRenderRoom();return;
+  }
+  if(home.online===false||guest.online===false){
+    pkStatus("還不能開球：等選手連線恢復。");
     pkRenderRoom();return;
   }
   pk.started=true;pk.homeId=home.id;pk.guestId=guest.id;
@@ -6955,7 +7096,7 @@ function pkCreateRoom(){
   pk.coordinatorId=pk.myId;pk.code=pkGenCode();pk.watchCode=pk.code;
   pk.rosterEpoch=0;pk.rosterSeq=0;pk.roomEnteredAt=Date.now();
   pk.members=[{id:pk.myId,label:"開賽者",role:null,isCreator:true,
-    lastSeen:Date.now(),online:true}];
+    ctrl:pkMyCtrl(),ready:pkMyReady(),lastSeen:Date.now(),online:true}];
   pkShowInvite(pk.code);
   pkRenderRoom();
   pkStatus("球賽已開好（球場碼 "+pk.code+"）：先選邊，再把進場邀請或 QR 傳給大家。");
@@ -7211,6 +7352,11 @@ function pkLocalView(L){
 }
 function pkLocalRender(){if(pk.local)pkRender(pkLocalView(pk.local))}
 function pkStartLocal(){
+  if(!pkMyReady()){
+    pkStatus("你選了體感，校正完成（或切回點按）後才能開始回合制 PK。");
+    if(motionReady)openCalibration();else chooseControl("motion",false);
+    return;
+  }
   pkLeave(false);pk.mode="local";pk.side="local";
   pkHideWaitActions();pkShowConnActions(false);
   pk.local={phase:"cover-shooter",shot:1,scoreH:0,scoreG:0,
@@ -7714,7 +7860,7 @@ $("#pk-reconnect").addEventListener("click",function(){
 });
 $("#pk-rematch").addEventListener("click",function(){
   if(pk.mode==="local")pkStartLocal();
-  else if(pk.side==="host")pkStartHostGame();
+  else if(pk.side==="host")pkTryStartHostGame();
   else pkSend({t:"rematch"});
 });
 $("#pk-cover-go").addEventListener("click",function(){
