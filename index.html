@@ -1667,6 +1667,11 @@ body.watch-on .bottom-nav{display:none}
 .watch-bottom{flex:none;text-align:center;padding-top:10px}
 .watch-phase{font-size:clamp(20px,3.6vw,38px);font-weight:900;line-height:1.35}
 .watch-sub{color:#cfe6d8;font-weight:700;font-size:clamp(14px,2vw,20px);margin-top:4px}
+/* 觀賽結算分享：比賽結束才出現，帶雙方代號與比分的成績卡 */
+.watch-share-btn{margin-top:14px;background:var(--orange);color:#fff;border:0;
+  border-radius:999px;padding:13px 32px;font:inherit;font-size:17px;font-weight:900;
+  cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35);min-height:48px}
+.watch-share-btn[hidden]{display:none}
 /* 兩邊動作（轉播視角）：射手前景桿搖桿蓄勢、守門員在門前準備；
    瞄準期只給中立姿態（不露瞄準角落、不露守門站位），出手飛行才揭曉。
    射手桿與前面射門模式同一支前景桿：桿頭軸線與桿身同一直線，不折角。 */
@@ -1714,6 +1719,14 @@ body.watch-on .bottom-nav{display:none}
 .pk-local-names input{width:100%;margin-top:5px;border:2px solid var(--line);border-radius:12px;
   padding:10px 12px;font-size:16px;font-weight:900;background:var(--surface2);color:var(--ink)}
 .pk-local-names input:focus{border-color:var(--orange);outline:none}
+/* 代號不雅詞語提示：紅框＋一行說明，命中時不能開始或進場 */
+.pk-card p.pk-name-error{flex:1 1 100%;margin:0!important;color:var(--red);
+  font-size:13.5px;font-weight:900;line-height:1.5}
+.pk-name-error[hidden]{display:none}
+.pk-local-names+.pk-name-error{margin:-4px 0 12px!important}
+.pk-name-input[aria-invalid="true"],
+.pk-local-names input[aria-invalid="true"]{border-color:var(--red)}
+@media(prefers-color-scheme:dark){.pk-card p.pk-name-error{color:#ff9a9a}}
 #pk-score-label{overflow:hidden;text-overflow:ellipsis;max-width:34vw}
 .watch-team .tname{overflow-wrap:anywhere;line-height:1.25}
 .watch-keeper-label,.watch-shooter-label{max-width:72%;overflow:hidden;
@@ -2542,10 +2555,12 @@ body.watch-on .bottom-nav{display:none}
           </div>
           <p class="pk-note" id="pk-ctrl-hint">點按：點角落射門，滑動移桿守門。</p>
           <div class="pk-name-row">
-            <label for="pk-my-name">名字</label>
+            <label for="pk-my-name">代號</label>
             <input id="pk-my-name" class="pk-name-input" type="text" maxlength="10"
               autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"
-              placeholder="例：藍鵲（不填顯示主隊／客隊）" aria-label="你的名字">
+              placeholder="例：藍鵲（不填顯示主隊／客隊）" aria-label="你的代號"
+              aria-describedby="pk-name-error">
+            <p class="pk-name-error" id="pk-name-error" hidden>這個代號含有不雅詞語，請換一個代號。</p>
           </div>
           <div id="pk-entry">
             <button class="btn pk-create-btn" id="pk-create" type="button">開始一場 PK 賽</button>
@@ -2607,6 +2622,7 @@ body.watch-on .bottom-nav{display:none}
               <li><b>上場：</b>主隊、客隊各一人，觀賽不限人數；主隊先射第一球。</li>
               <li><b>每球交換攻守</b>，視角跟著換：射門看球門，守門是第一人稱看射手。</li>
               <li><b>體感</b>要先校正完成才能開球；點按直接就緒，觀賽不擋開球。</li>
+              <li><b>代號：</b>填了會顯示在比分、結算與分享卡上；不能含不雅詞語，命中要換一個才能開始或進場。</li>
               <li>球場碼只給要邀請的人，不要公開貼出。</li>
               <li>這是遊戲對決，不是正式 Sixes 規則（正式比賽平手打滿 3 分鐘延長賽）。</li>
             </ul>
@@ -2644,13 +2660,14 @@ body.watch-on .bottom-nav{display:none}
             <video id="pk-scan-video" playsinline muted hidden></video>
           </div>
         </details>
-        <details class="fold"><summary>同一支手機輪流（設定兩人名字）</summary>
+        <details class="fold"><summary>同一支手機輪流（設定兩人代號）</summary>
         <div class="pk-card pk-help">
           <p>射門員秘密選角落，把手機交給守門員選站位，再一起揭曉。</p>
           <div class="pk-local-names">
-            <label>主隊名字<input id="pk-local-home" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：藍鵲"></label>
-            <label>客隊名字<input id="pk-local-guest" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：小明"></label>
+            <label>主隊代號<input id="pk-local-home" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：藍鵲" aria-describedby="pk-local-name-error"></label>
+            <label>客隊代號<input id="pk-local-guest" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：小明" aria-describedby="pk-local-name-error"></label>
           </div>
+          <p class="pk-name-error" id="pk-local-name-error" hidden>代號含有不雅詞語，請換一個代號。</p>
           <button class="btn green pk-create-btn" id="pk-local" type="button">開始輪流 PK</button>
         </div>
         </details>
@@ -2956,6 +2973,7 @@ body.watch-on .bottom-nav{display:none}
   <div class="watch-bottom">
     <div class="watch-phase" id="watch-phase">等待賽況…</div>
     <div class="watch-sub" id="watch-sub">開賽者開球後，這裡會即時顯示每一球。</div>
+    <button type="button" class="watch-share-btn" id="watch-share-result" hidden>分享成績卡</button>
   </div>
 </div>
 
@@ -3270,6 +3288,7 @@ function shareCardData(){
   return {mode:r.mode,headline:r.headline,rank:r.rank||"",big:String(big),
     unit:c.unit||"",comment:(c.comment!==undefined?c.comment:(r.rank||"")),
     kind:c.kind||"",scenario:c.scenario||"",stars:c.stars,
+    challenge:c.challenge||SHARE_CHALLENGE,
     lines:(c.lines&&c.lines.length?c.lines:(r.detail?[r.detail]:[])).slice(0,3)};
 }
 function fitFont(x,text,maxW,weight,size){
@@ -3444,8 +3463,8 @@ function drawShareCard(){
     x.fillText(line,540,y);y+=60;
   });
   x.fillStyle="#ffd94d";
-  fitFont(x,SHARE_CHALLENGE,920,"900",46);
-  x.fillText(SHARE_CHALLENGE,540,1140);
+  fitFont(x,d.challenge,920,"900",46);
+  x.fillText(d.challenge,540,1140);
   /* 預留位（未來協會名稱）：未填不顯示，版面留白不放假資訊 */
   if(SHARE_BRAND.name){
     x.fillStyle="#b9cfc0";
@@ -6845,8 +6864,8 @@ function pkOnMessage(raw){
   }
   if(pk.side==="guest"&&m.t==="state"){
     if(m.s.watchCode)pk.watchCode=m.s.watchCode;
-    if(typeof m.s.nameH==="string")pk.nameH=pkCleanName(m.s.nameH);
-    if(typeof m.s.nameG==="string")pk.nameG=pkCleanName(m.s.nameG);
+    if(typeof m.s.nameH==="string")pk.nameH=pkSafeName(m.s.nameH);
+    if(typeof m.s.nameG==="string")pk.nameG=pkSafeName(m.s.nameG);
     pk.H=m.s;pkRender(pkOnlineView(m.s,"guest"));
   }else if(pk.side==="host"&&pk.H){
     if(m.t==="shoot"&&pkShooterOf(pk.H.shot)==="guest")pkHostShoot(m.corner|0);
@@ -7078,23 +7097,114 @@ function pkRandId(){
 function pkTeamName(role){
   return role==="home"?"主隊":role==="guest"?"客隊":role==="watch"?"觀賽":"未選邊";
 }
-/* ----- PK 名字：填了就到處顯示名字，沒填回主隊/客隊（舊版對手相容）-----
+/* ----- PK 代號：填了就到處顯示代號，沒填回主隊/客隊（舊版對手相容）-----
    同步路徑：球場名單（選邊/觀賽投影）、點對點 ready/state、手動配對碼、
-   觀賽賽況。名字一律 textContent 呈現，長度與字元先清洗。 */
+   觀賽賽況。代號一律 textContent 呈現，長度與字元先清洗；
+   不雅詞語檢查不過的代號一律不顯示、不廣播（pkSafeName 回空字串），
+   自己輸入命中時不能開始或進場，要換一個代號。 */
 function pkCleanName(v){
   return String(v||"").replace(/[\u0000-\u001f\u007f<>]/g,"")
     .replace(/\s+/g," ").trim().slice(0,10);
 }
-function pkReadMyName(){
+/* 代號不雅詞語限制：中英文常見髒話、辱罵與性暗示詞彙。
+   檢查前先正規化：全形轉半形（NFKC）、小寫、簡體常見字轉繁體、
+   leetspeak（@→a、1→i、$→s…）、去掉空格與符號（幹*你*娘、f.u.c.k
+   都拼回來比對）、連續重複字壓縮（fuuuck）。短英文詞（cock／dick／
+   sex…）只比對完整詞，避免誤擋 Peacock、Essex、Dickson 這類代號；
+   幹／操／媽等單字不擋，幹部、操場、媽媽都能用，只擋髒話組合。 */
+var PK_BAD_SUB=[
+  /* 中文髒話與辱罵（含台語、諧音變體） */
+  "幹你娘","幹拎娘","拎娘","恁娘","你娘","妳娘","幹你","幹他","幹她",
+  "幹死","幹炮","甘你","甘拎","操你","操他","操她","操死","肏",
+  "他媽","她媽","你媽","妳媽","媽的","媽逼","媽蛋","臥槽","傻逼","裝逼","牛逼",
+  "靠北","靠腰","靠么","靠夭","雞掰","機掰","雞歪","機歪","雞巴","雞擺",
+  "三小","啥小","拎老師","淋老師","洨","懶叫","懶趴","懶蛋","破麻",
+  "賤人","賤貨","婊","妓女","騷貨","浪貨","混蛋","王八蛋","王八",
+  "狗屎","吃屎","狗娘養","畜生","禽獸","雜種","廢物","垃圾",
+  "白痴","智障","腦殘","腦包","神經病","白目","笨蛋","蠢貨","蠢蛋",
+  "豬頭","死豬","蠢豬","去死","死全家","全家死","狗屁","屁眼",
+  /* 性暗示 */
+  "做愛","性愛","口交","肛交","自慰","打手槍","援交","約炮","打炮","炮友",
+  "陰莖","陰道","陰蒂","龜頭","奶子","奶頭","乳頭","肛門","睪丸","精液",
+  "射精","勃起","陽具","屌","雞雞","摸奶","抓奶","露點","裸體","全裸",
+  "破處","強姦","戀童","色情","草泥馬",
+  /* 英文髒話、辱罵與性暗示（子字串比對） */
+  "fuck","fck","fvck","phuck","shit","bitch","bastard","asshole","arsehole",
+  "jackass","whore","slut","nigger","nigga","faggot","retard","wank","jizz",
+  "porn","blowjob","handjob","sexy","naked","masturbat","orgasm","penis",
+  "vagina","dildo","caonima","nmsl"];
+var PK_BAD_TOKEN={cock:1,dick:1,pussy:1,sex:1,anal:1,nude:1,boob:1,boobs:1,
+  tit:1,tits:1,cum:1,cunt:1,ass:1,fuk:1,chink:1,cnm:1,tmd:1};
+var PK_NAME_CHAR_MAP={"妈":"媽","贱":"賤","鸡":"雞","阴":"陰","龟":"龜",
+  "脑":"腦","废":"廢","杂":"雜","种":"種","骚":"騷","货":"貨","茎":"莖",
+  "睾":"睪","阳":"陽","懒":"懶","经":"經","兽":"獸","猪":"豬","头":"頭",
+  "门":"門","爱":"愛","约":"約","点":"點","体":"體","处":"處","强":"強",
+  "奸":"姦","恋":"戀","马":"馬","摆":"擺","干":"幹","残":"殘","装":"裝"};
+/* 含敏感子字串的正常詞彙先拿掉再比對，避免誤擋 */
+var PK_NAME_OK_STRIP=["垃圾車","垃圾桶","垃圾分類","垃圾袋","做愛心"];
+function pkNameBad(v){
+  var clean=pkCleanName(v);
+  if(!clean)return false;
+  var s=clean;
+  try{s=s.normalize("NFKC")}catch(e){}
+  s=s.toLowerCase().replace(/./g,function(ch){
+    return PK_NAME_CHAR_MAP[ch]||ch});
+  s=s.replace(/[@4]/g,"a").replace(/[1!|]/g,"i").replace(/3/g,"e")
+     .replace(/0/g,"o").replace(/[$5]/g,"s").replace(/[7+]/g,"t");
+  var tokens=s.split(/[^a-z0-9]+/);
+  for(var i=0;i<tokens.length;i++)
+    if(tokens[i]&&PK_BAD_TOKEN[tokens[i]])return true;
+  var flat=s.replace(/[^a-z0-9\u3400-\u9fff]/g,"");
+  PK_NAME_OK_STRIP.forEach(function(ok){
+    flat=flat.split(ok).join("")});
+  var squeezed=flat.replace(/(.)\1+/g,"$1");
+  for(var j=0;j<PK_BAD_SUB.length;j++){
+    var bad=PK_BAD_SUB[j];
+    if(flat.indexOf(bad)>=0)return true;
+    /* 重複字壓縮比對（fuuuck→fuck）；壓完只剩一字的詞（雞雞→雞）
+       不用壓縮比對，免得誤擋小雞、母雞 */
+    var badSqueezed=bad.replace(/(.)\1+/g,"$1");
+    if(squeezed!==flat&&badSqueezed.length>=2
+      &&squeezed.indexOf(badSqueezed)>=0)return true;
+  }
+  return false;
+}
+function pkSafeName(v){ /* 通過檢查才顯示/廣播，命中回空（顯示主隊/客隊） */
+  var clean=pkCleanName(v);
+  return pkNameBad(clean)?"":clean;
+}
+function pkMarkNameInput(input,errorEl,bad){
+  if(input){
+    if(bad)input.setAttribute("aria-invalid","true");
+    else input.removeAttribute("aria-invalid");
+  }
+  if(errorEl)errorEl.hidden=!bad;
+}
+function pkMyNameBad(){
   var el=$("#pk-my-name");
-  if(el)pk.myName=pkCleanName(el.value);
+  return !!(el&&pkNameBad(el.value));
+}
+function pkCheckMyName(){ /* 開始/進場/選邊前把關：命中提示換代號並擋下 */
+  var bad=pkMyNameBad();
+  pkMarkNameInput($("#pk-my-name"),$("#pk-name-error"),bad);
+  if(!bad)return true;
+  pk.myName="";
+  pkStatus("這個代號含有不雅詞語，請換一個代號再開始。");
+  toast("代號含有不雅詞語，請換一個代號");
+  var el=$("#pk-my-name");
+  if(el&&el.offsetParent!==null){el.focus();el.select()}
+  return false;
+}
+function pkReadMyName(){ /* pk.myName 只存通過檢查的代號，永不廣播不雅代號 */
+  var el=$("#pk-my-name");
+  if(el)pk.myName=pkSafeName(el.value);
   return pk.myName;
 }
 function pkRawName(side){ /* side: host/guest 或 home/guest */
   var home=side==="host"||side==="home";
   if(pk.mode==="local"&&pk.local)
-    return pkCleanName(home?pk.local.nameH:pk.local.nameG);
-  return pkCleanName(home?pk.nameH:pk.nameG);
+    return pkSafeName(home?pk.local.nameH:pk.local.nameG);
+  return pkSafeName(home?pk.nameH:pk.nameG);
 }
 function pkNameOf(side){
   return pkRawName(side)||((side==="host"||side==="home")?"主隊":"客隊");
@@ -7103,27 +7213,63 @@ function pkTeamLabel(side){ /* 有名字時帶隊別，避免搞混誰先射 */
   var n=pkRawName(side),team=(side==="host"||side==="home")?"主隊":"客隊";
   return n?n+"（"+team+"）":team;
 }
+/* PK 結算分享句：依結果調整口吻，雙方代號都帶，比分以說話者為先。
+   贏家「我（藍鵲）剛以 3：2 贏了（小明）的 PK 賽，你也來挑戰我！」
+   輸家「我（藍鵲）剛跟（小明）打完一場 PK 賽，比分 2：3，再來一場！」
+   本機輪流以贏家口吻；中性身分（平手/觀賽）用雙方代號陳述。
+   scenario 是分享卡上的情境句，share 是分享文字（後接 App 連結）。 */
+function pkResultShareText(mode,side,winner,scoreH,scoreG,nameH,nameG){
+  var winnerName=winner==="host"?nameH:nameG;
+  var loserName=winner==="host"?nameG:nameH;
+  var winScore=winner==="host"?scoreH:scoreG;
+  var loseScore=winner==="host"?scoreG:scoreH;
+  if(mode==="local"||winner===side){
+    var myWinName=mode==="local"?winnerName:(side==="host"?nameH:nameG);
+    var oppWinName=mode==="local"?loserName:(side==="host"?nameG:nameH);
+    var winScenario="我（"+myWinName+"）剛以 "+winScore+"："+loseScore
+      +" 贏了（"+oppWinName+"）的 PK 賽";
+    return{scenario:winScenario,share:winScenario+"，你也來挑戰我！",
+      challenge:null};
+  }
+  if(side==="host"||side==="guest"){
+    var myScore=side==="host"?scoreH:scoreG;
+    var oppScore=side==="host"?scoreG:scoreH;
+    var loseScenario="我（"+(side==="host"?nameH:nameG)+"）剛跟（"
+      +(side==="host"?nameG:nameH)+"）打完一場 PK 賽，比分 "
+      +myScore+"："+oppScore;
+    return{scenario:loseScenario,share:loseScenario+"，再來一場！",
+      challenge:"再來一場，下一場討回來！"};
+  }
+  var neutralScenario="（"+nameH+"）剛跟（"+nameG+"）打完一場 PK 賽，比分 "
+    +scoreH+"："+scoreG;
+  return{scenario:neutralScenario,share:neutralScenario+"，你也來挑戰！",
+    challenge:null};
+}
 function pkScoreLabel(){return pkNameOf("host")+" : "+pkNameOf("guest")}
 function pkScoreText(h,g){
   return pkNameOf("host")+" "+h+" : "+g+" "+pkNameOf("guest");
 }
-function pkSyncNames(){ /* 名單/自己身分 → nameH/nameG */
+function pkSyncNames(){ /* 名單/自己身分 → nameH/nameG（只收通過檢查的代號） */
   var home=pk.members.filter(function(m){return m.role==="home"})[0];
   var guest=pk.members.filter(function(m){return m.role==="guest"})[0];
-  if(home)pk.nameH=pkCleanName(home.name);
-  if(guest)pk.nameG=pkCleanName(guest.name);
+  if(home)pk.nameH=pkSafeName(home.name);
+  if(guest)pk.nameG=pkSafeName(guest.name);
   if(pk.myName){
     if(pk.myTeam==="home"||pk.side==="host")pk.nameH=pk.myName;
     if(pk.myTeam==="guest"||pk.side==="guest")pk.nameG=pk.myName;
   }
 }
 function pkSetPeerName(name){
-  var n=pkCleanName(name);
+  var n=pkSafeName(name);
   if(pk.side==="host")pk.nameG=n;
   else if(pk.side==="guest")pk.nameH=n;
 }
 var pkNamePublishTimer=null;
-function pkApplyMyName(){ /* 打字即同步（節流）：名單、對手、觀賽都跟著換 */
+function pkApplyMyName(){ /* 打字即同步（節流）：名單、對手、觀賽都跟著換；
+   命中不雅詞語即時紅框提示，且只同步空代號，不把不雅代號送出去 */
+  var nameBad=pkMyNameBad();
+  pkMarkNameInput($("#pk-my-name"),$("#pk-name-error"),nameBad);
+  if(!nameBad&&$("#pk-status").textContent.indexOf("不雅詞語")>=0)pkStatus("");
   pkReadMyName();pkSyncNames();
   var me=pk.members.filter(function(m){return m.id===pk.myId})[0];
   if(me)me.name=pk.myName;
@@ -7374,7 +7520,7 @@ function pkRenderRoom(){
         ||{id:pk.myId,role:role}:other;
       who.textContent=mine?("你"+(pk.myName?"・"+pk.myName:"")
           +(pk.isCreator?"・開賽者":"")+pkReadySuffix(occupant))
-        :other?((pkCleanName(other.name)||pkMemberLabel(other))+pkReadySuffix(other)
+        :other?((pkSafeName(other.name)||pkMemberLabel(other))+pkReadySuffix(other)
           +(other.online===false?"・連線中斷":""))
         :"待上場";
       btn.disabled=!!other||(pk.started&&role==="home"&&pk.homeId!==pk.myId)
@@ -7391,7 +7537,7 @@ function pkRenderRoom(){
     chip.className="pk-member"+(m.id===pk.myId?" me":"");
     chip.textContent=(m.id===pk.myId
         ?("你"+(pk.myName?"・"+pk.myName:"")+(m.isCreator?"・開賽者":""))
-        :(pkCleanName(m.name)||pkMemberLabel(m)))
+        :(pkSafeName(m.name)||pkMemberLabel(m)))
       +"・"+pkTeamName(m.role)+pkReadySuffix(m)
       +(m.online===false?"・連線中斷":"");
     box.appendChild(chip);
@@ -7454,7 +7600,7 @@ function pkPublishRoster(extra,allowAfterLeave){
     creatorId:pk.creatorId,coordinatorId:pk.coordinatorId,
     started:pk.started,homeId:pk.homeId,guestId:pk.guestId,
     members:pk.members.map(function(m){
-      return{id:m.id,label:m.label,name:pkCleanName(m.name),role:m.role,isCreator:!!m.isCreator,
+      return{id:m.id,label:m.label,name:pkSafeName(m.name),role:m.role,isCreator:!!m.isCreator,
         ctrl:m.ctrl==="motion"?"motion":"tap",ready:m.ready===true,
         online:m.id===pk.myId?true:(m.online!==false&&now-(m.lastSeen||0)<=12000)};
     })};
@@ -7499,13 +7645,13 @@ function pkCoordinatorHandleMember(m){
   }
   var changed=false;
   if(!mem){
-    mem={id:m.id,label:"進場者"+(++pk.memberCounter),name:pkCleanName(m.name),role:null,
+    mem={id:m.id,label:"進場者"+(++pk.memberCounter),name:pkSafeName(m.name),role:null,
       isCreator:false,lastSeen:Date.now(),online:true};
     pk.members.push(mem);changed=true;
   }
   mem.lastSeen=Date.now();
   if(mem.online===false){mem.online=true;changed=true}
-  var mName=pkCleanName(m.name);
+  var mName=pkSafeName(m.name);
   if(mem.name!==mName){mem.name=mName;changed=true}
   var mCtrl=m.ctrl==="motion"?"motion":"tap",mReady=m.ready===true;
   if(mem.ctrl!==mCtrl||mem.ready!==mReady){
@@ -7528,6 +7674,7 @@ function pkCoordinatorHandleMember(m){
 }
 function pkClaimTeam(role){
   if(!pkRoomActive())return;
+  if(!pkCheckMyName())return;
   if(pk.started&&role==="home"&&pk.homeId!==pk.myId){
     pkStatus("比賽已經開打，主隊已經有人上場。可以選觀賽。");return;
   }
@@ -7581,7 +7728,7 @@ function pkOnRoster(m){
   pk.homeId=m.homeId||"";pk.guestId=m.guestId||"";
   if(Array.isArray(m.members)){
     pk.members=m.members.filter(function(x){return x&&x.id}).map(function(x){
-      return{id:String(x.id),label:String(x.label||"進場者"),name:pkCleanName(x.name),
+      return{id:String(x.id),label:String(x.label||"進場者"),name:pkSafeName(x.name),
         role:(x.role==="home"||x.role==="guest"||x.role==="watch")?x.role:null,
         ctrl:x.ctrl==="motion"?"motion":"tap",ready:x.ready===true,
         isCreator:!!x.isCreator,online:x.online!==false,lastSeen:Date.now()};
@@ -7656,6 +7803,7 @@ function pkEnterStartedRole(){
 }
 function pkStartRoomGame(){
   if(!pk.isCreator||pk.started||!pkRoomActive())return;
+  if(!pkCheckMyName())return;
   var home=pkSlotOccupants("home")[0],guest=pkSlotOccupants("guest")[0];
   if(!home||!guest){
     pkStatus("主隊、客隊都到齊才能開球。把進場邀請傳給大家，進球場選邊。");
@@ -7755,6 +7903,7 @@ function pkStartRoomTimer(gen){
   },2500);
 }
 function pkCreateRoom(){
+  if(!pkCheckMyName())return;
   pkReadMyName();
   pkLeave(false);var gen=pk.gen;
   pk.mode="online";pk.viaMqtt=true;pk.roomState="lobby";
@@ -7775,6 +7924,8 @@ function pkCreateRoom(){
 function pkJoinRoom(code,autoWatch){
   code=(code||($("#pk-join-code").value||"")).trim().toUpperCase();
   if(code.length<6){pkStatus("請先輸入開賽者給你的球場碼。");return}
+  $("#pk-join-code").value=code; /* 代號被擋下時球場碼先留著，改好直接進 */
+  if(!pkCheckMyName())return;
   pkReadMyName();
   pkLeave(false);var gen=pk.gen;
   pk.mode="online";pk.viaMqtt=true;pk.roomState="lobby";
@@ -7858,6 +8009,7 @@ function pkSyncManualTeamUI(){
   });
 }
 function pkManualHost(){
+  if(!pkCheckMyName())return;
   var team=pk.manualTeamChosen?pk.manualTeam:"home";
   pkReadMyName();
   pkLeave(false);var gen=pk.gen;
@@ -7883,6 +8035,7 @@ function pkManualHost(){
   });
 }
 function pkManualGuestStart(){
+  if(!pkCheckMyName())return;
   var team=pk.manualTeamChosen?pk.manualTeam:"guest";
   pkReadMyName();
   pkLeave(false);
@@ -7895,6 +8048,7 @@ function pkManualGuestStart(){
   $("#pk-manual-in").focus();
 }
 function pkManualApply(){
+  if(!pkCheckMyName())return;
   var code=$("#pk-manual-in").value;
   if(!code.trim()){pkStatus("請先掃 QR 或貼上對手的長配對碼。");return}
   var gen=pk.gen;
@@ -8022,15 +8176,39 @@ function pkLocalView(L){
   return v;
 }
 function pkLocalRender(){if(pk.local)pkRender(pkLocalView(pk.local))}
+function pkMarkLocalNames(){ /* 本地兩人代號即時檢查，回傳第一個命中的欄位 */
+  var homeEl=$("#pk-local-home"),guestEl=$("#pk-local-guest");
+  var homeBad=!!(homeEl&&pkNameBad(homeEl.value));
+  var guestBad=!!(guestEl&&pkNameBad(guestEl.value));
+  pkMarkNameInput(homeEl,null,homeBad);
+  pkMarkNameInput(guestEl,null,guestBad);
+  var err=$("#pk-local-name-error");
+  if(err)err.hidden=!(homeBad||guestBad);
+  return homeBad?homeEl:guestBad?guestEl:null;
+}
 function pkStartLocal(){
+  /* 兩人代號都要通過不雅詞語檢查；主隊沒填時用自己的代號，也要檢查 */
+  var badEl=pkMarkLocalNames();
+  var homeRaw=pkCleanName(($("#pk-local-home")||{}).value);
+  if(badEl||(!homeRaw&&pkMyNameBad())){
+    if(!homeRaw&&pkMyNameBad()&&!badEl)pkCheckMyName();
+    else{
+      pkStatus("代號含有不雅詞語，請換一個代號再開始。");
+      toast("代號含有不雅詞語，請換一個代號");
+      var fold=badEl&&badEl.closest?badEl.closest("details"):null;
+      if(fold)fold.open=true;
+      if(badEl&&badEl.offsetParent!==null){badEl.focus();badEl.select()}
+    }
+    return;
+  }
   if(!pkMyReady()){
     pkStatus("你選了體感，校正完成（或切回點按）後才能開始回合制 PK。");
     if(motionReady)openCalibration();else chooseControl("motion",false);
     return;
   }
   pkReadMyName();
-  var localHome=pkCleanName(($("#pk-local-home")||{}).value)||pk.myName;
-  var localGuest=pkCleanName(($("#pk-local-guest")||{}).value);
+  var localHome=pkSafeName(($("#pk-local-home")||{}).value)||pk.myName;
+  var localGuest=pkSafeName(($("#pk-local-guest")||{}).value);
   pkLeave(false);pk.mode="local";pk.side="local";
   pkHideWaitActions();pkShowConnActions(false);
   pk.local={phase:"cover-shooter",shot:1,scoreH:0,scoreG:0,
@@ -8150,7 +8328,7 @@ function watchRender(s){
     s.ball={x:.5,y:1.04,scale:.55};
   if(typeof s.ball.scale!=="number")s.ball.scale=.55;
   watch.state=s;
-  var nameH=pkCleanName(s.nameH)||"主隊",nameG=pkCleanName(s.nameG)||"客隊";
+  var nameH=pkSafeName(s.nameH)||"主隊",nameG=pkSafeName(s.nameG)||"客隊";
   $("#watch-name-h").textContent=nameH;
   $("#watch-name-g").textContent=nameG;
   var shooter=pkShooterOf(s.shot),shooterName=shooter==="host"?nameH:nameG;
@@ -8294,6 +8472,10 @@ function watchRender(s){
   if(s.phase!=="done"&&s.phase!=="ended"){
     watch._fxShown=false;$("#watch-confetti").innerHTML="";
   }
+  /* 觀賽結算也能分享成績卡：比賽結束（有贏家）才出現 */
+  var watchShareBtn=$("#watch-share-result");
+  if(watchShareBtn)watchShareBtn.hidden=!((s.phase==="done"||s.phase==="ended")
+    &&(s.winner==="host"||s.winner==="guest"));
 }
 function watchCleanup(){
   watch.gen++;
@@ -8447,6 +8629,23 @@ $("#pk-watch-share-close").addEventListener("click",function(){
   $("#pk-watch-share").hidden=true;
 });
 $("#watch-exit").addEventListener("click",pkExitWatch);
+$("#watch-share-result").addEventListener("click",function(){
+  var s=watch.state;
+  if(!s||(s.phase!=="done"&&s.phase!=="ended")
+    ||!(s.winner==="host"||s.winner==="guest"))return;
+  var nameH=pkSafeName(s.nameH)||"主隊",nameG=pkSafeName(s.nameG)||"客隊";
+  var winnerName=s.winner==="host"?nameH:nameG;
+  setLastResult("PK 觀賽・"+nameH+" vs "+nameG,
+    winnerName+" 以 "+s.scoreH+"："+s.scoreG+" 獲勝",
+    "每人射 5 球・平手驟死輪","",
+    {big:s.scoreH+" : "+s.scoreG,unit:winnerName+" 獲勝",kind:"pk",
+     scenario:"我剛觀賞了一場精采 PK 賽",
+     challenge:"看得我也想下場試試身手！",
+     share:"我剛觀賞了一場（"+nameH+"）對（"+nameG+"）"
+       +s.scoreH+"："+s.scoreG+" 的精采 PK 賽，看得我也想下場試試身手！",
+     lines:[nameH+" vs "+nameG,"每人射 5 球・平手驟死輪"]});
+  shareResult();
+});
 $("#watch-fullscreen").addEventListener("click",function(){
   var el=$("#watch-screen");
   try{
@@ -8512,25 +8711,28 @@ $("#pk-local-quick").addEventListener("click",function(){
   if(!pkGateSetup())pkStartLocal()});
 $("#pk-room-local").addEventListener("click",function(){pkStartLocal()});
 $("#pk-my-name").addEventListener("input",pkApplyMyName);
+$("#pk-local-home").addEventListener("input",pkMarkLocalNames);
+$("#pk-local-guest").addEventListener("input",pkMarkLocalNames);
 $("#pk-my-name").addEventListener("keydown",function(e){
   if(e.key==="Enter")e.target.blur();
 });
 $("#pk-share-result").addEventListener("click",function(){
   var v=pk.lastView;
   if(!v||v.phase!=="done"||!v.winner)return;
-  setLastResult("PK 球賽・"+pkNameOf("host")+" vs "+pkNameOf("guest"),
-    pkNameOf(v.winner)+" 以 "+v.scoreH+"："+v.scoreG+" 獲勝",
+  /* 分享句依贏/輸/中性調整口吻（pkResultShareText），雙方代號都帶
+     通過不雅詞語檢查的代號，後接挑戰句與 App 連結。 */
+  var nameH=pkNameOf("host"),nameG=pkNameOf("guest");
+  var winnerName=pkNameOf(v.winner);
+  var text=pkResultShareText(pk.mode,pk.side,v.winner,
+    v.scoreH,v.scoreG,nameH,nameG);
+  var scenario=text.scenario,share=text.share,challenge=text.challenge;
+  setLastResult("PK 球賽・"+nameH+" vs "+nameG,
+    winnerName+" 以 "+v.scoreH+"："+v.scoreG+" 獲勝",
     "每人射 5 球・平手驟死輪",
     pk.mode!=="local"&&v.winner===pk.side?"PK 贏家":"",
-    {big:v.scoreH+" : "+v.scoreG,unit:pkNameOf(v.winner)+" 獲勝",kind:"pk",
-     scenario:(pk.mode==="local"||v.winner===pk.side)
-       ?"我剛剛贏得了一場 "+v.scoreH+"："+v.scoreG+" 的 PK 戰"
-       :pkNameOf(v.winner)+" 贏得了一場 "+v.scoreH+"："+v.scoreG+" 的 PK 戰",
-     share:((pk.mode==="local"||v.winner===pk.side)
-       ?"我剛剛在來玩袋棍球贏得了一場 PK 戰，"
-       :pkNameOf(v.winner)+" 剛剛在來玩袋棍球贏得了一場 PK 戰，")
-       +pkNameOf("host")+" "+v.scoreH+"："+v.scoreG+" "+pkNameOf("guest")+"，你能贏我嗎？",
-     lines:[pkNameOf("host")+" vs "+pkNameOf("guest"),"每人射 5 球・平手驟死輪"]});
+    {big:v.scoreH+" : "+v.scoreG,unit:winnerName+" 獲勝",kind:"pk",
+     scenario:scenario,share:share,challenge:challenge,
+     lines:[nameH+" vs "+nameG,"每人射 5 球・平手驟死輪"]});
   shareResult();
 });
 /* PK 操作方式切換：點按保留、隨時可切；體感共用統一握法校正 */
