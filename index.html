@@ -1696,6 +1696,44 @@ body.watch-on .bottom-nav{display:none}
 .watch-keeper-label,.watch-shooter-label{max-width:72%;overflow:hidden;
   text-overflow:ellipsis}
 @media(max-width:420px){.pk-local-names{grid-template-columns:1fr 1fr;gap:8px}}
+
+/* ===== PK 簡化：一屏只留開賽動作，說明收進摺疊 ===== */
+.pk-lobby{gap:8px}
+.pk-sub{margin:0!important;font-size:14px}
+.pk-name-row{margin:12px 0 0}
+.pk-name-row label{white-space:nowrap}
+#screen-challenge .pk-ctrl-row{margin:10px 0 0}
+#pk-ctrl-hint{margin:5px 0 0!important}
+#pk-entry{margin-top:14px}
+.pk-create-btn{width:100%;padding:15px 18px!important;font-size:17px!important}
+.pk-join-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.pk-join-label{font-weight:900;color:var(--muted);font-size:14px;white-space:nowrap}
+.pk-join-row .btn{white-space:nowrap}
+.pk-fallback-btn{width:100%;margin-top:6px;background:transparent;color:var(--orange);font:inherit;cursor:pointer;
+  border:0;box-shadow:none;font-weight:900;font-size:14px;min-height:42px;padding:8px}
+.pk-status:empty{display:none}
+.pk-status{margin-top:8px!important;line-height:1.55}
+.pk-lobby details.fold>summary{min-height:42px;font-size:14px}
+.pk-help{margin-top:8px}
+.pk-help ul{margin:0;padding-left:1.2em;color:var(--muted);line-height:1.75;font-size:14px}
+.pk-help b{color:var(--ink)}
+/* 進球場後：名字列收起，只留選邊／邀請／開球 */
+.pk-main-card:has(#pk-room:not([hidden])) .pk-name-row{display:none}
+.pk-lobby:has(#pk-setup:not([hidden])) .pk-ctrl-row,
+.pk-lobby:has(#pk-setup:not([hidden])) #pk-ctrl-hint{display:none}
+.pk-room{gap:10px;margin-top:12px}
+.pk-invite-head{justify-content:center}
+.pk-invite-head span{font-weight:900;color:var(--muted)}
+#pk-start{width:100%;padding:14px 18px;font-size:17px}
+.pk-invite-box{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+#pk-invite-qr{width:132px;height:132px;margin:0}
+#pk-invite-link{display:none}
+.pk-invite-btns{display:flex;flex-direction:column;gap:8px}
+.pk-invite-btns .btn{min-width:150px}
+.pk-members{justify-content:center;margin-top:0}
+.pk-room-secondary{justify-content:center}
+.pk-room-secondary .btn{color:var(--muted)}
+@media(max-width:420px){.pk-join-label{display:none}}
 </style>
 </head>
 <body>
@@ -2456,7 +2494,6 @@ body.watch-on .bottom-nav{display:none}
       <div class="pk-lobby" id="pk-lobby">
         <div class="pk-card pk-setup" id="pk-setup" hidden>
           <div class="pk-setup-head"><h3>先選操作方式</h3><span class="ctrl-first-hint">第一次 PK</span></div>
-          <p>點按或體感，選完收合，再開一場 PK 球賽，或輸入球場碼進場。</p>
           <div class="ctrl-seg" role="group" aria-label="PK 操作方式選擇">
             <button type="button" class="ctrl-seg-btn pk-ctrl-btn pk-setup-btn sel" data-ctrl="tap" aria-pressed="true">
               <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.5 3"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>點按</span>
@@ -2468,14 +2505,10 @@ body.watch-on .bottom-nav{display:none}
             </button>
           </div>
         </div>
-        <div class="pk-card">
-          <h3>即時 PK：一個人開賽，邀請大家進球場</h3>
+        <div class="pk-card pk-main-card">
+          <h3>即時 PK 對決</h3>
           <div id="pk-intro">
-            <p>一個人先<b>開一場球賽</b>，把進場邀請或 QR 傳給大家；大家進到同一個球場後，自己選邊：<b>主隊、客隊或觀賽</b>，像選搖桿一樣。主隊、客隊各一人上場，觀賽不限人數（看兩邊動作，不顯示想打哪裡）。一人射門、一人守門，<b>每球交換攻守，視角也跟著換</b>（射門時是射門視角看球門與守門員，守門時換守門員第一人稱看射手），每人射 5 球，平手驟死輪，主隊先射第一球。<b>選體感的選手要先校正完成</b>（主客隊都選體感時，兩邊都要校正好），主客隊都就緒開賽者才能開球；選點按直接就緒，觀賽不擋開球。</p>
-            <ol class="pk-steps">
-              <li><b>1</b> 填名字、開一場球賽</li><li><b>2</b> 邀請大家進球場</li>
-              <li><b>3</b> 各自選邊</li><li><b>4</b> 開賽者開球</li>
-            </ol>
+            <p class="pk-sub">兩人輪流射門／守門，每人射 5 球，平手驟死。觀賽不限人數。</p>
           </div>
           <div class="pk-ctrl-row"><span class="control-label">操作方式</span>
             <div class="control-switch" role="group" aria-label="PK 操作方式切換">
@@ -2484,25 +2517,23 @@ body.watch-on .bottom-nav{display:none}
             </div>
             <button type="button" class="btn ghost pk-small" id="pk-calib" hidden>體感校正</button>
           </div>
-          <p class="pk-note" id="pk-ctrl-hint">點按：射門點角落，守門滑動移桿。也可切體感：射門揮手機、守門傾斜移桿。</p>
+          <p class="pk-note" id="pk-ctrl-hint">點按：點角落射門，滑動移桿守門。</p>
           <div class="pk-name-row">
-            <label for="pk-my-name">你的名字</label>
+            <label for="pk-my-name">名字</label>
             <input id="pk-my-name" class="pk-name-input" type="text" maxlength="10"
               autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"
-              placeholder="例：藍鵲／小明" aria-label="你的名字">
-            <p class="pk-name-hint">名字會顯示在選邊、比分、觀賽與結果畫面（投影上就是「藍鵲 vs 小明」）。不填就顯示主隊／客隊。</p>
+              placeholder="例：藍鵲（不填顯示主隊／客隊）" aria-label="你的名字">
           </div>
           <div id="pk-entry">
-            <div class="pk-actions">
-              <button class="btn" id="pk-create" type="button">開一場球賽，邀請大家</button>
-              <span class="pk-or">或</span>
+            <button class="btn pk-create-btn" id="pk-create" type="button">開一場球賽</button>
+            <div class="pk-join-row">
+              <span class="pk-join-label">有球場碼？</span>
               <input id="pk-join-code" class="pk-code-input" type="text" inputmode="text"
                 autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"
                 autocapitalize="characters" maxlength="8" placeholder="輸入球場碼" aria-label="球場碼">
               <button class="btn green" id="pk-join" type="button">進球場</button>
             </div>
-            <button class="btn pk-fallback-btn" id="pk-local-quick" type="button">連線不順？改用同一支手機輪流玩（不用連線）</button>
-            <p class="pk-note">收到進場邀請或 QR 的人，點開就會進到同一個球場，再自己選主隊、客隊或觀賽。也可以直接輸入球場碼進場；球場碼只給要邀請的人，不要公開貼出。這是遊戲對決模式，不是正式 Sixes 規則（正式比賽平手打滿 3 分鐘延長賽，不用點球決勝）。</p>
+            <button class="pk-fallback-btn" id="pk-local-quick" type="button">同一支手機輪流玩（不用連線）→</button>
           </div>
           <p class="pk-status" id="pk-status" role="status"></p>
           <div class="pk-actions pk-wait-actions" id="pk-wait-actions" hidden>
@@ -2515,7 +2546,6 @@ body.watch-on .bottom-nav{display:none}
               <span>球場碼</span><b class="num" id="pk-room-code"></b>
               <button class="btn ghost pk-small" id="pk-copy-code" type="button">複製球場碼</button>
             </div>
-            <h4>你站哪一邊？</h4>
             <div class="pk-slots" role="group" aria-label="選擇主隊、客隊或觀賽">
               <button type="button" class="pk-slot" data-role="home" aria-pressed="false">
                 <span class="slot-name">主隊</span><span class="slot-desc">先射第一球</span>
@@ -2531,26 +2561,37 @@ body.watch-on .bottom-nav{display:none}
               </button>
             </div>
             <p class="pk-note pk-invite-note" id="pk-room-hint">先選一邊。</p>
-            <div class="pk-actions pk-room-actions">
-              <button class="btn" id="pk-start" type="button" hidden disabled>開球</button>
-              <button class="btn ghost pk-small" id="pk-room-local" type="button">連線不順，改同一支手機輪流</button>
+            <button class="btn" id="pk-start" type="button" hidden disabled>開球</button>
+            <div class="pk-invite-box">
+              <canvas id="pk-invite-qr" width="180" height="180" hidden></canvas>
+              <div class="pk-invite-btns">
+                <button class="btn green pk-small" id="pk-share-invite" type="button">分享邀請</button>
+                <button class="btn ghost pk-small" id="pk-copy-link" type="button">複製邀請連結</button>
+              </div>
+            </div>
+            <p class="pk-invite-link" id="pk-invite-link"></p>
+            <div class="pk-members" id="pk-members"></div>
+            <div class="pk-actions pk-room-secondary">
+              <button class="btn ghost pk-small" id="pk-room-local" type="button">改同一支手機輪流</button>
               <button class="btn ghost pk-small" id="pk-room-leave" type="button">離開球場</button>
             </div>
-            <h4>邀請大家進球場</h4>
-            <canvas id="pk-invite-qr" width="180" height="180" hidden></canvas>
-            <p class="pk-note pk-invite-note">大家掃 QR 或點進場邀請，進到同一個球場後再選主隊、客隊或觀賽。想看比賽的人掃這個，進來選「觀賽」就能看兩邊動作。</p>
-            <p class="pk-invite-link" id="pk-invite-link"></p>
-            <div class="pk-actions">
-              <button class="btn green pk-small" id="pk-share-invite" type="button">分享進場邀請</button>
-              <button class="btn ghost pk-small" id="pk-copy-link" type="button">複製進場邀請</button>
-            </div>
-            <h4>已進場的人</h4>
-            <div class="pk-members" id="pk-members"></div>
           </div>
         </div>
-        <details class="fold pk-manual-fold"><summary>進階：連不上時的手動配對（長配對碼）</summary>
+        <details class="fold"><summary>玩法說明</summary>
+          <div class="pk-card pk-help">
+            <ul>
+              <li><b>開賽：</b>一人開球賽，分享邀請或 QR；大家進場後自己選主隊、客隊或觀賽。</li>
+              <li><b>上場：</b>主隊、客隊各一人，觀賽不限人數；主隊先射第一球。</li>
+              <li><b>每球交換攻守</b>，視角跟著換：射門看球門，守門是第一人稱看射手。</li>
+              <li><b>體感</b>要先校正完成才能開球；點按直接就緒，觀賽不擋開球。</li>
+              <li>球場碼只給要邀請的人，不要公開貼出。</li>
+              <li>這是遊戲對決，不是正式 Sixes 規則（正式比賽平手打滿 3 分鐘延長賽）。</li>
+            </ul>
+          </div>
+        </details>
+        <details class="fold pk-manual-fold"><summary>連不上？手動配對</summary>
           <div class="pk-card pk-manual">
-            <p>一般不用開這裡：開一場球賽傳進場邀請或 QR，大家進球場選邊就好。只有公開信令連不上時，才用這裡的長配對碼讓兩位球員手動連線（手動連線沒有觀賽）：先選你想當主隊還是客隊，一個人開賽產生邀請 QR，另一個人掃或貼上後產生回覆 QR，開賽者再掃或貼回完成連線。兩人選到同一隊時，後進場的人會自動改到另一隊。</p>
+            <p>公開信令連不上時才用（沒有觀賽）：一人產生邀請 QR，對手掃完產生回覆 QR，開賽者再掃回就連上。</p>
             <div class="pk-manual-team"><span class="control-label">我想當</span>
               <div class="control-switch" role="group" aria-label="手動配對選擇主隊或客隊">
                 <button type="button" class="pk-manual-team-btn sel" data-team="home" aria-pressed="true">主隊</button>
@@ -2580,15 +2621,16 @@ body.watch-on .bottom-nav{display:none}
             <video id="pk-scan-video" playsinline muted hidden></video>
           </div>
         </details>
-        <div class="pk-card">
-          <h3>回合制：同一支手機輪流</h3>
-          <p>連線失敗或只有一支手機時用這個：先填兩邊名字，射門員秘密選角落，把手機交給守門員選站位，再一起揭曉。每球交換攻守，每人射 5 球，平手驟死輪。體感也可用：射門傾斜瞄角落輕揮、守門傾斜移桿。</p>
+        <details class="fold"><summary>同一支手機輪流（設定兩人名字）</summary>
+        <div class="pk-card pk-help">
+          <p>射門員秘密選角落，把手機交給守門員選站位，再一起揭曉。</p>
           <div class="pk-local-names">
             <label>主隊名字<input id="pk-local-home" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：藍鵲"></label>
             <label>客隊名字<input id="pk-local-guest" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：小明"></label>
           </div>
-          <button class="btn green" id="pk-local" type="button">開始同一支手機輪流 PK</button>
+          <button class="btn green pk-create-btn" id="pk-local" type="button">開始輪流 PK</button>
         </div>
+        </details>
       </div>
       <div class="pk-game" id="pk-game" hidden>
         <div class="scoreboard">
@@ -5788,12 +5830,12 @@ function pkSyncCtrlUI(){
   }
   if(hint){
     hint.textContent=isNoMotion()
-      ?"桌機用滑鼠點按：射門點角落，守門滑動移桿。體感揮手機請用手機開啟。"
+      ?"桌機：點角落射門，滑動移桿守門。"
       :motion&&(!motionReady||!calib.done)
-      ?"體感尚未校正：校正完成前不能開球（主客隊都選體感時，兩邊都要校正完成）。先點「體感校正」完成統一握法校正，或切回點按直接就緒。"
+      ?"體感未校正：先點「體感校正」，或切回點按。"
       :motion
-      ?"體感（統一握法：右手握下半部、上端是桿頭）：射門視角傾斜瞄角落再輕揮出手，守門視角傾斜移大桿、低球壓低手機封角。點按/滑動仍可同時用，隨時可切回點按。"
-      :"點按：射門視角點角落，守門視角滑動移大桿（低球往下滑，桿頭朝下封角）。也可切體感：射門揮手機、守門傾斜移桿。";
+      ?"體感：傾斜瞄角落輕揮射門，傾斜移桿守門（低球壓低手機）。"
+      :"點按：點角落射門，滑動移桿守門。";
   }
   var setup=$("#pk-setup");
   if(setup)setup.hidden=!pkSetupNeeded()
@@ -6959,33 +7001,28 @@ function pkRenderRoom(){
   startBtn.textContent=present&&calibWaiting.length?"等校正完成":"開球";
   if(pk.started){
     hint.textContent=!pk.guestId
-      ?"比賽進行中，客隊還沒人上場：選客隊可以接替上場，或選觀賽。"
-      :"比賽進行中：選觀賽看主隊／客隊賽況。";
+      ?"比賽進行中：選客隊接替上場，或選觀賽。"
+      :"比賽進行中：選觀賽看賽況。";
   }else if(!pk.myTeam){
     hint.textContent=pk.isCreator
-      ?"你是開賽者，也要先選邊，再把進場邀請傳給大家。"
-      :"先選一邊：主隊、客隊各一人上場，觀賽不限人數。";
+      ?"先選一邊，再分享邀請給大家。"
+      :"先選一邊。";
   }else if(pk.isCreator){
     hint.textContent=ready
-      ?pkNameOf("home")+" vs "+pkNameOf("guest")+"都到齊也都就緒了，按「開球」；觀賽會自動跟上。"
+      ?pkNameOf("home")+" vs "+pkNameOf("guest")+"都就緒了，開球吧！"
       :present&&calibWaiting.length
-      ?"主隊、客隊都到齊了，還等"+calibWaiting.join("和")
-        +"體感校正完成才能開球。"
+      ?"等"+calibWaiting.join("和")+"體感校正完成。"
         +(((pk.myTeam==="home"&&home&&!pkMemberReady(home))
             ||(pk.myTeam==="guest"&&guest&&!pkMemberReady(guest)))
-          ?"你先點上方「體感校正」完成校正，或切回點按。":"")
-      :"你選了"+pkTeamName(pk.myTeam)+"。把進場邀請傳給大家，等主隊、客隊到齊"
-        +"（選體感的要校正完成）就能開球"
-        +(!home?"（還缺主隊）":!guest?"（還缺客隊）":"（等選手連線恢復）")+"。";
+          ?"點上方「體感校正」，或切回點按。":"")
+      :"你選了"+pkTeamName(pk.myTeam)+"，分享邀請等對手進場"
+        +(!home?"（缺主隊）":!guest?"（缺客隊）":"（等連線恢復）")+"。";
   }else if((pk.myTeam==="home"||pk.myTeam==="guest")&&!pkMyReady()){
-    hint.textContent="你選了"+pkTeamName(pk.myTeam)
-      +"，體感還沒校正完成：先點上方「體感校正」完成校正（或切回點按），"
-      +"主客隊都就緒後開賽者才能開球。";
+    hint.textContent="體感未校正：點上方「體感校正」，或切回點按。";
   }else if((pk.myTeam==="home"||pk.myTeam==="guest")&&present&&calibWaiting.length){
-    hint.textContent="你已就緒，等"+calibWaiting.join("和")
-      +"體感校正完成，開賽者就能開球。";
+    hint.textContent="你已就緒，等"+calibWaiting.join("和")+"校正完成。";
   }else{
-    hint.textContent="你選了"+pkTeamName(pk.myTeam)+"，等開賽者開球。開球前可以改選其他邊。";
+    hint.textContent="你選了"+pkTeamName(pk.myTeam)+"，等開賽者開球。";
   }
 }
 function pkPruneMembers(){
