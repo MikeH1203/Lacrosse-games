@@ -1492,7 +1492,7 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
    能捲到鍵盤上方；版面高度由 --app-h 凍結，不跟鍵盤縮放 */
 body.kb-typing .bottom-nav{display:none}
 body.kb-typing .pk-lobby{padding-bottom:42vh}
-/* ===== PK 房間：一個人創建邀請大家，進房後選主隊/客隊/觀眾（像選搖桿）===== */
+/* ===== PK 房間：一個人創建邀請大家，進房後選主隊/客隊/觀賽（像選搖桿）===== */
 .pk-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
 .pk-steps li{font-size:12.5px;font-weight:900;color:var(--muted);background:var(--surface2);
   border:1px solid var(--line);border-radius:999px;padding:5px 11px}
@@ -1532,7 +1532,7 @@ body.kb-typing .pk-lobby{padding-bottom:42vh}
   .pk-slot .slot-desc{font-size:10.5px}
   .pk-slot .slot-who{font-size:11px;padding:2px 7px}
 }
-/* ===== 觀眾投影：觀眾螢幕唯讀看主隊/客隊賽況（投影/電視大字）===== */
+/* ===== 觀賽：唯讀看主隊/客隊賽況===== */
 #pk-watch-share-qr{display:block;margin:2px auto;background:#fff;
   border-radius:12px;padding:6px;max-width:100%}
 #pk-watch-share-qr[hidden]{display:none}
@@ -1932,7 +1932,7 @@ body.watch-on .bottom-nav{display:none}
 <section class="screen" id="screen-challenge">
   <div class="wrap section">
     <h2>挑戰區</h2>
-    <p class="lead">射門靠眼力與時機，守門靠站位與反應，運球靠搖桿節奏，問答靠規則，PK 創建房間邀請大家，選主隊、客隊或觀眾即時對戰。</p>
+    <p class="lead">射門靠眼力與時機，守門靠站位與反應，運球靠搖桿節奏，問答靠規則，PK 創建房間邀請大家，選主隊、客隊或觀賽即時對戰。</p>
     <div class="tabs" role="tablist">
       <button id="tab-shoot" class="sel" aria-label="射門模式"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>射門</button>
       <button id="tab-goalie" aria-label="守門模式"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-goalie"/></svg>守門</button>
@@ -2351,7 +2351,7 @@ body.watch-on .bottom-nav{display:none}
         <div class="pk-card">
           <h3>即時 PK：一個人創建，邀請大家</h3>
           <div id="pk-intro">
-            <p>一個人先<b>創建房間</b>，把邀請連結或 QR 傳給大家；大家進到同一個房間後，自己選<b>主隊、客隊或觀眾</b>，像選搖桿一樣。主隊、客隊各一人，觀眾不限人數（投影看兩邊動作，不顯示想打哪裡）。一人射門、一人守門，<b>每球交換攻守</b>，每人射 5 球，平手驟死輪，主隊先射第一球。</p>
+            <p>一個人先<b>創建房間</b>，把邀請連結或 QR 傳給大家；大家進到同一個房間後，自己選<b>主隊、客隊或觀賽</b>，像選搖桿一樣。主隊、客隊各一人，觀賽不限人數（看兩邊動作，不顯示想打哪裡）。一人射門、一人守門，<b>每球交換攻守</b>，每人射 5 球，平手驟死輪，主隊先射第一球。</p>
             <ol class="pk-steps">
               <li><b>1</b> 創建房間</li><li><b>2</b> 邀請大家進來</li>
               <li><b>3</b> 各自選位置</li><li><b>4</b> 創建者開始比賽</li>
@@ -2374,7 +2374,7 @@ body.watch-on .bottom-nav{display:none}
                 autocapitalize="characters" maxlength="8" placeholder="輸入房間碼" aria-label="房間碼">
               <button class="btn green" id="pk-join" type="button">加入房間</button>
             </div>
-            <p class="pk-note">收到邀請連結或 QR 的人，點開就會進到同一個房間，再自己選主隊、客隊或觀眾。房間碼只給要邀請的人，不要公開貼出。這是遊戲對決模式，不是正式 Sixes 規則（正式比賽平手打滿 3 分鐘延長賽，不用點球決勝）。</p>
+            <p class="pk-note">收到邀請連結或 QR 的人，點開就會進到同一個房間，再自己選主隊、客隊或觀賽。房間碼只給要邀請的人，不要公開貼出。這是遊戲對決模式，不是正式 Sixes 規則（正式比賽平手打滿 3 分鐘延長賽，不用點球決勝）。</p>
           </div>
           <p class="pk-status" id="pk-status" role="status"></p>
           <div class="pk-actions pk-wait-actions" id="pk-wait-actions" hidden>
@@ -2388,7 +2388,7 @@ body.watch-on .bottom-nav{display:none}
               <button class="btn ghost pk-small" id="pk-copy-code" type="button">複製房間碼</button>
             </div>
             <h4>選你的位置</h4>
-            <div class="pk-slots" role="group" aria-label="選擇主隊、客隊或觀眾">
+            <div class="pk-slots" role="group" aria-label="選擇主隊、客隊或觀賽">
               <button type="button" class="pk-slot" data-role="home" aria-pressed="false">
                 <span class="slot-name">主隊</span><span class="slot-desc">先射第一球</span>
                 <span class="slot-who" id="pk-slot-home">空位</span>
@@ -2398,7 +2398,7 @@ body.watch-on .bottom-nav{display:none}
                 <span class="slot-who" id="pk-slot-guest">空位</span>
               </button>
               <button type="button" class="pk-slot" data-role="watch" aria-pressed="false">
-                <span class="slot-name">觀眾</span><span class="slot-desc">投影看比賽</span>
+                <span class="slot-name">觀賽</span><span class="slot-desc">看兩邊動作</span>
                 <span class="slot-who" id="pk-slot-watch">0 人</span>
               </button>
             </div>
@@ -2409,7 +2409,7 @@ body.watch-on .bottom-nav{display:none}
             </div>
             <h4>邀請大家進來</h4>
             <canvas id="pk-invite-qr" width="180" height="180" hidden></canvas>
-            <p class="pk-note pk-invite-note">大家掃 QR 或點連結，進到同一個房間後再選主隊、客隊或觀眾。投影機、電視也掃這個，進來選「觀眾」就能大字看兩邊動作。</p>
+            <p class="pk-note pk-invite-note">大家掃 QR 或點連結，進到同一個房間後再選主隊、客隊或觀賽。想看比賽的人掃這個，進來選「觀賽」就能看兩邊動作。</p>
             <p class="pk-invite-link" id="pk-invite-link"></p>
             <div class="pk-actions">
               <button class="btn green pk-small" id="pk-share-invite" type="button">分享邀請連結</button>
@@ -2421,7 +2421,7 @@ body.watch-on .bottom-nav{display:none}
         </div>
         <details class="fold pk-manual-fold"><summary>進階：連不上時的手動配對（長配對碼）</summary>
           <div class="pk-card pk-manual">
-            <p>一般不用開這裡：創建房間傳邀請連結或 QR，大家進來選位置就好。只有公開信令連不上時，才用這裡的長配對碼讓兩位選手手動配對（手動配對沒有觀眾投影）：先選你想當主隊還是客隊，一個人創建產生邀請 QR，另一個人掃或貼上後產生回覆 QR，創建者再掃或貼回完成配對。兩人選到同一隊時，加入者會自動改到另一隊。</p>
+            <p>一般不用開這裡：創建房間傳邀請連結或 QR，大家進來選位置就好。只有公開信令連不上時，才用這裡的長配對碼讓兩位選手手動配對（手動配對沒有觀賽）：先選你想當主隊還是客隊，一個人創建產生邀請 QR，另一個人掃或貼上後產生回覆 QR，創建者再掃或貼回完成配對。兩人選到同一隊時，加入者會自動改到另一隊。</p>
             <div class="pk-manual-team"><span class="control-label">我想當</span>
               <div class="control-switch" role="group" aria-label="手動配對選擇主隊或客隊">
                 <button type="button" class="pk-manual-team-btn sel" data-team="home" aria-pressed="true">主隊</button>
@@ -2490,7 +2490,7 @@ body.watch-on .bottom-nav{display:none}
           </div>
           <button class="btn green pk-small" id="pk-reconnect" type="button" hidden>重新連線</button>
           <button class="btn ghost pk-small" id="pk-game-local" type="button" hidden>改玩回合制</button>
-          <button class="btn ghost pk-small" id="pk-watch-open" type="button" hidden>觀眾投影</button>
+          <button class="btn ghost pk-small" id="pk-watch-open" type="button" hidden>觀賽</button>
           <button class="btn ghost" id="pk-leave" type="button">離開 PK</button>
         </div>
       </div>
@@ -2562,25 +2562,25 @@ body.watch-on .bottom-nav{display:none}
   </div>
 </section>
 
-<div class="pk-watch-share" id="pk-watch-share" hidden role="dialog" aria-label="觀眾投影連結">
-  <h3>觀眾投影</h3>
-  <p>投影機、電視或另一台電腦掃 QR 或開連結，會直接以觀眾身分加入同一個房間，大字看主隊／客隊賽況。觀眾只能看，不會影響比賽；也可以傳房間邀請，讓他進來自己選「觀眾」。</p>
+<div class="pk-watch-share" id="pk-watch-share" hidden role="dialog" aria-label="觀賽連結">
+  <h3>觀賽</h3>
+  <p>掃 QR 或開連結，會直接以觀賽身分加入同一個房間，看主隊／客隊賽況。觀賽只能看，不會影響比賽；也可以傳房間邀請，讓他進來自己選「觀賽」。</p>
   <canvas id="pk-watch-share-qr" width="200" height="200" hidden></canvas>
   <p class="pk-invite-link" id="pk-watch-share-link"></p>
   <div class="pk-actions" style="justify-content:center">
-    <button class="btn green pk-small" id="pk-share-watch2" type="button">分享投影連結</button>
-    <button class="btn ghost pk-small" id="pk-copy-watch2" type="button">複製投影連結</button>
+    <button class="btn green pk-small" id="pk-share-watch2" type="button">分享觀賽連結</button>
+    <button class="btn ghost pk-small" id="pk-copy-watch2" type="button">複製觀賽連結</button>
     <button class="btn ghost pk-small" id="pk-watch-share-close" type="button">關閉</button>
   </div>
 </div>
 
-<div class="watch-screen" id="watch-screen" aria-label="PK 觀眾投影">
+<div class="watch-screen" id="watch-screen" aria-label="PK 觀賽">
   <div class="watch-top">
     <span class="watch-live" id="watch-live" data-state="waiting"><i></i><span id="watch-live-text">連線中…</span></span>
     <span class="watch-code num" id="watch-code"></span>
     <span class="spacer"></span>
-    <button type="button" id="watch-fullscreen">全螢幕投影</button>
-    <button type="button" id="watch-exit">離開觀眾席</button>
+    <button type="button" id="watch-fullscreen">全螢幕</button>
+    <button type="button" id="watch-exit">離開觀賽</button>
   </div>
   <div class="watch-main">
     <div class="watch-team home">
@@ -5260,9 +5260,9 @@ bindCradleTap("#cradle-right",function(){cradleLane(1)});
    遊戲對決模式（非正式 Sixes 規則）：每球交換攻守、每人射 5 球、
    平手驟死輪（兩人各射一球，只有一人進球者勝），主隊先射。
    流程：一個人創建房間產生邀請連結/QR/房間碼，大家進到同一房間後
-   自己選主隊、客隊或觀眾（像選搖桿）；創建者也選位置，可以當觀眾。
+   自己選主隊、客隊或觀賽（像選搖桿）；創建者也選位置，可以選觀賽。
    主隊客隊到齊後由創建者按開始。創建者開賽前協調名單，開賽後由主隊
-   裝置作權威判定並廣播觀眾賽況，客隊只送輸入、收狀態；觀眾唯讀投影，
+   裝置作權威判定並廣播觀賽賽況，客隊只送輸入、收狀態；觀賽唯讀，
    瞄準期不露射門角落與守門站位，出手後才揭曉。
    連線：房間名單/配對訊息以房間碼加密，經免費公開 MQTT 信令轉交
    （同時連三個 broker 去重，避免大家落到不同 broker），選手對戰走
@@ -5282,18 +5282,18 @@ var pk={mode:null,side:null,pc:null,dc:null,mqtt:null,mqttClients:[],code:"",sid
   connLost:false,pausedAt:0,lastSeen:0,heartbeatTimer:null,watchTimer:null,
   waitHintTimer:null,reconnectTimer:null,offerTimer:null,answeredSid:"",
   acceptedAnswerSid:"",retryFn:null,
-  /* 房間：創建者邀請大家，進房選主隊/客隊/觀眾；side 是比賽身分
-     （host=主隊權威端、guest=客隊、watch=觀眾），與誰創建房間無關 */
+  /* 房間：創建者邀請大家，進房選主隊/客隊/觀賽；side 是比賽身分
+     （host=主隊權威端、guest=客隊、watch=觀賽），與誰創建房間無關 */
   isCreator:false,creatorId:"",myId:"",myTeam:null,desiredTeam:null,members:[],
   started:false,roomState:"idle",coordinatorId:"",homeId:"",guestId:"",
   rosterEpoch:-1,rosterSeq:0,lastRosterAt:0,roomTimer:null,memberCounter:0,
   offerPayload:null,answerPayload:null,lastOfferAt:0,offerMaking:false,seenMids:{},autoWatch:false,
   enteredStarted:false,roomEnteredAt:0,
-  /* 觀眾投影：主隊加密廣播賽況到同一房間的 watch 主題，觀眾唯讀訂閱 */
+  /* 觀賽：主隊加密廣播賽況到同一房間的 watch 主題，觀賽唯讀訂閱 */
   watchSeq:0,watchLastPub:0,watchPubTimer:null,watchBusy:false,
-  watchCode:"",watchTopicBase:""}; /* watchCode 就是房間碼：同一房間，觀眾不另給碼 */
+  watchCode:"",watchTopicBase:""}; /* watchCode 就是房間碼：同一房間，觀賽不另給碼 */
 var pkInviteUrl=""; /* 房間邀請短連結（?pk=房間碼，進房後選位置） */
-var pkWatchUrl=""; /* 投影連結（?watch=房間碼，直接以觀眾加入同一房間） */
+var pkWatchUrl=""; /* 觀賽連結（?watch=房間碼，直接以觀賽加入同一房間） */
 var pkAim={x:.5,y:.5},pkAimHist=[]; /* PK 體感射門十字（舞台比例，傾斜控制） */
 function pkStatus(t){$("#pk-status").textContent=t||""}
 function pkSetConn(state,text){
@@ -5601,7 +5601,7 @@ function pkOnlineView(H,side){
     rematch:H.phase==="done"};
 }
 function pkBroadcast(force){
-  if(pk.side==="host")pkWatchPublish(force); /* 觀眾投影同步（節流在函式內） */
+  if(pk.side==="host")pkWatchPublish(force); /* 觀賽同步（節流在函式內） */
   if(pk.side!=="host"||!pk.dc||pk.dc.readyState!=="open"||!pk.H)return;
   var now=performance.now();
   if(!force&&now-pk.lastBroadcast<90)return;
@@ -5610,7 +5610,7 @@ function pkBroadcast(force){
   try{pk.dc.send(JSON.stringify({t:"state",s:{phase:H.phase,shot:H.shot,
     scoreH:H.scoreH,scoreG:H.scoreG,history:H.history||[],goalie:H.goalie,ball:H.ball,
     msg:H.msg,winner:H.winner,leftSec:H.leftSec,
-    watchCode:pk.watchCode}}))}catch(e){} /* 房間碼經點對點同步，客隊也能分享投影連結 */
+    watchCode:pk.watchCode}}))}catch(e){} /* 房間碼經點對點同步，客隊也能分享觀賽連結 */
 }
 function pkHostRender(){if(pk.H)pkRender(pkOnlineView(pk.H,"host"))}
 function pkHostShoot(cornerIdx){
@@ -5764,7 +5764,7 @@ function pkWireDC(dc){
     pkHideWaitActions();pkShowConnActions(false);
     pkSetConn("ok","已連線");
     /* MQTT 信令保留不關：斷線時主隊靠它重發邀請、客隊靠它收新邀請自動重連，
-       主隊也靠它更新房間名單與觀眾賽況 */
+       主隊也靠它更新房間名單與觀賽賽況 */
     pkStartHeartbeat();
     if(pk.connLost)pkResumeFromLoss();
     if(pk.side==="host"){
@@ -5890,7 +5890,7 @@ function pkRandId(){
   return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 }
 function pkTeamName(role){
-  return role==="home"?"主隊":role==="guest"?"客隊":role==="watch"?"觀眾":"未選位置";
+  return role==="home"?"主隊":role==="guest"?"客隊":role==="watch"?"觀賽":"未選位置";
 }
 function pkRoomActive(){
   return pk.mode==="online"&&pk.viaMqtt&&pk.roomState!=="idle";
@@ -6145,15 +6145,15 @@ function pkRenderRoom(){
   startBtn.disabled=!ready;
   if(pk.started){
     hint.textContent=!pk.guestId
-      ?"比賽進行中，客隊位置空著：選客隊可以接替上場，或選觀眾看投影。"
-      :"比賽進行中：選觀眾進投影看主隊／客隊賽況。";
+      ?"比賽進行中，客隊位置空著：選客隊可以接替上場，或選觀賽。"
+      :"比賽進行中：選觀賽看主隊／客隊賽況。";
   }else if(!pk.myTeam){
     hint.textContent=pk.isCreator
       ?"你是創建者，也要先選你的位置，再把邀請傳給大家。"
-      :"先點一個位置：主隊、客隊各一人，觀眾不限人數。";
+      :"先點一個位置：主隊、客隊各一人，觀賽不限人數。";
   }else if(pk.isCreator){
     hint.textContent=ready
-      ?"主隊、客隊都到齊了，按「開始比賽」；觀眾會自動進投影。"
+      ?"主隊、客隊都到齊了，按「開始比賽」；觀賽會自動開始。"
       :"你選了"+pkTeamName(pk.myTeam)+"。把邀請傳給大家，等主隊、客隊到齊就能開始"
         +(!home?"（還缺主隊）":!guest?"（還缺客隊）":"（等選手連線恢復）")+"。";
   }else{
@@ -6247,10 +6247,10 @@ function pkCoordinatorHandleMember(m){
 function pkClaimTeam(role){
   if(!pkRoomActive())return;
   if(pk.started&&role==="home"&&pk.homeId!==pk.myId){
-    pkStatus("比賽已經開始，主隊位置有人了。可以選觀眾看投影。");return;
+    pkStatus("比賽已經開始，主隊位置有人了。可以選觀賽。");return;
   }
   if(pk.started&&role==="guest"&&pk.guestId&&pk.guestId!==pk.myId){
-    pkStatus("比賽已經開始，客隊位置有人了。可以選觀眾看投影。");return;
+    pkStatus("比賽已經開始，客隊位置有人了。可以選觀賽。");return;
   }
   pk.desiredTeam=role;pk.myTeam=role;
   if(pkIsCoordinator()){
@@ -6334,8 +6334,8 @@ function pkEnterStartedRole(){
     pk.side="watch";
     clearInterval(pk.roomTimer);pk.roomTimer=null;
     pkEnterWatch(pk.code);
-    /* 觀眾只訂閱賽況，不再佔房間信令；延遲關閉讓剛送出的名單/開始訊息先出去
-       （創建者選觀眾時，開始訊息就是靠這批連線送給主隊客隊） */
+    /* 觀賽只訂閱賽況，不再佔房間信令；延遲關閉讓剛送出的名單/開始訊息先出去
+       （創建者選觀賽時，開始訊息就是靠這批連線送給主隊客隊） */
     var roomClients=(pk.mqttClients||[]).slice();
     pk.mqttClients=[];pk.mqtt=null;
     setTimeout(function(){
@@ -6346,7 +6346,7 @@ function pkEnterStartedRole(){
     pk.side="host";pk.coordinatorId=pk.myId;
     if(!pk.isCreator){pk.rosterEpoch=1;pk.rosterSeq=0}
     pkWaitingRender("你是主隊，等待客隊連線…",
-      "主隊先射第一球。客隊連上後自動開始，觀眾會在投影看兩邊動作。");
+      "主隊先射第一球。客隊連上後自動開始，觀賽同步看兩邊動作。");
     pkPublishRoster();
     pkWatchPublish(true);
     clearInterval(pk.watchPubTimer);
@@ -6355,7 +6355,7 @@ function pkEnterStartedRole(){
   }else{
     pk.side="guest";
     pkWaitingRender("你是客隊，等待主隊連線…",
-      "客隊先守第一球。主隊連上後自動開始，觀眾會在投影看兩邊動作。");
+      "客隊先守第一球。主隊連上後自動開始，觀賽同步看兩邊動作。");
     pkPublishMember();
   }
   pkConnectionTimeout();
@@ -6373,7 +6373,7 @@ function pkStartRoomGame(){
   pkPublishRoster({coordinatorId:pk.homeId,started:true,
     homeId:pk.homeId,guestId:pk.guestId});
   pk.coordinatorId=pk.homeId;
-  pkStatus("比賽開始！主隊、客隊連線中，觀眾進投影。");
+  pkStatus("比賽開始！主隊、客隊連線中，觀賽同步開始。");
   if(pk.myTeam)pkEnterStartedRole();
   else pkRenderRoom();
 }
@@ -6478,8 +6478,8 @@ function pkJoinRoom(code,autoWatch){
   pkShowInvite(code);
   pkRenderRoom();
   pkStatus(autoWatch
-    ?"以觀眾身分加入房間中…創建者開始比賽後，這裡會自動變成投影畫面。"
-    :"加入房間中…進來後選主隊、客隊或觀眾。");
+    ?"以觀賽身分加入房間中…創建者開始比賽後，這裡會自動變成觀賽畫面。"
+    :"加入房間中…進來後選主隊、客隊或觀賽。");
   pkSetConn("waiting","加入房間中");
   pkHideWaitActions();
   setTimeout(function(){$("#pk-room").scrollIntoView({behavior:"smooth",block:"nearest"})},80);
@@ -6739,12 +6739,12 @@ function pkLocalReveal(){
     pkLocalRender();
   },50);
 }
-/* ---------- 觀眾投影（觀眾選的位置）----------
+/* ---------- 觀賽（選的位置）----------
    主隊是唯一發布者：賽況以房間碼衍生金鑰加密，經同一房間的 watch 主題廣播；
-   觀眾在房間裡選「觀眾」後唯讀訂閱，永遠不發布賽況、不能影響比賽。
-   觀眾同時連三個免費信令 broker，哪個收到就顯示哪個（以序號去重），
-   避免主隊與投影端落到不同 broker 收不到。主隊每 2 秒重發一次賽況，
-   觀眾晚進場也立刻同步；逾時沒收到就標示訊號中斷、保留最後賽況。 */
+   觀賽在房間裡選「觀賽」後唯讀訂閱，永遠不發布賽況、不能影響比賽。
+   觀賽同時連三個免費信令 broker，哪個收到就顯示哪個（以序號去重），
+   避免主隊與觀賽端落到不同 broker 收不到。主隊每 2 秒重發一次賽況，
+   觀賽晚進場也立刻同步；逾時沒收到就標示訊號中斷、保留最後賽況。 */
 function pkBuildWatchUrl(code){
   var meta=document.querySelector('meta[property="og:url"]');
   var base=meta?(meta.getAttribute("content")||""):"";
@@ -6757,7 +6757,7 @@ function pkWatchUnseal(text,code){return pkUnsealWith(text,code,"watch")}
 function pkWatchState(phaseOverride){
   var H=pk.H;
   var phase=phaseOverride||(H?H.phase:"waiting");
-  /* 瞄準期不廣播守門員真實站位、也不給目標角落：投影被選手瞄到也不洩漏，
+  /* 瞄準期不廣播守門員真實站位、也不給目標角落：畫面被選手瞄到也不洩漏，
      出手飛行（flight）起才揭曉站位、球路與目標角落。 */
   var reveal=phase==="flight"||phase==="result"||phase==="done"||phase==="ended";
   return{v:1,seq:++pk.watchSeq,ts:Date.now(),
@@ -6788,7 +6788,7 @@ function pkWatchPublish(force,phaseOverride){
       try{c.publish(topic,sealed,{qos:1})}catch(e){}});
   }).catch(function(){pk.watchBusy=false});
 }
-/* 觀眾端狀態 */
+/* 觀賽端狀態 */
 var watch={code:"",clients:[],lastSeq:0,lastSeen:0,enteredAt:0,
   state:null,timer:null,wakeLock:null,gen:0};
 function watchSetLive(state,text){
@@ -6883,7 +6883,7 @@ function watchRender(s){
     phase.textContent=s.started?"主隊客隊連線中…":"等待創建者開始…";
     sub.textContent=s.started
       ?"創建者已開始比賽，主隊客隊連上後自動開球。"
-      :"大家選好主隊、客隊、觀眾後，由創建者開始比賽。";
+      :"大家選好主隊、客隊、觀賽後，由創建者開始比賽。";
     watchSetLive("waiting","等待開賽");
   }else if(s.phase==="aim"){
     if(shooter==="host")setRoles("射門中","shooting","守門中","keeping");
@@ -6941,10 +6941,10 @@ function watchRequestWakeLock(){
 function pkEnterWatch(code){
   code=(code||"").trim().toUpperCase();
   if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6,8}$/.test(code)){
-    pkStatus("房間碼不正確，無法進觀眾席。");return;
+    pkStatus("房間碼不正確，無法進觀賽。");return;
   }
   if(pk.mode==="online"&&pk.myTeam!=="watch"){
-    pkStatus("你正在比賽中。觀眾投影請用另一台裝置開投影連結，或先離開目前比賽。");
+    pkStatus("你正在比賽中。觀賽請用另一台裝置開觀賽連結，或先離開目前比賽。");
     return;
   }
   watchCleanup();
@@ -7025,10 +7025,10 @@ function pkExitWatch(){
     pkLeave(false,true);
     show("challenge");switchTab("pk");
     if(code)$("#pk-join-code").value=code;
-    pkStatus("已離開觀眾席，比賽不受影響。可以重新加入房間選位置，或創建新房間。");
+    pkStatus("已離開觀賽，比賽不受影響。可以重新加入房間選位置，或創建新房間。");
   }
 }
-function pkAutoWatchFromLink(){ /* 投影連結：進同一房間直接選觀眾，等創建者開始 */
+function pkAutoWatchFromLink(){ /* 觀賽連結：進同一房間直接選觀賽，等創建者開始 */
   var code="";
   try{code=(new URLSearchParams(window.location.search).get("watch")||"")
     .trim().toUpperCase()}catch(e){}
@@ -7044,16 +7044,16 @@ function pkCopyWatch(){
   if(!pkWatchUrl)return;
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(pkWatchUrl).then(function(){
-      toast("投影連結已複製，在投影裝置打開會以觀眾加入同一房間");
-      pkStatus("投影連結已複製，在投影裝置打開會以觀眾加入同一房間。");
-    },function(){pkStatus("複製失敗，請長按投影連結手動複製。")});
-  }else pkStatus("請長按投影連結手動複製。");
+      toast("觀賽連結已複製，打開會以觀賽加入同一房間");
+      pkStatus("觀賽連結已複製，打開會以觀賽加入同一房間。");
+    },function(){pkStatus("複製失敗，請長按觀賽連結手動複製。")});
+  }else pkStatus("請長按觀賽連結手動複製。");
 }
 function pkShareWatch(){
   if(!pkWatchUrl)return;
   if(navigator.share){
-    navigator.share({title:"來玩袋棍球 Let's Lacrosse 觀眾席",
-      text:"來玩袋棍球 PK 觀眾席：打開連結以觀眾加入同一房間，看主隊／客隊即時賽況（房間碼 "+pk.watchCode+"）",
+    navigator.share({title:"來玩袋棍球 Let's Lacrosse 觀賽",
+      text:"來玩袋棍球 PK 觀賽：打開連結以觀賽加入同一房間，看主隊／客隊即時賽況（房間碼 "+pk.watchCode+"）",
       url:pkWatchUrl}).catch(function(){});
   }else pkCopyWatch();
 }
@@ -7076,9 +7076,9 @@ $("#watch-fullscreen").addEventListener("click",function(){
   try{
     if(document.fullscreenElement)document.exitFullscreen();
     else if(el.requestFullscreen)el.requestFullscreen().catch(function(){
-      toast("這個瀏覽器不支援全螢幕，直接投影這一頁也可以")});
-    else toast("這個瀏覽器不支援全螢幕，直接投影這一頁也可以");
-  }catch(e){toast("這個瀏覽器不支援全螢幕，直接投影這一頁也可以")}
+      toast("這個瀏覽器不支援全螢幕，直接看這一頁也可以")});
+    else toast("這個瀏覽器不支援全螢幕，直接看這一頁也可以");
+  }catch(e){toast("這個瀏覽器不支援全螢幕，直接看這一頁也可以")}
 });
 document.addEventListener("visibilitychange",function(){
   if(!document.hidden&&document.body.classList.contains("watch-on"))
@@ -7114,7 +7114,7 @@ $("#pk-copy-link").addEventListener("click",function(){
   if(pkInviteUrl)pkCopyText(pkInviteUrl,"邀請連結已複製，傳給大家點開進房選位置。")});
 $("#pk-share-invite").addEventListener("click",function(){
   if(!pkInviteUrl)return;
-  var text="來玩袋棍球 PK：點連結加入房間，進來自己選主隊、客隊或觀眾（房間碼 "+pk.code+"）";
+  var text="來玩袋棍球 PK：點連結加入房間，進來自己選主隊、客隊或觀賽（房間碼 "+pk.code+"）";
   if(navigator.share){
     navigator.share({title:"來玩袋棍球 Let's Lacrosse PK",text:text,url:pkInviteUrl})
       .catch(function(){});
@@ -7349,7 +7349,7 @@ window.addEventListener("resize",function(){
 });
 setupMode(); /* 進挑戰區先看到場景主體＋上方一行開始條 */
 pkAutoJoinFromLink(); /* 邀請連結 ?pk=房間碼：進房後自己選位置 */
-pkAutoWatchFromLink(); /* 投影連結 ?watch=房間碼：進同一房間直接選觀眾 */
+pkAutoWatchFromLink(); /* 觀賽連結 ?watch=房間碼：進同一房間直接選觀賽 */
 </script>
 </body>
 </html>
