@@ -2,7 +2,10 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 遊戲頁防雙擊縮放：運球點按要照節奏連點，連點不能被瀏覽器當縮放手勢
+     （Android/鴻蒙吃 maximum-scale+user-scalable；iOS 忽略這行，靠下方
+     touch-action 與 gesturestart/touch preventDefault 擋）。 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>來玩袋棍球 Let's Lacrosse｜Sixes 六人制入門遊戲</title>
@@ -28,13 +31,16 @@
   var root=document.documentElement,raf=0;
   function setH(){
     raf=0;
-    var vv=window.visualViewport,h=window.innerHeight||0;
-    if(vv&&vv.height&&(!vv.scale||vv.scale<=1.01))h=Math.min(h||vv.height,vv.height);
-    if(h>0)root.style.setProperty("--app-h",Math.round(h)+"px");
     /* 桌機（滑鼠為主指標）不用體感：寬螢幕或無觸控就隱藏體感選項，手機保留 */
     var fine=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
     var noTouch=!(navigator.maxTouchPoints>0)&&!("ontouchstart" in window);
     root.classList.toggle("no-motion",!!(fine&&(window.innerWidth>=760||noTouch)));
+    var vv=window.visualViewport,h=window.innerHeight||0;
+    /* 已被雙擊/雙指縮放時不改 --app-h：縮放中改版面高度會讓舞台再位移一次，
+       視窗看起來像跑掉；等倍率回 1 再依實際可見高更新。 */
+    if(vv&&vv.scale&&vv.scale>1.01)return;
+    if(vv&&vv.height)h=Math.min(h||vv.height,vv.height);
+    if(h>0)root.style.setProperty("--app-h",Math.round(h)+"px");
   }
   function queue(){if(!raf)raf=requestAnimationFrame(setH)}
   setH();
@@ -278,25 +284,39 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
   transform:translateX(-50%);z-index:3;transition:none}
 .goal-stage.goalie-live{touch-action:none;cursor:pointer}
 .goal-stage.goalie-mode .corner{display:none}
-/* 守門模式＝守門員第一人稱視角：玩家就是守門員，不再看自己的背影。
-   射手在正前方正面對你（放大），你的守門大桿在前景下方，來球朝鏡頭飛來變大，
-   球門框退到畫面邊緣提示你要守的範圍，左右以守門員自己方向為準。 */
+/* 守門模式＝守門員第一人稱視角：玩家站在球門裡往外看，球門框在身旁／身後，
+   理論上看不到框，所以不畫框（也不畫門網）。射手在正前方正面對你（放大），
+   你的守門大桿在前景下方，來球朝鏡頭飛來變大；你要守的左右高低改用
+   腳下 crease 圓弧地面線＋左右地面邊界提示標示，左右以守門員自己方向為準。
+   判定落點範圍不變，只是畫面不再有框。 */
 .goal-stage.goalie-mode{background:linear-gradient(180deg,#1d6391 0%,#1a7a5e 52%,#149a4e 78%)}
-.goal-stage.goalie-mode .goal-frame{top:3.5%;width:93%;border-width:10px;
-  background:
-   repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 1.5px,transparent 1.5px 26px),
-   repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1.5px,transparent 1.5px 26px),
-   rgba(9,32,52,.05)}
+.goal-stage.goalie-mode .goal-frame{display:none} /* 站在門裡往外看，看不到球門框與門網 */
 .goal-stage.goalie-mode .gk-figure{display:none} /* 你就是守門員，畫面裡不出現自己 */
-/* 守門員區（crease）弧線：你腳下的圓圈，射手不能踏進來 */
-.crease{display:none;position:absolute;left:50%;bottom:-16%;width:88%;aspect-ratio:2/1;
-  transform:translateX(-50%);border:4px solid rgba(255,255,255,.75);border-radius:50%;
+/* 守門員區（crease）圓弧地面線：你腳下的白弧，射手不能踏進來；
+   雙層弧線加強地面感，取代原本的球門框當範圍提示 */
+.crease{display:none;position:absolute;left:50%;bottom:-19%;width:96%;aspect-ratio:2/1;
+  transform:translateX(-50%);border:5px solid rgba(255,255,255,.88);border-radius:50%;
+  box-shadow:0 0 0 2px rgba(7,25,45,.18),inset 0 0 34px rgba(255,255,255,.10);
   pointer-events:none;z-index:1}
+.crease::before{content:"";position:absolute;inset:11px;border:2.5px solid rgba(255,255,255,.38);
+  border-radius:50%}
 .goal-stage.goalie-mode .crease{display:block}
-.side-label{display:none;position:absolute;top:46%;z-index:2;pointer-events:none;
-  background:rgba(11,42,63,.72);color:#fff;font-weight:900;font-size:12.5px;
+/* 左右邊界提示：地面上往兩側延伸的短白線＋外端橘點（門柱落地的方向），
+   只提示你要守到的左右極限，不連成框、不往上立柱 */
+.bound-hint{display:none;position:absolute;bottom:8.5%;width:15%;height:6px;z-index:1;
+  border-radius:999px;background:rgba(255,255,255,.85);pointer-events:none;
+  box-shadow:0 1px 5px rgba(7,25,45,.35)}
+.bound-hint::after{content:"";position:absolute;top:50%;width:12px;height:12px;border-radius:50%;
+  background:var(--orange);border:2.5px solid #fff;transform:translateY(-50%)}
+.bound-hint.bl{left:2.5%;transform:rotate(-13deg);transform-origin:right center}
+.bound-hint.bl::after{left:-4px}
+.bound-hint.br{right:2.5%;transform:rotate(13deg);transform-origin:left center}
+.bound-hint.br::after{right:-4px}
+.goal-stage.goalie-mode .bound-hint{display:block}
+.side-label{display:none;position:absolute;top:44%;z-index:2;pointer-events:none;
+  background:rgba(11,42,63,.66);color:#fff;font-weight:900;font-size:12.5px;
   padding:4px 10px;border-radius:999px;white-space:nowrap}
-.side-label.sl{left:5.5%}.side-label.sr{right:5.5%}
+.side-label.sl{left:2.5%}.side-label.sr{right:2.5%}
 .goal-stage.goalie-mode .side-label{display:block}
 /* 射手正面對你：放大置中，桿網 pocket 球心約舞台 (32.8%, 49%)，在你左手邊前方。
    寬度純百分比（不設上限）讓 pocket 座標在任何舞台尺寸都固定，球才坐得準 */
@@ -1049,6 +1069,22 @@ body.game-lock{position:fixed;inset:0;width:100%}
 .home-fold-body{
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .table-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+
+/* ===== 連點防雙擊縮放（運球點按節奏區為主，全站一致）=====
+   根因：運球「搖桿/左閃/右閃」按鈕在舞台外，上一版只鎖舞台；照節奏連點
+   按鈕（或點偏到穩定度儀表/訊息）被 iOS/Android/鴻蒙當雙擊縮放，視窗
+   放大跑掉。修法：① 全站按鈕 touch-action:manipulation（擋雙擊縮放、
+   保留捲動）；② 運球節奏區（按鈕列＋儀表＋訊息）touch-action:none，
+   連點與微滑都不進瀏覽器手勢；③ 遊戲進行中（body.game-lock）挑戰區
+   全面 none，點偏任何地方都不縮放/捲動，面板開啟時自動解鎖不影響
+   說明捲動；④ viewport maximum-scale/user-scalable 擋 Android/鴻蒙，
+   iOS 靠 touch-action＋JS gesturestart/touch preventDefault。 */
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cradle-actions,.cradle-actions .btn,#panel-cradle .stability-wrap,#cradle-msg{
+  touch-action:none;overscroll-behavior:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.game-lock #screen-challenge,body.game-lock #screen-challenge *{
+  touch-action:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -1526,8 +1562,11 @@ body.game-lock{position:fixed;inset:0;width:100%}
         <svg class="fg-mesh pocket-move" id="fg-mesh" viewBox="0 0 400 420" aria-hidden="true">
           <g transform="rotate(-24 200 368)"><use href="#lax-field-front" x="170" y="317.4" width="60" height="101.25"/></g>
         </svg>
-        <!-- 守門第一人稱：腳下守門員區弧線＋左右標示（以守門員自己方向為準） -->
+        <!-- 守門第一人稱：站在門裡往外看不到球門框，改以腳下 crease 圓弧地面線
+             ＋左右地面邊界提示＋左右標示（以守門員自己方向為準） -->
         <div class="crease" aria-hidden="true"></div>
+        <div class="bound-hint bl" aria-hidden="true"></div>
+        <div class="bound-hint br" aria-hidden="true"></div>
         <span class="side-label sl" aria-hidden="true">← 你的左邊</span>
         <span class="side-label sr" aria-hidden="true">你的右邊 →</span>
         <!-- 你的守門大桿（前景）：viewBox 與舞台同比例 20:21，桿頭中心 (200,260)＝舞台 (50%, 61.9%)，
@@ -1899,16 +1938,31 @@ var current="home";
 /* 遊戲中鎖定 body 捲動與下拉刷新：只在射門/守門/運球實際進行中鎖；
    開始卡、說明/握法/校正面板、結算、規則問答、速查都不鎖（矮螢幕捲得到下方內容），
    面板內部捲動靠 CSS pan-y+contain 保留。 */
+var scrollLockY=null;
 function syncScrollLock(){
   var playing=(typeof shoot!=="undefined"&&shoot&&shoot.playing)
     ||(typeof goalie!=="undefined"&&goalie&&goalie.playing)
     ||(typeof cradle!=="undefined"&&cradle&&cradle.playing);
-  var panelOpen=!!document.querySelector(
+  /* 面板只看挑戰區：其他頁面留著的展開說明不能把進行中的 body 解鎖 */
+  var challenge=document.querySelector("#screen-challenge");
+  var panelOpen=!!(challenge&&challenge.querySelector(
     "details.fold[open],details.calib-fold[open],.grip-card.on,#calib-panel.on,"
-    +"#shoot-result:not(:empty),#cradle-result:not(:empty)");
+    +"#shoot-result:not(:empty),#cradle-result:not(:empty)"));
   var lock=current==="challenge"&&playing&&!panelOpen;
+  var locked=document.body.classList.contains("game-lock");
+  if(lock&&!locked){
+    /* 鎖定前記住捲動位置並以負 top 固定：直接 fixed inset:0 會跳回頁首，
+       舞台瞬間位移就是「視窗跑掉」；解鎖時還原同一位置。 */
+    scrollLockY=window.scrollY||window.pageYOffset||0;
+    document.body.style.top=(-scrollLockY)+"px";
+  }
   document.documentElement.classList.toggle("game-lock",lock);
   document.body.classList.toggle("game-lock",lock);
+  if(!lock&&locked){
+    document.body.style.top="";
+    if(scrollLockY!==null)window.scrollTo(0,scrollLockY);
+    scrollLockY=null;
+  }
 }
 /* 面板開關（說明/握法/校正/結算）都改 DOM，觀察到就重算鎖定，不漏任何開關路徑；
    sync 本身只在狀態改變時改 body class，不會無限觸發。 */
@@ -1932,6 +1986,28 @@ function show(name){
     if(e.target.closest&&e.target.closest(".start-card"))return;
     if(e.cancelable)e.preventDefault();
   },{passive:false});
+});
+/* 連點防縮放（iOS 不吃 user-scalable，靠這層）：gesturestart 是 iOS 雙指
+   縮放手勢，全站擋下與 viewport 設定一致；運球進行中，節奏區（舞台＋
+   搖桿/閃避按鈕列）的 touchstart/move/end 全 preventDefault，連點只進
+   遊戲（pointerdown 處理），不觸發雙擊縮放、捲動、長按選單或焦點捲動。
+   非進行中不攔，開始卡與說明照常點按捲動。 */
+["gesturestart","gesturechange","gestureend"].forEach(function(type){
+  document.addEventListener(type,function(e){e.preventDefault()},{passive:false});
+});
+["#cradle-stage",".cradle-actions"].forEach(function(sel){
+  var el=$(sel);if(!el)return;
+  ["touchstart","touchmove","touchend"].forEach(function(type){
+    el.addEventListener(type,function(e){
+      if(typeof cradle==="undefined"||!cradle.playing)return;
+      if(e.target.closest&&e.target.closest(".start-card"))return;
+      if(e.cancelable)e.preventDefault();
+    },{passive:false});
+  });
+  el.addEventListener("dblclick",function(e){e.preventDefault()});
+  el.addEventListener("contextmenu",function(e){
+    if(typeof cradle!=="undefined"&&cradle.playing)e.preventDefault();
+  });
 });
 $$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.nav)})});
 $$("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go)})});
@@ -2365,8 +2441,8 @@ function setupMode(){
     $("#aim-hint").textContent=controlMode==="motion"?"傾斜移大桿，低球壓低手機桿頭朝下封角":"滑動移大桿，低球往下滑桿頭朝下封角";
     $("#power-track").style.visibility="hidden";
     $("#shoot-start").textContent="開始 10 球守門挑戰";
-    $(".goal-dim").innerHTML='你的球門 <span class="num">1.83 m × 1.83 m</span>，框內都要守';
-    $("#scale-note").innerHTML="<b>你站在 1.83 × 1.83 公尺球門的正中央</b>，畫面邊緣的橘框就是門柱，框內全部是你要守的範圍；腳下白圈是守門員區，射手不能踏進來。你的守門員桿桿頭寬約 30 公分、比一般球桿寬，前景這支大桿就是你的——身體先站中央，大桿護住一側，看球出手再往那邊撲。";
+    $(".goal-dim").innerHTML='守住左右高低 · 球門 <span class="num">1.83 m × 1.83 m</span> 在你身後';
+    $("#scale-note").innerHTML="<b>你站在 1.83 × 1.83 公尺球門的正中央往外看</b>，球門框在你身旁和身後，理論上你看不到框——所以畫面裡沒有框。腳下的白弧是守門員區（crease），射手不能踏進來；地面左右兩端的短線和橘點提示你要守到的左右邊界，剩下的就是守住左右高低。你的守門員桿桿頭寬約 30 公分、比一般球桿寬，前景這支大桿就是你的——身體先站中央，大桿護住一側，看球出手再往那邊撲。";
   }
   ensureFoldCloses();
   showStartOverlay();
@@ -2748,7 +2824,7 @@ function goalieLoop(ts){
   applyGkStick();
   goalie.raf=requestAnimationFrame(goalieLoop);
 }
-/* 來球落點以守門員自己方向為準：x 小＝你的左邊、x 大＝你的右邊，貼著邊緣門框打 */
+/* 來球落點以守門員自己方向為準：x 小＝你的左邊、x 大＝你的右邊，貼著左右邊界打（判定範圍不變） */
 var GOALIE_TARGETS=[
   {x:14,y:12},{x:86,y:12},{x:14,y:80},{x:86,y:80},
   {x:16,y:46},{x:84,y:46},{x:50,y:10},{x:50,y:82}];
@@ -3762,20 +3838,42 @@ $("#cradle-start").addEventListener("click",function(){
   cradle.raf=requestAnimationFrame(cradleLoop);
   syncScrollLock(); /* 實際開打才鎖 body */
 });
-$("#cradle-rock").addEventListener("click",function(){if(controlMode==="tap")cradleRock("tap")});
-$("#cradle-left").addEventListener("click",function(){cradleLane(-1)});
-$("#cradle-right").addEventListener("click",function(){cradleLane(1)});
+/* 節奏按鈕改 pointerdown 立即觸發：不等 click/雙擊判定，連點節奏準、
+   不觸發瀏覽器縮放；preventDefault 同時擋按鈕取得焦點後瀏覽器自動
+   捲到按鈕。隨後的 click 抑制掉避免一次點按搖兩下；鍵盤 Enter/Space
+   沒有 pointerdown，仍走 click。 */
+function bindCradleTap(sel,fn){
+  var el=$(sel),lastPointer=0;
+  el.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    e.preventDefault();
+    lastPointer=performance.now();
+    fn();
+  });
+  el.addEventListener("click",function(e){
+    if(performance.now()-lastPointer<700)return;
+    fn();
+  });
+}
+bindCradleTap("#cradle-rock",function(){if(controlMode==="tap")cradleRock("tap")});
+bindCradleTap("#cradle-left",function(){cradleLane(-1)});
+bindCradleTap("#cradle-right",function(){cradleLane(1)});
 (function(){
   var startX=null,startY=null;
   var stage=$("#cradle-stage");
-  stage.addEventListener("pointerdown",function(e){startX=e.clientX;startY=e.clientY});
+  stage.addEventListener("pointerdown",function(e){
+    if(cradle.playing)e.preventDefault();
+    startX=e.clientX;startY=e.clientY;
+  });
   stage.addEventListener("pointerup",function(e){
     if(!cradle.playing||startX===null)return;
+    e.preventDefault();
     var dx=e.clientX-startX;
     if(Math.abs(dx)>42)cradleLane(dx>0?1:-1);
     else if(controlMode==="tap")cradleRock("tap");
     startX=null;
   });
+  stage.addEventListener("pointercancel",function(){startX=null;startY=null});
 })();
 
 /* ---------- quiz ---------- */
