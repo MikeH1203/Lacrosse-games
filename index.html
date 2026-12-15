@@ -588,7 +588,7 @@ body{padding-bottom:var(--navh)}
 #screen-challenge .fold summary{min-height:30px;padding:5px 10px}
 #screen-challenge .sb{padding:4px}
 /* 408px＝上方列＋球門下方力量/穩定度條＋訊息＋按鈕，球門依剩餘高度縮放不被遮擋 */
-.goal-stage,.cradle-stage{flex:none;margin:auto auto 0;width:min(100%,580px,calc((100dvh - 408px)*.952));min-width:230px}
+.goal-stage,.cradle-stage{flex:none;margin:auto auto 0;width:min(100%,580px,calc((100dvh - var(--reserve,424px))*.952));min-width:230px}
 .shoot-msg{font-size:16px;min-height:40px;margin:6px 0 4px;line-height:1.4;flex:none;
   display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
 #panel-shoot .btn-row{margin:0;flex:none}
@@ -650,6 +650,94 @@ body{padding-bottom:var(--navh)}
   .calib-grip .grip-svg{display:none}
   .calib-panel.on .calib-pad{min-height:78px}
   .invert-toggle{min-height:44px}
+}
+
+/* 體感射門力量由揮速決定、守門本來就沒力量條：下方只留一行提示，
+   收合省下的 20px 還給舞台（--reserve 少 20px，舞台自動長高） */
+.aim-ui.compact{height:30px;padding:5px 12px;display:flex;align-items:center}
+.aim-ui.compact .power-track{display:none}
+#panel-shoot.compact-aim{--reserve:404px}
+@media(max-width:639px){#panel-shoot.compact-aim{--reserve:420px}}
+/* ===== 校正精靈：編號步驟 1握法→2靜止→3方向→4設定，一次一步、字大、一屏 ===== */
+.calib-dots{display:flex;gap:6px}
+.calib-dot{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--muted);font-size:12.5px;font-weight:900}
+.calib-dot i{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--line);
+  display:grid;place-items:center;font-style:normal;font-family:"Archivo",sans-serif;
+  font-size:16px;background:var(--surface2);color:var(--muted)}
+.calib-dot.cur{color:var(--ink)}
+.calib-dot.cur i{background:var(--orange);border-color:var(--orange);color:#fff}
+.calib-dot.done{color:var(--green)}
+.calib-dot.done i{background:var(--green);border-color:var(--green);color:#fff}
+#calib-status{font-size:15px;font-weight:700;text-align:center;min-height:22px;color:var(--muted)}
+.calib-panel.on>.calib-stage{flex:1 1 auto;min-height:0;display:flex}
+.calib-step{display:none;flex:1;min-height:0;position:relative;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;text-align:center;width:100%}
+.calib-step.on{display:flex}
+.calib-panel .calib-big{font-size:clamp(28px,8vw,40px);font-weight:900;line-height:1.25;margin:0;color:var(--ink)}
+.calib-panel .calib-sub{font-size:16.5px;line-height:1.6;color:var(--muted);margin:0;max-width:430px}
+.calib-sub b{color:var(--ink)}
+.calib-step .grip-svg{width:min(140px,32dvh);flex:none}
+.ring-wrap{position:relative;width:min(168px,34dvh);aspect-ratio:1;flex:none}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:10}
+.ring-fg{fill:none;stroke:var(--green);stroke-width:10;stroke-linecap:round;
+  stroke-dasharray:326.7;stroke-dashoffset:326.7}
+.ring-num{position:absolute;inset:0;display:grid;place-items:center;
+  font-family:"Archivo",sans-serif;font-size:46px;font-weight:900}
+.calib-arrow{font-size:clamp(64px,18vw,92px);line-height:1;color:var(--orange);font-weight:900}
+.calib-arrow.a-left{animation:calibL 1s ease-in-out infinite}
+.calib-arrow.a-right{animation:calibR 1s ease-in-out infinite}
+.calib-arrow.a-up{animation:calibU 1s ease-in-out infinite}
+.calib-arrow.a-down{animation:calibD 1s ease-in-out infinite}
+@keyframes calibL{0%,100%{transform:translateX(14px)}50%{transform:translateX(-14px)}}
+@keyframes calibR{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
+@keyframes calibU{0%,100%{transform:translateY(12px)}50%{transform:translateY(-12px)}}
+@keyframes calibD{0%,100%{transform:translateY(-12px)}50%{transform:translateY(12px)}}
+.calib-checks{display:flex;gap:8px}
+.calib-checks i{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--line);
+  display:grid;place-items:center;font-style:normal;font-weight:900;color:transparent;background:var(--surface2)}
+.calib-checks i.cur{border-color:var(--orange);color:var(--orange)}
+.calib-checks i.done{background:var(--green);border-color:var(--green);color:#fff}
+#calib-wrong{display:none;border:2px solid var(--gold);background:rgba(245,179,1,.16);
+  color:var(--ink);border-radius:999px;padding:10px 22px;font-weight:900;font-size:16px}
+#calib-wrong.on{display:block}
+#calib-success{display:none;position:absolute;inset:0;z-index:3;place-items:center;
+  font-size:120px;font-weight:900;color:var(--green);background:var(--surface);opacity:.94;border-radius:20px}
+#calib-success.on{display:grid}
+.calib-settings{width:100%;display:grid;gap:14px}
+.calib-panel.on .calib-pad{display:none;flex:none;height:min(23dvh,185px);min-height:92px;width:100%}
+.calib-panel.on[data-cstep="3"] .calib-pad{display:block}
+.calib-panel.on[data-cstep="4"] .calib-pad{display:block;height:min(17dvh,140px)}
+.calib-live{text-align:center;flex-direction:row;justify-content:center;gap:6px;align-items:baseline}
+@media(max-height:640px){
+  .calib-panel .calib-big{font-size:26px}.calib-panel .calib-sub{font-size:15px}
+  .calib-arrow{font-size:54px}.calib-step{gap:8px}
+  .calib-step .grip-svg{width:min(96px,24dvh)}
+  .ring-wrap{width:min(118px,26dvh)}
+  .calib-panel.on .calib-pad{min-height:76px}
+}
+
+/* ===== 挑戰區 UX 總整理：判定 > 計分 > 舞台 > 提示 > 說明，一屏 =====
+   判定/下一步訊息是大橫幅，固定在舞台上方（射門/守門/運球一致），
+   說明按鈕移到舞台下方，第一次玩看開始卡的 ①操作方式 ②難度 就知道下一步，版面不跳版。 */
+#panel-shoot .shoot-msg,#panel-cradle .shoot-msg{order:1}
+#panel-shoot .scoreboard,#panel-cradle .scoreboard{order:2}
+#panel-shoot .clock-bar{order:3}
+#panel-shoot .goal-stage,#panel-cradle .cradle-stage{order:4}
+#panel-shoot .aim-ui,#panel-cradle .stability-wrap{order:5}
+#panel-shoot .fold-row,#panel-cradle .fold-row{order:6}
+#panel-shoot .btn-row,#panel-cradle .cradle-actions{order:7}
+#panel-shoot .shoot-msg,#panel-cradle .shoot-msg{
+  background:var(--navy);color:#fff;border-radius:14px;padding:7px 14px;
+  font-size:18.5px;line-height:1.35;min-height:54px;margin:0 0 6px;
+  box-shadow:var(--shadow)}
+#panel-shoot .shoot-msg .speed-tag,#panel-cradle .shoot-msg .speed-tag{background:var(--orange)}
+#screen-challenge .fold-row{margin:6px 0 0}
+#panel-shoot .btn-row{margin-top:6px}
+#panel-cradle .cradle-actions{margin-top:6px}
+@media(max-height:640px){
+  #panel-shoot .shoot-msg,#panel-cradle .shoot-msg{font-size:16.5px;min-height:48px}
 }
 /* 握法：彈層，預設收合，點「握法」才開 */
 .grip-card.on{position:fixed;left:12px;right:12px;bottom:calc(var(--navh) + 10px);z-index:88;
@@ -713,7 +801,7 @@ body{padding-bottom:var(--navh)}
   .mode-ico svg{width:23px;height:23px}
   .mode-card h3{font-size:16px}
   .mode-card p{font-size:12.5px;line-height:1.5}
-  .goal-stage,.cradle-stage{width:min(100%,calc((100dvh - 408px)*.952))}
+  .goal-stage,.cradle-stage{width:min(100%,calc((100dvh - var(--reserve,424px))*.952))}
 }
 @media(max-height:640px){
   .shoot-msg{min-height:36px;font-size:15px}
@@ -775,7 +863,7 @@ body{padding-bottom:var(--navh)}
   #screen-field .chip-row{margin:7px 0}
   #screen-field .info-panel{min-height:48px;padding:12px 14px}
   /* 挑戰：舞台依剩餘高度縮放，開始按鈕同屏 */
-  .goal-stage,.cradle-stage{width:min(100%,580px,calc((100dvh - 424px)*.952))}
+  .goal-stage,.cradle-stage{width:min(100%,580px,calc((100dvh - var(--reserve,440px))*.952))}
   .shoot-msg{min-height:36px}
 }
 @media(max-width:639px) and (max-height:700px){
@@ -788,6 +876,34 @@ body{padding-bottom:var(--navh)}
   #screen-home .home-about summary{min-height:38px;padding:8px 12px}
 }
 
+
+/* ===== 質感層：克制與對齊——少邊框、少色塊、統一圓角/陰影/線條 =====
+   色彩只留深底＋橘主色＋綠選中；不加花俏動畫，質感來自留白與層級。 */
+:root{--radius:18px;--shadow:0 6px 18px rgba(11,42,63,.07);--line:#dfe9e0}
+@media(prefers-color-scheme:dark){:root{--line:#2a546e;--shadow:0 6px 18px rgba(0,0,0,.28)}}
+body{letter-spacing:.01em}
+h2{letter-spacing:.01em}
+.hero{border-radius:0 0 24px 24px}
+.stat-chip{border-color:rgba(255,255,255,.22);backdrop-filter:none}
+.progress-card,.mode-card,.level-card,.lesson-card,.q-card,.info-panel,.table-card,.gloss,.step{
+  border-color:transparent;box-shadow:var(--shadow)}
+.mode-card:hover{border-color:transparent;box-shadow:0 10px 26px rgba(11,42,63,.11)}
+.btn,.btn.green{box-shadow:none}
+.btn.ghost{border-width:1.5px}
+.tabs,.control-switch{background:var(--surface2);border-color:transparent}
+#screen-challenge .sb{background:var(--surface2);border-color:transparent;border-radius:12px}
+.fold summary,.fold-section summary{background:transparent}
+.aim-ui,.stability-wrap{border:none;border-radius:16px}
+#panel-shoot .shoot-msg,#panel-cradle .shoot-msg{border-radius:16px;box-shadow:none}
+.goal-stage,.cradle-stage{border-radius:18px;box-shadow:0 8px 24px rgba(11,42,63,.13)}
+.start-card{border-color:rgba(255,255,255,.16);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.chip,.opt,.invert-toggle,.diff-btn{border-width:1.5px}
+.bottom-nav{box-shadow:0 -4px 16px rgba(11,42,63,.06)}
+.mode-ico svg,.nav-btn svg,.ctrl-seg-btn .ctrl-main svg{stroke-width:1.9}
+#screen-challenge:not(.ctrl-chosen) .ctrl-seg{animation:none;box-shadow:0 0 0 2px rgba(245,179,1,.55)}
+.calib-dot i,.calib-checks i{border-width:2px}
+.calib-pad{border-color:var(--line);background:var(--surface2)}
+.clock-banner{box-shadow:none}
 </style>
 </head>
 <body>
@@ -900,7 +1016,7 @@ body{padding-bottom:var(--navh)}
           <span><h3>闖關學習</h3><p>6 關學規則拿星星</p><span class="go">開始闖關 →</span></span>
         </button>
         <button class="mode-card" data-go="field">
-          <span class="mode-ico" style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <span class="mode-ico" style="background:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="3"/></svg></span>
           <span><h3>互動球場</h3><p>點位置看懂站位</p><span class="go">走進球場 →</span></span>
         </button>
         <button class="mode-card" data-go="challenge">
@@ -1089,7 +1205,7 @@ body{padding-bottom:var(--navh)}
       </div>
     </div>
 
-    <div class="calib-panel" id="calib-panel">
+    <div class="calib-panel" id="calib-panel" data-cstep="1">
       <div class="calib-head"><h3>體感校正</h3>
         <button class="btn ghost" id="calib-to-tap" type="button">改用點按</button>
         <details class="calib-fold"><summary>說明</summary><div class="calib-fold-body">
@@ -1099,8 +1215,16 @@ body{padding-bottom:var(--navh)}
           <p><b>敏感度：</b>預設中低，十字移動較穩、容易停在角落附近；覺得要傾很多才動，再往右調高。</p>
         </div></details>
       </div>
-      <p id="calib-status">握好保持靜止，按「開始校正」讀 2 秒基準，再依序左、右、抬高、壓低測試方向。</p>
-      <div class="calib-grip"><svg class="grip-svg" viewBox="0 0 150 170" aria-hidden="true">
+      <div class="calib-dots" aria-hidden="true">
+        <div class="calib-dot cur" data-dot="1"><i>1</i>握法</div>
+        <div class="calib-dot" data-dot="2"><i>2</i>靜止</div>
+        <div class="calib-dot" data-dot="3"><i>3</i>方向</div>
+        <div class="calib-dot" data-dot="4"><i>4</i>設定</div>
+      </div>
+      <p id="calib-status" aria-live="polite">第 1 步：先把手機握對。</p>
+      <div class="calib-stage">
+        <section class="calib-step on" data-cstep="1">
+          <svg class="grip-svg" viewBox="0 0 150 170" aria-hidden="true">
         <path d="M30 34h-14M22 26l-8 8 8 8M120 34h14M128 26l8 8-8 8" stroke="var(--orange)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M75 16V4M67 12l8-8 8 8" stroke="var(--orange)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         <rect x="48" y="22" width="54" height="128" rx="11" fill="var(--navy)" stroke="#fff" stroke-width="2.5"/>
@@ -1113,39 +1237,58 @@ body{padding-bottom:var(--navh)}
         <path d="M102 104c14 2 18 12 15 24-2 12-9 20-20 22l-24 2c-10 0-17-7-17-16v-8c0-8 6-14 14-14h18c6 0 9-4 14-10z" fill="#f5b301" stroke="#fff" stroke-width="2.5"/>
         <path d="M62 122h34M62 134h30" stroke="rgba(11,42,63,.45)" stroke-width="3" stroke-linecap="round"/>
       </svg>
-        <p><b>握法：</b>右手握下半部・直立朝自己・上端是桿頭</p>
+          <p class="calib-big">右手握住手機下半部</p>
+          <p class="calib-sub">手機直立、螢幕朝自己，<b>手機上端就是桿頭</b>。握緊就好，不要甩。</p>
+        </section>
+        <section class="calib-step" data-cstep="2">
+          <div class="ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" id="calib-ring" cx="60" cy="60" r="52"/></svg>
+            <div class="ring-num" id="calib-ring-num">2</div>
+          </div>
+          <p class="calib-big">保持靜止 2 秒</p>
+          <p class="calib-sub">不要晃，手機正在記住你現在的握姿，當作正中央。</p>
+        </section>
+        <section class="calib-step" data-cstep="3">
+          <div class="calib-arrow a-left" id="calib-arrow" aria-hidden="true">←</div>
+          <p class="calib-big" id="calib-dir-word">往左傾</p>
+          <p class="calib-sub" id="calib-dir-sub">桿頭（手機上端）往你的左邊倒，十字跟著往左就對了。</p>
+          <div class="calib-checks" id="calib-checks" aria-hidden="true"><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div>
+          <button id="calib-wrong" type="button">方向相反？點這裡反向</button>
+          <div id="calib-success" aria-hidden="true">✓</div>
+        </section>
+        <section class="calib-step" data-cstep="4">
+          <p class="calib-big">設定（可跳過）</p>
+          <p class="calib-sub">預設<b>同方向、敏感度中低</b>，不用改也可以直接開始。覺得方向相反或太鈍，再調下面。</p>
+          <div class="calib-settings">
+            <div class="invert-row">
+              <button type="button" class="invert-toggle" id="invert-x" aria-pressed="false">
+                <span>左右反向<span class="invert-state" id="invert-x-state">關・同方向</span></span><span class="sw" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="invert-toggle" id="invert-y" aria-pressed="false">
+                <span>上下反向<span class="invert-state" id="invert-y-state">關・同方向</span></span><span class="sw" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="sens-row">
+              <label for="sens-range">敏感度</label>
+              <span class="sens-end">低</span>
+              <input type="range" id="sens-range" min="0" max="100" step="5" value="35" aria-label="體感敏感度">
+              <span class="sens-end">高</span>
+              <b id="sens-label">中低</b>
+            </div>
+          </div>
+        </section>
       </div>
       <div class="calib-pad" aria-hidden="true">
         <span class="pad-label pad-l">← 左</span><span class="pad-label pad-r">右 →</span>
         <span class="pad-label pad-u">↑ 抬高</span><span class="pad-label pad-d">壓低 ↓</span>
         <div class="calib-cross" id="calib-cross"></div>
       </div>
-      <div class="calib-mid">
-      <div class="calib-live" id="calib-live" aria-live="polite"></div>
-      <div class="invert-box">
-        <div class="invert-row">
-          <button type="button" class="invert-toggle" id="invert-x" aria-pressed="false">
-            <span>左右反向<span class="invert-state" id="invert-x-state">關・同方向</span></span><span class="sw" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="invert-toggle" id="invert-y" aria-pressed="false">
-            <span>上下反向<span class="invert-state" id="invert-y-state">關・同方向</span></span><span class="sw" aria-hidden="true"></span>
-          </button>
-        </div>
-      </div>
-      </div>
-      <div class="sens-row">
-        <label for="sens-range">敏感度</label>
-        <span class="sens-end">低</span>
-        <input type="range" id="sens-range" min="0" max="100" step="5" value="35" aria-label="體感敏感度">
-        <span class="sens-end">高</span>
-        <b id="sens-label">中低</b>
-      </div>
-      <div class="calib-bar" aria-hidden="true"><i id="calib-fill"></i></div>
+      <div class="calib-live" id="calib-live" aria-live="polite" style="display:none"></div>
       <div class="calib-row">
-        <button class="btn green" id="calib-start">開始校正</button>
+        <button class="btn green" id="calib-next1">握好了，下一步</button>
+        <button class="btn green" id="calib-start" style="display:none">開始靜止 2 秒</button>
         <button class="btn ghost" id="calib-again" style="display:none">重新校正</button>
-        <span class="calib-done" id="calib-done" style="display:none">校正完成</span>
-        <button class="btn" id="calib-play" style="display:none">校正完成，開始遊戲</button>
+        <button class="btn" id="calib-play" style="display:none">開始遊戲</button>
       </div>
     </div>
 
@@ -1955,6 +2098,11 @@ function setupMode(){
   stopPlay();
   var stage=$("#goal-stage");
   stage.classList.toggle("goalie-mode",playMode==="goalie");
+  /* 體感射門力量由揮速決定、守門沒力量條：下方只留一行提示，空間還給舞台；
+     點按射門保留力量條（鎖力量要用） */
+  var compactAim=playMode==="goalie"||controlMode==="motion";
+  $("#aim-ui").classList.toggle("compact",compactAim);
+  $("#panel-shoot").classList.toggle("compact-aim",compactAim);
   var gk=$("#gk");gk.style.transition="none";gk.style.transform="translateX(-50%)";gk.style.left="50%";
   setStick(-1,"ready");hideAim();resetBall();resetGkStick();
   $("#shoot-result").innerHTML="";
@@ -1968,9 +2116,9 @@ function setupMode(){
     $("#shoot-tip").textContent=controlMode==="motion"
       ?"球先坐在你的桿網裡，瞄準時桿頭帶著球微動，揮桿瞬間球才離網飛出。體感射門（統一握法：右手握下半部、手機上端是桿頭）：先瞄準——手機往右十字就往右、往左就往左、抬高往上、壓低往下（同方向、不相反），十字移到想打的角落後，往那個方向握緊輕揮。揮速決定力量，揮得越穩落點越準。先看守門員桿子護住哪一側，瞄另一邊；輕揮就好，不要甩出手機。"
       :"球先坐在你的桿網裡，選好角落桿頭會帶著球往那邊偏，出手瞬間球才離網飛出。每球有 6 秒出手時間（正式比賽是 30 秒射門計時），包含瞄準：先選角落，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回角落時點按出手。先看桿子護住哪一側，打反側或高低錯位的角落。";
-    $("#aim-title").textContent="力量";
-    $("#aim-hint").textContent="游標到白色甜蜜區時點按鎖定";
-    $("#power-track").style.visibility="visible";$("#power-cursor").style.left="0%";
+    $("#aim-title").textContent=controlMode==="motion"?"體感瞄準＋揮桿":"力量";
+    $("#aim-hint").textContent=controlMode==="motion"?"手機往哪傾，十字就往哪移，再輕揮":"游標到白色甜蜜區時點按鎖定";
+    $("#power-track").style.visibility=controlMode==="motion"?"hidden":"visible";$("#power-cursor").style.left="0%";
     $("#shoot-start").textContent="開始 10 球射門挑戰";
     $(".goal-dim").innerHTML='球門 <span class="num">1.83 m × 1.83 m</span>（正方形）';
     $("#scale-note").innerHTML="<b>先看比例：球門只有 1.83 × 1.83 公尺見方</b>，守門員身高約 1.8 公尺、幾乎跟球門同高。他的守門員桿（goalie stick）桿頭寬約 30 公分內、比一般球桿寬，但不是網球拍；身體、護具加上桿子護住一側，站好就擋住超過一半門寬。注意看：他的桿子會左右換邊、高低換位，桿子在哪一側，那一側就更難打。";
@@ -2155,15 +2303,13 @@ function nextShot(){
   if(controlMode==="motion"){
     $("#aim-title").textContent="體感瞄準＋揮桿";
     $("#aim-hint").textContent="手機往哪傾，十字就往哪移，再輕揮";
-    $("#power-track").style.visibility="visible";
-    $("#power-cursor").style.left="0%";
-    $("#aim-ui").classList.add("on");
+    $("#aim-ui").classList.add("on"); /* 體感不顯示力量條，力量由揮速決定 */
     aimCur={x:50,y:43};aimHist=[];swing=null;
     var acc=$("#acc-cursor");acc.classList.add("on");
     acc.style.left="50%";acc.style.top="43%";
-    $("#shoot-msg").textContent="第 "+(11-shoot.left)+" 球：用桿頭把十字移到守門員桿子反側的角落，再往那邊輕揮！";
+    $("#shoot-msg").textContent="第 "+(11-shoot.left)+" 球：十字移到桿子反側角落，往那邊輕揮！";
   }else{
-    $("#shoot-msg").textContent="第 "+(11-shoot.left)+" 球：看桿子護住哪一側，點另一邊的貼柱角落！";
+    $("#shoot-msg").textContent="第 "+(11-shoot.left)+" 球：點桿子反側的角落！";
   }
   shoot.clockTotal=controlMode==="motion"?8:6;
   shoot.clockLeft=shoot.clockTotal;
@@ -2179,7 +2325,7 @@ function nextShot(){
 function shootTimeout(){
   if(shoot.phase==='flight'||shoot.phase==='idle')return;
   shoot.phase='flight';hideAim();shoot.left--;shoot.streak=0;updateShootBoard();
-  $("#shoot-msg").textContent="射門計時到！球權交換——正式比賽是 30 秒。";
+  $("#shoot-msg").textContent="時間到！這球沒出手，球權交換。";
   setTimeout(nextShot,1300);
 }
 /* 選角落 → 力量游標 → 準度游標 → 出手判定 */
@@ -2201,7 +2347,7 @@ $$(".corner").forEach(function(btn){
     $("#aim-hint").textContent="游標到白色甜蜜區時點按鎖定";
     $("#power-track").style.visibility="visible";
     $("#aim-ui").classList.add("on");
-    $("#shoot-msg").textContent="鎖定力量：太弱球速慢會被撲下，太強準度會飄！";
+    $("#shoot-msg").textContent="力量游標到白色區，點一下鎖定！";
     var t0=performance.now();
     (function powerTick(now){
       if(shoot.phase!=="power")return;
@@ -2298,16 +2444,16 @@ function resolveShot(cx,cy){
   var speedTag=' <span class="speed-tag">射門速度 <span class="num">'+shoot.speedKmh+'</span> km/h</span>';
   setTimeout(function(){
     if(goal){shoot.goals++;shoot.streak++;
-      $("#shoot-msg").innerHTML=(shoot.streak>=3?"連進 "+shoot.streak+" 球！你完全讀懂他的桿子位置了。"
-        :!sideMatch?"進球！他的桿子在另一側，換邊來不及，貼柱角落空出來了。"
-        :shoot.speedKmh>125?"進球！球速壓過守門員的反應，伸長桿子也搆不到。"
-        :"進球！落點夠貼柱，守門員撲不到。")+speedTag;
+      $("#shoot-msg").innerHTML=(shoot.streak>=3?"連進 "+shoot.streak+" 球！你讀懂他的桿子了。"
+        :!sideMatch?"進球！打桿子反側，他換邊來不及。"
+        :shoot.speedKmh>125?"進球！球速太快，他搆不到。"
+        :"進球！落點夠貼柱。")+speedTag;
     }else{shoot.streak=0;
-      $("#shoot-msg").innerHTML=(nearPost?"擦著門柱出去！力量或準度偏了一點，這就是打角落的代價。"
-        :outside?"射偏出界！準度十字偏離角落太遠，球飛出門框外。"
-        :shoot.speedKmh<85?"被撲下了——力量太小、球速太慢，守門員輕鬆反應過來。"
-        :sideMatch&&heightMatch?"被桿子擋下了！他的桿子正護住這一側，換邊或換高低打。"
-        :"差一點！守門員撲救換桿，把球擋出門外。")+speedTag;
+      $("#shoot-msg").innerHTML=(nearPost?"擦柱出去！就差一點點。"
+        :outside?"射偏了！球飛出門框外。"
+        :shoot.speedKmh<85?"被撲下——力量太小、球速太慢。"
+        :sideMatch&&heightMatch?"被桿子擋下！換邊或換高低打。"
+        :"差一點！被他撲出去了。")+speedTag;
     }
     updateShootBoard();setTimeout(nextShot,1500);
   },flightMs+60);
@@ -2382,7 +2528,7 @@ function nextGoalieShot(){
   /* 球先坐在正前方射手桿網 pocket 內，假動作時跟著桿頭一起晃，出手才離網朝你飛來 */
   ball.style.transition="none";ball.style.width="7.6%";ball.style.height="auto";
   ball.style.left=POCKET_GOALIE.x+"%";ball.style.top=POCKET_GOALIE.y+"%";ball.style.opacity="1";
-  $("#shoot-msg").textContent="第 "+round+" 球：射手在正前方，看他拉桿方向，準備往那邊擋！";
+  $("#shoot-msg").textContent="第 "+round+" 球：看射手拉桿方向，準備往那邊擋！";
   $("#clock-fill").style.width="100%";
   /* 射手動作時間軸：搖桿護球 →（假動作往反側蓄力再拉回）→ 真蓄力拉桿到肩後。
      真蓄力的桿頭與肩膀指向落點那一側，是可讀的線索；假動作越逼真越容易被騙。 */
@@ -2407,7 +2553,7 @@ function nextGoalieShot(){
 function releaseGoalieShot(){
   if(!goalie.playing||goalie.phase!=="windup")return;
   goalie.phase="flight";goalie.releaseAt=performance.now();
-  $("#shoot-msg").innerHTML='來球 <span class="speed-tag"><span class="num">'+goalie.shot.speedKmh+'</span> km/h</span> 朝你飛來了，看方向撲救！';
+  $("#shoot-msg").innerHTML='來了！<span class="speed-tag"><span class="num">'+goalie.shot.speedKmh+'</span> km/h</span> 看方向撲救！';
   var t=goalie.shot.target,flight=goalie.shot.flight;
   var ball=$("#ball");
   /* 出手 follow-through：身體解旋、桿頭甩向落點那一側，球在這一瞬間離網朝你飛來 */
@@ -2586,6 +2732,34 @@ function relBeta(){var v=-(tiltF.init?tiltF.up:rawTiltUp()),dz=10-sensVal*0.05;
 /* 軟性飽和：接近角落後移動變慢，容易停在角落附近、不衝出球門 */
 function softOff(o,max,knee){var a=Math.abs(o);
   return a<=knee?o:Math.sign(o)*Math.min(max,knee+(a-knee)*0.45)}
+/* 校正精靈：1握法→2靜止2秒（進度環）→3方向測試（大箭頭，一次一個）→4設定（可跳過） */
+var calibUI=1,calibWrongTimer=null;
+var CALIB_STATUS=["第 1 步：先把手機握對。","第 2 步：靜止一下，讓手機記住正中央。",
+  "第 3 步：跟著箭頭做，做對自動下一步。","第 4 步：設定可跳過，順手就開始。"];
+function calibPlayLabel(done){
+  return (done?"校正完成，":"調整完成，")+(playMode==="cradle"?"開始運球":playMode==="goalie"?"開始守門":"開始射門");
+}
+function setCalibStep(n){
+  calibUI=n;
+  $("#calib-panel").dataset.cstep=n;
+  $$(".calib-dot").forEach(function(d){
+    var k=+d.dataset.dot;
+    d.classList.toggle("cur",k===n);d.classList.toggle("done",k<n);
+    d.querySelector("i").textContent=k<n?"✓":k;
+  });
+  $$(".calib-step").forEach(function(el){el.classList.toggle("on",+el.dataset.cstep===n)});
+  $("#calib-next1").style.display=n===1?"":"none";
+  $("#calib-start").style.display=n===2?"":"none";
+  $("#calib-again").style.display=n===4?"":"none";
+  $("#calib-play").style.display=n===4?"":"none";
+  $("#calib-live").style.display=n>=3?"":"none";
+  $("#calib-status").textContent=CALIB_STATUS[n-1];
+}
+function resetCalibRing(){
+  $("#calib-ring").style.strokeDashoffset="326.7";
+  $("#calib-ring-num").textContent="2";
+  var b=$("#calib-start");b.disabled=false;b.textContent="開始靜止 2 秒";
+}
 function openCalibration(){
   stopPlay();
   calibState="idle";
@@ -2593,50 +2767,57 @@ function openCalibration(){
   $("#calib-reopen").classList.remove("on");
   $("#calib-live").innerHTML='目前判讀<span class="dir">中央</span>';
   var cross=$("#calib-cross");cross.style.left="50%";cross.style.top="50%";
-  $("#calib-fill").style.width="0%";
-  $("#calib-start").style.display="";
-  $("#calib-play").style.display="none";
-  $("#calib-start").textContent=calib.done?"重新校正":"開始校正";
-  $("#calib-again").style.display="none";
-  $("#calib-done").style.display="none";
+  $("#calib-success").classList.remove("on");
+  $("#calib-wrong").classList.remove("on");
+  resetCalibRing();
   tiltF.init=false;
   $("#sens-range").value=sensVal;$("#sens-label").textContent=sensLabel(sensVal);
   syncInvertUI();
-  if(calib.done){ /* 已校正過：只想改反向不用重校，調整完直接開始 */
-    var pb=$("#calib-play");
-    pb.textContent=playMode==="cradle"?"調整完成，開始運球":playMode==="goalie"?"調整完成，開始守門":"調整完成，開始射門";
-    pb.style.display="";calibLiveUpdate();
-  }
-  $("#calib-status").textContent=calib.done?"已校正：傾斜試十字方向，可調反向與敏感度，順手就按開始。":"握好保持靜止，按「開始校正」讀 2 秒基準，再依序左、右、抬高、壓低測試方向。";
+  if(calib.done){ /* 已校正過：直接到設定步，改反向/敏感度不用重校 */
+    setCalibStep(4);
+    $("#calib-play").textContent=calibPlayLabel(false);
+    $("#calib-status").textContent="已校正：傾斜試十字方向，可調反向與敏感度，順手就按開始。";
+    calibLiveUpdate();
+  }else setCalibStep(1);
 }
 function calibFail(msg){
   calibState="idle";calib.done=false;
   $("#calib-reopen").classList.remove("on");
   if(calibTimer)clearInterval(calibTimer);
   if(calibTestTimer)clearTimeout(calibTestTimer);
-  $("#calib-fill").style.width="0%";
-  $("#calib-start").style.display="";
-  $("#calib-play").style.display="none";
-  $("#calib-status").textContent=msg+"可再校正，或切回點按模式。";
+  if(calibWrongTimer)clearTimeout(calibWrongTimer);
+  $("#calib-success").classList.remove("on");
+  $("#calib-wrong").classList.remove("on");
+  setCalibStep(2); /* 回到靜止步再試，握法不用重看 */
+  resetCalibRing();
+  $("#calib-start").textContent="再試一次：靜止 2 秒";
+  $("#calib-status").textContent=msg+"握緊保持靜止再試，或按上方「改用點按」。";
 }
+$("#calib-next1").addEventListener("click",function(){setCalibStep(2)});
+$("#calib-wrong").addEventListener("click",function(){
+  /* 做錯提示：方向相反就一鍵反向（左右步反左右、上下步反上下），不用重校 */
+  if(calibTestStep<2)setInvert("x",!invertX);else setInvert("y",!invertY);
+  this.classList.remove("on");
+  $("#calib-status").textContent="已反向。再跟著箭頭做一次，十字應該跟著你動了。";
+});
 $("#calib-start").addEventListener("click",function(){
   if(controlMode!=="motion")return;
   calibState="sampling";
   calibSamples={gamma:[],beta:[],ax:[],ay:[],az:[],mag:[]};
-  $("#calib-start").style.display="none";
-  $("#calib-again").style.display="none";
-  $("#calib-done").style.display="none";
-  $("#calib-play").style.display="none";
-  $("#calib-status").textContent="校正中…保持靜止 2 秒，不要晃動。";
+  this.disabled=true;this.textContent="校正中…不要晃";
+  $("#calib-status").textContent="保持靜止，進度環跑完就好。";
   var t0=performance.now();
   if(calibTimer)clearInterval(calibTimer);
   calibTimer=setInterval(function(){
-    var pct=Math.min(100,(performance.now()-t0)/2000*100);
-    $("#calib-fill").style.width=pct+"%";
+    var el=performance.now()-t0,pct=Math.min(100,el/2000*100);
+    $("#calib-ring").style.strokeDashoffset=String(326.7*(1-pct/100));
+    $("#calib-ring-num").textContent=el>=2000?"✓":String(Math.max(1,Math.ceil((2000-el)/1000)));
     if(pct>=100){clearInterval(calibTimer);finishSampling()}
   },50);
 });
-$("#calib-again").addEventListener("click",openCalibration);
+$("#calib-again").addEventListener("click",function(){
+  calib.done=false;calibState="idle";resetCalibRing();setCalibStep(1);
+});
 $("#calib-reopen").addEventListener("click",openCalibration);
 $("#grip-open").addEventListener("click",function(){$("#motion-safety").classList.add("on")});
 $("#grip-close").addEventListener("click",function(){$("#motion-safety").classList.remove("on")});
@@ -2674,33 +2855,61 @@ function finishSampling(){
      iOS 等回報相反的裝置在測試中自動翻正到直覺方向 */
   calib.signXGrav=1;calib.signXOrient=1;calib.signYGrav=-1;calib.signYOrient=1;calib.accelSign=1;
   calibState="test";calibTestStep=0;calibStepArmed=true;
+  setCalibStep(3);
   calibStepPrompt();
 }
 var calibTestStep=0;
-var CALIB_STEPS=[
-  "測試 1/4：桿頭往左傾，十字應往左。",
-  "測試 2/4：先回正，再往右傾，十字應往右。",
-  "測試 3/4：先回正，再抬高桿頭，十字應往上。",
-  "測試 4/4：先回正，再壓低桿頭，十字應往下。"];
+var CALIB_DIR=[
+  {arrow:"←",cls:"a-left",word:"往左傾",sub:"桿頭（手機上端）往你的左邊倒，十字跟著往左就對了。"},
+  {arrow:"→",cls:"a-right",word:"往右傾",sub:"先回正，再把桿頭往你的右邊倒，十字跟著往右就對了。"},
+  {arrow:"↑",cls:"a-up",word:"舉高桿頭",sub:"先回正，再把桿頭抬高，十字往上就對了。"},
+  {arrow:"↓",cls:"a-down",word:"放低桿頭",sub:"先回正，再把桿頭壓低，十字往下就對了。"}];
 function calibStepPrompt(){
   calibStepArmed=(calibTestStep===0); /* 第一步從基準姿勢開始；之後要先回正才接受下一個方向，避免還沒回正就誤判 */
-  $("#calib-status").textContent="基準完成。"+CALIB_STEPS[calibTestStep];
+  var d=CALIB_DIR[calibTestStep];
+  var ar=$("#calib-arrow");ar.textContent=d.arrow;ar.className="calib-arrow "+d.cls;
+  $("#calib-dir-word").textContent=d.word;
+  $("#calib-dir-sub").textContent=d.sub;
+  $$("#calib-checks i").forEach(function(el,i){
+    el.classList.toggle("done",i<calibTestStep);
+    el.classList.toggle("cur",i===calibTestStep);
+  });
+  $("#calib-wrong").classList.remove("on");
+  $("#calib-status").textContent="方向測試 "+(calibTestStep+1)+" / 4：跟著箭頭做。";
+  if(calibWrongTimer)clearTimeout(calibWrongTimer);
+  calibWrongTimer=setTimeout(function(){ /* 一直做不對：提示可能方向相反 */
+    if(calibState==="test")$("#calib-wrong").classList.add("on");
+  },5000);
   if(calibTestTimer)clearTimeout(calibTestTimer);
   calibTestTimer=setTimeout(function(){
     if(calibState==="test")calibFail("方向測試逾時：沒有偵測到指定方向的傾斜。");
   },15000);
 }
+function calibStepSuccess(next){ /* 做對打勾，停一下讓玩家看到，再自動下一步 */
+  calibState="test-pause";
+  if(calibTestTimer)clearTimeout(calibTestTimer);
+  if(calibWrongTimer)clearTimeout(calibWrongTimer);
+  $("#calib-wrong").classList.remove("on");
+  $$("#calib-checks i").forEach(function(el,i){
+    el.classList.toggle("done",i<=calibTestStep);el.classList.remove("cur");
+  });
+  $("#calib-success").classList.add("on");
+  $("#calib-status").textContent="做對了！";
+  setTimeout(function(){
+    $("#calib-success").classList.remove("on");
+    if(next<4){calibTestStep=next;calibState="test";calibStepPrompt()}
+    else calibDone();
+  },700);
+}
 function calibDone(){
   calibState="idle";calib.done=true;
   if(calibTestTimer)clearTimeout(calibTestTimer);
-  $("#calib-status").textContent="校正完成！傾斜試十字方向，順手就按開始；方向相反開下方反向。";
-  $("#calib-start").style.display="none";
-  $("#calib-again").style.display="";
-  $("#calib-done").style.display="none";
+  if(calibWrongTimer)clearTimeout(calibWrongTimer);
   $("#motion-status").textContent="體感已校正（統一握法，手機往右畫面往右）：射門瞄準角落再輕揮，守門移向來球，運球手腕搖桿頭畫小弧。";
-  var playBtn=$("#calib-play");
-  playBtn.textContent=playMode==="cradle"?"校正完成，開始運球":playMode==="goalie"?"校正完成，開始守門":"校正完成，開始射門";
-  playBtn.style.display="";
+  setCalibStep(4);
+  $("#calib-play").textContent=calibPlayLabel(true);
+  $("#calib-status").textContent="校正完成！設定不用改也可以，順手就按開始。";
+  calibLiveUpdate();
 }
 function calibTestCheck(){
   if(calibState!=="test")return;
@@ -2713,19 +2922,19 @@ function calibTestCheck(){
     /* 學到的正負號要讓「使用者看到的判讀」往左：已開左右反向時反著學，十字照樣往左 */
     if(dgx!==null&&Math.abs(gravDeg(dgx))>3){calib.signXGrav=(dgx<0?1:-1)*(invertX?-1:1);calib.accelSign=dgx<0?1:-1}
     if(dog!==null&&Math.abs(dog)>3)calib.signXOrient=(dog<0?1:-1)*(invertX?-1:1);
-    if(rawTiltX()<-10){calibTestStep=1;calibStepPrompt()}
+    if(rawTiltX()<-10)calibStepSuccess(1)
   }else if(calibTestStep===1){ /* 往右傾：驗證；若你往右但判讀往左，自動翻正 */
     if(!calibStepArmed){if(Math.abs(rx)<6)calibStepArmed=true;return}
-    if(rx>10){calibTestStep=2;calibStepPrompt()}
+    if(rx>10)calibStepSuccess(2)
     else if(rx<-16){calib.signXGrav*=-1;calib.signXOrient*=-1;calib.accelSign*=-1}
   }else if(calibTestStep===2){ /* 抬高：學上下正負號 */
     if(!calibStepArmed){if(Math.abs(ru)<6)calibStepArmed=true;return}
     if(dgz!==null&&Math.abs(gravDeg(dgz))>3)calib.signYGrav=(dgz>0?1:-1)*(invertY?-1:1);
     if(dob!==null&&Math.abs(dob)>3)calib.signYOrient=(dob>0?1:-1)*(invertY?-1:1);
-    if(rawTiltUp()>10){calibTestStep=3;calibStepPrompt()}
+    if(rawTiltUp()>10)calibStepSuccess(3)
   }else{ /* 壓低：驗證；若你壓低但判讀往上，自動翻正 */
     if(!calibStepArmed){if(Math.abs(ru)<6)calibStepArmed=true;return}
-    if(ru<-10)calibDone();
+    if(ru<-10)calibStepSuccess(4);
     else if(ru>16){calib.signYGrav*=-1;calib.signYOrient*=-1}
   }
 }
@@ -2926,9 +3135,7 @@ window.addEventListener("devicemotion",function(e){
     if(!g||g.x===null)return;
     ax=g.x-calib.ax;ay=g.y-calib.ay;az=g.z-calib.az; /* 扣除校正時的加速度基線 */
   }
-  var mag=Math.max(0,Math.hypot(ax,ay,az)-calib.noise*1.5); /* 死區過濾手抖雜訊 */
-  /* 力量條即時顯示揮動強度 */
-  $("#power-cursor").style.left=Math.min(100,mag/38*100)+"%";
+  var mag=Math.max(0,Math.hypot(ax,ay,az)-calib.noise*1.5); /* 死區過濾手抖雜訊；揮速決定力量，不顯示力量條 */
   var now=performance.now();
   if(!swing){
     if(mag<14)return; /* 輕揮門檻，不鼓勵用力甩 */
