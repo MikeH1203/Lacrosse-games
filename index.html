@@ -1406,8 +1406,8 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 #pk-scan-video[hidden]{display:none}
 .pk-game{flex:1;min-height:0;display:flex;flex-direction:column}
 .pk-game[hidden]{display:none}
-.pk-role{flex:none;text-align:center;font-weight:900;font-size:16.5px;margin:2px 0 6px}
-.pk-role-row{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;
+.pk-role{flex:0 1 auto;min-width:0;text-align:center;font-weight:900;font-size:15.5px;margin:2px 0 6px;line-height:1.35}
+.pk-role-row{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;flex-wrap:wrap;
   margin:2px 0 6px;min-height:24px}
 .pk-role-row .pk-role{margin:0}
 .pk-conn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;
@@ -1424,44 +1424,88 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 .pk-conn[data-state="lost"] i{background:var(--red)}
 .pk-wait-actions{margin-top:8px}
 .pk-wait-actions[hidden]{display:none}
-.pk-stage{position:relative;flex:none;margin:0 auto;width:min(100%,520px,calc(var(--app-h) - 330px));
-  min-width:min(240px,100%);aspect-ratio:1;border-radius:18px;overflow:hidden;
-  background:linear-gradient(180deg,#1d6391 0%,#149a4e 86%);box-shadow:0 8px 24px rgba(11,42,63,.13);
-  touch-action:none}
-.pk-goal{position:absolute;inset:7% 9%;border:7px solid var(--orange);border-radius:6px;
+/* PK 三視角（與前面射門／守門模式同一套畫面）：
+   射門視角＝球門框＋守門員全身＋你的前景桿（球在桿網 pocket）；
+   守門視角＝守門員第一人稱（站在門裡看不到框，crease 地面弧＋射手正面對你＋你的前景大桿，
+   左右以守門員自己為準，所以與射門視角左右鏡像）；
+   觀賽＝中立轉播視角（球門＋守門員＋射手前景桿，揭曉前不露瞄準與站位）。
+   三視角共用同一邏輯座標（角落／站位／球路），只換投影，判定與連線協定不變。
+   每支桿都是剛體：桿頭軸線與桿身同一直線，旋轉整支一起轉，喉部不折角。 */
+.pk-stage{position:relative;flex:none;margin:0 auto;aspect-ratio:20/21;
+  width:min(100%,520px,calc((var(--app-h) - 330px)*.952));min-width:min(240px,100%);
+  border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,#1d6391 0%,#149a4e 82%);
+  box-shadow:0 8px 24px rgba(11,42,63,.13);touch-action:none}
+.pk-stage[data-view="goalie"]{background:linear-gradient(180deg,#1d6391 0%,#1a7a5e 52%,#149a4e 78%)}
+.pk-goal-frame{position:absolute;left:50%;top:7%;width:76%;aspect-ratio:1/1;transform:translateX(-50%);
+  border:8px solid var(--orange);border-radius:6px;
   background:
-    repeating-linear-gradient(0deg,rgba(255,255,255,.34) 0 1.5px,transparent 1.5px 22px),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 1.5px,transparent 1.5px 22px),
-    rgba(7,25,45,.24)}
-.pk-corner{position:absolute;width:21%;aspect-ratio:1;border-radius:50%;z-index:4;
-  border:3px dashed rgba(255,217,77,.95);background:rgba(255,217,77,.14);
-  transform:translate(-50%,-50%);min-height:0;padding:0}
-.pk-corner[data-corner="0"]{left:17%;top:16%}
-.pk-corner[data-corner="1"]{left:83%;top:16%}
-.pk-corner[data-corner="2"]{left:17%;top:84%}
-.pk-corner[data-corner="3"]{left:83%;top:84%}
-.pk-corner:disabled{opacity:.25}
-.pk-gk{position:absolute;z-index:5;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);
-  display:grid;place-items:center;color:#fff;pointer-events:none;left:50%;top:50%;
-  filter:drop-shadow(0 6px 12px rgba(7,25,45,.45))}
-.pk-gk svg{width:72%;height:72%}
-.pk-gk span{position:absolute;bottom:2%;background:var(--navy);color:#fff;font-size:11px;
-  font-weight:900;border-radius:999px;padding:2px 9px}
-.pk-ball{position:absolute;z-index:6;width:9%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff,#cfd8dc);
-  box-shadow:0 4px 10px rgba(0,0,0,.4);transform:translate(-50%,-50%) scale(.55);
-  left:50%;top:104%;pointer-events:none}
-.pk-corner.motion-sel{background:rgba(255,217,77,.5);border-style:solid;border-color:#ffd94d;
+   repeating-linear-gradient(0deg,rgba(255,255,255,.38) 0 1.5px,transparent 1.5px 22px),
+   repeating-linear-gradient(90deg,rgba(255,255,255,.38) 0 1.5px,transparent 1.5px 22px),
+   rgba(9,32,52,.16)}
+.pk-goal-dim{position:absolute;left:50%;top:1.2%;transform:translateX(-50%);z-index:2;white-space:nowrap;
+  background:rgba(11,42,63,.78);color:#fff;font-weight:900;font-size:13px;padding:4px 12px;border-radius:999px}
+.pk-goal-dim .num{color:var(--gold)}
+.pk-gk-figure{overflow:visible;position:absolute;left:50%;bottom:20.2%;height:70%;
+  aspect-ratio:160/190;width:auto;transform:translateX(-50%);z-index:3;pointer-events:none}
+.pk-shooter,.pk-shooter-front{position:absolute;left:50%;bottom:26%;width:60%;
+  transform:translateX(-50%);transform-origin:50% 90%;pointer-events:none;overflow:visible}
+.pk-shooter{z-index:4}.pk-shooter-front{z-index:6}
+.pk-pocket-wrap{position:absolute;inset:0;z-index:4;pointer-events:none;transform-origin:58.1% 105%}
+.pk-pocket-wrap svg{display:block;width:100%;height:100%}
+.pk-fg-mesh{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;
+  transform-origin:58.1% 105%}
+.pk-gk-stick-fg,.pk-gk-stick-front{position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;transform-origin:60.8% 93.6%}
+.pk-gk-stick-fg{z-index:7}.pk-gk-stick-front{z-index:9}
+/* 視角切換：射門看球門與守門員，守門看射手與自己的大桿（框在身後看不到） */
+.pk-stage[data-view="shoot"] .pk-shooter,.pk-stage[data-view="shoot"] .pk-shooter-front,
+.pk-stage[data-view="shoot"] .pk-gk-stick-fg,.pk-stage[data-view="shoot"] .pk-gk-stick-front{display:none}
+.pk-stage[data-view="goalie"] .pk-goal-frame,.pk-stage[data-view="goalie"] .pk-goal-dim,
+.pk-stage[data-view="goalie"] .pk-gk-figure,.pk-stage[data-view="goalie"] .pk-pocket-wrap,
+.pk-stage[data-view="goalie"] .pk-fg-mesh,.pk-stage[data-view="goalie"] .pk-corner{display:none}
+.pk-stage[data-view="goalie"] .crease,.pk-stage[data-view="goalie"] .bound-hint,
+.pk-stage[data-view="goalie"] .side-label{display:block}
+.pk-corner{position:absolute;width:clamp(38px,11vw,46px);height:clamp(38px,11vw,46px);min-height:38px;
+  border-radius:50%;border:2.5px dashed #fff;background:rgba(155,225,93,.48);color:#fff;
+  font-weight:900;text-shadow:0 1px 4px rgba(7,25,45,.8);font-size:12px;
+  transform:translate(-50%,-50%);z-index:5;padding:0}
+.pk-corner[data-corner="0"]{left:17.5%;top:12.5%}
+.pk-corner[data-corner="1"]{left:82.5%;top:12.5%}
+.pk-corner[data-corner="2"]{left:17.5%;top:74%}
+.pk-corner[data-corner="3"]{left:82.5%;top:74%}
+.pk-corner:disabled{opacity:.35}
+.pk-corner.motion-sel{background:rgba(255,217,77,.55);border-style:solid;border-color:#ffd94d;
   box-shadow:0 0 0 4px rgba(255,217,77,.35)}
+.pk-ball{position:absolute;z-index:6;width:8.6%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#cfd8dc);
+  box-shadow:0 4px 10px rgba(0,0,0,.4);transform:translate(-50%,-50%);
+  left:50%;top:88.6%;pointer-events:none}
 /* PK 體感射門瞄準十字：傾斜移動，角落亮起後輕揮出手 */
-.pk-aim{position:absolute;z-index:7;width:34px;height:34px;margin:-17px 0 0 -17px;
-  left:50%;top:50%;pointer-events:none;display:none;border:3px solid rgba(255,217,77,.95);
+.pk-aim{position:absolute;z-index:8;width:34px;height:34px;margin:-17px 0 0 -17px;
+  left:50%;top:43%;pointer-events:none;display:none;border:3px solid rgba(255,217,77,.95);
   border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .pk-aim.on{display:block}
 .pk-aim::before,.pk-aim::after{content:"";position:absolute;background:#ffd94d}
 .pk-aim::before{left:50%;top:2px;bottom:2px;width:3px;margin-left:-1.5px}
 .pk-aim::after{top:50%;left:2px;right:2px;height:3px;margin-top:-1.5px}
-.pk-cover{position:absolute;inset:0;z-index:8;background:rgba(7,25,45,.94);color:#fff;
+/* 最後勝負特效：贏家彩帶＋大字恭喜，輸家安慰再接再厲；不擋下方再戰／離場按鈕 */
+.pk-result-fx{position:absolute;inset:0;z-index:11;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:20px;pointer-events:none;
+  background:rgba(7,25,45,.45)}
+.pk-result-fx[hidden]{display:none}
+.pk-result-fx .fx-big{font-size:clamp(34px,9vw,54px);font-weight:900;line-height:1.2;color:#fff;
+  text-shadow:0 6px 24px rgba(0,0,0,.65);animation:watchPop .45s ease}
+.pk-result-fx .fx-sub{margin-top:10px;font-size:clamp(15px,4vw,19px);font-weight:900;color:#eaf6ef;
+  background:rgba(11,42,63,.72);border-radius:18px;padding:7px 18px;line-height:1.5}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:10}
+.confetti i{position:absolute;top:-4%;width:9px;height:14px;border-radius:2px;
+  animation-name:confettiFall;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes confettiFall{to{transform:translateY(68vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
+.pk-aim::before{left:50%;top:2px;bottom:2px;width:3px;margin-left:-1.5px}
+.pk-aim::after{top:50%;left:2px;right:2px;height:3px;margin-top:-1.5px}
+.pk-cover{position:absolute;inset:0;z-index:12;background:rgba(7,25,45,.94);color:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   padding:22px;text-align:center}
 .pk-cover[hidden]{display:none}
@@ -1581,56 +1625,42 @@ body.watch-on .bottom-nav{display:none}
 .watch-dot.timeout{background:transparent;color:#ffb27a;border-color:#f26a1b}
 .watch-stats{margin-top:10px;color:#cfe6d8;font-weight:700;font-size:clamp(13px,1.8vw,18px)}
 .watch-stage-wrap{grid-area:stage;text-align:center}
-.watch-stage{position:relative;margin:0 auto;aspect-ratio:1;border-radius:20px;overflow:hidden;
-  width:min(44vw,64vh,620px);min-width:230px;
-  background:linear-gradient(180deg,#1d6391 0%,#149a4e 86%);
+.watch-stage{position:relative;margin:0 auto;aspect-ratio:20/21;border-radius:20px;overflow:hidden;
+  width:min(42vw,60vh,600px);min-width:230px;
+  background:linear-gradient(180deg,#1d6391 0%,#149a4e 82%);
   box-shadow:0 16px 44px rgba(0,0,0,.5)}
-.watch-corner{position:absolute;width:21%;aspect-ratio:1;border-radius:50%;z-index:4;
-  border:3px dashed rgba(255,217,77,.95);background:rgba(255,217,77,.14);transform:translate(-50%,-50%)}
-.watch-corner[data-corner="0"]{left:17%;top:16%}.watch-corner[data-corner="1"]{left:83%;top:16%}
-.watch-corner[data-corner="2"]{left:17%;top:84%}.watch-corner[data-corner="3"]{left:83%;top:84%}
-.watch-banner{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;
-  text-align:center;padding:20px;background:rgba(7,25,45,.55);
+.watch-corner{position:absolute;width:clamp(38px,7vw,52px);aspect-ratio:1;border-radius:50%;z-index:5;
+  border:2.5px dashed #fff;background:rgba(155,225,93,.4);transform:translate(-50%,-50%)}
+.watch-corner[data-corner="0"]{left:17.5%;top:12.5%}.watch-corner[data-corner="1"]{left:82.5%;top:12.5%}
+.watch-corner[data-corner="2"]{left:17.5%;top:74%}.watch-corner[data-corner="3"]{left:82.5%;top:74%}
+.watch-banner{position:absolute;inset:0;z-index:12;display:none;flex-direction:column;gap:10px;
+  align-items:center;justify-content:center;
+  text-align:center;padding:20px;background:rgba(7,25,45,.5);
   font-size:clamp(30px,6vw,64px);font-weight:900;line-height:1.3;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+.watch-banner .banner-score{font-size:clamp(20px,4vw,38px);background:rgba(11,42,63,.78);
+  border-radius:999px;padding:6px 24px}
 .watch-banner.on{display:flex;animation:watchPop .45s ease}
 @keyframes watchPop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
 .watch-bottom{flex:none;text-align:center;padding-top:10px}
 .watch-phase{font-size:clamp(20px,3.6vw,38px);font-weight:900;line-height:1.35}
 .watch-sub{color:#cfe6d8;font-weight:700;font-size:clamp(14px,2vw,20px);margin-top:4px}
-/* 兩邊動作：射門方在前景搖桿蓄勢、守門方在門前準備；
-   瞄準期只給中立姿態（不露瞄準角落、不露守門站位），出手飛行才揭曉 */
-.watch-shooter{position:absolute;left:50%;bottom:0;width:30%;aspect-ratio:1;z-index:7;
-  transform:translateX(-50%);display:grid;place-items:center;color:#fff;pointer-events:none;
-  filter:drop-shadow(0 10px 18px rgba(7,25,45,.55));transform-origin:50% 88%}
-.watch-shooter svg{width:78%;height:78%}
-.watch-shooter span{position:absolute;bottom:9%;background:var(--navy);color:#fff;
-  font-size:clamp(11px,1.6vw,15px);font-weight:900;border-radius:999px;padding:3px 12px;white-space:nowrap}
-.watch-shooter.team-home{color:#9be15d}.watch-shooter.team-guest{color:#ffb27a}
-#watch-gk{transition:left .45s ease,top .45s ease}
-#watch-gk.team-home{color:#9be15d}#watch-gk.team-guest{color:#ffb27a}
-#watch-ball{transition:left .12s linear,top .12s linear,opacity .2s}
+/* 兩邊動作（轉播視角）：射手前景桿搖桿蓄勢、守門員在門前準備；
+   瞄準期只給中立姿態（不露瞄準角落、不露守門站位），出手飛行才揭曉。
+   射手桿與前面射門模式同一支前景桿：桿頭軸線與桿身同一直線，不折角。 */
+.watch-keeper-label,.watch-shooter-label{position:absolute;z-index:8;pointer-events:none;
+  background:var(--navy);color:#fff;font-size:clamp(11px,1.6vw,15px);font-weight:900;
+  border-radius:999px;padding:3px 12px;white-space:nowrap;transform:translateX(-50%)}
+.watch-keeper-label{top:1.6%}
+.watch-shooter-label{left:14%;bottom:3%}
+.watch-keeper-label.team-home,.watch-shooter-label.team-home{background:#0a5c34}
+.watch-keeper-label.team-guest,.watch-shooter-label.team-guest{background:#c24e0d}
 .watch-stage[data-phase="waiting"] .watch-corner,
 .watch-stage[data-phase="aim"] .watch-corner{display:none} /* 揭曉前不顯示角落 */
 .watch-corner.target{background:rgba(255,217,77,.55);border-style:solid;border-color:#ffd94d;
   box-shadow:0 0 0 5px rgba(255,217,77,.35)}
-.watch-stage[data-phase="aim"] .watch-shooter,
-.watch-stage[data-phase="waiting"] .watch-shooter{animation:watchCradle 1.15s ease-in-out infinite}
-.watch-stage[data-phase="aim"] #watch-gk,
-.watch-stage[data-phase="waiting"] #watch-gk{animation:watchReady 1.15s ease-in-out infinite}
-.watch-shooter.swing{animation:watchSwing .55s ease-out both}
-.watch-stage[data-phase="result"] .watch-shooter{transform:translateX(-50%) rotate(-30deg)}
-@keyframes watchCradle{0%,100%{transform:translateX(-50%) rotate(-6deg) translateY(0)}
-  50%{transform:translateX(-50%) rotate(6deg) translateY(-2.5%)}}
-@keyframes watchReady{0%,100%{transform:translate(-50%,-50%) translateY(0)}
-  50%{transform:translate(-50%,-50%) translateY(-3%)}}
-@keyframes watchSwing{0%{transform:translateX(-50%) rotate(10deg)}
-  55%{transform:translateX(-50%) rotate(-42deg)}
-  100%{transform:translateX(-50%) rotate(-30deg)}}
-@media (prefers-reduced-motion:reduce){
-  .watch-shooter,#watch-gk{animation:none!important}}
 @media(max-width:760px){
   .watch-main{grid-template-columns:1fr 1fr;grid-template-areas:"home guest" "stage stage";align-content:center}
-  .watch-stage{width:min(92vw,52vh)}
+  .watch-stage{width:min(92vw,50vh)}
   .watch-score{font-size:clamp(64px,20vw,110px)}
 }
 </style>
@@ -2351,7 +2381,7 @@ body.watch-on .bottom-nav{display:none}
         <div class="pk-card">
           <h3>即時 PK：一個人開賽，邀請大家進球場</h3>
           <div id="pk-intro">
-            <p>一個人先<b>開一場球賽</b>，把進場邀請或 QR 傳給大家；大家進到同一個球場後，自己選邊：<b>主隊、客隊或觀賽</b>，像選搖桿一樣。主隊、客隊各一人上場，觀賽不限人數（看兩邊動作，不顯示想打哪裡）。一人射門、一人守門，<b>每球交換攻守</b>，每人射 5 球，平手驟死輪，主隊先射第一球。</p>
+            <p>一個人先<b>開一場球賽</b>，把進場邀請或 QR 傳給大家；大家進到同一個球場後，自己選邊：<b>主隊、客隊或觀賽</b>，像選搖桿一樣。主隊、客隊各一人上場，觀賽不限人數（看兩邊動作，不顯示想打哪裡）。一人射門、一人守門，<b>每球交換攻守，視角也跟著換</b>（射門時是射門視角看球門與守門員，守門時換守門員第一人稱看射手），每人射 5 球，平手驟死輪，主隊先射第一球。</p>
             <ol class="pk-steps">
               <li><b>1</b> 開一場球賽</li><li><b>2</b> 邀請大家進球場</li>
               <li><b>3</b> 各自選邊</li><li><b>4</b> 開賽者開球</li>
@@ -2464,17 +2494,104 @@ body.watch-on .bottom-nav{display:none}
           <div class="sb"><b class="num" id="pk-clock">15</b><span>射門秒數</span></div>
         </div>
         <div class="pk-role-row"><p class="pk-role" id="pk-role">準備中…</p><span class="pk-conn" id="pk-conn" data-state="idle" hidden><i></i><span id="pk-conn-text"></span></span></div>
-        <div class="pk-stage" id="pk-stage">
-          <div class="pk-goal" aria-hidden="true"></div>
-          <button class="pk-corner" data-corner="0" type="button" aria-label="射左上角"></button>
-          <button class="pk-corner" data-corner="1" type="button" aria-label="射右上角"></button>
-          <button class="pk-corner" data-corner="2" type="button" aria-label="射左下角"></button>
-          <button class="pk-corner" data-corner="3" type="button" aria-label="射右下角"></button>
-          <div class="pk-gk" id="pk-gk" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><use href="#ico-lax-goalie"/></svg><span>守門</span>
-          </div>
+        <div class="pk-stage" id="pk-stage" data-view="shoot">
+          <div class="pk-goal-frame" aria-hidden="true"></div>
+          <div class="pk-goal-dim" aria-hidden="true">球門 <span class="num">1.83 m × 1.83 m</span>（正方形）</div>
+          <svg class="pk-gk-figure" id="pk-gk-figure" viewBox="0 0 160 190" aria-hidden="true">
+          <!-- 腿部大護墊 -->
+          <rect x="50" y="106" width="27" height="74" rx="11" fill="#0b2a4a" stroke="#fff" stroke-width="3" transform="rotate(4 63 143)"/>
+          <rect x="83" y="106" width="27" height="74" rx="11" fill="#0b2a4a" stroke="#fff" stroke-width="3" transform="rotate(-4 96 143)"/>
+          <path d="M54 128h20M54 150h20M87 128h20M87 150h20" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+          <!-- 軀幹護具 -->
+          <path d="M56 50 Q80 42 104 50 L108 104 Q80 114 52 104 Z" fill="#0e8a8a" stroke="#fff" stroke-width="3"/>
+          <path d="M61 70h38M60 88h40" stroke="rgba(255,255,255,.5)" stroke-width="3"/>
+          <!-- 頭盔 -->
+          <circle cx="80" cy="28" r="16" fill="#0e8a8a" stroke="#fff" stroke-width="3"/>
+          <path d="M67 23h26M67 31h26M74 15v26M86 15v26" stroke="#fff" stroke-width="2.2"/>
+          <!-- 手臂（雙手握桿，位置隨桿子移動） -->
+          <path class="js-arm-a" d="M58 60 Q48 74 51 80" fill="none" stroke="#075e63" stroke-width="13" stroke-linecap="round"/>
+          <path class="js-arm-b" d="M102 60 Q84 92 62 117" fill="none" stroke="#075e63" stroke-width="13" stroke-linecap="round"/>
+          <!-- 守門員桿：桿頭寬約30公分、長桿身，由 JS 依位置繪製 -->
+          <line class="js-stick-shaft-ol" x1="46.1" y1="63.1" x2="65.4" y2="130.4" stroke="#42525e" stroke-width="6.4" stroke-linecap="round"/>
+          <line class="js-stick-shaft" x1="46.1" y1="63.1" x2="65.4" y2="130.4" stroke="#d7e2e8" stroke-width="4.4" stroke-linecap="round"/>
+          <line class="js-stick-shaft-hl" x1="46.1" y1="63.1" x2="65.4" y2="130.4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <g class="js-stick-head" transform="translate(40 42) rotate(-16)">
+            <use href="#lax-goalie-back" x="-20" y="-24" width="40" height="48"/>
+            <use href="#lax-goalie-front" x="-20" y="-24" width="40" height="48"/>
+          </g>
+          <circle class="js-glove-a" cx="51" cy="80.5" r="8" fill="#f5b301" stroke="#fff" stroke-width="2.5"/>
+          <circle class="js-glove-b" cx="61.5" cy="117" r="8" fill="#f5b301" stroke="#fff" stroke-width="2.5"/>
+        </svg>
+          <svg class="pk-shooter" viewBox="0 0 160 120" aria-hidden="true">
+          <g class="js-shooter-body">
+            <!-- 雙腿：短褲、襪子、釘鞋，站姿微蹲準備射門 -->
+            <path d="M66 66 L62 92 L60 112 L72 112 L76 84 L80 72 L84 84 L88 112 L100 112 L98 92 L94 66 Z" fill="#123a6d" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M61 100h12M87 100h12" stroke="#fff" stroke-width="3"/>
+            <path d="M57 112h17M86 112h17" stroke="#0b2a4a" stroke-width="5" stroke-linecap="round"/>
+            <!-- 軀幹球衣 -->
+            <path d="M63 36 Q80 29 97 36 L99 68 Q80 75 61 68 Z" fill="#f26a1b" stroke="#fff" stroke-width="2.8"/>
+            <path d="M63 46 Q80 52 97 46" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="3"/>
+            <text x="80" y="64" text-anchor="middle" font-family="Archivo,sans-serif" font-size="17" font-weight="900" fill="#fff">7</text>
+            <!-- 頭盔：面罩看著你 -->
+            <circle cx="80" cy="18" r="12" fill="#f26a1b" stroke="#fff" stroke-width="2.8"/>
+            <path d="M70 14h20M70 21h20M75 8v20M85 8v20" stroke="#fff" stroke-width="1.9"/>
+          </g>
+          <g class="js-shooter-stick">
+            <!-- 雙臂握桿：上手在桿頭下方、下手在桿身下段 -->
+            <path d="M65 42 L47 76" stroke="#c24e0d" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M95 42 L52.2 92.1" stroke="#c24e0d" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M40.2 55 L58.1 110.2" stroke="#42525e" stroke-width="6" stroke-linecap="round"/>
+            <path d="M40.2 55 L58.1 110.2" stroke="#d7e2e8" stroke-width="4" stroke-linecap="round"/>
+            <path d="M39.6 55 L57.5 110.2" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+            <g transform="rotate(-18 34 36)"><use href="#lax-field-back" x="17" y="7.3" width="34" height="57.4"/></g>
+            <circle cx="47" cy="76" r="6.5" fill="#f5b301" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="52.2" cy="92.1" r="6.5" fill="#f5b301" stroke="#fff" stroke-width="2.5"/>
+          </g>
+        </svg>
+          <svg class="pk-shooter-front" viewBox="0 0 160 120" aria-hidden="true">
+          <g class="js-shooter-stick-front">
+            <g transform="rotate(-18 34 36)"><use href="#lax-field-front" x="17" y="7.3" width="34" height="57.4"/></g>
+          </g>
+        </svg>
+          <div class="pk-pocket-wrap pk-pocket-move" aria-hidden="true"><svg viewBox="0 0 400 420">
+            <path d="M214.6 400.9 L252.1 484.9" stroke="#42525e" stroke-width="11" stroke-linecap="round"/>
+            <path d="M214.6 400.9 L252.1 484.9" stroke="#d7e2e8" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M213.1 399.4 L250.6 483.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            <g transform="rotate(-24 200 368)"><use href="#lax-field-back" x="170" y="317.4" width="60" height="101.25"/></g>
+            <circle cx="232.5" cy="441.1" r="15" fill="#f5b301" stroke="#fff" stroke-width="4"/>
+          </svg></div>
+          <svg class="pk-fg-mesh pk-pocket-move" viewBox="0 0 400 420" aria-hidden="true">
+          <g transform="rotate(-24 200 368)"><use href="#lax-field-front" x="170" y="317.4" width="60" height="101.25"/></g>
+        </svg>
+          <div class="crease" aria-hidden="true"></div>
+          <div class="bound-hint bl" aria-hidden="true"></div>
+          <div class="bound-hint br" aria-hidden="true"></div>
+          <span class="side-label sl" aria-hidden="true">← 你的左邊</span>
+          <span class="side-label sr" aria-hidden="true">你的右邊 →</span>
+          <svg class="pk-gk-stick-fg" viewBox="0 0 400 420" aria-hidden="true">
+          <path class="js-gk-arm-a" d="M168 478 L243.3 393.1" fill="none" stroke="#075e63" stroke-width="36" stroke-linecap="round"/>
+          <path class="js-gk-arm-b" d="M352 486 L260.3 445.5" fill="none" stroke="#075e63" stroke-width="36" stroke-linecap="round"/>
+          <path class="js-gk-shaft-ol" d="M217.3 313.3 L271.1 478.7" stroke="#42525e" stroke-width="13" stroke-linecap="round"/>
+          <path class="js-gk-shaft" d="M217.3 313.3 L271.1 478.7" stroke="#d7e2e8" stroke-width="9" stroke-linecap="round"/>
+          <path class="js-gk-shaft-hl" d="M215.3 312.3 L269.1 477.7" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+          <g class="js-gk-head-back" transform="translate(200 260) rotate(-18)"><use href="#lax-goalie-back" x="-60" y="-72" width="120" height="144"/></g>
+          <circle class="js-gk-glove-a" cx="243.3" cy="393.1" r="17" fill="#f5b301" stroke="#fff" stroke-width="4"/>
+          <circle class="js-gk-glove-b" cx="260.3" cy="445.5" r="17" fill="#f5b301" stroke="#fff" stroke-width="4"/>
+        </svg>
+          <svg class="pk-gk-stick-front" viewBox="0 0 400 420" aria-hidden="true">
+          <g class="js-gk-head-front" transform="translate(200 260) rotate(-18)"><use href="#lax-goalie-front" x="-60" y="-72" width="120" height="144"/></g>
+        </svg>
+          <button class="pk-corner" data-corner="0" type="button" aria-label="射左上角">左上</button>
+          <button class="pk-corner" data-corner="1" type="button" aria-label="射右上角">右上</button>
+          <button class="pk-corner" data-corner="2" type="button" aria-label="射左下角">左下</button>
+          <button class="pk-corner" data-corner="3" type="button" aria-label="射右下角">右下</button>
           <div class="pk-ball" id="pk-ball" aria-hidden="true"></div>
           <div class="pk-aim" id="pk-aim" aria-hidden="true"></div>
+          <div class="pk-result-fx" id="pk-result-fx" hidden>
+            <div class="confetti" id="pk-confetti" aria-hidden="true"></div>
+            <div class="fx-big" id="pk-fx-big"></div>
+            <div class="fx-sub" id="pk-fx-sub"></div>
+          </div>
           <div class="pk-cover" id="pk-cover" hidden>
             <p id="pk-cover-text"></p>
             <button class="btn" id="pk-cover-go" type="button">我準備好了</button>
@@ -2491,6 +2608,7 @@ body.watch-on .bottom-nav{display:none}
           <button class="btn green pk-small" id="pk-reconnect" type="button" hidden>重新連線</button>
           <button class="btn ghost pk-small" id="pk-game-local" type="button" hidden>改玩回合制</button>
           <button class="btn ghost pk-small" id="pk-watch-open" type="button" hidden>觀賽</button>
+          <button class="btn ghost pk-small" id="pk-sound" type="button" aria-pressed="false">🔊 音效</button>
           <button class="btn ghost" id="pk-leave" type="button">離場</button>
         </div>
       </div>
@@ -2579,6 +2697,7 @@ body.watch-on .bottom-nav{display:none}
     <span class="watch-live" id="watch-live" data-state="waiting"><i></i><span id="watch-live-text">連線中…</span></span>
     <span class="watch-code num" id="watch-code"></span>
     <span class="spacer"></span>
+    <button type="button" id="watch-sound" aria-pressed="false">🔊 音效</button>
     <button type="button" id="watch-fullscreen">全螢幕</button>
     <button type="button" id="watch-exit">離開觀賽</button>
   </div>
@@ -2591,19 +2710,51 @@ body.watch-on .bottom-nav{display:none}
       <div class="watch-stats" id="watch-stats-h"></div>
     </div>
     <div class="watch-stage-wrap">
-      <div class="watch-stage" id="watch-stage">
-        <div class="pk-goal" aria-hidden="true"></div>
+      <div class="watch-stage" id="watch-stage" data-phase="waiting">
+        <div class="pk-goal-frame" aria-hidden="true"></div>
+        <svg class="pk-gk-figure" id="watch-gk-figure" viewBox="0 0 160 190" aria-hidden="true">
+          <!-- 腿部大護墊 -->
+          <rect x="50" y="106" width="27" height="74" rx="11" fill="#0b2a4a" stroke="#fff" stroke-width="3" transform="rotate(4 63 143)"/>
+          <rect x="83" y="106" width="27" height="74" rx="11" fill="#0b2a4a" stroke="#fff" stroke-width="3" transform="rotate(-4 96 143)"/>
+          <path d="M54 128h20M54 150h20M87 128h20M87 150h20" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+          <!-- 軀幹護具 -->
+          <path d="M56 50 Q80 42 104 50 L108 104 Q80 114 52 104 Z" fill="#0e8a8a" stroke="#fff" stroke-width="3"/>
+          <path d="M61 70h38M60 88h40" stroke="rgba(255,255,255,.5)" stroke-width="3"/>
+          <!-- 頭盔 -->
+          <circle cx="80" cy="28" r="16" fill="#0e8a8a" stroke="#fff" stroke-width="3"/>
+          <path d="M67 23h26M67 31h26M74 15v26M86 15v26" stroke="#fff" stroke-width="2.2"/>
+          <!-- 手臂（雙手握桿，位置隨桿子移動） -->
+          <path class="js-arm-a" d="M58 60 Q48 74 51 80" fill="none" stroke="#075e63" stroke-width="13" stroke-linecap="round"/>
+          <path class="js-arm-b" d="M102 60 Q84 92 62 117" fill="none" stroke="#075e63" stroke-width="13" stroke-linecap="round"/>
+          <!-- 守門員桿：桿頭寬約30公分、長桿身，由 JS 依位置繪製 -->
+          <line class="js-stick-shaft-ol" x1="46.1" y1="63.1" x2="65.4" y2="130.4" stroke="#42525e" stroke-width="6.4" stroke-linecap="round"/>
+          <line class="js-stick-shaft" x1="46.1" y1="63.1" x2="65.4" y2="130.4" stroke="#d7e2e8" stroke-width="4.4" stroke-linecap="round"/>
+          <line class="js-stick-shaft-hl" x1="46.1" y1="63.1" x2="65.4" y2="130.4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <g class="js-stick-head" transform="translate(40 42) rotate(-16)">
+            <use href="#lax-goalie-back" x="-20" y="-24" width="40" height="48"/>
+            <use href="#lax-goalie-front" x="-20" y="-24" width="40" height="48"/>
+          </g>
+          <circle class="js-glove-a" cx="51" cy="80.5" r="8" fill="#f5b301" stroke="#fff" stroke-width="2.5"/>
+          <circle class="js-glove-b" cx="61.5" cy="117" r="8" fill="#f5b301" stroke="#fff" stroke-width="2.5"/>
+        </svg>
+        <span class="watch-keeper-label" id="watch-gk-label">守門</span>
+        <div class="pk-pocket-wrap pk-pocket-move" aria-hidden="true"><svg viewBox="0 0 400 420">
+            <path d="M214.6 400.9 L252.1 484.9" stroke="#42525e" stroke-width="11" stroke-linecap="round"/>
+            <path d="M214.6 400.9 L252.1 484.9" stroke="#d7e2e8" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M213.1 399.4 L250.6 483.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            <g transform="rotate(-24 200 368)"><use href="#lax-field-back" x="170" y="317.4" width="60" height="101.25"/></g>
+            <circle cx="232.5" cy="441.1" r="15" fill="#f5b301" stroke="#fff" stroke-width="4"/>
+          </svg></div>
+          <svg class="pk-fg-mesh pk-pocket-move" viewBox="0 0 400 420" aria-hidden="true">
+          <g transform="rotate(-24 200 368)"><use href="#lax-field-front" x="170" y="317.4" width="60" height="101.25"/></g>
+        </svg>
+        <span class="watch-shooter-label" id="watch-shooter-label">射門</span>
         <div class="watch-corner" data-corner="0"></div>
         <div class="watch-corner" data-corner="1"></div>
         <div class="watch-corner" data-corner="2"></div>
         <div class="watch-corner" data-corner="3"></div>
-        <div class="pk-gk" id="watch-gk" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><use href="#ico-lax-goalie"/></svg><span id="watch-gk-label">守門</span>
-        </div>
         <div class="pk-ball" id="watch-ball" aria-hidden="true"></div>
-        <div class="watch-shooter" id="watch-shooter" aria-hidden="true">
-          <svg viewBox="-40 -54 80 160"><line x1="0" y1="42" x2="17" y2="102" stroke="#d7e3e8" stroke-width="5.5" stroke-linecap="round"/><use href="#lax-field-back" x="-32" y="-54" width="64" height="108"/></svg><span id="watch-shooter-label">射門</span>
-        </div>
+        <div class="confetti" id="watch-confetti" aria-hidden="true"></div>
         <div class="watch-banner" id="watch-banner"></div>
       </div>
     </div>
@@ -2782,7 +2933,7 @@ var state={stars:[0,0,0,0,0,0],done:[false,false,false,false,false,false],quizBe
    方向反向/敏感度）存 localStorage，重整或下次打開接著玩。隱私模式或儲存被擋時
    靜默退回本次遊玩，不擋遊戲。 */
 var SAVE_KEY="lets-lacrosse-v1";
-var prefs={controlMode:"tap",difficulty:"rookie",invertX:false,invertY:false,sensVal:35,ctrlChosen:false,setupSeen:false,pkSetupSeen:false};
+var prefs={controlMode:"tap",difficulty:"rookie",invertX:false,invertY:false,sensVal:35,ctrlChosen:false,setupSeen:false,pkSetupSeen:false,muted:false};
 var prefsReady=false; /* applySavedPrefs 前不從全域變數回寫，避免預設值蓋掉存檔 */
 function clampInt(v,lo,hi){v=Math.floor(+v);return isFinite(v)?Math.max(lo,Math.min(hi,v)):lo}
 (function loadSave(){
@@ -2811,6 +2962,7 @@ function clampInt(v,lo,hi){v=Math.floor(+v);return isFinite(v)?Math.max(lo,Math.
     /* 舊玩家已親自選過操作方式＝挑戰設定已完成，不再強制展開；PK 首次仍展開一次 */
     prefs.setupSeen=pf.setupSeen===undefined?prefs.ctrlChosen:!!pf.setupSeen;
     prefs.pkSetupSeen=!!pf.pkSetupSeen;
+    prefs.muted=!!pf.muted;
   }catch(e){/* 存檔損壞/被擋：用預設值照常玩 */}
 })();
 var saveSuspended=false; /* 重置後暫停回寫：localStorage 已清除，不立刻被 render/pagehide 寫回；
@@ -2831,7 +2983,8 @@ function saveProgress(){
         sensVal:typeof sensVal!=="undefined"?sensVal:prefs.sensVal,
         ctrlChosen:typeof ctrlChosen!=="undefined"?!!ctrlChosen:prefs.ctrlChosen,
         setupSeen:typeof setupSeen!=="undefined"?!!setupSeen:prefs.setupSeen,
-        pkSetupSeen:typeof pkSetupSeen!=="undefined"?!!pkSetupSeen:prefs.pkSetupSeen};
+        pkSetupSeen:typeof pkSetupSeen!=="undefined"?!!pkSetupSeen:prefs.pkSetupSeen,
+        muted:typeof soundMuted!=="undefined"?!!soundMuted:prefs.muted};
     }
     if(window.localStorage)
       localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,state:state,prefs:prefs}));
@@ -4748,7 +4901,9 @@ window.addEventListener("deviceorientation",function(e){
     while(pkAimHist.length&&nowP-pkAimHist[0].t>700)pkAimHist.shift();
     pkUpdateAimUI();
   }else if(pkRole==="goalie"){
-    pkApplyGoalie({x:pkClamp(.5+relGamma()*1.7*sensGain()/100,.12,.88),
+    /* 守門第一人稱：手機往右，大桿往你的右邊（畫面右＝邏輯座標左，故 x 鏡像）；
+       壓低手機往下封低角，桿頭翻朝下貼地 */
+    pkApplyGoalie({x:pkClamp(.5-relGamma()*1.7*sensGain()/100,.12,.88),
                    y:pkClamp(.5+relBeta()*1.7*sensGain()/100,.14,.86)});
   }
 });
@@ -5413,7 +5568,8 @@ function pkUpdateAimUI(){
   if(!aim)return;
   aim.classList.toggle("on",role==="shoot");
   if(role==="shoot"){
-    aim.style.left=(pkAim.x*100)+"%";aim.style.top=(pkAim.y*100)+"%";
+    var av=pkShootMap(pkAim); /* 邏輯座標投影到射門視角畫面 */
+    aim.style.left=av.x+"%";aim.style.top=av.y+"%";
   }
   var sel=role==="shoot"?pkAimCorner(pkAim.x,pkAim.y):-1;
   $$(".pk-corner").forEach(function(b){
@@ -5457,8 +5613,8 @@ function pkSyncCtrlUI(){
       :motion&&(!motionReady||!calib.done)
       ?"體感尚未校正：先點「體感校正」完成統一握法校正（建議配對前先做），或切回點按。"
       :motion
-      ?"體感（統一握法：右手握下半部、上端是桿頭）：射門傾斜瞄角落再輕揮出手，守門傾斜移桿。點按/滑動仍可同時用，隨時可切回點按。"
-      :"點按：射門點角落，守門滑動移桿。也可切體感：射門揮手機、守門傾斜移桿。";
+      ?"體感（統一握法：右手握下半部、上端是桿頭）：射門視角傾斜瞄角落再輕揮出手，守門視角傾斜移大桿、低球壓低手機封角。點按/滑動仍可同時用，隨時可切回點按。"
+      :"點按：射門視角點角落，守門視角滑動移大桿（低球往下滑，桿頭朝下封角）。也可切體感：射門揮手機、守門傾斜移桿。";
   }
   var setup=$("#pk-setup");
   if(setup)setup.hidden=!pkSetupNeeded()
@@ -5537,6 +5693,343 @@ function pkNewMatch(){
     ball:{x:.5,y:1.04,scale:.55},target:null,msg:"",winner:null,
     deadline:performance.now()+15000,flightAt:0,resultUntil:0,leftSec:15};
 }
+
+/* ---------- PK 三視角投影與場景 ----------
+   邏輯座標不變（角落 .17/.83、.16/.84，站位與球路同舊版，判定/連線協定照舊），
+   只換投影：射門視角把邏輯點映到球門框內（角落＝前面射門模式的四角位置），
+   守門視角左右鏡像（你的左邊＝射手的右邊）、上下映到守門模式的來球範圍，
+   觀賽用射門視角同款投影當轉播畫面。每支桿都是剛體：桿頭軸線與桿身同一直線。 */
+function pkShootMap(p){return{x:17.5+(p.x-.17)/.66*65,y:12.5+(p.y-.16)/.68*61.5}}
+function pkGoalieMap(p){return{x:(1-p.x)*100,y:12+(p.y-.16)*100}}
+/* 大桿桿頭位置：中央站位低位待發（同守門模式 home），上角舉高、低角壓低貼地 */
+function pkGoalieStickMap(p){
+  var y=p.y<=.5?16+(p.y-.16)/.34*44:60+(p.y-.5)/.34*22;
+  return{x:(1-p.x)*100,y:y};
+}
+/* 門前守門員全身（射門/觀賽視角）：身體跟站位橫移，大桿桿頭指向站位點，
+   低位桿頭翻朝下貼地、高位舉高，桿身/雙手/雙臂全在桿頭軸線上。回傳身體中心 % */
+function pkDrawGkFigure(root,goalie){
+  if(!root||!goalie)return 50;
+  var cx=pkClamp(50+(goalie.x-.5)*56,30,70);
+  root.style.left=cx+"%";
+  var head=pkShootMap(goalie);
+  var hx=pkClamp((head.x-(cx-30.95))/61.9*160,6,154);
+  var hy=pkClamp((head.y-9.8)/70*190,14,172);
+  var side=hx<80?-1:1;
+  var t=pkClamp((hy-85)/45,0,1);t=t*t*(3-2*t);
+  var angHigh=90+side*22,angLow=-90-side*38;
+  var delta=((angLow-angHigh+540)%360)-180;
+  var ang=angHigh+delta*t;
+  var a=ang*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a);
+  function pt(d){return{x:hx+ux*d,y:hy+uy*d}}
+  var throat=pt(22),end=pt(92),top=pt(40),bot=pt(78);
+  ["js-stick-shaft-ol","js-stick-shaft","js-stick-shaft-hl"].forEach(function(cls){
+    var sh=root.querySelector("."+cls);
+    if(sh){sh.setAttribute("x1",throat.x);sh.setAttribute("y1",throat.y);
+      sh.setAttribute("x2",end.x);sh.setAttribute("y2",end.y)}
+  });
+  var headG=root.querySelector(".js-stick-head");
+  if(headG)headG.setAttribute("transform","translate("+hx+" "+hy+") rotate("+(ang-90)+")");
+  var ga=root.querySelector(".js-glove-a"),gb=root.querySelector(".js-glove-b");
+  if(ga){ga.setAttribute("cx",top.x);ga.setAttribute("cy",top.y)}
+  if(gb){gb.setAttribute("cx",bot.x);gb.setAttribute("cy",bot.y)}
+  var s1=hx<80?[58,60]:[102,60],s2=hx<80?[102,60]:[58,60];
+  var armA=root.querySelector(".js-arm-a"),armB=root.querySelector(".js-arm-b");
+  if(armA)armA.setAttribute("d","M"+s1[0]+" "+s1[1]+" Q"+((s1[0]+top.x)/2)+" "+((s1[1]+top.y)/2+10)+" "+top.x+" "+top.y);
+  if(armB)armB.setAttribute("d","M"+s2[0]+" "+s2[1]+" Q"+((s2[0]+bot.x)/2)+" "+((s2[1]+bot.y)/2+12)+" "+bot.x+" "+bot.y);
+  return cx;
+}
+/* 你的守門大桿（守門視角前景）：同前面守門模式的軸線重繪，
+   站位越低桿頭越翻朝下貼地封低角，不是只平移。 */
+function pkDrawFgGkStick(stage,goalie){
+  if(!stage||!goalie)return;
+  var v=pkGoalieStickMap(goalie);
+  var press=pkClamp((v.y-66)/14,0,1);
+  var p=1-(1-press)*(1-press);
+  var hx=v.x*4,hy=v.y*4.2;
+  var baseAng=72+pkClamp((v.x-50)*0.28,-9,9);
+  var dir=v.x<=58?-1:1;
+  var delta=((dir*(gkLowAng(v.x)-baseAng))%360+360)%360;
+  var ang=baseAng+dir*delta*p;
+  var a=ang*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a);
+  var shrink=1-0.38*p;
+  function pt(d){return{x:hx+ux*d,y:hy+uy*d}}
+  var throat=pt(48),end=pt(48+182*shrink),gA=pt(140*shrink),gB=pt(195*shrink);
+  ["js-gk-shaft-ol","js-gk-shaft","js-gk-shaft-hl"].forEach(function(cls,i){
+    var sh=stage.querySelector("."+cls),off=i===2?-2.4:0;
+    if(sh)sh.setAttribute("d","M"+(throat.x-uy*off)+" "+(throat.y+ux*off)+
+      " L"+(end.x-uy*off)+" "+(end.y+ux*off));
+  });
+  var headT="translate("+hx+" "+hy+") rotate("+(ang-90)+")";
+  var hb=stage.querySelector(".js-gk-head-back"),hf=stage.querySelector(".js-gk-head-front");
+  if(hb)hb.setAttribute("transform",headT);
+  if(hf)hf.setAttribute("transform",headT);
+  var ga=stage.querySelector(".js-gk-glove-a"),gb=stage.querySelector(".js-gk-glove-b");
+  if(ga){ga.setAttribute("cx",gA.x);ga.setAttribute("cy",gA.y)}
+  if(gb){gb.setAttribute("cx",gB.x);gb.setAttribute("cy",gB.y)}
+  var armA=stage.querySelector(".js-gk-arm-a"),armB=stage.querySelector(".js-gk-arm-b");
+  if(armA)armA.setAttribute("d","M168 478 Q"+((168+gA.x)/2)+" "+((478+gA.y)/2+34)+" "+gA.x+" "+gA.y);
+  if(armB)armB.setAttribute("d","M352 486 Q"+((352+gB.x)/2)+" "+((486+gB.y)/2+34)+" "+gB.x+" "+gB.y);
+}
+/* 前景射手桿（射門/觀賽視角）：搖桿護球微動，球坐在 pocket 裡跟著桿頭走；
+   出手時整支桿往落點方向甩出 follow-through（軸線不歪）。 */
+function pkSetPocket(stage,ball,ts){
+  var sway=Math.sin(ts/380);
+  var x=sway*0.55,y=Math.abs(Math.cos(ts/380))*0.35,rot=sway*2.2;
+  var tr="translate("+x+"%, "+y+"%) rotate("+rot+"deg)";
+  $$(".pk-pocket-move",stage).forEach(function(el){
+    el.style.transition="none";el.style.transform=tr});
+  if(ball){
+    var pr=rot*Math.PI/180;
+    var rbx=232.5+(200-232.5)*Math.cos(pr)-(372.1-441.1)*Math.sin(pr);
+    var rby=441.1+(200-232.5)*Math.sin(pr)+(372.1-441.1)*Math.cos(pr);
+    ball.style.left=(rbx/4+x)+"%";ball.style.top=(rby/4.2+y)+"%";
+    ball.style.width="8.6%";ball.style.opacity="1";
+  }
+}
+function pkPocketSwing(stage,targetVx){
+  var rot=pkClamp((targetVx-50)*0.28,-10,10);
+  var tr="translate("+((targetVx-50)*0.05)+"%, -1.6%) rotate("+rot+"deg)";
+  $$(".pk-pocket-move",stage).forEach(function(el){
+    el.style.transition="transform .16s ease-out";el.style.transform=tr});
+}
+/* 正前方射手（守門視角）：瞄準期只搖桿護球（中立姿態，不洩漏要打哪裡），
+   出手後 follow-through 往落點那一側甩，球在出手瞬間離網朝你飛來。 */
+function pkApplyShooterPose(stage,p){
+  var stickT="translate("+p.tx+" "+p.ty+") rotate("+p.rot+" 72 48)";
+  var st=stage.querySelector(".js-shooter-stick"),sf=stage.querySelector(".js-shooter-stick-front");
+  if(st)st.setAttribute("transform",stickT);
+  if(sf)sf.setAttribute("transform",stickT);
+  var body=stage.querySelector(".js-shooter-body");
+  if(body)body.setAttribute("transform",
+    "translate("+(p.bTx+80*(1-p.bSx))+" "+p.bTy+") scale("+p.bSx+" 1) rotate("+p.bRot+" 80 70)");
+  return p;
+}
+function pkShooterCradle(stage,ball,ts){
+  var s=Math.sin(ts/280);
+  var p=pkApplyShooterPose(stage,{rot:s*5,tx:Math.sin(ts/560)*1.5,
+    ty:Math.abs(Math.cos(ts/280))*1.6,bRot:s*1.6,bTx:0,bTy:Math.abs(s)*1.8,bSx:1});
+  if(ball){ /* 球在射手桿網 pocket 內跟著桿頭晃 */
+    var r=p.rot*Math.PI/180,dx=34-72,dy=36-48;
+    var sx=72+dx*Math.cos(r)-dy*Math.sin(r)+p.tx;
+    var sy=48+dx*Math.sin(r)+dy*Math.cos(r)+p.ty;
+    ball.style.left=(20+sx*0.375)+"%";
+    ball.style.top=(31.14+sy*0.3572)+"%";
+    ball.style.width="7.6%";ball.style.opacity="1";
+  }
+}
+function pkShooterFollow(stage,endVx){
+  var side=endVx<50?-1:1;
+  pkApplyShooterPose(stage,{rot:-20+side*8,tx:side*10,ty:6,
+    bRot:side*9,bTx:side*5,bTy:1,bSx:0.96});
+}
+/* 依目前視角畫一幀：球、守門員/大桿、前景桿、射手姿勢 */
+function pkSceneRender(v){
+  var stage=$("#pk-stage");if(!stage)return;
+  stage.dataset.view=v.view||"shoot";
+  pk._scene=v;
+  var ball=$("#pk-ball");
+  var flying=v.phase==="flight"||v.phase==="result"||v.phase==="done";
+  if(v.view==="goalie"){
+    pkDrawFgGkStick(stage,v.goalie);
+    if(flying){
+      var p=pkClamp((v.ball.scale-.55)/.45,0,1);
+      var end;
+      if(p>0.03){ /* 由飛行中的邏輯球路反推落點（客隊沒收到 target 也畫得出來） */
+        end=pkGoalieMap({x:.5+(v.ball.x-.5)/p,y:1.04+(v.ball.y-1.04)/p});
+      }else end={x:32.8,y:44};
+      var vx=32.8+(end.x-32.8)*p,vy=44+(end.y-44)*p;
+      pkShooterFollow(stage,end.x);
+      ball.style.opacity="1";
+      if(v.phase!=="flight"&&v.lastResult==="save"){
+        ball.style.left=(vx<50?-4:104)+"%";
+        ball.style.top=Math.min(92,vy+20)+"%";ball.style.width="9%";
+      }else if(v.phase!=="flight"&&v.lastResult==="goal"){
+        ball.style.left=vx+"%";ball.style.top=vy+"%";
+        ball.style.width="19%";ball.style.opacity="0"; /* 球越過你進門 */
+      }else{
+        ball.style.left=vx+"%";ball.style.top=vy+"%";
+        ball.style.width=(7.6+5.4*p)+"%"; /* 朝鏡頭飛來變大 */
+      }
+    }else pkShooterCradle(stage,ball,performance.now());
+  }else{
+    pkDrawGkFigure($("#pk-gk-figure"),v.goalie);
+    if(flying){
+      var bv=pkShootMap(v.ball);
+      var p2=pkClamp((v.ball.scale-.55)/.45,0,1);
+      if(v.phase!=="flight"&&v.lastResult==="save"){
+        bv.x+=(bv.x<50?-7:7);bv.y+=9; /* 被撲出門外 */
+      }
+      ball.style.left=bv.x+"%";ball.style.top=bv.y+"%";
+      ball.style.width=(8.6-3.8*p2)+"%";ball.style.opacity="1";
+      pkPocketSwing(stage,bv.x);
+    }else pkSetPocket(stage,ball,performance.now());
+  }
+  pkSceneLoopStart();
+}
+/* 待發動畫：射門/觀賽前景桿搖桿、守門射手搖桿；舞台不在畫面上就停 */
+var pkSceneRaf=null;
+function pkSceneLoopStart(){if(!pkSceneRaf)pkSceneRaf=requestAnimationFrame(pkSceneLoop)}
+function pkSceneLoop(ts){
+  pkSceneRaf=null;
+  var active=false;
+  if(!$("#pk-game").hidden&&$("#screen-challenge").dataset.tab==="pk"&&pk._scene){
+    var v=pk._scene;
+    if(v.phase==="aim"||v.phase==="waiting"||v.phase==="cover-shooter"
+      ||v.phase==="cover-goalie"||v.phase==="goalie"){
+      active=true;
+      if(v.view==="goalie")pkShooterCradle($("#pk-stage"),$("#pk-ball"),ts);
+      else pkSetPocket($("#pk-stage"),$("#pk-ball"),ts);
+    }
+  }
+  if(typeof watch!=="undefined"&&document.body.classList.contains("watch-on")
+    &&watch._scene&&(watch._scene.phase==="aim"||watch._scene.phase==="waiting")){
+    active=true;
+    pkSetPocket($("#watch-stage"),$("#watch-ball"),ts);
+  }
+  if(active)pkSceneRaf=requestAnimationFrame(pkSceneLoop);
+}
+/* ---------- 音效（WebAudio 合成，不加音檔；可靜音，偏好記住）----------
+   進球＝球門喇叭＋歡呼；觀賽進球歡呼更大聲更久；撲下＝手套悶響＋掌聲；
+   贏家號角＋歡呼，輸家輕聲安慰。瀏覽器規定要先有使用者手勢才出聲：
+   第一次點按就啟動 AudioContext，沒啟動成功就靜默不擋遊戲。 */
+var soundMuted=!!prefs.muted,audioCtx=null,audioMaster=null;
+function ensureAudio(){
+  if(soundMuted)return null;
+  try{
+    if(!audioCtx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return null;
+      audioCtx=new AC();
+      audioMaster=audioCtx.createGain();audioMaster.gain.value=0.9;
+      audioMaster.connect(audioCtx.destination);
+    }
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    return audioCtx;
+  }catch(e){return null}
+}
+document.addEventListener("pointerdown",function(){ensureAudio()},{passive:true});
+function sndTone(freq,dur,type,vol,delay,slideTo){
+  var ctx=ensureAudio();if(!ctx)return;
+  var t=ctx.currentTime+(delay||0);
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.15,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(audioMaster);o.start(t);o.stop(t+dur+0.05);
+}
+function sndNoise(dur,vol,delay,freq,type){
+  var ctx=ensureAudio();if(!ctx)return;
+  var t=ctx.currentTime+(delay||0);
+  var len=Math.max(1,Math.floor(ctx.sampleRate*dur));
+  var buf=ctx.createBuffer(1,len,ctx.sampleRate);
+  var d=buf.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  var src=ctx.createBufferSource();src.buffer=buf;
+  var f=ctx.createBiquadFilter();f.type=type||"bandpass";
+  f.frequency.value=freq||1000;f.Q.value=0.7;
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+Math.min(0.12,dur*0.3));
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  src.connect(f);f.connect(g);g.connect(audioMaster);
+  src.start(t);src.stop(t+dur+0.05);
+}
+function sndCheer(big){
+  /* 群眾歡呼：寬頻噪聲湧起＋零星拍手聲 */
+  sndNoise(big?1.9:1.1,big?0.34:0.2,0,950,"bandpass");
+  sndNoise(big?1.5:0.9,big?0.2:0.12,0.08,1600,"bandpass");
+  var claps=big?16:8;
+  for(var i=0;i<claps;i++)
+    sndNoise(0.05,0.1,0.1+Math.random()*(big?1.3:0.7),2200,"highpass");
+}
+function sndGoal(watchMode){ /* 進球喇叭＋歡呼（觀賽歡呼加倍） */
+  sndTone(466.16,0.6,"sawtooth",0.1,0);
+  sndTone(587.33,0.6,"sawtooth",0.1,0);
+  sndTone(932.33,0.45,"triangle",0.08,0.05);
+  sndCheer(!!watchMode);
+}
+function sndSave(){ /* 撲下：手套悶響＋掌聲 */
+  sndTone(170,0.2,"sine",0.45,0,55);
+  sndNoise(0.14,0.22,0,480,"lowpass");
+  sndNoise(0.7,0.1,0.12,1800,"bandpass");
+}
+function sndTimeout(){sndTone(196,0.4,"square",0.08,0)}
+function sndWin(watchMode){
+  [523.25,659.25,783.99,1046.5].forEach(function(f,i){
+    sndTone(f,0.34,"triangle",0.16,i*0.13)});
+  sndCheer(true);
+}
+function sndLose(){
+  [392,329.63,261.63].forEach(function(f,i){
+    sndTone(f,0.32,"triangle",0.1,i*0.16)});
+}
+function syncSoundUI(){
+  [["#pk-sound"],["#watch-sound"]].forEach(function(sel){
+    var b=$(sel[0]);if(!b)return;
+    b.textContent=soundMuted?"🔇 靜音":"🔊 音效";
+    b.setAttribute("aria-pressed",soundMuted?"true":"false");
+    b.setAttribute("aria-label",soundMuted?"音效已靜音，點按開啟":"音效開啟中，點按靜音");
+  });
+}
+function toggleSound(){
+  soundMuted=!soundMuted;prefs.muted=soundMuted;saveProgress();syncSoundUI();
+  if(!soundMuted){ensureAudio();sndTone(783.99,0.14,"triangle",0.14,0)}
+}
+/* 最後勝負特效（三視角同步：同一狀態各自呈現）：
+   贏家彩帶＋大字恭喜，輸家安慰再接再厲；觀賽另有大字宣布贏家與比分。 */
+function pkConfetti(el){
+  if(!el)return;
+  el.innerHTML="";
+  var colors=["#9be15d","#f26a1b","#f5b301","#2fbf71","#ffffff","#0e8a8a"];
+  for(var i=0;i<70;i++){
+    var s=document.createElement("i");
+    s.style.left=(Math.random()*100)+"%";
+    s.style.background=colors[i%colors.length];
+    s.style.animationDuration=(1.6+Math.random()*1.6)+"s";
+    s.style.animationDelay=(Math.random()*0.7)+"s";
+    el.appendChild(s);
+  }
+}
+function pkResultFx(v){
+  var fx=$("#pk-result-fx");if(!fx)return;
+  if(v.phase!=="done"||!v.winner){fx.hidden=true;return}
+  var wasHidden=fx.hidden;
+  fx.hidden=false;
+  var score="主隊 "+v.scoreH+" : "+v.scoreG+" 客隊";
+  var win,big,sub;
+  if(pk.mode==="local"){
+    win=true;
+    big="🎉 "+(v.winner==="host"?"主隊":"客隊")+"獲勝！";
+    sub=score+" · 恭喜贏家，"+(v.winner==="host"?"客隊":"主隊")+"再接再厲，下一場討回來！";
+  }else if(v.winner===pk.side){
+    win=true;big="🎉 恭喜你獲勝！";sub=score+" · 你是這場的贏家！";
+  }else{
+    win=false;big="再接再厲";sub=score+" · 這次惜敗，下一場討回來！";
+  }
+  $("#pk-fx-big").textContent=big;
+  $("#pk-fx-sub").textContent=sub;
+  if(win&&wasHidden)pkConfetti($("#pk-confetti"));
+  if(!win)$("#pk-confetti").innerHTML="";
+}
+function pkResultSound(v){
+  if(v.phase==="result"&&v.lastResult){
+    var key="r|"+v.shot+"|"+v.lastResult;
+    if(pk._soundKey===key)return;
+    pk._soundKey=key;
+    if(v.lastResult==="goal")sndGoal(false);
+    else if(v.lastResult==="save")sndSave();
+    else sndTimeout();
+  }else if(v.phase==="done"&&v.winner){
+    var key2="d|"+v.winner+"|"+v.scoreH+"-"+v.scoreG;
+    if(pk._soundKey===key2)return;
+    pk._soundKey=key2;
+    if(pk.mode==="local"||v.winner===pk.side)sndWin(false);
+    else sndLose();
+  }else pk._soundKey=null;
+}
 function pkRender(v){
   $("#pk-lobby").hidden=true;$("#pk-game").hidden=false;
   pkHideWaitActions();
@@ -5547,10 +6040,9 @@ function pkRender(v){
   $("#pk-clock").textContent=v.clock;
   $("#pk-role").textContent=v.roleText;
   $("#pk-msg").textContent=v.msg;
-  var gk=$("#pk-gk");gk.style.left=(v.goalie.x*100)+"%";gk.style.top=(v.goalie.y*100)+"%";
-  var ball=$("#pk-ball");
-  ball.style.left=(v.ball.x*100)+"%";ball.style.top=(v.ball.y*100)+"%";
-  ball.style.transform="translate(-50%,-50%) scale("+v.ball.scale+")";
+  pkSceneRender(v); /* 依攻守切換射門/守門視角（每球自動交換） */
+  pkResultFx(v);
+  pkResultSound(v);
   $$(".pk-corner").forEach(function(b){b.disabled=!v.cornersOn});
   var cover=$("#pk-cover");
   cover.hidden=!v.coverText;
@@ -5581,11 +6073,11 @@ function pkOnlineView(H,side){
       ?(controlMode==="motion"
         ?(calib.done?"你是射門員：傾斜瞄角落，往那邊輕揮手機出手"
                     :"你是射門員：體感未校正，先校正或切點按點角落")
-        :"你是射門員：點一個角落出手")
+        :"你是射門員（射門視角）：點一個角落出手")
       :(controlMode==="motion"
         ?(calib.done?"你是守門員：傾斜手機移桿擋住角落"
                     :"你是守門員：體感未校正，先校正或切點按滑動移桿")
-        :"你是守門員：滑動移桿擋住角落");
+        :"你是守門員（守門視角）：滑動移大桿，低球下滑封角");
     if(!msg)msg=H.shot>10?"驟死輪：兩人各射一球，只有一人進球者勝。"
       :"第 "+H.shot+" 球，"+(shooter==="host"?"主隊":"客隊")+"射門。";
   }else if(H.phase==="flight"){
@@ -5594,9 +6086,12 @@ function pkOnlineView(H,side){
   }else{
     roleText=mine?"射門結果":"守門結果";
   }
+  var last=H.history&&H.history[H.history.length-1];
   return{roundLabel:pkShotLabel(H.shot),scoreH:H.scoreH,scoreG:H.scoreG,
     scoreLabel:"主隊 : 客隊",clock:H.phase==="aim"?H.leftSec:"—",
     roleText:roleText,msg:msg,goalie:H.goalie,ball:H.ball,
+    view:mine?"shoot":"goalie",phase:H.phase,shot:H.shot,winner:H.winner,
+    lastResult:last&&last.shot===H.shot?last.result:null,
     cornersOn:mine&&H.phase==="aim",coverText:null,confirmText:null,
     rematch:H.phase==="done"};
 }
@@ -6327,6 +6822,8 @@ function pkWaitingRender(roleText,msg){
   pkRender({roundLabel:"—",scoreH:pk.H?pk.H.scoreH:0,scoreG:pk.H?pk.H.scoreG:0,
     scoreLabel:"主隊 : 客隊",clock:"—",roleText:roleText,msg:msg,
     goalie:{x:.5,y:.5},ball:{x:.5,y:1.04,scale:.55},
+    view:pk.side==="guest"?"goalie":"shoot",phase:"waiting",shot:1,
+    winner:null,lastResult:null,
     cornersOn:false,coverText:null,confirmText:null,rematch:false});
   pkSetConn("waiting","連線中");
 }
@@ -6673,6 +7170,8 @@ function pkLocalView(L){
   var goalieName=shooter==="host"?"客隊":"主隊";
   var v={roundLabel:pkShotLabel(L.shot),scoreH:L.scoreH,scoreG:L.scoreG,
     scoreLabel:"主隊 : 客隊",clock:"—",goalie:L.goalie,ball:L.ball,
+    view:(L.phase==="cover-goalie"||L.phase==="goalie")?"goalie":"shoot",
+    phase:L.phase,shot:L.shot,winner:L.winner,lastResult:L.lastResult||null,
     cornersOn:false,coverText:null,confirmText:null,rematch:false,
     roleText:"",msg:""};
   if(L.phase==="cover-shooter"){
@@ -6682,7 +7181,7 @@ function pkLocalView(L){
   }else if(L.phase==="aim"){
     v.roleText=shooterName+(controlMode==="motion"
       ?(calib.done?" 射門：傾斜瞄角落，輕揮手機出手":" 射門：體感未校正，先校正或切點按")
-      :" 射門：秘密點一個角落");
+      :" 射門（射門視角）：秘密點一個角落");
     v.msg=controlMode==="motion"&&calib.done
       ?"角落亮起後輕揮，畫面會遮住，再交給守門員。"
       :"選好後畫面會遮住，再交給守門員。";
@@ -6693,7 +7192,7 @@ function pkLocalView(L){
     v.msg="射門員不要提示方向。";
   }else if(L.phase==="goalie"){
     v.roleText=goalieName+(controlMode==="motion"&&calib.done
-      ?" 守門：傾斜手機選站位":" 守門：滑動或點位置選站位");
+      ?" 守門（守門視角）：傾斜手機選站位":" 守門（守門視角）：滑動移大桿，低球下滑封角");
     v.msg=controlMode==="motion"&&calib.done
       ?"傾斜移桿選好站位，按「確定站位」揭曉。"
       :"選好站位按「確定站位」揭曉。";
@@ -6715,13 +7214,14 @@ function pkStartLocal(){
   pkLeave(false);pk.mode="local";pk.side="local";
   pkHideWaitActions();pkShowConnActions(false);
   pk.local={phase:"cover-shooter",shot:1,scoreH:0,scoreG:0,
-    goalie:{x:.5,y:.5},ball:{x:.5,y:1.04,scale:.55},target:null,msg:"",winner:null};
+    goalie:{x:.5,y:.5},ball:{x:.5,y:1.04,scale:.55},target:null,msg:"",winner:null,
+    lastResult:null};
   pkStatus("");pkLocalRender();
 }
 function pkLocalNext(){
   var L=pk.local,winner=pkDecided(L);
   if(winner){L.phase="done";L.winner=winner;pkLocalRender();return}
-  L.shot++;L.phase="cover-shooter";L.target=null;
+  L.shot++;L.phase="cover-shooter";L.target=null;L.lastResult=null;
   L.goalie={x:.5,y:.5};L.ball={x:.5,y:1.04,scale:.55};L.msg="";
   pkLocalRender();
 }
@@ -6737,7 +7237,7 @@ function pkLocalReveal(){
       var dx=L.goalie.x-L.target.x,dy=L.goalie.y-L.target.y;
       var saved=Math.sqrt(dx*dx+dy*dy)<0.30;
       if(!saved){if(pkShooterOf(L.shot)==="host")L.scoreH++;else L.scoreG++}
-      L.phase="result";
+      L.phase="result";L.lastResult=saved?"save":"goal";
       L.msg=saved?"被撲下了！守門員站位封住角落。":"進球！守門員沒擋住這個角落。";
     }
     pkLocalRender();
@@ -6842,28 +7342,49 @@ function watchRender(s){
   stage.dataset.phase=s.phase;
   var reveal=s.phase==="flight"||s.phase==="result"
     ||s.phase==="done"||s.phase==="ended";
-  var gk=$("#watch-gk");
-  /* 瞄準期守門員固定中立站位（就算收到異常賽況也不露站位意圖） */
+  var lastHist=history[history.length-1];
+  var lastResult=(s.phase==="result"||s.phase==="done")
+    &&lastHist&&lastHist.shot===s.shot?lastHist.result:null;
+  watch._scene={phase:s.phase,shot:s.shot,lastResult:lastResult};
+  /* 轉播視角：球門＋守門員全身＋射手前景桿（與射門視角同一套畫面、同一投影）。
+     瞄準期守門員固定中立站位、射手只搖桿護球，就算收到異常賽況也不露意圖；
+     出手飛行起才揭曉站位、球路與目標角落。 */
   var gkPos=reveal?s.goalie:{x:.5,y:.5};
-  gk.style.left=(gkPos.x*100)+"%";gk.style.top=(gkPos.y*100)+"%";
-  gk.className="pk-gk "+(shooter==="host"?"team-guest":"team-home");
-  $("#watch-gk-label").textContent=keeperName+"守門";
-  var shooterEl=$("#watch-shooter");
-  shooterEl.className="watch-shooter "+(shooter==="host"?"team-home":"team-guest")
-    +(shooterEl.classList.contains("swing")?" swing":"");
-  $("#watch-shooter-label").textContent=shooterName+"射門";
-  if(s.phase==="flight"&&watch._swingKey!==s.shot){
-    watch._swingKey=s.shot;
-    shooterEl.classList.remove("swing");void shooterEl.offsetWidth;
-    shooterEl.classList.add("swing"); /* 出手瞬間揮桿，球同時飛出揭曉 */
-  }
-  if(s.phase==="aim"||s.phase==="waiting")shooterEl.classList.remove("swing");
+  var gkCx=pkDrawGkFigure($("#watch-gk-figure"),gkPos);
+  var gkLabel=$("#watch-gk-label");
+  gkLabel.textContent=keeperName+"守門";
+  gkLabel.style.left=gkCx+"%";
+  gkLabel.className="watch-keeper-label "+(shooter==="host"?"team-guest":"team-home");
+  var shooterLabel=$("#watch-shooter-label");
+  shooterLabel.textContent=shooterName+"射門";
+  shooterLabel.className="watch-shooter-label "+(shooter==="host"?"team-home":"team-guest");
   var ball=$("#watch-ball");
-  /* 瞄準期球停在射門桿網 pocket；出手後才沿球路飛向揭曉的角落 */
-  var ballPos=reveal?s.ball:{x:.5,y:.81,scale:.62};
-  ball.style.opacity="1";
-  ball.style.left=(ballPos.x*100)+"%";ball.style.top=(ballPos.y*100)+"%";
-  ball.style.transform="translate(-50%,-50%) scale("+ballPos.scale+")";
+  if(reveal&&(s.phase==="flight"||s.phase==="result"||s.phase==="done")){
+    var p=pkClamp((s.ball.scale-.55)/.45,0,1);
+    var end=(s.target&&typeof s.target.x==="number"&&typeof s.target.y==="number")
+      ?pkShootMap(s.target):pkShootMap(s.ball);
+    var vx=50+(end.x-50)*p,vy=88.6+(end.y-88.6)*p;
+    if(s.phase!=="flight"&&lastResult==="save"){vx+=(vx<50?-7:7);vy+=9}
+    ball.style.left=vx+"%";ball.style.top=vy+"%";
+    ball.style.width=(8.6-3.8*p)+"%";ball.style.opacity="1";
+    pkPocketSwing(stage,end.x); /* 出手瞬間整支桿往落點甩出，軸線不歪 */
+  }else{
+    pkSetPocket(stage,ball,performance.now()); /* 球在射手桿網 pocket 裡搖桿 */
+    pkSceneLoopStart();
+  }
+  /* 觀賽音效：進球歡呼加倍、撲下悶響＋掌聲、贏家號角＋歡呼（可靜音） */
+  if(s.phase==="result"&&lastResult){
+    var skey="r|"+s.shot+"|"+lastResult;
+    if(watch._soundKey!==skey){
+      watch._soundKey=skey;
+      if(lastResult==="goal")sndGoal(true);
+      else if(lastResult==="save")sndSave();
+      else sndTimeout();
+    }
+  }else if(s.phase==="done"&&s.winner){
+    var dkey="d|"+s.winner+"|"+s.scoreH+"-"+s.scoreG;
+    if(watch._soundKey!==dkey){watch._soundKey=dkey;sndWin(true)}
+  }else watch._soundKey=null;
   var targetIdx=-1;
   if(reveal&&s.target&&typeof s.target.x==="number"&&typeof s.target.y==="number"){
     var best=1e9;
@@ -6911,21 +7432,37 @@ function watchRender(s){
       :"時間到，這球沒出手";
     phase.textContent=shotLabel+"："+text;
     sub.textContent="目前比分 主隊 "+s.scoreH+" : "+s.scoreG+" 客隊";
-    banner.textContent=text;banner.className="watch-banner on";
+    banner.innerHTML='<span>'+text+'</span><span class="banner-score">主隊 '
+      +s.scoreH+" : "+s.scoreG+" 客隊</span>";
+    banner.className="watch-banner on";
     watchSetLive("ok","直播中");
   }else if(s.phase==="done"){
     var winnerName=s.winner==="host"?"主隊":"客隊";
     setRoles(s.winner==="host"?"獲勝":"惜敗",s.winner==="host"?"shooting":"",
       s.winner==="guest"?"獲勝":"惜敗",s.winner==="guest"?"shooting":"");
-    phase.textContent=winnerName+"獲勝！";
+    phase.textContent="🏆 "+winnerName+"獲勝！恭喜贏家，"
+      +(s.winner==="host"?"客隊":"主隊")+"再接再厲。";
     sub.textContent="最終比分 主隊 "+s.scoreH+" : "+s.scoreG+" 客隊";
-    banner.textContent=winnerName+"獲勝！";banner.className="watch-banner on";
+    /* 觀賽宣布誰贏：大字贏家＋比分＋彩帶，與選手兩邊同步 */
+    banner.innerHTML='<span>🏆 '+winnerName+'獲勝！</span>'
+      +'<span class="banner-score">主隊 '+s.scoreH+" : "+s.scoreG+" 客隊</span>";
+    banner.className="watch-banner on";
+    if(!watch._fxShown){watch._fxShown=true;pkConfetti($("#watch-confetti"))}
     watchSetLive("ended","比賽結束");
   }else{ /* ended */
     setRoles("比賽結束","","比賽結束","");
-    phase.textContent="比賽結束";
+    if(s.winner==="host"||s.winner==="guest"){
+      var endWinner=s.winner==="host"?"主隊":"客隊";
+      phase.textContent="🏆 "+endWinner+"獲勝！";
+      banner.innerHTML='<span>🏆 '+endWinner+'獲勝！</span>'
+        +'<span class="banner-score">主隊 '+s.scoreH+" : "+s.scoreG+" 客隊</span>";
+      banner.className="watch-banner on";
+    }else phase.textContent="比賽結束";
     sub.textContent="主隊已離場。最終比分 主隊 "+s.scoreH+" : "+s.scoreG+" 客隊";
     watchSetLive("ended","比賽結束");
+  }
+  if(s.phase!=="done"&&s.phase!=="ended"){
+    watch._fxShown=false;$("#watch-confetti").innerHTML="";
   }
 }
 function watchCleanup(){
@@ -7156,6 +7693,9 @@ $("#pk-calib").addEventListener("click",function(){
   else openCalibration();
 });
 $("#pk-leave").addEventListener("click",function(){pkLeave(true)});
+$("#pk-sound").addEventListener("click",toggleSound);
+$("#watch-sound").addEventListener("click",toggleSound);
+syncSoundUI();
 $("#pk-wait-primary").addEventListener("click",function(){
   var f=pk.retryFn;pk.retryFn=null;if(f)f();
 });
@@ -7198,8 +7738,15 @@ $$(".pk-corner").forEach(function(btn){
   var stage=$("#pk-stage"),dragging=false;
   function posFromEvent(e){
     var r=stage.getBoundingClientRect();
-    return{x:pkClamp((e.clientX-r.left)/r.width,.12,.88),
-           y:pkClamp((e.clientY-r.top)/r.height,.14,.86)};
+    var vx=pkClamp((e.clientX-r.left)/r.width,0,1);
+    var vy=pkClamp((e.clientY-r.top)/r.height,0,1);
+    /* 守門視角左右以守門員自己為準：畫面右＝邏輯座標左，上下映回來球範圍 */
+    if(stage.dataset.view==="goalie"){
+      var vyPct=vy*100;
+      var ly=vyPct<=60?.16+(vyPct-16)/44*.34:.5+(vyPct-60)/22*.34;
+      return{x:pkClamp(1-vx,.12,.88),y:pkClamp(ly,.14,.86)};
+    }
+    return{x:pkClamp(vx,.12,.88),y:pkClamp(vy,.14,.86)};
   }
   var applyGoalie=pkApplyGoalie; /* 滑動移桿（點按保留）；體感傾斜走同一個入口 */
   stage.addEventListener("pointerdown",function(e){
