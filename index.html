@@ -133,6 +133,29 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
 .mode-card h3{margin:2px 0 6px;font-size:19px;font-weight:900}
 .mode-card p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px}
 .mode-card .go{margin-top:10px;font-weight:900;color:var(--orange);font-size:14px}
+/* 首頁能力條：一行文字融入玩法區，不加框不堆色塊；前兩項是入口（射門／PK 直達） */
+.cap-strip{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 12px;
+  font-size:13.5px;font-weight:800;color:var(--muted);line-height:1.4}
+.cap-strip button{background:none;border:0;padding:2px 0;font:inherit;color:var(--ink);
+  cursor:pointer;white-space:nowrap}
+.cap-strip button:hover,.cap-strip button:focus-visible{color:var(--orange)}
+.cap-strip .cap-dot{color:var(--orange);font-weight:900}
+.cap-strip .cap-plain{white-space:nowrap}
+@media(max-width:639px){.cap-strip{flex-wrap:nowrap;gap:6px;margin:0 0 7px;font-size:12.5px}}
+/* 首頁 PK 獨立入口：重點新功能一條深色橫幅直達 PK 頁籤，高度從玩法格借、不堆疊 */
+.pk-banner{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:var(--navy);color:#fff;border:0;border-radius:16px;padding:12px 14px;
+  margin:0 0 12px;box-shadow:var(--shadow)}
+.pk-banner .pk-new{background:var(--orange);color:#fff;font-size:12px;font-weight:900;
+  border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pk-banner-main{flex:1;min-width:0;font-weight:900;font-size:16px;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-banner-main small{display:block;font-size:12.5px;font-weight:700;color:#cfe6d8;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-banner-go{font-weight:900;color:var(--lime);white-space:nowrap}
+.mode-card-challenge{box-shadow:0 0 0 2px rgba(242,106,27,.45),var(--shadow)}
+@media(max-width:639px){.pk-banner{padding:10px 12px;margin-bottom:9px}
+  .pk-banner-main{font-size:15px}}
 
 .steps{display:grid;gap:12px}
 @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
@@ -560,6 +583,8 @@ html.no-motion .start-settings .ctrl-block,
 .ctrl-first-hint{background:var(--gold);color:#0b2a3f;border-radius:999px;
   padding:1px 10px;font-size:12px;white-space:nowrap}
 #screen-challenge.ctrl-chosen .ctrl-first-hint{display:none}
+.diff-first-hint{color:var(--gold);font-size:12px;white-space:nowrap}
+#screen-challenge.setup-seen .diff-first-hint{display:none}
 /* 大型點按／體感分段選擇器：兩顆大按鈕，選中綠底白框＋勾 */
 .ctrl-seg{display:flex;gap:6px;background:rgba(255,255,255,.10);
   border:1.5px solid rgba(255,255,255,.28);border-radius:16px;padding:5px;margin:0 0 4px}
@@ -1197,7 +1222,7 @@ body.game-lock{position:fixed;inset:0;width:100%}
   #screen-home .reset-row{margin-top:2px}
   #screen-home .reset-btn{min-height:28px;padding:3px 6px;font-size:12.5px}
   #screen-home .home-modes{padding-top:6px}
-  #screen-home .home-modes h2{font-size:17px;margin:0 0 7px}
+  #screen-home .home-modes h2{font-size:17px;margin:0 0 2px}
   #screen-home .mode-grid{gap:9px;min-height:0}
   #screen-home .mode-card{height:100%;min-height:0;overflow:hidden;
     flex-direction:row;align-items:center;justify-content:flex-start;
@@ -1346,6 +1371,23 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 .pk-game{flex:1;min-height:0;display:flex;flex-direction:column}
 .pk-game[hidden]{display:none}
 .pk-role{flex:none;text-align:center;font-weight:900;font-size:16.5px;margin:2px 0 6px}
+.pk-role-row{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;
+  margin:2px 0 6px;min-height:24px}
+.pk-role-row .pk-role{margin:0}
+.pk-conn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;
+  color:var(--muted);white-space:nowrap}
+.pk-conn[hidden]{display:none}
+.pk-conn i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.pk-conn[data-state="ok"],.pk-conn[data-state="local"]{color:var(--green)}
+.pk-conn[data-state="ok"] i,.pk-conn[data-state="local"] i{background:var(--green)}
+.pk-conn[data-state="waiting"],.pk-conn[data-state="connecting"],
+.pk-conn[data-state="unstable"]{color:var(--orange)}
+.pk-conn[data-state="waiting"] i,.pk-conn[data-state="connecting"] i,
+.pk-conn[data-state="unstable"] i{background:var(--orange)}
+.pk-conn[data-state="lost"]{color:var(--red)}
+.pk-conn[data-state="lost"] i{background:var(--red)}
+.pk-wait-actions{margin-top:8px}
+.pk-wait-actions[hidden]{display:none}
 .pk-stage{position:relative;flex:none;margin:0 auto;width:min(100%,520px,calc(var(--app-h) - 330px));
   min-width:min(240px,100%);aspect-ratio:1;border-radius:18px;overflow:hidden;
   background:linear-gradient(180deg,#1d6391 0%,#149a4e 86%);box-shadow:0 8px 24px rgba(11,42,63,.13);
@@ -1391,6 +1433,16 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 #pk-msg{min-height:44px}
 .pk-game-actions{justify-content:center;margin-top:4px}
 .pk-ctrl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 2px}
+/* PK 首次設定摺頁：大按鈕選點按/體感，選完收合；之後記住偏好不再跳出。
+   沿用開始設定的分段選擇器，底色改淺色融入大廳卡片，不另堆色塊。 */
+.pk-setup{border:1.5px solid rgba(245,179,1,.65)}
+.pk-setup[hidden]{display:none}
+.pk-setup-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pk-setup-head h3{margin:0}
+.pk-setup p{margin:4px 0 10px}
+.pk-setup .ctrl-seg{background:var(--surface2);border-color:transparent;margin:0}
+.pk-setup .ctrl-seg-btn{color:var(--muted)}
+.pk-setup .ctrl-seg-btn.sel{color:#fff}
 #screen-challenge .pk-ctrl-row .control-label{display:inline;font-weight:900;font-size:14.5px}
 .pk-game-actions .control-switch button{padding:6px 14px;min-height:34px;font-size:13.5px}
 html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
@@ -1540,6 +1592,16 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
 
     <div class="section home-modes">
       <h2>選一種玩法開始</h2>
+      <div class="cap-strip" aria-label="挑戰區特色">
+        <button type="button" id="home-motion-entry">揮手機射門</button><span class="cap-dot" aria-hidden="true">·</span>
+        <button type="button" id="home-pk-entry">兩人即時 PK →</button><span class="cap-dot" aria-hidden="true">·</span>
+        <span class="cap-plain">成績圖分享</span>
+      </div>
+      <button type="button" class="pk-banner" id="home-pk-banner">
+        <span class="pk-new">新功能</span>
+        <span class="pk-banner-main">PK 對戰<small>兩支手機即時對決・一人射門一人守門</small></span>
+        <span class="pk-banner-go">開戰 →</span>
+      </button>
       <p class="lead">新手推薦路徑：先闖關學規則，再進挑戰區驗收。進度會存在這台裝置，下次打開接著玩。</p>
       <div class="mode-grid">
         <button class="mode-card" data-go="levels">
@@ -1550,9 +1612,9 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
           <span class="mode-ico" style="background:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="3"/></svg></span>
           <span><h3>互動球場</h3><p>點位置看懂站位</p><span class="go">走進球場 →</span></span>
         </button>
-        <button class="mode-card" data-go="challenge">
+        <button class="mode-card mode-card-challenge" data-go="challenge">
           <span class="mode-ico" style="background:var(--orange)"><svg class="lax-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg></span>
-          <span><h3>挑戰區</h3><p>射門・守門・PK</p><span class="go">接受挑戰 →</span></span>
+          <span><h3>挑戰區</h3><p id="home-challenge-cap">體感射門・PK</p><span class="go">接受挑戰 →</span></span>
         </button>
         <button class="mode-card" data-go="rules">
           <span class="mode-ico" style="background:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
@@ -1752,7 +1814,7 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
           </div>
         </div>
         <div class="diff-block">
-          <div class="pick-label"><span>② 難度</span></div>
+          <div class="pick-label"><span>② 難度</span><span class="diff-first-hint">選完收合，再按上方開始</span></div>
           <div class="diff-row" role="group" aria-label="難度選擇">
             <button type="button" class="diff-btn sel" data-diff="rookie">新手</button>
             <button type="button" class="diff-btn" data-diff="advanced">進階</button>
@@ -2124,6 +2186,20 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
 
     <div id="panel-pk" style="display:none">
       <div class="pk-lobby" id="pk-lobby">
+        <div class="pk-card pk-setup" id="pk-setup" hidden>
+          <div class="pk-setup-head"><h3>先選操作方式</h3><span class="ctrl-first-hint">第一次 PK</span></div>
+          <p>點按或體感，選完收合，再主場開賽或客場加入。</p>
+          <div class="ctrl-seg" role="group" aria-label="PK 操作方式選擇">
+            <button type="button" class="ctrl-seg-btn pk-ctrl-btn pk-setup-btn sel" data-ctrl="tap" aria-pressed="true">
+              <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.5 3"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>點按</span>
+              <small>手指點按／滑動</small>
+            </button>
+            <button type="button" class="ctrl-seg-btn pk-ctrl-btn pk-setup-btn" data-ctrl="motion" aria-pressed="false">
+              <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="3" width="7" height="18" rx="2" transform="rotate(14 12 12)"/><path d="M3 8a10 10 0 0 1 2-3M21 16a10 10 0 0 1-2 3"/></svg>體感</span>
+              <small>傾斜手機操作</small>
+            </button>
+          </div>
+        </div>
         <div class="pk-card">
           <h3>即時 PK：兩支手機對戰</h3>
           <p>一人射門、一人守門，<b>每球交換攻守</b>，每人射 5 球；平手進入驟死輪。主場先射第一球。兩支手機都打開這一頁：一方選「主場開賽」產生邀請連結與 QR，另一方點連結或掃 QR 就自動以客場加入；也可以輸入比賽碼選「客場加入」。</p>
@@ -2135,7 +2211,7 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
             <button type="button" class="btn ghost pk-small" id="pk-calib" hidden>體感校正</button>
           </div>
           <p class="pk-note" id="pk-ctrl-hint">點按：射門點角落，守門滑動移桿。也可切體感：射門揮手機、守門傾斜移桿。</p>
-          <p class="pk-note">這是遊戲對決模式，不是正式 Sixes 規則。正式比賽平手是打滿 3 分鐘延長賽、時間到領先者勝，不用點球決勝。</p>
+          <p class="pk-note">這是遊戲對決模式，不是正式 Sixes 規則。正式比賽平手是打滿 3 分鐘延長賽、時間到領先者勝，不用點球決勝。連線中斷會先暫停比賽並自動重新連線，逾時可改玩回合制。</p>
           <div class="pk-actions">
             <button class="btn" id="pk-create" type="button">主場開賽</button>
             <span class="pk-or">或</span>
@@ -2145,6 +2221,11 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
           </div>
           <p class="pk-note">邀請連結與比賽碼只給你的對手，不要公開貼出。配對訊息以比賽碼加密後經免費公開信令轉交，連上後對戰是兩支手機點對點直連。</p>
           <p class="pk-status" id="pk-status" role="status"></p>
+          <div class="pk-actions pk-wait-actions" id="pk-wait-actions" hidden>
+            <button class="btn green pk-small" id="pk-wait-primary" type="button" hidden>繼續等待</button>
+            <button class="btn ghost pk-small" id="pk-wait-cancel" type="button">取消等待</button>
+            <button class="btn ghost pk-small" id="pk-wait-local" type="button">改玩回合制</button>
+          </div>
           <div class="pk-room" id="pk-room" hidden>
             <div class="pk-invite-head">
               <span>比賽碼</span><b class="num" id="pk-room-code"></b>
@@ -2197,7 +2278,7 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
           <div class="sb"><b class="num" id="pk-score">0 : 0</b><span id="pk-score-label">主場 : 客場</span></div>
           <div class="sb"><b class="num" id="pk-clock">15</b><span>射門秒數</span></div>
         </div>
-        <p class="pk-role" id="pk-role">準備中…</p>
+        <div class="pk-role-row"><p class="pk-role" id="pk-role">準備中…</p><span class="pk-conn" id="pk-conn" data-state="idle" hidden><i></i><span id="pk-conn-text"></span></span></div>
         <div class="pk-stage" id="pk-stage">
           <div class="pk-goal" aria-hidden="true"></div>
           <button class="pk-corner" data-corner="0" type="button" aria-label="射左上角"></button>
@@ -2222,6 +2303,8 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
             <button type="button" class="pk-ctrl-btn sel" data-ctrl="tap" aria-pressed="true">點按</button>
             <button type="button" class="pk-ctrl-btn" data-ctrl="motion" aria-pressed="false">體感</button>
           </div>
+          <button class="btn green pk-small" id="pk-reconnect" type="button" hidden>重新連線</button>
+          <button class="btn ghost pk-small" id="pk-game-local" type="button" hidden>改玩回合制</button>
           <button class="btn ghost" id="pk-leave" type="button">離開 PK</button>
         </div>
       </div>
@@ -2454,7 +2537,7 @@ var state={stars:[0,0,0,0,0,0],done:[false,false,false,false,false,false],quizBe
    方向反向/敏感度）存 localStorage，重整或下次打開接著玩。隱私模式或儲存被擋時
    靜默退回本次遊玩，不擋遊戲。 */
 var SAVE_KEY="lets-lacrosse-v1";
-var prefs={controlMode:"tap",difficulty:"rookie",invertX:false,invertY:false,sensVal:35,ctrlChosen:false};
+var prefs={controlMode:"tap",difficulty:"rookie",invertX:false,invertY:false,sensVal:35,ctrlChosen:false,setupSeen:false,pkSetupSeen:false};
 var prefsReady=false; /* applySavedPrefs 前不從全域變數回寫，避免預設值蓋掉存檔 */
 function clampInt(v,lo,hi){v=Math.floor(+v);return isFinite(v)?Math.max(lo,Math.min(hi,v)):lo}
 (function loadSave(){
@@ -2480,6 +2563,9 @@ function clampInt(v,lo,hi){v=Math.floor(+v);return isFinite(v)?Math.max(lo,Math.
     prefs.invertX=!!pf.invertX;prefs.invertY=!!pf.invertY;
     prefs.sensVal=clampInt(pf.sensVal===undefined?35:pf.sensVal,0,100);
     prefs.ctrlChosen=!!pf.ctrlChosen;
+    /* 舊玩家已親自選過操作方式＝挑戰設定已完成，不再強制展開；PK 首次仍展開一次 */
+    prefs.setupSeen=pf.setupSeen===undefined?prefs.ctrlChosen:!!pf.setupSeen;
+    prefs.pkSetupSeen=!!pf.pkSetupSeen;
   }catch(e){/* 存檔損壞/被擋：用預設值照常玩 */}
 })();
 var saveSuspended=false; /* 重置後暫停回寫：localStorage 已清除，不立刻被 render/pagehide 寫回；
@@ -2498,7 +2584,9 @@ function saveProgress(){
         invertX:typeof invertX!=="undefined"?!!invertX:prefs.invertX,
         invertY:typeof invertY!=="undefined"?!!invertY:prefs.invertY,
         sensVal:typeof sensVal!=="undefined"?sensVal:prefs.sensVal,
-        ctrlChosen:typeof ctrlChosen!=="undefined"?!!ctrlChosen:prefs.ctrlChosen};
+        ctrlChosen:typeof ctrlChosen!=="undefined"?!!ctrlChosen:prefs.ctrlChosen,
+        setupSeen:typeof setupSeen!=="undefined"?!!setupSeen:prefs.setupSeen,
+        pkSetupSeen:typeof pkSetupSeen!=="undefined"?!!pkSetupSeen:prefs.pkSetupSeen};
     }
     if(window.localStorage)
       localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,state:state,prefs:prefs}));
@@ -2709,6 +2797,8 @@ function show(name){
     /* 先瞬間捲到頂再鎖定，body top=0，舞台不位移 */
     if(!document.body.classList.contains("game-lock"))scrollTopInstant(0);
     syncScrollLock();
+    maybeExpandFirstSetup(); /* 首次進挑戰：先展開設定摺頁，看到點按/體感與難度 */
+    maybeShowPkSetup(); /* 停在 PK 頁籤回來：首次 PK 設定同理 */
   }else{
     syncScrollLock(); /* 先解鎖還原位置，再捲到新頁面頂部 */
     scrollTopInstant(0);
@@ -2792,6 +2882,10 @@ document.addEventListener("dragstart",function(e){
 });
 $$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.nav)})});
 $$("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go)})});
+$("#home-motion-entry").addEventListener("click",function(){show("challenge");switchTab("shoot")});
+["#home-pk-entry","#home-pk-banner"].forEach(function(sel){
+  $(sel).addEventListener("click",function(){show("challenge");switchTab("pk")});
+});
 
 /* ---------- levels ---------- */
 function starStr(n){var s="";for(var i=0;i<3;i++)s+= i<n?"★":'<span class="off">★</span>';return s}
@@ -3000,16 +3094,17 @@ function switchTab(t){
   $("#panel-cradle").style.display=t==="cradle"?"":"none";
   $("#panel-quiz").style.display=t==="quiz"?"":"none";
   $("#panel-pk").style.display=t==="pk"?"":"none";
-  if(t==="pk"){stopPlay();stopQuizTimer();hideStartOverlay();setControlUI();pkRefreshView();return}
+  if(t==="pk"){stopPlay();stopQuizTimer();hideStartOverlay();setControlUI();pkRefreshView();maybeShowPkSetup();return}
   if(t==="quiz"){stopPlay();
     if(!quiz.started)showQuizStart();
     else{hideStartOverlay(); /* 問答進行中/已結算：開始條不出現 */
       if(quiz.idx<quiz.order.length)renderQuizQ()} /* 回到問答：本題重新計時 */
     return}
   stopQuizTimer();
-  if(t==="cradle"){stopPlay();playMode="cradle";setupCradle();return}
+  if(t==="cradle"){stopPlay();playMode="cradle";setupCradle();maybeExpandFirstSetup();return}
   if(t!==playMode){playMode=t;setupMode()}
   if(t==="goalie")ensureShooterLoop(); /* 回到守門：射手繼續搖桿待發 */
+  maybeExpandFirstSetup();
 }
 
 /* ---------- 難度：新手／進階／菁英（預設新手，本次遊玩記住） ----------
@@ -3035,6 +3130,7 @@ function setDifficulty(d){
 }
 $$(".diff-btn").forEach(function(b){
   b.addEventListener("click",function(){
+    markChallengeSetupSeen(); /* 看過①操作方式並選完②難度：之後直接開始條 */
     setDifficulty(b.dataset.diff);
     collapseStartSettings(); /* ②難度選完＝設定完成，收合回場景 */
   });
@@ -3087,6 +3183,12 @@ function syncPlatformWording(){
     controlMode="tap";setControlUI();
     $("#calib-panel").classList.remove("on");
   }
+  /* 首頁能力條/挑戰卡：桌機不提揮手機，改點按文案 */
+  var capEntry=$("#home-motion-entry");
+  if(capEntry)capEntry.textContent=desk?"點按射門":"揮手機射門";
+  var capCard=$("#home-challenge-cap");
+  if(capCard)capCard.textContent=desk?"射門守門・PK":"體感射門・PK";
+  if(typeof pkSyncCtrlUI==="function")pkSyncCtrlUI();
   refreshStartOverlay();
 }
 function syncCtrlSeg(){
@@ -3123,6 +3225,27 @@ function collapseStartSettings(){
   $("#start-settings").hidden=true;
   $("#start-summary").setAttribute("aria-expanded","false");
 }
+function expandStartSettings(){
+  $("#start-settings").hidden=false;
+  $("#start-bar").classList.add("open");
+  $("#start-summary").setAttribute("aria-expanded","true");
+}
+/* 首次進挑戰模式（射門/守門/運球）先展開設定摺頁，讓人看到點按/體感與難度，
+   選完難度收合再按開始；完成後 setupSeen 存 prefs，之後直接開始條。
+   問答不用選操作方式與難度、PK 有自己的首次設定，都不在這裡展開。 */
+function maybeExpandFirstSetup(){
+  if(typeof setupSeen!=="undefined"&&setupSeen)return;
+  var tab=$("#screen-challenge").dataset.tab;
+  if(tab==="quiz"||tab==="pk")return;
+  if(!$("#screen-challenge").classList.contains("start-on"))return;
+  expandStartSettings();
+}
+function markChallengeSetupSeen(){
+  if(setupSeen)return;
+  setupSeen=true;
+  $("#screen-challenge").classList.add("setup-seen");
+  saveProgress();
+}
 function showStartOverlay(){
   /* 問答的開始條由 showQuizStart 管理；stopPlay 在問答頁被呼叫時不要搶 */
   if($("#screen-challenge").dataset.tab==="quiz")return;
@@ -3140,10 +3263,8 @@ function hideStartOverlay(){
   $("#panel-cradle").classList.remove("start-on");
 }
 $("#start-summary").addEventListener("click",function(){
-  var open=$("#start-settings").hidden;
-  $("#start-settings").hidden=!open;
-  $("#start-bar").classList.toggle("open",open);
-  this.setAttribute("aria-expanded",open?"true":"false");
+  if($("#start-settings").hidden)expandStartSettings();
+  else collapseStartSettings();
 });
 $("#start-close").addEventListener("click",collapseStartSettings);
 $("#start-grip").addEventListener("click",function(){
@@ -3151,8 +3272,15 @@ $("#start-grip").addEventListener("click",function(){
 $("#start-calib").addEventListener("click",function(){
   collapseStartSettings();openCalibration()});
 $("#start-go").addEventListener("click",function(){
-  collapseStartSettings();
   var mode=startBarMode();
+  if(mode!=="quiz"&&!setupSeen){
+    /* 第一次還沒選完就按開始：打開摺頁選體感/點按與難度，選完再按開始，
+       不讓人直接開打而不知道有體感模式 */
+    expandStartSettings();
+    toast(isNoMotion()?"先選難度，選完再按開始":"先選操作方式（點按／體感）與難度，選完再按開始");
+    return;
+  }
+  collapseStartSettings();
   if(mode!=="quiz"&&controlMode==="motion"&&!motionReady){
     chooseControl("motion",false);return; /* 存的體感偏好：先授權＋校正再開打 */
   }
@@ -4275,6 +4403,7 @@ function setControlUI(){
 }
 /* 玩家是否已親自選過操作方式：選過後「先選操作方式」提示與脈衝消失 */
 var ctrlChosen=false;
+var setupSeen=false,pkSetupSeen=false; /* 首次設定摺頁是否已完成（存 prefs，之後直接開始條/大廳） */
 function markCtrlChosen(){
   ctrlChosen=true;
   $("#screen-challenge").classList.add("ctrl-chosen");
@@ -4917,10 +5046,95 @@ var PK_BROKERS=["wss://broker.emqx.io:8084/mqtt",
 var pk={mode:null,side:null,pc:null,dc:null,mqtt:null,code:"",sid:"",
   manualSide:null,H:null,hostTimer:null,lastBroadcast:0,goalieSendAt:0,
   local:null,localTimer:null,scanStream:null,scanRaf:0,pairTimer:null,mqttTimer:null,
-  aimSince:0,_roleKey:""};
+  aimSince:0,_roleKey:"",
+  /* 連線穩定：gen 擋過期非同步回來搶畫面；心跳判不穩/斷線；斷線暫停＋自動重連 */
+  gen:0,viaMqtt:false,topicBase:"",everConnected:false,reconnecting:false,
+  connLost:false,pausedAt:0,lastSeen:0,heartbeatTimer:null,watchTimer:null,
+  waitHintTimer:null,reconnectTimer:null,offerTimer:null,answeredSid:"",retryFn:null};
 var pkInviteUrl=""; /* 主場邀請短連結（?pk=比賽碼） */
 var pkAim={x:.5,y:.5},pkAimHist=[]; /* PK 體感射門十字（舞台比例，傾斜控制） */
 function pkStatus(t){$("#pk-status").textContent=t||""}
+function pkSetConn(state,text){
+  var el=$("#pk-conn");if(!el)return;
+  el.hidden=!state||state==="idle";
+  el.dataset.state=state||"idle";
+  $("#pk-conn-text").textContent=text||"";
+}
+function pkShowWaitActions(primaryLabel,retryFn){
+  var w=$("#pk-wait-actions");if(!w)return;
+  w.hidden=false;
+  var b=$("#pk-wait-primary");
+  b.hidden=!primaryLabel;
+  if(primaryLabel)b.textContent=primaryLabel;
+  pk.retryFn=retryFn||null;
+}
+function pkHideWaitActions(){
+  var w=$("#pk-wait-actions");if(w)w.hidden=true;
+  pk.retryFn=null;
+}
+function pkShowConnActions(show){
+  $("#pk-reconnect").hidden=!show;
+  $("#pk-game-local").hidden=!show;
+  if(show)$("#pk-reconnect").textContent=pk.viaMqtt?"重新連線":"回大廳重新配對";
+}
+function pkClearPairTimers(){
+  clearTimeout(pk.pairTimer);pk.pairTimer=null;
+  clearTimeout(pk.waitHintTimer);pk.waitHintTimer=null;
+}
+function pkFailBeforeConnect(msg){
+  if(pk.everConnected||pk.mode!=="online")return;
+  pkClearPairTimers();
+  pkStatus(msg);
+  pkSetConn("lost","連線失敗");
+  pkShowWaitActions(pk.viaMqtt?"重新嘗試":null,
+    pk.viaMqtt?(pk.side==="host"?pkCreateRoom:pkJoinRoom):null);
+}
+function pkResumeFromLoss(){
+  var now=performance.now();
+  if(pk.side==="host"&&pk.H&&pk.pausedAt){
+    var d=now-pk.pausedAt; /* 暫停多久，射門時鐘/飛行/結果就順延多久，不偷時間 */
+    pk.H.deadline+=d;
+    if(pk.H.flightAt)pk.H.flightAt+=d;
+    if(pk.H.resultUntil)pk.H.resultUntil+=d;
+  }
+  pk.connLost=false;pk.pausedAt=0;
+  pkSetConn("ok","已連線");
+  pkShowConnActions(false);
+  if(pk.side==="host")pkBroadcast(true);
+}
+function pkNoteSeen(){
+  pk.lastSeen=performance.now();
+  if(pk.connLost)pkResumeFromLoss();
+}
+function pkStopHeartbeat(){
+  clearInterval(pk.heartbeatTimer);pk.heartbeatTimer=null;
+  clearInterval(pk.watchTimer);pk.watchTimer=null;
+}
+/* 心跳：每 2 秒 ping；6 秒沒訊息＝不穩先暫停，15 秒＝斷線自動重連（主場重發邀請、
+   客場等新邀請），逾時給重新連線/回合制出口，不讓畫面卡死。 */
+function pkStartHeartbeat(){
+  pkStopHeartbeat();
+  pk.lastSeen=performance.now();
+  pk.heartbeatTimer=setInterval(function(){
+    if(pk.dc&&pk.dc.readyState==="open"){
+      try{pk.dc.send(JSON.stringify({t:"ping"}))}catch(e){}
+    }
+  },2000);
+  pk.watchTimer=setInterval(function(){
+    if(pk.mode!=="online"||!pk.everConnected)return;
+    var age=performance.now()-pk.lastSeen;
+    if(age>6000&&!pk.connLost){
+      pk.connLost=true;pk.pausedAt=pk.lastSeen;
+      pkSetConn("unstable","連線不穩・已暫停");
+      $("#pk-msg").textContent="連線不穩，比賽先暫停，等待恢復…";
+    }
+    if(age>15000){
+      pkSetConn("lost","已斷線");
+      pkShowConnActions(true);
+      if(!pk.reconnecting)pkStartReconnect();
+    }
+  },1000);
+}
 /* PK 體感：與射門/守門/運球共用統一握法校正（右手握下半部、上端是桿頭、同方向）。
    射門＝傾斜瞄角落＋輕揮出手；守門＝傾斜移桿。點按角落/滑動移桿永遠保留可切換。 */
 function pkMotionRole(){ /* "shoot" | "goalie" | null：目前這支手機的體感角色 */
@@ -4952,6 +5166,27 @@ function pkUpdateAimUI(){
   $$(".pk-corner").forEach(function(b){
     b.classList.toggle("motion-sel",+b.dataset.corner===sel)});
 }
+/* PK 同理：首次進 PK 先展開操作方式摺頁，選完收合再開賽，之後記住偏好。
+   桌機沒有體感可選，不跳摺頁也不把關。邀請連結自動加入不把關（客場點開就加入，
+   摺頁在大廳與遊戲中切換仍看得到），把關只擋主動按的開賽/加入/回合制。 */
+function pkSetupNeeded(){return !pkSetupSeen&&!isNoMotion()}
+function maybeShowPkSetup(){
+  pkSyncCtrlUI();
+  if(pkSetupNeeded()&&$("#screen-challenge").dataset.tab==="pk"
+    &&!$("#pk-lobby").hidden)$("#panel-pk").scrollTop=0;
+}
+function markPkSetupSeen(){
+  if(pkSetupSeen)return;
+  pkSetupSeen=true;saveProgress();pkSyncCtrlUI();
+}
+function pkGateSetup(){
+  if(!pkSetupNeeded())return false;
+  pkSyncCtrlUI();
+  var s=$("#pk-setup");
+  if(s&&s.scrollIntoView)s.scrollIntoView({behavior:"smooth",block:"start"});
+  toast("先選操作方式（點按／體感），選完再開賽");
+  return true;
+}
 function pkSyncCtrlUI(){
   $$(".pk-ctrl-btn").forEach(function(b){
     var on=b.dataset.ctrl===controlMode;
@@ -4972,6 +5207,9 @@ function pkSyncCtrlUI(){
       ?"體感（統一握法：右手握下半部、上端是桿頭）：射門傾斜瞄角落再輕揮出手，守門傾斜移桿。點按/滑動仍可同時用，隨時可切回點按。"
       :"點按：射門點角落，守門滑動移桿。也可切體感：射門揮手機、守門傾斜移桿。";
   }
+  var setup=$("#pk-setup");
+  if(setup)setup.hidden=!pkSetupNeeded()
+    ||$("#screen-challenge").dataset.tab!=="pk"||$("#pk-lobby").hidden;
 }
 function pkRefreshView(){ /* 切換操作方式後，角色文案立刻跟著換 */
   if(typeof pk==="undefined"||!pk)return;
@@ -4981,6 +5219,9 @@ function pkRefreshView(){ /* 切換操作方式後，角色文案立刻跟著換
   pkSyncCtrlUI();
 }
 function pkShootCorner(idx){ /* 點按角落與體感輕揮共用同一個出手入口 */
+  if(pk.mode==="online"&&pk.connLost){
+    $("#pk-msg").textContent="連線不穩，比賽先暫停，恢復後再出手。";return;
+  }
   if(pk.mode==="local"&&pk.local&&pk.local.phase==="aim"){
     pk.local.target=PK_CORNERS[idx];
     pk.local.phase="cover-goalie";
@@ -5002,6 +5243,7 @@ function pkMotionShoot(sw){
   pkShootCorner(idx);
 }
 function pkApplyGoalie(p){ /* 滑動與體感傾斜共用同一個守門移桿入口 */
+  if(pk.mode==="online"&&pk.connLost)return false;
   if(pk.mode==="local"&&pk.local&&pk.local.phase==="goalie"){
     pk.local.goalie=p;pkLocalRender();return true;
   }
@@ -5044,6 +5286,8 @@ function pkNewMatch(){
 }
 function pkRender(v){
   $("#pk-lobby").hidden=true;$("#pk-game").hidden=false;
+  pkHideWaitActions();
+  if(pk.mode==="local")pkSetConn("local","回合制");
   $("#pk-round").textContent=v.roundLabel;
   $("#pk-score").textContent=v.scoreH+" : "+v.scoreG;
   $("#pk-score-label").textContent=v.scoreLabel;
@@ -5108,9 +5352,9 @@ function pkBroadcast(force){
   if(!force&&now-pk.lastBroadcast<90)return;
   pk.lastBroadcast=now;
   var H=pk.H;
-  pk.dc.send(JSON.stringify({t:"state",s:{phase:H.phase,shot:H.shot,
+  try{pk.dc.send(JSON.stringify({t:"state",s:{phase:H.phase,shot:H.shot,
     scoreH:H.scoreH,scoreG:H.scoreG,goalie:H.goalie,ball:H.ball,
-    msg:H.msg,winner:H.winner,leftSec:H.leftSec}}));
+    msg:H.msg,winner:H.winner,leftSec:H.leftSec}}))}catch(e){}
 }
 function pkHostRender(){if(pk.H)pkRender(pkOnlineView(pk.H,"host"))}
 function pkHostShoot(cornerIdx){
@@ -5130,7 +5374,7 @@ function pkHostNextShot(){
   pkBroadcast(true);pkHostRender();
 }
 function pkHostTick(){
-  var H=pk.H;if(!H)return;
+  var H=pk.H;if(!H||pk.connLost)return; /* 斷線暫停，恢復時時鐘順延 */
   var now=performance.now();
   if(H.phase==="aim"){
     var left=Math.max(0,Math.ceil((H.deadline-now)/1000));
@@ -5164,10 +5408,14 @@ function pkStartHostGame(){
   pkStatus("");
 }
 function pkSend(obj){
-  if(pk.dc&&pk.dc.readyState==="open")pk.dc.send(JSON.stringify(obj));
+  if(pk.dc&&pk.dc.readyState==="open"){
+    try{pk.dc.send(JSON.stringify(obj))}catch(e){}
+  }
 }
 function pkOnMessage(raw){
   var m;try{m=JSON.parse(raw)}catch(e){return}
+  pkNoteSeen();
+  if(m.t==="ping")return;
   if(pk.side==="guest"&&m.t==="state"){
     pk.H=m.s;pkRender(pkOnlineView(m.s,"guest"));
   }else if(pk.side==="host"&&pk.H){
@@ -5181,8 +5429,11 @@ function pkOnMessage(raw){
 }
 function pkCleanupConn(){
   clearInterval(pk.hostTimer);pk.hostTimer=null;
-  clearTimeout(pk.pairTimer);pk.pairTimer=null;
+  pkClearPairTimers();
   clearInterval(pk.mqttTimer);pk.mqttTimer=null;
+  clearInterval(pk.offerTimer);pk.offerTimer=null;
+  clearTimeout(pk.reconnectTimer);pk.reconnectTimer=null;
+  pkStopHeartbeat();
   pkStopScan();
   if(pk.dc){try{pk.dc.close()}catch(e){}pk.dc=null}
   if(pk.pc){try{pk.pc.close()}catch(e){}pk.pc=null}
@@ -5190,31 +5441,107 @@ function pkCleanupConn(){
 }
 function pkLeave(toLobby){
   if(typeof swing!=="undefined")swing=null;
+  pk.gen++; /* 之前的配對/連線非同步回來一律作廢，不搶回合制或新一場 */
   pkCleanupConn();
   clearInterval(pk.localTimer);pk.localTimer=null;
   pk.mode=null;pk.side=null;pk.H=null;pk.local=null;pk.manualSide=null;
+  pk.viaMqtt=false;pk.topicBase="";pk.everConnected=false;pk.reconnecting=false;
+  pk.connLost=false;pk.pausedAt=0;pk.lastSeen=0;pk.answeredSid="";
+  pkHideWaitActions();pkShowConnActions(false);pkSetConn("idle","");
   pkInviteUrl="";$("#pk-room").hidden=true;
   $("#pk-game").hidden=true;$("#pk-lobby").hidden=false;
+  pkSyncCtrlUI();
   if(toLobby)pkStatus("");
 }
 function pkWireDC(dc){
   pk.dc=dc;
   dc.onopen=function(){
-    clearTimeout(pk.pairTimer);
-    pkStatus("已連線，開始對戰！");
+    if(pk.dc!==dc||pk.mode!=="online")return;
+    var resumed=pk.everConnected;
+    pk.everConnected=true;pk.reconnecting=false;
+    pkClearPairTimers();
+    clearTimeout(pk.reconnectTimer);pk.reconnectTimer=null;
     clearInterval(pk.mqttTimer);pk.mqttTimer=null;
-    if(pk.mqtt)setTimeout(function(){
-      if(pk.mqtt){try{pk.mqtt.end(true)}catch(e){}pk.mqtt=null}},600);
-    if(pk.side==="host")pkStartHostGame();
-    else pkStatus("已連線，等待主場開球…");
+    clearInterval(pk.offerTimer);pk.offerTimer=null;
+    pkHideWaitActions();pkShowConnActions(false);
+    pkSetConn("ok","已連線");
+    /* MQTT 信令保留不關：斷線時主場靠它重發邀請、客場靠它收新邀請自動重連 */
+    pkStartHeartbeat();
+    if(pk.connLost)pkResumeFromLoss();
+    if(pk.side==="host"){
+      if(resumed&&pk.H){ /* 重連恢復同一局，不重開 */
+        pkBroadcast(true);pkHostRender();
+        pkStatus("已重新連線，比賽繼續。");
+      }else{
+        pkStatus("已連線，開始對戰！");
+        pkStartHostGame();
+      }
+    }else pkStatus(resumed?"已重新連線，等待主場同步…":"已連線，等待主場開球…");
   };
-  dc.onmessage=function(e){pkOnMessage(e.data)};
+  dc.onmessage=function(e){if(pk.dc===dc)pkOnMessage(e.data)};
   dc.onclose=function(){
-    if(pk.mode==="online"&&$("#pk-game").hidden===false){
-      $("#pk-msg").textContent="連線中斷。可以離開後改用回合制，或重新配對。";
+    if(pk.dc!==dc||pk.mode!=="online")return;
+    if(!pk.everConnected){
+      pkFailBeforeConnect("連線已中斷，還沒配對成功。可以重新嘗試，或改玩回合制。");
+      return;
+    }
+    if(!pk.connLost){pk.connLost=true;pk.pausedAt=pk.lastSeen||performance.now()}
+    pkSetConn("lost","已斷線");
+    pkShowConnActions(true);
+    if($("#pk-game").hidden===false){
+      $("#pk-msg").textContent="連線中斷，比賽先暫停，正在自動重新連線…";
       $("#pk-rematch").hidden=true;
     }
+    pkStartReconnect();
   };
+}
+/* 斷線自動重連：主場產生新邀請經原信令重發，客場等新邀請自動接受；
+   30 秒逾時給出口。手動配對沒有信令，改給回大廳重新配對/回合制。 */
+function pkStartReconnect(){
+  if(pk.mode!=="online"||pk.reconnecting)return;
+  if(!pk.viaMqtt||!pk.mqtt||!pk.topicBase){
+    pkSetConn("lost","已斷線");
+    pkShowConnActions(true);
+    $("#pk-msg").textContent="連線中斷。手動配對無法自動重連，可以回大廳重新配對，或改玩回合制。";
+    return;
+  }
+  pk.reconnecting=true;
+  pkSetConn("connecting","重新連線中…");
+  pkShowConnActions(true);
+  $("#pk-msg").textContent="連線中斷，正在自動重新連線，比賽先暫停…";
+  var gen=pk.gen;
+  clearTimeout(pk.reconnectTimer);
+  pk.reconnectTimer=setTimeout(function(){
+    if(gen!==pk.gen||!pk.reconnecting)return;
+    pk.reconnecting=false;
+    clearInterval(pk.mqttTimer);pk.mqttTimer=null;
+    pkSetConn("lost","重新連線逾時");
+    $("#pk-msg").textContent="重新連線逾時。可以再按「重新連線」，或改玩回合制。";
+    pkShowConnActions(true);
+  },30000);
+  if(pk.side==="host"){
+    pk.sid=Math.random().toString(36).slice(2,10);
+    pkMakeOffer().then(function(offer){
+      return pkEncryptPayload(offer,pk.code);
+    }).then(function(sealed){
+      if(gen!==pk.gen||!pk.reconnecting)return;
+      function sendOffer(){
+        if(gen===pk.gen&&pk.reconnecting&&pk.mqtt)
+          pk.mqtt.publish(pk.topicBase+"host",sealed,{qos:1});
+      }
+      sendOffer();
+      clearInterval(pk.mqttTimer);
+      pk.mqttTimer=setInterval(sendOffer,3000);
+    }).catch(function(){
+      if(gen!==pk.gen)return;
+      pk.reconnecting=false;
+      pkSetConn("lost","重新連線失敗");
+      $("#pk-msg").textContent="重新連線失敗。可以再按「重新連線」，或改玩回合制。";
+      pkShowConnActions(true);
+    });
+  }else{
+    pk.mqtt.subscribe(pk.topicBase+"host",{qos:1});
+  }
 }
 function pkCreatePC(){
   var pc=new RTCPeerConnection({iceServers:[
@@ -5222,8 +5549,21 @@ function pkCreatePC(){
     {urls:"stun:stun1.l.google.com:19302"}]});
   pk.pc=pc;
   pc.onconnectionstatechange=function(){
-    if(pc.connectionState==="failed"){
-      pkStatus("點對點連線失敗（可能被網路擋住）。請改用回合制，或換同一個 Wi-Fi 再試。");
+    if(pk.pc!==pc||pk.mode!=="online")return;
+    var st=pc.connectionState;
+    if(st==="disconnected"&&pk.everConnected&&!pk.connLost){
+      pk.connLost=true;pk.pausedAt=pk.lastSeen||performance.now();
+      pkSetConn("unstable","連線不穩・已暫停");
+      $("#pk-msg").textContent="連線不穩，比賽先暫停，等待恢復…";
+    }else if(st==="failed"||st==="closed"){
+      if(pk.everConnected){
+        if(!pk.connLost){pk.connLost=true;pk.pausedAt=pk.lastSeen||performance.now()}
+        pkSetConn("lost","已斷線");
+        pkShowConnActions(true);
+        pkStartReconnect();
+      }else{
+        pkFailBeforeConnect("點對點連線失敗（可能被網路擋住）。可以重新嘗試、換同一個 Wi-Fi，或改玩回合制。");
+      }
     }
   };
   return pc;
@@ -5272,7 +5612,7 @@ function pkConnectMqtt(idx){
     if(idx>=PK_BROKERS.length)return reject(new Error("all-brokers-failed"));
     var client=mqtt.connect(PK_BROKERS[idx],{
       clientId:"laxpk-"+Math.random().toString(36).slice(2,10),
-      clean:true,connectTimeout:6000,reconnectPeriod:0});
+      clean:true,connectTimeout:6000,reconnectPeriod:3000});
     var settled=false;
     var timer=setTimeout(function(){
       if(settled)return;settled=true;
@@ -5289,10 +5629,22 @@ function pkConnectMqtt(idx){
     });
   });
 }
-function pkPairTimeout(){
-  clearTimeout(pk.pairTimer);
+function pkPairTimeout(waitMsg){
+  pkClearPairTimers();
+  var gen=pk.gen;
+  pk.waitHintTimer=setTimeout(function(){
+    if(gen!==pk.gen||pk.everConnected)return;
+    pkStatus((waitMsg||"還在等待配對")+"…已等 30 秒。確認對手已打開同一頁，或先改玩回合制。");
+    pkShowWaitActions(null,null);
+  },30000);
   pk.pairTimer=setTimeout(function(){
-    pkStatus("等太久還沒配對成功。請確認對手輸入相同比賽碼，或改用下方進階手動配對／回合制。");
+    if(gen!==pk.gen||pk.everConnected)return;
+    pkStatus("等待逾時（90 秒還沒配對成功）。可以繼續等待，或改玩回合制，不會卡在這裡。");
+    pkShowWaitActions("繼續等待",function(){
+      pkStatus((waitMsg||"繼續等待配對")+"…");
+      pkShowWaitActions(null,null);
+      pkPairTimeout(waitMsg);
+    });
   },90000);
 }
 /* 公開信令只傳密文：金鑰由比賽碼衍生（不送上信令），主題用比賽碼雜湊，
@@ -5370,77 +5722,156 @@ function pkAutoJoinFromLink(){ /* 客場點邀請連結／掃 QR 進來：帶入
   show("challenge");switchTab("pk");
   $("#pk-join-code").value=code;
   pkStatus("已從邀請連結帶入比賽碼 "+code+"，客場加入中…");
+  var gen0=pk.gen;
   (function waitMqtt(tries){ /* MQTT 非同步載入，等它到再加入，免得搶跑失敗 */
+    if(pk.gen!==gen0)return; /* 已改玩回合制/離開，不搶回來 */
     if(typeof mqtt!=="undefined"||tries>=32)pkJoinRoom();
     else setTimeout(function(){waitMqtt(tries+1)},250);
   })(0);
 }
 function pkCreateRoom(){
-  pkLeave(false);pk.mode="online";pk.side="host";
+  pkLeave(false);var gen=pk.gen;
+  pk.mode="online";pk.side="host";pk.viaMqtt=true;
   pk.code=pkGenCode();pk.sid=Math.random().toString(36).slice(2,10);
   $("#pk-room").hidden=false;$("#pk-room-code").textContent=pk.code;
   pkShowInvite(pk.code);
   pkStatus("主場開賽中…把邀請連結或 QR 給客場，點開就自動加入。");
+  pkSetConn("waiting","等待客場");
+  pkShowWaitActions(null,null);
   setTimeout(function(){$("#pk-room").scrollIntoView({behavior:"smooth",block:"nearest"})},80);
   pkMakeOffer().then(function(offer){
     return Promise.all([pkConnectMqtt(),pkTopicBase(pk.code),
       pkEncryptPayload(offer,pk.code)]).then(function(r){
+      if(gen!==pk.gen){try{r[0].end(true)}catch(e){}return}
       var client=r[0],base=r[1],sealed=r[2];
-      pk.mqtt=client;
-      client.subscribe(base+"guest",{qos:1});
-      function sendOffer(){client.publish(base+"host",sealed,{qos:1})}
-      sendOffer();
+      pk.mqtt=client;pk.topicBase=base;
+      function subscribe(){client.subscribe(base+"guest",{qos:1})}
+      function sendOffer(){
+        if(gen===pk.gen&&(!pk.everConnected||pk.reconnecting))
+          client.publish(base+"host",sealed,{qos:1});
+      }
+      subscribe();sendOffer();
       clearInterval(pk.mqttTimer);
       pk.mqttTimer=setInterval(sendOffer,3000);
+      /* 邀請 10 分鐘過期前自動換新邀請重發，客場晚到也進得來 */
+      clearInterval(pk.offerTimer);
+      pk.offerTimer=setInterval(function(){
+        if(gen!==pk.gen||pk.everConnected)return;
+        pk.sid=Math.random().toString(36).slice(2,10);
+        pkMakeOffer().then(function(o2){
+          return pkEncryptPayload(o2,pk.code);
+        }).then(function(s2){
+          if(gen!==pk.gen||pk.everConnected)return;
+          sealed=s2;sendOffer();
+        }).catch(function(){});
+      },240000);
       pkStatus("主場已開賽，等待客場加入…傳邀請連結或讓客場掃 QR（比賽碼 "+pk.code+"）");
-      pkPairTimeout();
+      pkPairTimeout("等待客場加入");
+      client.on("connect",function(){ /* 信令斷線自動重連後重新訂閱＋重發邀請 */
+        if(gen!==pk.gen)return;
+        subscribe();
+        if(!pk.everConnected){
+          sendOffer();
+          pkStatus("信令已重連，繼續等待客場加入…（比賽碼 "+pk.code+"）");
+        }
+      });
+      client.on("offline",function(){
+        if(gen===pk.gen&&!pk.everConnected)
+          pkStatus("信令連線中斷，正在自動重連…也可以改玩回合制。");
+      });
       client.on("message",function(topic,payload){
+        if(gen!==pk.gen)return;
         pkDecryptPayload(payload.toString(),pk.code).then(function(ans){
-          if(ans.kind==="answer"&&ans.sid===pk.sid){
-            clearInterval(pk.mqttTimer);pk.mqttTimer=null;
-            pkStatus("客場已加入，連線中…");
-            pkAcceptAnswer(ans).catch(function(){
-              pkStatus("配對失敗，請重新主場開賽或改用下方進階手動配對。")});
-          }
+          if(gen!==pk.gen||ans.kind!=="answer"||ans.sid!==pk.sid)return;
+          clearInterval(pk.mqttTimer);pk.mqttTimer=null;
+          clearInterval(pk.offerTimer);pk.offerTimer=null;
+          pkSetConn("connecting",pk.reconnecting?"重新連線中…":"連線中…");
+          if(!pk.everConnected)pkStatus("客場已加入，連線中…");
+          pkAcceptAnswer(ans).catch(function(){
+            if(gen!==pk.gen)return;
+            if(pk.reconnecting){
+              pk.reconnecting=false;
+              pkSetConn("lost","重新連線失敗");
+              $("#pk-msg").textContent="重新連線失敗。可以再按「重新連線」，或改玩回合制。";
+              pkShowConnActions(true);
+            }else pkFailBeforeConnect("配對失敗。可以重新嘗試，或改用下方進階手動配對／回合制。");
+          });
         }).catch(function(){});
       });
     });
   }).catch(function(){
-    pkStatus("公開信令連不上。可展開下方「進階：連不上時的手動配對」，或直接玩回合制。");
+    if(gen!==pk.gen)return;
+    pkStatus("公開信令連不上。可以重新嘗試、展開下方「進階：連不上時的手動配對」，或直接玩回合制。");
+    pkSetConn("lost","信令連不上");
+    pkShowWaitActions("重新嘗試",pkCreateRoom);
   });
 }
 function pkJoinRoom(){
   var code=($("#pk-join-code").value||"").trim().toUpperCase();
   if(code.length<6){pkStatus("請先輸入主場給你的比賽碼。");return}
-  pkLeave(false);pk.mode="online";pk.side="guest";pk.code=code;
+  pkLeave(false);var gen=pk.gen;
+  pk.mode="online";pk.side="guest";pk.code=code;pk.viaMqtt=true;
   pkStatus("客場加入中，等待主場的配對訊息…");
+  pkSetConn("waiting","等待主場");
+  pkShowWaitActions(null,null);
   Promise.all([pkConnectMqtt(),pkTopicBase(code)]).then(function(r){
+    if(gen!==pk.gen){try{r[0].end(true)}catch(e){}return}
     var client=r[0],base=r[1];
-    pk.mqtt=client;
-    client.subscribe(base+"host",{qos:1});
-    pkPairTimeout();
-    var answered=false;
+    pk.mqtt=client;pk.topicBase=base;
+    function subscribe(){client.subscribe(base+"host",{qos:1})}
+    subscribe();
+    pkPairTimeout("等待主場配對");
+    client.on("connect",function(){
+      if(gen!==pk.gen)return;
+      subscribe();
+      if(!pk.everConnected)pkStatus("信令已重連，繼續等待主場配對…");
+    });
+    client.on("offline",function(){
+      if(gen===pk.gen&&!pk.everConnected)
+        pkStatus("信令連線中斷，正在自動重連…也可以改玩回合制。");
+    });
     client.on("message",function(topic,payload){
-      if(answered)return;
+      if(gen!==pk.gen)return;
       pkDecryptPayload(payload.toString(),code).then(function(offer){
-        if(answered||offer.kind!=="offer")return;
+        if(gen!==pk.gen||offer.kind!=="offer")return;
+        if(offer.sid===pk.answeredSid)return; /* 同一邀請重送不重複接受 */
+        if(pk.everConnected&&!pk.reconnecting)return; /* 比賽中不理 stray 邀請 */
         if(Date.now()-offer.ts>10*60*1000){
-          pkStatus("這場比賽已過期，請主場重新開賽。");return}
-        answered=true;pk.sid=offer.sid;
-        pkStatus("找到比賽，連線中…");
+          if(!pk.everConnected){
+            pkStatus("這場比賽的邀請已過期。請主場重新開賽，或改玩回合制。");
+            pkShowWaitActions("重新嘗試",pkJoinRoom);
+          }
+          return;
+        }
+        pk.answeredSid=offer.sid;pk.sid=offer.sid;
+        pkSetConn("connecting",pk.reconnecting?"重新連線中…":"連線中…");
+        if(!pk.everConnected)pkStatus("找到比賽，連線中…");
         pkAcceptOffer(offer).then(function(ans){
           return pkEncryptPayload(ans,code);
         }).then(function(sealed){
-          function sendAns(){client.publish(base+"guest",sealed,{qos:1})}
+          if(gen!==pk.gen)return;
+          function sendAns(){
+            if(gen===pk.gen)client.publish(base+"guest",sealed,{qos:1});
+          }
           sendAns();
           clearInterval(pk.mqttTimer);
           pk.mqttTimer=setInterval(sendAns,3000);
         }).catch(function(){
-          pkStatus("配對失敗，請重試或改用下方進階手動配對。")});
+          if(gen!==pk.gen)return;
+          if(pk.reconnecting){
+            pk.reconnecting=false;
+            pkSetConn("lost","重新連線失敗");
+            $("#pk-msg").textContent="重新連線失敗。可以再按「重新連線」，或改玩回合制。";
+            pkShowConnActions(true);
+          }else pkFailBeforeConnect("配對失敗。可以重新嘗試，或改用下方進階手動配對／回合制。");
+        });
       }).catch(function(){});
     });
   }).catch(function(){
-    pkStatus("公開信令連不上。可展開下方「進階：連不上時的手動配對」，或直接玩回合制。");
+    if(gen!==pk.gen)return;
+    pkStatus("公開信令連不上。可以重新嘗試、展開下方「進階：連不上時的手動配對」，或直接玩回合制。");
+    pkSetConn("lost","信令連不上");
+    pkShowWaitActions("重新嘗試",pkJoinRoom);
   });
 }
 /* 手動配對碼：JSON → gzip（可用時）→ base64url，前綴標明格式 */
@@ -5487,24 +5918,37 @@ function pkCopyText(text,okMsg){
   }else pkStatus("請長按文字手動複製。");
 }
 function pkManualHost(){
-  pkLeave(false);pk.mode="online";pk.side="host";pk.manualSide="host";
+  pkLeave(false);var gen=pk.gen;
+  pk.mode="online";pk.side="host";pk.manualSide="host";pk.viaMqtt=false;
   pk.sid=Math.random().toString(36).slice(2,10);
   pkStatus("產生邀請 QR 中…");
+  pkSetConn("waiting","等待客場");
+  pkShowWaitActions(null,null);
   pkMakeOffer().then(pkEncodePayload).then(function(code){
+    if(gen!==pk.gen)return;
     pkShowManualCode(code);
     pkStatus("邀請 QR 已產生：給客場掃 QR（長配對碼藏在進階摺疊裡，一般不用複製）。客場回覆碼回來後，掃或貼到下方按「套用長配對碼」。");
-    pkPairTimeout();
-  }).catch(function(){pkStatus("產生邀請 QR 失敗，請改玩回合制。")});
+    pkPairTimeout("等待客場回覆碼");
+  }).catch(function(){
+    if(gen!==pk.gen)return;
+    pkStatus("產生邀請 QR 失敗。可以重新嘗試，或改玩回合制。");
+    pkShowWaitActions("重新嘗試",pkManualHost);
+  });
 }
 function pkManualGuestStart(){
-  pkLeave(false);pk.mode="online";pk.side="guest";pk.manualSide="guest";
+  pkLeave(false);
+  pk.mode="online";pk.side="guest";pk.manualSide="guest";pk.viaMqtt=false;
   pkStatus("掃主場的邀請 QR，或把長配對碼貼到下方，再按「套用長配對碼」。");
+  pkSetConn("waiting","等待主場");
+  pkShowWaitActions(null,null);
   $("#pk-manual-in").focus();
 }
 function pkManualApply(){
   var code=$("#pk-manual-in").value;
   if(!code.trim()){pkStatus("請先掃 QR 或貼上對手的長配對碼。");return}
+  var gen=pk.gen;
   pkDecodePayload(code).then(function(payload){
+    if(gen!==pk.gen)return;
     if(pk.manualSide==="host"){
       if(payload.kind!=="answer"||payload.sid!==pk.sid)
         throw new Error("not-answer");
@@ -5516,12 +5960,17 @@ function pkManualApply(){
     pk.sid=payload.sid;
     pkStatus("邀請正確，產生回覆 QR 中…");
     return pkAcceptOffer(payload).then(pkEncodePayload).then(function(ans){
+      if(gen!==pk.gen)return;
       pkShowManualCode(ans);
       pkStatus("回覆 QR 已產生：給主場掃 QR，主場套用後就連線。");
-      pkPairTimeout();
+      pkSetConn("waiting","等待主場");
+      pkShowWaitActions(null,null);
+      pkPairTimeout("等待主場套用回覆碼");
     });
   }).catch(function(){
-    pkStatus("長配對碼不正確或已過期，請確認掃描／複製完整，或重新產生。");
+    if(gen!==pk.gen)return;
+    pkStatus("長配對碼不正確或已過期，請確認掃描／複製完整，或重新產生；也可以改玩回合制。");
+    pkShowWaitActions(null,null);
   });
 }
 function pkStopScan(){
@@ -5607,6 +6056,7 @@ function pkLocalView(L){
 function pkLocalRender(){if(pk.local)pkRender(pkLocalView(pk.local))}
 function pkStartLocal(){
   pkLeave(false);pk.mode="local";pk.side="local";
+  pkHideWaitActions();pkShowConnActions(false);
   pk.local={phase:"cover-shooter",shot:1,scoreH:0,scoreG:0,
     goalie:{x:.5,y:.5},ball:{x:.5,y:1.04,scale:.55},target:null,msg:"",winner:null};
   pkStatus("");pkLocalRender();
@@ -5637,8 +6087,8 @@ function pkLocalReveal(){
   },50);
 }
 /* PK 操作綁定 */
-$("#pk-create").addEventListener("click",pkCreateRoom);
-$("#pk-join").addEventListener("click",pkJoinRoom);
+$("#pk-create").addEventListener("click",function(){if(!pkGateSetup())pkCreateRoom()});
+$("#pk-join").addEventListener("click",function(){if(!pkGateSetup())pkJoinRoom()});
 $("#pk-copy-code").addEventListener("click",function(){
   pkCopyText(pk.code,"比賽碼已複製，傳給對手吧。")});
 $("#pk-copy-link").addEventListener("click",function(){
@@ -5651,8 +6101,8 @@ $("#pk-share-invite").addEventListener("click",function(){
       .catch(function(){});
   }else pkCopyText(pkInviteUrl,"邀請連結已複製，傳給客場點開就自動加入。");
 });
-$("#pk-manual-host").addEventListener("click",pkManualHost);
-$("#pk-manual-guest").addEventListener("click",pkManualGuestStart);
+$("#pk-manual-host").addEventListener("click",function(){if(!pkGateSetup())pkManualHost()});
+$("#pk-manual-guest").addEventListener("click",function(){if(!pkGateSetup())pkManualGuestStart()});
 $("#pk-manual-apply").addEventListener("click",pkManualApply);
 $("#pk-copy-manual").addEventListener("click",function(){
   var t=$("#pk-manual-out").value;
@@ -5660,7 +6110,7 @@ $("#pk-copy-manual").addEventListener("click",function(){
   else pkStatus("還沒有長配對碼，先按上方按鈕產生。");
 });
 $("#pk-scan").addEventListener("click",pkScan);
-$("#pk-local").addEventListener("click",pkStartLocal);
+$("#pk-local").addEventListener("click",function(){if(!pkGateSetup())pkStartLocal()});
 /* PK 操作方式切換：點按保留、隨時可切；體感共用統一握法校正 */
 $$(".pk-ctrl-btn").forEach(function(b){
   b.addEventListener("click",function(){
@@ -5675,11 +6125,30 @@ $$(".pk-ctrl-btn").forEach(function(b){
     pkSyncCtrlUI();pkRefreshView();
   });
 });
+$$(".pk-setup-btn").forEach(function(b){
+  b.addEventListener("click",function(){markPkSetupSeen()});
+});
 $("#pk-calib").addEventListener("click",function(){
   if(!motionReady)chooseControl("motion",false);
   else openCalibration();
 });
 $("#pk-leave").addEventListener("click",function(){pkLeave(true)});
+$("#pk-wait-primary").addEventListener("click",function(){
+  var f=pk.retryFn;pk.retryFn=null;if(f)f();
+});
+$("#pk-wait-cancel").addEventListener("click",function(){
+  pkLeave(true);pkStatus("已取消等待。");
+});
+$("#pk-wait-local").addEventListener("click",function(){pkStartLocal()});
+$("#pk-game-local").addEventListener("click",function(){pkStartLocal()});
+$("#pk-reconnect").addEventListener("click",function(){
+  if(!pk.viaMqtt){
+    pkLeave(true);
+    pkStatus("已回大廳。請重新配對，或改玩回合制。");
+  }else if(pk.reconnecting){
+    $("#pk-msg").textContent="正在自動重新連線，比賽先暫停…";
+  }else pkStartReconnect();
+});
 $("#pk-rematch").addEventListener("click",function(){
   if(pk.mode==="local")pkStartLocal();
   else if(pk.side==="host")pkStartHostGame();
@@ -5822,6 +6291,8 @@ $("#gk").style.left="50%";drawStick();
   $("#sens-range").value=sensVal;$("#sens-label").textContent=sensLabel(sensVal);
   invertX=prefs.invertX;invertY=prefs.invertY;syncInvertUI();
   if(prefs.ctrlChosen)markCtrlChosen();
+  setupSeen=prefs.setupSeen;pkSetupSeen=prefs.pkSetupSeen;
+  if(setupSeen)$("#screen-challenge").classList.add("setup-seen");
   if(prefs.controlMode==="motion"&&!isNoMotion()){
     controlMode="motion";setControlUI();
     $("#motion-status").textContent="已記住上次的體感操作：按開始先授權並校正，再開打。";
