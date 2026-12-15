@@ -103,22 +103,15 @@ h1{font-size:clamp(34px,8vw,62px);line-height:1.08;margin:12px 0 8px;font-weight
 h1 .hl{color:var(--lime);opacity:1;animation:none}
 h1 .hero-en{font-size:.5em;font-weight:900;letter-spacing:.02em;margin-left:.4em;color:#fff;vertical-align:.18em}
 .hero-sub{font-size:clamp(15px,3.6vw,19px);line-height:1.65;margin:0;max-width:640px;color:#e6f2ea}
-.stat-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.stat-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);
   border-radius:14px;padding:8px 14px;text-align:center;min-width:78px}
-.stat-chip b{display:block;font-family:"Archivo",sans-serif;font-size:21px;line-height:1.1}
-.stat-chip span{font-size:12px;color:#cfe6d8}
 
 /* progress */
 .progress-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   box-shadow:var(--shadow);padding:16px 18px;margin:-6px 0 18px;position:relative;z-index:2}
-.progress-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.progress-top b{font-size:17px}
 .xp-pill{background:var(--navy);color:#fff;border-radius:999px;padding:6px 14px;font-weight:900;font-size:14px}
 @media (prefers-color-scheme:dark){.xp-pill{background:var(--orange)}}
 .bar{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:999px;transition:width .6s ease}
-.progress-note{color:var(--muted);font-size:13px;margin:8px 0 0}
 
 .section{padding:10px 0 26px}
 h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
@@ -532,63 +525,44 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
 .shoot-tip{text-align:center;color:var(--muted);line-height:1.65;margin:0 auto;max-width:560px;font-size:14.5px}
 
 /* 開始介面：四模式一致（射門／守門／運球／問答），先看場景、再按開始。
-   緊湊條放在模式頁籤下方那一行（原本「操作方式在開始卡選」的空白處）：
-   左邊設定摘要（目前操作方式・難度，點了往下展開 ①操作方式 ②難度，
-   選完難度自動收合），右邊開始按鈕永遠可見。舞台完整露出不被卡片蓋住，
+   一行全露出、不用摺頁兩步：[點按｜體感] [新手｜進階｜菁英] [開始]，
+   第一次進來就看得到體感，選好直接按開始。舞台完整露出不被卡片蓋住，
    一進來先看到主體（守門員／射手／前景桿＋防守者／題目示意）就知道在玩什麼。
-   展開的設定是往下掉的面板，暫時蓋住舞台上緣，開始按鈕仍在條上可按。 */
+   問答不用選操作與難度，只留開始；桌機只點按，隱藏操作組。 */
 .start-bar{display:none;position:relative;z-index:30;flex:none;margin:0 0 6px}
 #screen-challenge.start-on .start-bar{display:block}
 #screen-challenge.start-on .control-row{display:none}
-.start-bar-row{display:flex;gap:8px;align-items:stretch}
-.start-summary{flex:none;display:flex;align-items:center;gap:5px;background:var(--surface);
-  border:1.5px solid var(--line);color:var(--ink);border-radius:999px;
-  padding:8px 14px;font-weight:900;font-size:14.5px;min-height:52px;white-space:nowrap}
-.start-summary .sum-sep{color:var(--muted)}
-.start-summary .sum-action{color:var(--orange);font-size:13px;margin-left:5px;white-space:nowrap}
-.start-summary .sum-chev{display:inline-block;width:1.1em;text-align:center;transition:transform .2s}
-.start-bar.open .sum-chev{transform:rotate(180deg)}
-/* 還沒親自選過操作方式：摘要金框提示先點設定（桌機只點按、問答不用選，不提示） */
-#screen-challenge:not(.ctrl-chosen) .start-summary{border-color:var(--gold);
-  box-shadow:0 0 0 2px rgba(245,179,1,.55)}
-html.no-motion #screen-challenge:not(.ctrl-chosen) .start-summary,
-#screen-challenge[data-tab="quiz"]:not(.ctrl-chosen) .start-summary{
-  border-color:var(--line);box-shadow:none}
-.start-bar .btn{flex:1;min-width:0;min-height:52px;padding:10px 14px;font-size:16.5px;line-height:1.25}
-.start-settings{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:31;color:#fff;
-  background:rgba(11,42,63,.97);border:1.5px solid rgba(255,255,255,.22);border-radius:18px;
-  padding:12px 14px 14px;box-shadow:0 18px 44px rgba(0,0,0,.42);
-  max-height:calc(var(--app-h)*.58);overflow-y:auto;overscroll-behavior:contain}
-.start-settings[hidden]{display:none}
-.start-set-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.start-settings h3{margin:0;font-size:17px;font-weight:900}
-.start-close{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff;
-  border-radius:999px;padding:5px 13px;font-weight:900;font-size:13px;min-height:36px;white-space:nowrap}
-.start-settings p{margin:5px 0 11px;color:#d9ecdf;font-size:13.5px;line-height:1.55}
-.start-extra{display:none;gap:8px;margin-top:10px}
-.start-extra.on{display:flex}
-.start-extra button{flex:1;background:transparent;border:1.5px solid rgba(255,255,255,.4);
-  color:#fff;border-radius:999px;font-weight:900;font-size:14px;padding:8px;min-height:42px}
-/* 桌機只點按：展開設定只留難度；問答不用選操作方式與難度，只看說明 */
-html.no-motion .start-settings .ctrl-block,
-#screen-challenge[data-tab="quiz"] .start-settings .ctrl-block,
-#screen-challenge[data-tab="quiz"] .start-settings .diff-block{display:none}
+.start-bar-row{display:flex;gap:7px;align-items:stretch;height:54px}
+.start-bar-row>.ctrl-seg,.start-bar-row>.diff-row{margin:0;height:100%}
+.start-ctrl{flex:1.25;min-width:0;margin:0;padding:3px;gap:3px;
+  background:var(--surface2);border:1.5px solid transparent;border-radius:999px}
+.start-ctrl .ctrl-seg-btn{min-height:0;height:100%;padding:4px 2px;border-radius:999px;color:var(--muted)}
+.start-ctrl .ctrl-seg-btn .ctrl-main{font-size:15px;gap:5px;white-space:nowrap}
+.start-ctrl .ctrl-seg-btn .ctrl-main svg{display:none} /* 一行寬度留給文字，圖示不擠字 */
+.start-ctrl .ctrl-seg-btn.sel{color:#fff;border-color:transparent;box-shadow:none}
+.start-ctrl .ctrl-seg-btn.sel::after{display:none}
+/* 還沒親自選過操作方式：操作組金框，第一次就注意到有體感（桌機/問答不提示） */
+#screen-challenge:not(.ctrl-chosen) .start-ctrl{border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(245,179,1,.45)}
+html.no-motion .start-ctrl,
+#screen-challenge[data-tab="quiz"] .start-ctrl,
+#screen-challenge[data-tab="quiz"] .start-diff{display:none}
+.start-diff{flex:1.8;min-width:0;margin:0;padding:3px;gap:3px;
+  background:var(--surface2);border-radius:999px}
+.start-diff .diff-btn{min-height:0;height:100%;padding:4px 1px;border:0;color:var(--muted);font-size:14.5px;white-space:nowrap}
+.start-diff .diff-btn.sel{background:var(--gold);color:#0b2a3f}
+.start-bar .btn{flex:1;min-width:0;min-height:0;height:100%;padding:8px 6px;
+  font-size:16px;line-height:1.25;white-space:nowrap}
 @media(max-width:380px){
-  .start-summary{padding:8px 11px;font-size:14px}
-  .start-bar .btn{font-size:15.5px;padding:10px 10px}
+  .start-bar-row{gap:5px}
+  .start-ctrl .ctrl-seg-btn .ctrl-main{font-size:14px}
+  .start-diff .diff-btn{font-size:13.5px}
+  .start-bar .btn{font-size:15px}
 }
-/* 步驟標籤：① 操作方式 → ② 難度 → 開始，順序一眼看懂 */
-.pick-label{display:flex;align-items:center;justify-content:space-between;gap:8px;
-  text-align:left;font-size:12.5px;font-weight:900;color:#cfe6d8;margin:0 2px 5px}
-.ctrl-first-hint{background:var(--gold);color:#0b2a3f;border-radius:999px;
-  padding:1px 10px;font-size:12px;white-space:nowrap}
-#screen-challenge.ctrl-chosen .ctrl-first-hint{display:none}
-.diff-first-hint{color:var(--gold);font-size:12px;white-space:nowrap}
-#screen-challenge.setup-seen .diff-first-hint{display:none}
 /* 大型點按／體感分段選擇器：兩顆大按鈕，選中綠底白框＋勾 */
 .ctrl-seg{display:flex;gap:6px;background:rgba(255,255,255,.10);
   border:1.5px solid rgba(255,255,255,.28);border-radius:16px;padding:5px;margin:0 0 4px}
-#screen-challenge:not(.ctrl-chosen) .ctrl-seg{animation:ctrlPulse 1.6s ease-in-out infinite}
+.pk-setup .ctrl-seg{animation:ctrlPulse 1.6s ease-in-out infinite}
 @keyframes ctrlPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,179,1,.55)}
   50%{box-shadow:0 0 0 5px rgba(245,179,1,0)}}
 .ctrl-seg-btn{position:relative;flex:1;border:2px solid transparent;background:transparent;
@@ -897,13 +871,10 @@ body{padding-bottom:var(--navh)}
 .progress-card{padding:13px 16px;margin-bottom:12px}
 @media(max-width:639px){
   .hero{min-height:292px}
-  #screen-home .lead,#screen-home .progress-note{display:none}
+  #screen-home .lead{display:none}
   .mode-card p{display:none}
   h1{font-size:36px;margin:9px 0 6px}
   .hero-sub{font-size:14.5px;line-height:1.55}
-  .stat-row{margin-top:11px;gap:6px}
-  .stat-chip{min-width:66px;padding:6px 10px}
-  .stat-chip b{font-size:17px}
   .section{padding:6px 0 16px}
   h2{font-size:22px;margin:8px 0 4px}
   .lead{font-size:14px;line-height:1.55;margin-bottom:11px}
@@ -930,13 +901,8 @@ body{padding-bottom:var(--navh)}
   #screen-home .hero-shade{background:linear-gradient(180deg,rgba(7,25,45,.05) 18%,rgba(7,25,45,.92) 82%)}
   #screen-home h1{font-size:clamp(26px,8.2vw,31px);line-height:1.12;white-space:nowrap;margin:6px 0 3px;text-shadow:0 2px 14px rgba(7,25,45,.9)}
   #screen-home .hero-sub{font-size:13.5px;line-height:1.45;text-shadow:0 1px 8px rgba(7,25,45,.9)}
-  #screen-home .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}
-  #screen-home .stat-chip{min-width:0;padding:5px 2px;border-radius:11px}
-  #screen-home .stat-chip b{font-size:15px}
-  #screen-home .stat-chip span{font-size:10.5px;white-space:nowrap}
   #screen-home>.wrap{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding:0 14px 10px}
   #screen-home .progress-card{flex:none;margin:10px 0 0;padding:10px 14px}
-  #screen-home .progress-top b{font-size:15px}
   #screen-home .xp-pill{font-size:12.5px;padding:4px 11px}
   #screen-home .bar{height:8px;margin-top:8px}
   #screen-home .home-modes{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 0 0}
@@ -981,7 +947,6 @@ body{padding-bottom:var(--navh)}
 @media(max-width:639px) and (max-height:700px){
   #screen-home .hero{height:clamp(164px,calc(var(--app-h)*0.27),200px)}
   #screen-home h1{font-size:27px}
-  #screen-home .stat-chip b{font-size:13.5px}
   #screen-home .mode-ico{flex-basis:32px;width:32px;height:32px}
   #screen-home .mode-card{padding:10px 12px;gap:4px}
   #screen-home .mode-card h3{font-size:15.5px}
@@ -996,7 +961,6 @@ body{padding-bottom:var(--navh)}
 body{letter-spacing:.01em}
 h2{letter-spacing:.01em}
 .hero{border-radius:0 0 24px 24px}
-.stat-chip{border-color:rgba(255,255,255,.22);backdrop-filter:none}
 .progress-card,.mode-card,.level-card,.lesson-card,.q-card,.info-panel,.table-card,.gloss,.step{
   border-color:transparent;box-shadow:var(--shadow)}
 .mode-card:hover{border-color:transparent;box-shadow:0 10px 26px rgba(11,42,63,.11)}
@@ -1011,7 +975,7 @@ h2{letter-spacing:.01em}
 .chip,.opt,.invert-toggle,.diff-btn{border-width:1.5px}
 .bottom-nav{box-shadow:0 -4px 16px rgba(11,42,63,.06)}
 .mode-ico svg,.nav-btn svg,.ctrl-seg-btn .ctrl-main svg{stroke-width:1.9}
-#screen-challenge:not(.ctrl-chosen) .ctrl-seg{animation:none;box-shadow:0 0 0 2px rgba(245,179,1,.55)}
+.pk-setup .ctrl-seg{animation:none;box-shadow:0 0 0 2px rgba(245,179,1,.55)}
 .calib-dot i,.calib-checks i{border-width:2px}
 .calib-pad{border-color:var(--line);background:var(--surface2)}
 .clock-banner{box-shadow:none}
@@ -1031,7 +995,8 @@ h2{letter-spacing:.01em}
 #panel-shoot.start-on .clock-bar,
 #panel-shoot.start-on .aim-ui,#panel-cradle.start-on .stability-wrap,
 #panel-shoot.start-on .btn-row,#panel-cradle.start-on .cradle-actions{display:none}
-.pick-label{margin:0 2px 4px}
+.ctrl-first-hint{background:var(--gold);color:#0b2a3f;border-radius:999px;
+  padding:1px 10px;font-size:12px;font-weight:900;white-space:nowrap}
 .ctrl-seg-btn{min-height:48px;padding:5px 4px}
 .diff-row{margin:0 0 7px}
 .diff-btn{min-height:42px}
@@ -1075,7 +1040,7 @@ html.no-motion #panel-shoot.start-on,html.no-motion #panel-cradle.start-on{--res
   #screen-challenge .fold summary{min-height:34px;padding:4px 8px;font-size:13px}
   #panel-shoot .btn-row,#panel-cradle .cradle-actions{margin-top:5px}
   #shoot-start,.cradle-actions .btn{padding:9px 8px;min-height:44px}
-  .start-summary,.start-bar .btn{min-height:48px}
+  .start-bar-row{height:50px}
   .ctrl-seg-btn{min-height:44px}
   .ctrl-seg-btn .ctrl-main{font-size:16px}
   .ctrl-seg-btn small{font-size:11px}
@@ -1083,7 +1048,6 @@ html.no-motion #panel-shoot.start-on,html.no-motion #panel-cradle.start-on{--res
   .fold[open]>.fold-body{max-height:calc(var(--app-h)*.40)}
 }
 @media(max-height:640px){
-  .pick-label{font-size:12px}
   #panel-shoot.start-on,#panel-cradle.start-on{--reserve:210px}
 }
 @media(max-width:380px){
@@ -1100,7 +1064,7 @@ html.no-motion #panel-shoot.start-on,html.no-motion #panel-cradle.start-on{--res
    修法：挑戰區是一屏版面、根本不需要捲 body，所以只要在挑戰區就全程
    鎖定（body fixed，JS syncScrollLock），挑戰區＋底部導覽全面
    touch-action:none，滑動/連點/邊緣手勢都不進瀏覽器；只有面板內部
-   （展開的開始設定、說明、握法、校正說明、結算、問答卡）保留 pan-y 捲動，
+   （說明、握法、校正說明、結算、問答卡）保留 pan-y 捲動，
    且 overscroll contain＋JS 邊界守衛，捲到頂/底不把手勢傳給外層拉動視窗。
    面板開啟只解除面板自己的捲動，不解除 body 鎖定。離開挑戰區才解鎖，
    首頁/闖關/球場/速查照常捲動。全站 overscroll-behavior:none 擋下拉
@@ -1116,7 +1080,7 @@ body.game-lock,body.game-lock *{
 html.game-lock,body.game-lock{overflow:hidden}
 body.game-lock{position:fixed;inset:0;width:100%}
 /* 面板內部捲動區（含裡面的按鈕，拖曳起點在按鈕上也能捲面板；點按照常觸發） */
-#screen-challenge .start-settings,#screen-challenge .start-settings *,
+
 #screen-challenge .fold-body,#screen-challenge .fold-body *,
 #screen-challenge .calib-fold-body,#screen-challenge .calib-fold-body *,
 #screen-challenge .grip-card.on,#screen-challenge .grip-card.on *,
@@ -1216,7 +1180,7 @@ body.game-lock{position:fixed;inset:0;width:100%}
 .mode-card .go{display:block}
 .mode-card>span:last-child{min-width:0}
 @media(max-width:639px){
-  #screen-home .hero{height:clamp(164px,calc(var(--app-h)*0.27),224px)}
+  #screen-home .hero{height:clamp(196px,calc(var(--app-h)*0.33),292px)}
   #screen-home .progress-card{padding:9px 13px;margin-top:9px}
   #screen-home .next-step{padding:7px 11px;font-size:12.5px;margin-top:7px}
   #screen-home .reset-row{margin-top:2px}
@@ -1285,6 +1249,24 @@ body.game-lock{position:fixed;inset:0;width:100%}
   #screen-home .axis-title h3{font-size:17.5px}
   #screen-home .axis-subs button{min-height:38px;padding:7px 1px}
 }
+
+/* ===== 首頁簡化：進度收成一行、PK 標新功能 =====
+   主視覺一句話講完規格（不再四格數據），進度只剩 XP/星星＋進度條＋下一步，
+   兩大主軸卡拿到更多高度，文字不裁切。重置只在有進度時出現。 */
+.progress-strip{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.progress-strip .xp-pill{flex:none}
+.progress-strip .bar{flex:1;min-width:36px;margin:0}
+.progress-strip .next-step{flex:none;width:auto;margin:0;padding:8px 13px}
+.progress-strip .reset-row{flex:none;margin:0}
+.progress-strip .reset-btn{padding:4px 2px;min-height:36px}
+@media(max-width:639px){
+  #screen-home .progress-strip{padding:9px 12px;gap:8px}
+  #screen-home .progress-strip .next-step{padding:7px 11px}
+}
+.axis-subs .axis-pk{position:relative}
+.axis-new{position:absolute;top:-8px;right:0;background:var(--gold);color:#0b2a3f;
+  font-size:10.5px;font-weight:900;line-height:1;padding:3px 6px;border-radius:999px;
+  box-shadow:0 2px 6px rgba(11,42,63,.3)}
 
 /* ===== 第二批理解類 ===== */
 /* 答錯解釋：你選的為什麼不對＋正確觀念，分段好讀 */
@@ -1604,27 +1586,17 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
     <div class="hero-copy"><div class="wrap">
       <span class="kicker">2028 洛杉磯奧運項目 · SIXES 六人制</span>
       <h1>來玩<span class="hl">袋棍球</span><span class="hero-en">Let's Lacrosse</span></h1>
-      <p class="hero-sub">傳球、接球、射門——花 5 分鐘闖關，看懂奧運六人制。</p>
-      <div class="stat-row">
-        <div class="stat-chip"><b>6 v 6</b><span>每隊上場人數</span></div>
-        <div class="stat-chip"><b>30 秒</b><span>射門計時</span></div>
-        <div class="stat-chip"><b>70×36m</b><span>球場大小</span></div>
-        <div class="stat-chip"><b>4×8 分</b><span>四節比賽</span></div>
-      </div>
+      <p class="hero-sub">6 對 6、30 秒射門——傳接射門，5 分鐘看懂奧運六人制。</p>
     </div></div>
   </header>
 
   <div class="wrap">
-    <div class="progress-card">
-      <div class="progress-top">
-        <b>你的體驗進度</b>
-        <span class="xp-pill num"><span id="xp-num">0</span> XP · <span id="star-num">0</span>/18 ★</span>
-      </div>
-      <div class="bar"><i id="xp-bar"></i></div>
-      <p class="progress-note" id="progress-note">完成 6 個關卡，集滿星星，成為「看得懂比賽的人」。</p>
-      <button class="next-step" id="next-step" type="button"><span id="next-step-text">新手推薦：先闖關，再進挑戰區驗收。</span><b id="next-step-go">開始第 1 關 →</b></button>
+    <div class="progress-card progress-strip">
+      <span class="xp-pill num"><span id="xp-num">0</span> XP · <span id="star-num">0</span>/18 ★</span>
+      <div class="bar" role="img" aria-label="闖關星星進度"><i id="xp-bar"></i></div>
+      <button class="next-step" id="next-step" type="button"><b id="next-step-go">開始第 1 關 →</b></button>
       <div class="reset-row">
-        <button class="reset-btn" id="reset-progress" type="button">重置進度</button>
+        <button class="reset-btn" id="reset-progress" type="button" hidden>重置</button>
         <div class="reset-confirm" id="reset-confirm" hidden>
           <span>確定清除星星、關卡進度與挑戰最佳紀錄？清除後無法復原。</span>
           <button id="reset-yes" type="button">確定重置</button>
@@ -1638,7 +1610,7 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
         <div class="axis-card axis-learn" data-axis="learn">
           <div class="axis-head">
             <span class="mode-ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h13l-2.5 4L17 12H4"/></svg></span>
-            <span class="axis-title"><h3>學習</h3><p>闖關學規則，看懂比賽</p></span>
+            <span class="axis-title"><h3>學習</h3><p>5 分鐘看懂規則</p></span>
             <span class="axis-rec">推薦先走這條</span>
           </div>
           <div class="axis-subs">
@@ -1651,14 +1623,14 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
         <div class="axis-card axis-game" data-axis="game">
           <div class="axis-head">
             <span class="mode-ico" style="background:var(--orange)"><svg class="lax-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg></span>
-            <span class="axis-title"><h3>體感遊戲</h3><p id="home-game-desc">揮手機射門・守門・運球</p></span>
+            <span class="axis-title"><h3>體感遊戲</h3><p id="home-game-desc">揮手機玩，PK 即時對戰</p></span>
             <span class="axis-rec">推薦先走這條</span>
           </div>
           <div class="axis-subs">
             <button type="button" data-tab-go="shoot">射門</button>
             <button type="button" data-tab-go="goalie">守門</button>
             <button type="button" data-tab-go="cradle">運球</button>
-            <button type="button" class="axis-pk" data-tab-go="pk">PK 對戰</button>
+            <button type="button" class="axis-pk" data-tab-go="pk">PK 對戰<span class="axis-new">新功能</span></button>
           </div>
         </div>
       </div>
@@ -1667,7 +1639,7 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
     <div class="section home-about">
       <h2>30 秒看懂袋棍球</h2>
       <p class="lead">袋棍球（Lacrosse）源自北美原住民族，是歷史最悠久的團隊運動之一。六人制 Sixes 是為奧運打造的快節奏版本。</p>
-      <details class="fold-section"><summary>30 秒看懂袋棍球（點開看）</summary>
+      <details class="fold-section"><summary>30 秒看懂袋棍球</summary>
       <div class="home-fold-body">
       <div class="steps">
         <div class="step"><div class="no">01</div><h3>用網袋傳接球</h3><p>球桿前端有一個網袋（Pocket）。球員跑動中傳球、接球、護球，不能用手碰球（守門員在禁區內除外）。</p></div>
@@ -1823,49 +1795,27 @@ html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
       <button class="btn ghost" id="calib-reopen">重新校正</button>
     </div>
 
-    <!-- 開始條（四模式共用）：頁籤下方緊湊一條，舞台完整露出先看主體。
-         左邊摘要顯示目前操作方式・難度，點了往下展開設定，選完難度收合；
-         右邊開始按鈕永遠可見。遊戲中換回上方操作列。 -->
+    <!-- 開始條（四模式共用）：頁籤下方一行全露出，不用摺頁兩步——
+         [點按｜體感] [新手｜進階｜菁英] [開始]，第一次就看得到體感，
+         舞台完整露出先看主體。問答只留開始，桌機隱藏操作組。 -->
     <div class="start-bar" id="start-bar">
       <div class="start-bar-row">
-        <button type="button" class="start-summary" id="start-summary"
-          aria-expanded="false" aria-controls="start-settings" aria-label="展開操作方式與難度設定">
-          <span id="sum-ctrl">點按</span><span class="sum-sep">·</span><span id="sum-diff">新手</span>
-          <span class="sum-action">設定 <span class="sum-chev" aria-hidden="true">▾</span></span>
-        </button>
-        <button type="button" class="btn" id="start-go">點按開始 10 球射門</button>
-      </div>
-      <div class="start-settings" id="start-settings" hidden>
-        <div class="start-set-head">
-          <h3 id="start-title">射門模式</h3>
-          <button type="button" class="start-close" id="start-close">收起 ▴</button>
+        <div class="ctrl-seg start-ctrl" role="group" aria-label="操作方式選擇">
+          <button type="button" class="ctrl-seg-btn sel" data-ctrl="tap" aria-pressed="true"
+            aria-label="點按：手指點按／滑動">
+            <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.5 3"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>點按</span>
+          </button>
+          <button type="button" class="ctrl-seg-btn" data-ctrl="motion" aria-pressed="false"
+            aria-label="體感：傾斜手機操作">
+            <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="3" width="7" height="18" rx="2" transform="rotate(14 12 12)"/><path d="M3 8a10 10 0 0 1 2-3M21 16a10 10 0 0 1-2 3"/></svg>體感</span>
+          </button>
         </div>
-        <p id="start-line">點角落瞄準，鎖力量與準度，10 球進 1.83 公尺球門。</p>
-        <div class="ctrl-block">
-          <div class="pick-label"><span>① 操作方式</span><span class="ctrl-first-hint">先選操作方式</span></div>
-          <div class="ctrl-seg" role="group" aria-label="操作方式選擇">
-            <button type="button" class="ctrl-seg-btn sel" data-ctrl="tap" aria-pressed="true">
-              <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.5 3"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>點按</span>
-              <small>手指點按／滑動</small>
-            </button>
-            <button type="button" class="ctrl-seg-btn" data-ctrl="motion" aria-pressed="false">
-              <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="3" width="7" height="18" rx="2" transform="rotate(14 12 12)"/><path d="M3 8a10 10 0 0 1 2-3M21 16a10 10 0 0 1-2 3"/></svg>體感</span>
-              <small>傾斜手機操作</small>
-            </button>
-          </div>
+        <div class="diff-row start-diff" role="group" aria-label="難度選擇">
+          <button type="button" class="diff-btn sel" data-diff="rookie">新手</button>
+          <button type="button" class="diff-btn" data-diff="advanced">進階</button>
+          <button type="button" class="diff-btn" data-diff="elite">菁英</button>
         </div>
-        <div class="diff-block">
-          <div class="pick-label"><span>② 難度</span><span class="diff-first-hint">選完收合，再按上方開始</span></div>
-          <div class="diff-row" role="group" aria-label="難度選擇">
-            <button type="button" class="diff-btn sel" data-diff="rookie">新手</button>
-            <button type="button" class="diff-btn" data-diff="advanced">進階</button>
-            <button type="button" class="diff-btn" data-diff="elite">菁英</button>
-          </div>
-        </div>
-        <div class="start-extra" id="start-extra">
-          <button type="button" id="start-grip">握法</button>
-          <button type="button" id="start-calib">重新校正</button>
-        </div>
+        <button type="button" class="btn" id="start-go">開始射門</button>
       </div>
     </div>
     <div class="grip-card" id="motion-safety">
@@ -2647,28 +2597,21 @@ function renderProgress(){
   $("#xp-num").textContent=xp;$("#star-num").textContent=s;
   $("#xp-bar").style.width=Math.round(s/18*100)+"%";
   var doneCount=state.done.filter(Boolean).length;
-  var bests=[];
-  if(state.shootBest)bests.push("射門最佳 "+state.shootBest+" 球");
-  if(state.goalieBest)bests.push("守門最佳 "+state.goalieBest+" 球");
-  if(state.cradleBest)bests.push("運球最佳 "+state.cradleBest+" 公尺");
-  if(state.quizBest)bests.push("問答最佳 "+state.quizBest+" 題");
-  $("#progress-note").textContent=(doneCount===6
-    ? "6 關全部完成！你已經看得懂 Sixes 比賽了，去挑戰區刷紀錄吧。"
-    : "已完成 "+doneCount+" / 6 關。完成全部關卡，成為「看得懂比賽的人」。")
-    +(bests.length?"　"+bests.join("・")+"。":"");
+  /* 重置只在有進度時出現，新手首頁少一個干擾入口 */
+  $("#reset-progress").hidden=!(xp>0||doneCount>0);
   /* 新手路徑：下一步永遠指向還沒走完的那一步——先闖關、後挑戰 */
   var nextIdx=state.done.indexOf(false);
-  var nsText=$("#next-step-text"),nsGo=$("#next-step-go");
-  if(nsText&&nsGo){
+  var nsGo=$("#next-step-go"),nsBtn=$("#next-step");
+  if(nsGo){
     if(doneCount===0){
-      nsText.textContent="新手推薦：先闖關，再進挑戰區驗收。";
       nsGo.textContent="開始第 1 關 →";
+      nsBtn.setAttribute("aria-label","新手推薦：先闖關，再進挑戰區驗收。開始第 1 關");
     }else if(nextIdx>=0){
-      nsText.textContent="闖關進度 "+doneCount+" / 6 關，繼續把規則學完。";
       nsGo.textContent="繼續第 "+(nextIdx+1)+" 關 →";
+      nsBtn.setAttribute("aria-label","闖關進度 "+doneCount+" / 6 關，繼續第 "+(nextIdx+1)+" 關");
     }else{
-      nsText.textContent="6 關完成！去挑戰區射門、守門、運球刷紀錄。";
       nsGo.textContent="去挑戰區 →";
+      nsBtn.setAttribute("aria-label","6 關完成，去挑戰區射門、守門、運球刷紀錄");
     }
   }
   $$(".axis-card[data-axis]").forEach(function(c){
@@ -2697,7 +2640,7 @@ $("#reset-yes").addEventListener("click",function(){
   renderProgress();renderLevels();
   if($("#sb-best"))$("#sb-best").textContent="0";
   if($("#cb-best"))$("#cb-best").textContent="0";
-  $("#reset-confirm").hidden=true;$("#reset-progress").hidden=false;
+  $("#reset-confirm").hidden=true;
   toast("進度已重置，從第 1 關重新開始。");
 });
 var toastTimer=null;
@@ -2828,7 +2771,7 @@ function challengeLocked(){
   return current==="challenge"&&document.body.classList.contains("game-lock");
 }
 function show(name){
-  if(current==="challenge"&&name!=="challenge"){collapseStartSettings();stopPlay();stopQuizTimer()}
+  if(current==="challenge"&&name!=="challenge"){stopPlay();stopQuizTimer()}
   if(name!=="field"&&typeof stopFlow==="function")stopFlow();
   current=name;
   $$(".screen").forEach(function(el){el.classList.toggle("active",el.id==="screen-"+name)});
@@ -2838,7 +2781,6 @@ function show(name){
     /* 先瞬間捲到頂再鎖定，body top=0，舞台不位移 */
     if(!document.body.classList.contains("game-lock"))scrollTopInstant(0);
     syncScrollLock();
-    maybeExpandFirstSetup(); /* 首次進挑戰：先展開設定摺頁，看到點按/體感與難度 */
     maybeShowPkSetup(); /* 停在 PK 頁籤回來：首次 PK 設定同理 */
   }else{
     syncScrollLock(); /* 先解鎖還原位置，再捲到新頁面頂部 */
@@ -2851,7 +2793,7 @@ function show(name){
    頁籤、操作列、說明按鈕、按鈕列、底部導覽、螢幕邊緣）一律 preventDefault，
    手勢只進遊戲、不進瀏覽器。敏感度滑桿放行給原生橫拖（CSS touch-action
    none 已擋捲頁）。document 層攔截，不漏任何挑戰畫面與舞台外區域。 */
-var PANEL_SCROLL="#panel-pk,.start-settings,.fold-body,.calib-fold-body,.grip-card.on,"
+var PANEL_SCROLL="#panel-pk,.fold-body,.calib-fold-body,.grip-card.on,"
   +"#shoot-result,#cradle-result,#screen-challenge .q-card,#quiz-body .result-card";
 var touchTrack={};
 document.addEventListener("touchstart",function(e){
@@ -3124,7 +3066,6 @@ $("#tab-cradle").addEventListener("click",function(){switchTab("cradle")});
 $("#tab-quiz").addEventListener("click",function(){switchTab("quiz")});
 $("#tab-pk").addEventListener("click",function(){switchTab("pk")});
 function switchTab(t){
-  collapseStartSettings(); /* 換模式先收合設定，場景完整露出 */
   $("#screen-challenge").dataset.tab=t;
   $("#tab-shoot").classList.toggle("sel",t==="shoot");
   $("#tab-goalie").classList.toggle("sel",t==="goalie");
@@ -3142,10 +3083,9 @@ function switchTab(t){
       if(quiz.idx<quiz.order.length)renderQuizQ()} /* 回到問答：本題重新計時 */
     return}
   stopQuizTimer();
-  if(t==="cradle"){stopPlay();playMode="cradle";setupCradle();maybeExpandFirstSetup();return}
+  if(t==="cradle"){stopPlay();playMode="cradle";setupCradle();return}
   if(t!==playMode){playMode=t;setupMode()}
   if(t==="goalie")ensureShooterLoop(); /* 回到守門：射手繼續搖桿待發 */
-  maybeExpandFirstSetup();
 }
 
 /* ---------- 難度：新手／進階／菁英（預設新手，本次遊玩記住） ----------
@@ -3166,23 +3106,18 @@ function setDifficulty(d){
   $$(".diff-btn").forEach(function(b){b.classList.toggle("sel",b.dataset.diff===d)});
   $("#sb-diff").textContent=DIFF[d].label;
   $("#cb-diff").textContent=DIFF[d].label;
-  updateStartSummary();
+  refreshStartOverlay(); /* 開始按鈕文案跟著難度/操作更新 */
   saveProgress();
 }
 $$(".diff-btn").forEach(function(b){
-  b.addEventListener("click",function(){
-    markChallengeSetupSeen(); /* 看過①操作方式並選完②難度：之後直接開始條 */
-    setDifficulty(b.dataset.diff);
-    collapseStartSettings(); /* ②難度選完＝設定完成，收合回場景 */
-  });
+  b.addEventListener("click",function(){setDifficulty(b.dataset.diff)});
 });
 
-/* ---------- 開始條：四模式共用一條，放在頁籤下方 ----------
-   先看到場景主體，開始按鈕永遠在條上；左邊摘要顯示目前操作方式・難度，
-   點了往下展開 ①操作方式 ②難度，選完難度自動收合（選操作方式不收合，
-   讓玩家接著選難度）。開始文字明寫「點按開始／體感：先校正再開始」，
-   不會沒選就誤按；第一次進挑戰摘要金框提示先點設定，選過後消失。
-   桌機展開只留難度（只點按），問答展開只看說明。 */
+/* ---------- 開始條：四模式共用一行，放在頁籤下方 ----------
+   [點按｜體感] [新手｜進階｜菁英] [開始] 全露出、不用摺頁兩步，
+   第一次進來就看得到體感，選好直接按開始；場景主體完整露出。
+   開始按鈕文案短（開始射門／先校正），完整玩法說明放 aria-label 與玩法摺疊。
+   問答只留開始按鈕，桌機隱藏操作組（只點按）。 */
 function isNoMotion(){return document.documentElement.classList.contains("no-motion")}
 function startInfo(mode){
   var motion=controlMode==="motion";
@@ -3192,22 +3127,22 @@ function startInfo(mode){
     line:motion?"你是守門員！傾斜手機移大桿，低球壓低手機讓桿頭朝下貼地封角，擋下 10 球。"
       :desk?"你是守門員！用滑鼠滑動移動大桿，低球往下滑讓桿頭朝下貼地封角，擋下 10 球。"
       :"你是守門員！滑動移動大桿，低球往下滑讓桿頭朝下貼地封角，擋下 10 球。",
-    btn:calibNote?"體感：先校正，再開始守門":motion?"體感開始 10 球守門":desk?"開始 10 球守門":"點按開始 10 球守門"};
+    btn:calibNote?"先校正 →":"開始守門"};
   if(mode==="cradle")return{title:"運球模式",
     line:motion?"桿頭在肩旁，手腕小弧搖桿護球，傾斜閃防守跑完 250 公尺。"
       :desk?"桿頭在肩旁，用滑鼠照節奏點「搖桿」護球，閃防守跑完 250 公尺。"
       :"桿頭在肩旁，照節奏點「搖桿」護球，閃防守跑完 250 公尺。",
-    btn:calibNote?"體感：先校正，再開始運球":motion?"體感開始運球":desk?"開始運球":"點按開始運球"};
+    btn:calibNote?"先校正 →":"開始運球"};
   if(mode==="quiz")return{title:"規則問答",
     line:QUIZ.length+" 題題庫隨機抽 "+QUIZ_PER_RUN+" 題、選項也隨機，每題 20 秒，答錯會說明為什麼。"
       +(state.quizBest?"你的最佳紀錄 "+state.quizBest+" / "+QUIZ_PER_RUN+" 題。":"")
       +"先看下方示意題，長得就像正式題目。",
-    btn:desk?"開始問答":"點按開始問答"};
+    btn:"開始問答"};
   return{title:"射門模式",
     line:motion?"傾斜瞄準角落，往那邊輕揮，10 球進 1.83 公尺球門。"
       :desk?"用滑鼠點角落瞄準，鎖力量與準度，10 球進 1.83 公尺球門。"
       :"點角落瞄準，鎖力量與準度，10 球進 1.83 公尺球門。",
-    btn:calibNote?"體感：先校正，再開始射門":motion?"體感開始 10 球射門":desk?"開始 10 球射門":"點按開始 10 球射門"};
+    btn:calibNote?"先校正 →":"開始射門"};
 }
 /* 平台文案：桌機滑鼠點按；iOS 體感需授權先講明；Android/鴻蒙直接可用、
    不支援時標明並在點選後退回點按（motionFallback）。 */
@@ -3220,18 +3155,21 @@ function syncPlatformWording(){
     el.textContent=desk?"滑鼠點按操作":"手指點按／滑動"});
   $$(".ctrl-seg-btn[data-ctrl='motion'] small").forEach(function(el){
     el.textContent=unsupported?"此裝置不支援":needsPerm?"傾斜手機・需授權":"傾斜手機操作"});
+  $$("#start-bar .ctrl-seg-btn[data-ctrl='motion']").forEach(function(el){
+    el.setAttribute("aria-label",unsupported?"體感：此裝置不支援"
+      :needsPerm?"體感：傾斜手機操作，需授權":"體感：傾斜手機操作")});
   if(desk&&typeof controlMode!=="undefined"&&controlMode==="motion"){
     controlMode="tap";setControlUI();
     $("#calib-panel").classList.remove("on");
   }
   /* 首頁體感卡說明：桌機不提揮手機，改點按文案 */
   var gameDesc=$("#home-game-desc");
-  if(gameDesc)gameDesc.textContent=desk?"點按射門・守門・運球":"揮手機射門・守門・運球";
+  if(gameDesc)gameDesc.textContent=desk?"點按玩，PK 即時對戰":"揮手機玩，PK 即時對戰";
   if(typeof pkSyncCtrlUI==="function")pkSyncCtrlUI();
   refreshStartOverlay();
 }
 function syncCtrlSeg(){
-  /* 開始條展開裡的大選擇器與目前操作方式同步（上方小切換改了，這裡跟著改） */
+  /* 開始條的操作切換與目前操作方式同步（上方小切換改了，這裡跟著改） */
   var mode=(typeof controlMode!=="undefined"&&controlMode==="motion")?"motion":"tap";
   $$(".ctrl-seg-btn[data-ctrl]").forEach(function(b){
     var on=b.dataset.ctrl===mode;
@@ -3242,48 +3180,12 @@ function syncCtrlSeg(){
 function startBarMode(){
   return $("#screen-challenge").dataset.tab==="quiz"?"quiz":playMode;
 }
-function updateStartSummary(){
-  var mode=startBarMode(),desk=isNoMotion();
-  var motion=typeof controlMode!=="undefined"&&controlMode==="motion";
-  $("#sum-ctrl").textContent=mode==="quiz"?(desk?"滑鼠點按":"點按作答")
-    :motion?"體感":desk?"滑鼠點按":"點按";
-  $("#sum-diff").textContent=mode==="quiz"?"抽 "+QUIZ_PER_RUN+" 題":DIFF[difficulty].label;
-  /* 體感時展開設定裡多握法/重新校正入口（開始條開著時上方操作列收起） */
-  $("#start-extra").classList.toggle("on",motion&&mode!=="quiz"&&!desk);
-}
 function refreshStartOverlay(){
   syncCtrlSeg();
   var info=startInfo(startBarMode());
-  $("#start-title").textContent=info.title;
-  $("#start-line").textContent=info.line;
-  $("#start-go").textContent=info.btn;
-  updateStartSummary();
-}
-function collapseStartSettings(){
-  $("#start-bar").classList.remove("open");
-  $("#start-settings").hidden=true;
-  $("#start-summary").setAttribute("aria-expanded","false");
-}
-function expandStartSettings(){
-  $("#start-settings").hidden=false;
-  $("#start-bar").classList.add("open");
-  $("#start-summary").setAttribute("aria-expanded","true");
-}
-/* 首次進挑戰模式（射門/守門/運球）先展開設定摺頁，讓人看到點按/體感與難度，
-   選完難度收合再按開始；完成後 setupSeen 存 prefs，之後直接開始條。
-   問答不用選操作方式與難度、PK 有自己的首次設定，都不在這裡展開。 */
-function maybeExpandFirstSetup(){
-  if(typeof setupSeen!=="undefined"&&setupSeen)return;
-  var tab=$("#screen-challenge").dataset.tab;
-  if(tab==="quiz"||tab==="pk")return;
-  if(!$("#screen-challenge").classList.contains("start-on"))return;
-  expandStartSettings();
-}
-function markChallengeSetupSeen(){
-  if(setupSeen)return;
-  setupSeen=true;
-  $("#screen-challenge").classList.add("setup-seen");
-  saveProgress();
+  var go=$("#start-go");
+  go.textContent=info.btn;
+  go.setAttribute("aria-label",info.title+"："+info.line);
 }
 function showStartOverlay(){
   /* 問答的開始條由 showQuizStart 管理；stopPlay 在問答頁被呼叫時不要搶 */
@@ -3293,33 +3195,15 @@ function showStartOverlay(){
   $("#screen-challenge").classList.add("start-on"); /* 上方操作列換成開始條 */
   $("#panel-cradle").classList.toggle("start-on",playMode==="cradle");
   $("#panel-shoot").classList.toggle("start-on",playMode!=="cradle");
-  /* 不重置展開狀態：選操作方式會經 setup 回到這裡，設定要留著選難度 */
+  /* 一行全露出：選操作方式經 setup 回到這裡，難度與開始都在同一行 */
 }
 function hideStartOverlay(){
-  collapseStartSettings();
   $("#screen-challenge").classList.remove("start-on"); /* 遊戲中上方操作列回來 */
   $("#panel-shoot").classList.remove("start-on");
   $("#panel-cradle").classList.remove("start-on");
 }
-$("#start-summary").addEventListener("click",function(){
-  if($("#start-settings").hidden)expandStartSettings();
-  else collapseStartSettings();
-});
-$("#start-close").addEventListener("click",collapseStartSettings);
-$("#start-grip").addEventListener("click",function(){
-  collapseStartSettings();$("#motion-safety").classList.add("on")});
-$("#start-calib").addEventListener("click",function(){
-  collapseStartSettings();openCalibration()});
 $("#start-go").addEventListener("click",function(){
   var mode=startBarMode();
-  if(mode!=="quiz"&&!setupSeen){
-    /* 第一次還沒選完就按開始：打開摺頁選體感/點按與難度，選完再按開始，
-       不讓人直接開打而不知道有體感模式 */
-    expandStartSettings();
-    toast(isNoMotion()?"先選難度，選完再按開始":"先選操作方式（點按／體感）與難度，選完再按開始");
-    return;
-  }
-  collapseStartSettings();
   if(mode!=="quiz"&&controlMode==="motion"&&!motionReady){
     chooseControl("motion",false);return; /* 存的體感偏好：先授權＋校正再開打 */
   }
@@ -4442,7 +4326,7 @@ function setControlUI(){
 }
 /* 玩家是否已親自選過操作方式：選過後「先選操作方式」提示與脈衝消失 */
 var ctrlChosen=false;
-var setupSeen=false,pkSetupSeen=false; /* 首次設定摺頁是否已完成（存 prefs，之後直接開始條/大廳） */
+var setupSeen=false,pkSetupSeen=false; /* setupSeen 為舊版摺頁偏好（保留相容）；pkSetupSeen＝PK 首次設定是否完成 */
 function markCtrlChosen(){
   ctrlChosen=true;
   $("#screen-challenge").classList.add("ctrl-chosen");
@@ -4456,9 +4340,9 @@ function motionFallback(msg){
   if(playMode==="cradle")setupCradle();else setupMode();
   pkRefreshView();
 }
-/* 操作方式統一入口：開始條展開裡的大按鈕與上方小切換走同一條路、互相同步。
-   差別只在體感的下一步：在開始條選體感先停在展開設定（選難度、看開始文字變成
-   「先校正再開始」），按下開始才進校正；遊戲中用上方切換則直接進校正。 */
+/* 操作方式統一入口：開始條的切換與上方小切換走同一條路、互相同步。
+   差別只在體感的下一步：在開始條選體感先停在開始條（選難度、開始按鈕變成
+   「先校正」），按下開始才進校正；遊戲中用上方切換則直接進校正。 */
 function chooseControl(mode,fromStartCard){
   markCtrlChosen();
   if(mode==="tap"){
@@ -4489,11 +4373,11 @@ function chooseControl(mode,fromStartCard){
   var enable=function(){
     controlMode="motion";motionReady=true;motionSeen=false;setControlUI();saveProgress();
     $("#motion-status").textContent="體感已開啟，請先完成校正再開始遊戲。";
-    if(playMode==="cradle")setupCradle();else setupMode(); /* 回到開始條，選擇器已選中體感、設定保持展開 */
+    if(playMode==="cradle")setupCradle();else setupMode(); /* 回到開始條，選擇器已選中體感 */
     if(fromStartCard){
-      toast(calib.done?"已選體感，選好難度就開始":"已選體感，選好難度按開始先校正");
+      toast(calib.done?"已選體感，選好難度按開始":"已選體感，按「先校正」完成校正");
     }else openCalibration();
-    /* 桌機或感測器沒回應時自動退回點按（開始條上給多一點時間看設定） */
+    /* 桌機或感測器沒回應時自動退回點按（開始條上給多一點時間選難度） */
     if(motionCheckTimer)clearTimeout(motionCheckTimer);
     motionCheckTimer=setTimeout(function(){
       if(controlMode==="motion"&&!motionSeen)
@@ -6331,7 +6215,6 @@ $("#gk").style.left="50%";drawStick();
   invertX=prefs.invertX;invertY=prefs.invertY;syncInvertUI();
   if(prefs.ctrlChosen)markCtrlChosen();
   setupSeen=prefs.setupSeen;pkSetupSeen=prefs.pkSetupSeen;
-  if(setupSeen)$("#screen-challenge").classList.add("setup-seen");
   if(prefs.controlMode==="motion"&&!isNoMotion()){
     controlMode="motion";setControlUI();
     $("#motion-status").textContent="已記住上次的體感操作：按開始先授權並校正，再開打。";
@@ -6368,7 +6251,7 @@ window.addEventListener("resize",function(){
   clearTimeout(platformResizeTimer);
   platformResizeTimer=setTimeout(syncPlatformWording,180);
 });
-setupMode(); /* 進挑戰區先看到場景主體＋上方開始條（摘要＋開始按鈕） */
+setupMode(); /* 進挑戰區先看到場景主體＋上方一行開始條 */
 pkAutoJoinFromLink(); /* 邀請連結 ?pk=比賽碼：客場自動加入 */
 </script>
 </body>
