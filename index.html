@@ -3260,6 +3260,8 @@ function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
 
 /* ---------- 成績分享卡：直式深綠卡（1080×1350），先預覽再分享 ----------
+   排版層級：評級獎牌最大（置中壓主圖下緣）、稱號大、分數也大但不擠滿
+   整寬、卡面球小；六種卡共用同一條基線格線。
    卡面只留：遊戲名、模式、一行大分數（如 8 / 10 球）、情境句
    「我在射門挑戰拿下「神射手」稱號」（稱號在句中放大、只出現一次；
    闖關改「達成「滿星通關」成就」，PK 用贏家行，不全用稱號）、
@@ -3460,8 +3462,9 @@ function cardStick(x,cx,cy,len,angle,color,withBall,goalie){
   x.fill();
   x.fillStyle="#c9d6dd";x.beginPath();
   x.arc(0,goalie?44.5:47.5,goalie?1.8:1.7,0,Math.PI*2);x.fill();
-  /* 球坐進 pocket 中段（同遊戲 cradle 前景桿的球位與大小） */
-  if(withBall)cardBall(x,0,goalie?2:6,goalie?17:16.5);
+  /* 球坐進 pocket 中段（同遊戲 cradle 前景桿的球位；卡面球略縮小，
+     不搶獎牌與分數的焦點） */
+  if(withBall)cardBall(x,0,goalie?2:6,goalie?14.5:14);
   /* 前層：菱格網蓋在球上＋頂繩/邊繩（黃色虛線）＋射門繩（accent）＋底繩 */
   cardMesh(x,goalie,.82);
   x.save();cardHeadInner(x,goalie);x.clip();
@@ -3546,7 +3549,7 @@ function drawCardScene(x,d){
     x.strokeStyle="rgba(255,217,77,.85)";x.lineWidth=7;x.lineCap="round";
     [0,1,2].forEach(function(k){x.beginPath();
       x.moveTo(430-k*8,300+k*34);x.lineTo(545-k*8,292+k*30);x.stroke()});
-    cardBall(x,592,300,30);
+    cardBall(x,600,302,21);
     cardStick(x,370,368,290,-.62,"#ffd94d",false);
   }else if(d.kind==="goalie"){
     cardGoal(x,405,252,220);
@@ -3683,7 +3686,7 @@ function drawCardScene(x,d){
   }else if(d.kind==="pk"){
     cardStick(x,430,368,275,-.52,"#ffd94d",false);
     cardStick(x,650,368,275,.52,"#7fd4ff",false);
-    cardBall(x,540,428,34);
+    cardBall(x,540,428,24);
     x.fillStyle="#f26a1b";x.beginPath();x.arc(540,300,44,0,Math.PI*2);x.fill();
     x.fillStyle="#fff";x.textAlign="center";
     x.font="900 40px Archivo,'Noto Sans TC',sans-serif";
@@ -3717,30 +3720,36 @@ function drawShareCard(){
   if(x.roundRect)x.roundRect(36,36,1008,1278,46);else x.rect(36,36,1008,1278);
   x.stroke();
   x.textAlign="center";x.textBaseline="alphabetic";
-  /* 上方：遊戲名＋日期・模式 */
+  /* 上方：遊戲名＋模式（字級退讓，焦點留給獎牌／稱號／分數） */
   x.fillStyle="#b7e26b";
-  fitFont(x,"來玩袋棍球 Let's Lacrosse",920,"900",60);
-  x.fillText("來玩袋棍球 Let's Lacrosse",540,150);
+  fitFont(x,"來玩袋棍球 Let's Lacrosse",920,"900",56);
+  x.fillText("來玩袋棍球 Let's Lacrosse",540,146);
   x.fillStyle="#b9cfc0";
-  fitFont(x,d.mode,920,"700",38);
-  x.fillText(d.mode,540,212);
+  fitFont(x,d.mode,920,"700",35);
+  x.fillText(d.mode,540,202);
   drawCardScene(x,d);
-  /* 評級徽章（S 鑽石/A 金/B 銀/C 銅）：主圖右上角圓徽，漸層＋切面線，
-     不加文字行、不讓卡面變雜。PK 無評級。 */
+  /* 評級獎牌（S 鑽石/A 金/B 銀/C 銅）：卡面最大視覺焦點，置中壓在
+     主圖下緣（直徑 208），漸層＋切面＋雙圈，不加文字行。PK 無評級，
+     改由雙方代號佔同一帶，六種卡共用下方基線格線。 */
   if(d.grade){
     var pal={S:["#ffffff","#bfe6ff","#6fb7e8","#eaf8ff","#0b4a6e"],
              A:["#fff6c4","#f5b301","#b97e00","#ffe27a","#5c4300"],
              B:["#ffffff","#d7e3ea","#8fa5b0","#eef4f6","#24343f"],
              C:["#ffe2bd","#cd7f32","#8c4a12","#f0b27a","#4a2405"]}[d.grade];
     if(pal){
-      var bx=918,by=292,br=46;
-      x.save();x.shadowColor="rgba(0,0,0,.38)";x.shadowBlur=14;x.shadowOffsetY=5;
+      var bx=540,by=492,br=104,k=br/46;
+      /* 獎牌後柔光，把焦點從主圖裡托出來 */
+      var halo=x.createRadialGradient(bx,by,br*.4,bx,by,br*1.9);
+      halo.addColorStop(0,"rgba(255,240,190,.28)");
+      halo.addColorStop(1,"rgba(255,240,190,0)");
+      x.fillStyle=halo;x.fillRect(bx-br*1.9,by-br*1.9,br*3.8,br*3.8);
+      x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=26;x.shadowOffsetY=10;
       var bg=x.createLinearGradient(bx-br,by-br,bx+br,by+br);
       bg.addColorStop(0,pal[0]);bg.addColorStop(.42,pal[1]);
       bg.addColorStop(.72,pal[2]);bg.addColorStop(1,pal[3]);
       x.fillStyle=bg;x.beginPath();x.arc(bx,by,br,0,Math.PI*2);x.fill();x.restore();
-      /* 切面：裁切在圓內的多邊形面與稜線，鑽石 S 切面最密 */
-      x.save();x.beginPath();x.arc(bx,by,br-2,0,Math.PI*2);x.clip();
+      /* 切面：裁切在圓內的多邊形面與稜線，鑽石 S 切面最密（座標以 r=46 為基準縮放） */
+      x.save();x.beginPath();x.arc(bx,by,br-3,0,Math.PI*2);x.clip();
       var facets=d.grade==="S"
         ?[[0,-46,30,-30,0,-8],[-30,-30,0,-46,0,-8],[-46,4,-30,-30,0,-8],
           [46,2,30,-30,0,-8],[-46,4,0,-8,-24,34],[46,2,24,34,0,-8],
@@ -3748,51 +3757,55 @@ function drawShareCard(){
         :[[0,-46,34,-24,0,-4],[-34,-24,0,-46,0,-4],[-46,10,0,-4,-20,40],
           [46,8,20,40,0,-4],[-20,40,0,-4,20,40]];
       facets.forEach(function(f,i){
-        x.beginPath();x.moveTo(bx+f[0],by+f[1]);x.lineTo(bx+f[2],by+f[3]);
-        x.lineTo(bx+f[4],by+f[5]);x.closePath();
+        x.beginPath();x.moveTo(bx+f[0]*k,by+f[1]*k);x.lineTo(bx+f[2]*k,by+f[3]*k);
+        x.lineTo(bx+f[4]*k,by+f[5]*k);x.closePath();
         x.fillStyle=i%2?"rgba(255,255,255,.20)":"rgba(0,0,0,.07)";x.fill();
-        x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=1.6;x.stroke();
+        x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=2.4;x.stroke();
       });
       /* 左上高光 */
-      x.save();x.translate(bx-16,by-20);x.rotate(-.6);
-      x.fillStyle="rgba(255,255,255,.55)";
-      x.beginPath();x.ellipse(0,0,20,9,0,0,Math.PI*2);x.fill();x.restore();
+      x.save();x.translate(bx-36,by-46);x.rotate(-.6);
+      x.fillStyle="rgba(255,255,255,.5)";
+      x.beginPath();x.ellipse(0,0,44,19,0,0,Math.PI*2);x.fill();x.restore();
       x.restore();
-      x.strokeStyle="#ffffff";x.lineWidth=5;
+      /* 雙圈收邊：外白圈＋內刻線，像獎牌的邊框 */
+      x.strokeStyle="#ffffff";x.lineWidth=7;
       x.beginPath();x.arc(bx,by,br,0,Math.PI*2);x.stroke();
-      x.strokeStyle="rgba(0,0,0,.20)";x.lineWidth=2;
-      x.beginPath();x.arc(bx,by,br-7,0,Math.PI*2);x.stroke();
+      x.strokeStyle="rgba(0,0,0,.22)";x.lineWidth=3;
+      x.beginPath();x.arc(bx,by,br-15,0,Math.PI*2);x.stroke();
+      x.strokeStyle="rgba(255,255,255,.65)";x.lineWidth=2;
+      x.beginPath();x.arc(bx,by,br-20,0,Math.PI*2);x.stroke();
       if(d.grade==="S"){ /* 鑽石閃光：四角星芒 */
         x.fillStyle="rgba(255,255,255,.95)";x.beginPath();
-        var sx2=bx+30,sy2=by-32;
-        x.moveTo(sx2,sy2-15);x.quadraticCurveTo(sx2,sy2,sx2+15,sy2);
-        x.quadraticCurveTo(sx2,sy2,sx2,sy2+15);
-        x.quadraticCurveTo(sx2,sy2,sx2-15,sy2);
-        x.quadraticCurveTo(sx2,sy2,sx2,sy2-15);x.fill();
+        var sx2=bx+66,sy2=by-72;
+        x.moveTo(sx2,sy2-26);x.quadraticCurveTo(sx2,sy2,sx2+26,sy2);
+        x.quadraticCurveTo(sx2,sy2,sx2,sy2+26);
+        x.quadraticCurveTo(sx2,sy2,sx2-26,sy2);
+        x.quadraticCurveTo(sx2,sy2,sx2,sy2-26);x.fill();
       }
       x.fillStyle=pal[4];
-      x.font="900 54px Archivo,'Noto Sans TC',sans-serif";
-      x.fillText(d.grade,bx,by+19);
+      x.font="900 118px Archivo,'Noto Sans TC',sans-serif";
+      x.fillText(d.grade,bx,by+42);
     }
   }
-  /* PK：雙方代號在主圖下方、比分上方一行，比分與以下整組下移 */
-  var bigY=748,titleY=916,scenY=892,detailY=1002;
+  /* 基線格線（六種卡共用）：分數 764／稱號句 892／明細 972／挑戰句 1076。
+     PK 無獎牌，雙方代號佔獎牌同一帶（主圖下方、比分上方一行）。 */
+  var bigY=764,titleY=892,scenY=892,detailY=972;
   if(d.versus){
     x.fillStyle="#ffffff";
     fitFont(x,d.versus,920,"800",46);
-    x.fillText(d.versus,540,558);
-    bigY=802;scenY=994;
+    x.fillText(d.versus,540,586);
+    scenY=972; /* PK 情境句落在明細那一行，不與稱號行重疊 */
   }
-  /* 中間：一行大分數（8 / 10 球） */
+  /* 中間：一行大分數（8 / 10 球）——夠大但不擠滿整寬，焦點讓給獎牌 */
   x.fillStyle="#ffffff";
-  fitFont(x,d.score,900,"900",280);
+  fitFont(x,d.score,860,"900",200);
   x.fillText(d.score,540,bigY);
   if(d.title&&d.kind!=="pk"&&d.scenario&&d.scenario.indexOf(d.title)>=0){
     /* 情境句「我在射門挑戰拿下「神射手」稱號」：稱號在句中放大，
        只出現這一次，上一行不再重複稱號 */
     var parts=d.scenario.split(d.title);
     var pre=parts[0],post=parts.slice(1).join(d.title);
-    var tSize=78,nSize=46,totalW=0;
+    var tSize=92,nSize=44,totalW=0;
     while(true){
       x.font="900 "+nSize+"px Archivo,'Noto Sans TC',sans-serif";
       var wPre=x.measureText(pre).width,wPost=x.measureText(post).width;
@@ -3815,41 +3828,41 @@ function drawShareCard(){
     /* PK：贏家行放大（不重複代號）＋情境句 */
     if(d.title){
       x.fillStyle="#b7e26b";
-      fitFont(x,d.title,920,"900",78);
+      fitFont(x,d.title,920,"900",92);
       x.fillText(d.title,540,titleY);
     }
     if(d.scenario){
       x.fillStyle="#ffffff";
-      fitFont(x,d.scenario,920,"900",47);
+      fitFont(x,d.scenario,920,"900",44);
       x.fillText(d.scenario,540,scenY);
     }
   }
-  /* 一行關鍵明細 */
-  if(d.lines.length){
+  /* 一行關鍵明細（PK 情境句已佔此行，PK 無明細不重疊） */
+  if(d.lines.length&&!d.versus){
     x.fillStyle="#c3d8c9";
-    fitFont(x,d.lines[0],920,"700",43);
+    fitFont(x,d.lines[0],920,"700",40);
     x.fillText(d.lines[0],540,detailY);
   }
   x.fillStyle="#ffd94d";
-  fitFont(x,d.challenge,920,"900",48);
-  x.fillText(d.challenge,540,d.lines.length?1128:1096);
+  fitFont(x,d.challenge,920,"900",46);
+  x.fillText(d.challenge,540,1076);
   /* 預留位（未來協會名稱）：未填不顯示，版面留白不放假資訊 */
   if(SHARE_BRAND.name){
     x.fillStyle="#b9cfc0";
-    fitFont(x,SHARE_BRAND.name,920,"700",38);
-    x.fillText(SHARE_BRAND.name,540,1196);
+    fitFont(x,SHARE_BRAND.name,920,"700",36);
+    x.fillText(SHARE_BRAND.name,540,1164);
   }else{
     x.strokeStyle="rgba(163,217,90,.45)";x.lineWidth=3;x.lineCap="round";
-    x.beginPath();x.moveTo(440,1184);x.lineTo(640,1184);x.stroke();
+    x.beginPath();x.moveTo(450,1156);x.lineTo(630,1156);x.stroke();
   }
   /* 卡底統一小字：遊戲數據・僅供娛樂 */
   x.fillStyle="rgba(201,220,207,.72)";
-  fitFont(x,"遊戲數據・僅供娛樂",920,"600",28);
-  x.fillText("遊戲數據・僅供娛樂",540,SHARE_BRAND.name?1232:1216);
+  fitFont(x,"遊戲數據・僅供娛樂",920,"600",27);
+  x.fillText("遊戲數據・僅供娛樂",540,SHARE_BRAND.name?1212:1200);
   x.fillStyle="#b7e26b";
   var urlShow=publicGameUrl().replace(/^https?:\/\//,"").replace(/\/$/,"");
-  fitFont(x,urlShow,920,"800",39);
-  x.fillText(urlShow,540,1264);
+  fitFont(x,urlShow,920,"800",37);
+  x.fillText(urlShow,540,1258);
   return cv;
 }
 function shareText(){
