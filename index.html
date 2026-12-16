@@ -2560,7 +2560,7 @@ body.watch-on .bottom-nav{display:none}
               autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"
               placeholder="例：藍鵲（不填顯示主隊／客隊）" aria-label="你的代號"
               aria-describedby="pk-name-error">
-            <p class="pk-name-error" id="pk-name-error" hidden>這個代號含有不雅或敏感詞語，請換一個代號。</p>
+            <p class="pk-name-error" id="pk-name-error" hidden>這個代號沒辦法使用，換一個試試。</p>
           </div>
           <div id="pk-entry">
             <button class="btn pk-create-btn" id="pk-create" type="button">開始一場 PK 賽</button>
@@ -2622,7 +2622,7 @@ body.watch-on .bottom-nav{display:none}
               <li><b>上場：</b>主隊、客隊各一人，觀賽不限人數；主隊先射第一球。</li>
               <li><b>每球交換攻守</b>（遊戲對決規則），視角跟著換：射門看球門，守門是第一人稱看射手。</li>
               <li><b>體感</b>要先校正完成才能開球；點按直接就緒，觀賽不擋開球。（開球是遊戲開始；正式比賽每節開始是爭球 Draw。）</li>
-              <li><b>代號：</b>填了會顯示在比分、結算與分享卡上；不能含不雅或敏感詞語（政治、宗教、歧視等），命中要換一個才能開始或進場。</li>
+              <li><b>代號：</b>填了會顯示在比分、結算與分享卡上；沒辦法使用的代號要換一個才能開始或進場。</li>
               <li>球場碼只給要邀請的人，不要公開貼出。</li>
               <li>每人射 5 球、每球交換攻守、平手遊戲驟死輪都是<b>遊戲對決規則，不是正式 Sixes 規則</b>；正式比賽平手打滿 3 分鐘延長賽，沒有驟死。</li>
             </ul>
@@ -2667,7 +2667,7 @@ body.watch-on .bottom-nav{display:none}
             <label>主隊代號<input id="pk-local-home" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：藍鵲" aria-describedby="pk-local-name-error"></label>
             <label>客隊代號<input id="pk-local-guest" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：小明" aria-describedby="pk-local-name-error"></label>
           </div>
-          <p class="pk-name-error" id="pk-local-name-error" hidden>代號含有不雅或敏感詞語，請換一個代號。</p>
+          <p class="pk-name-error" id="pk-local-name-error" hidden>這個代號沒辦法使用，換一個試試。</p>
           <button class="btn green pk-create-btn" id="pk-local" type="button">開始輪流 PK</button>
         </div>
         </details>
@@ -7650,8 +7650,8 @@ function pkCheckMyName(){ /* 開始/進場/選邊前把關：命中提示換代�
   pkMarkNameInput($("#pk-my-name"),$("#pk-name-error"),bad);
   if(!bad)return true;
   pk.myName="";
-  pkStatus("這個代號含有不雅或敏感詞語，請換一個代號再開始。");
-  toast("代號含有不雅或敏感詞語，請換一個代號");
+  pkStatus("這個代號沒辦法使用，換一個試試。");
+  toast("這個代號沒辦法使用，換一個試試。");
   var el=$("#pk-my-name");
   if(el&&el.offsetParent!==null){el.focus();el.select()}
   return false;
@@ -7731,7 +7731,7 @@ function pkApplyMyName(){ /* 打字即同步（節流）：名單、對手、觀
    命中不雅詞語即時紅框提示，且只同步空代號，不把不雅代號送出去 */
   var nameBad=pkMyNameBad();
   pkMarkNameInput($("#pk-my-name"),$("#pk-name-error"),nameBad);
-  if(!nameBad&&$("#pk-status").textContent.indexOf("敏感詞語")>=0)pkStatus("");
+  if(!nameBad&&$("#pk-status").textContent.indexOf("這個代號沒辦法使用")>=0)pkStatus("");
   pkReadMyName();pkSyncNames();
   var me=pk.members.filter(function(m){return m.id===pk.myId})[0];
   if(me)me.name=pk.myName;
@@ -8655,8 +8655,8 @@ function pkStartLocal(){
   if(badEl||(!homeRaw&&pkMyNameBad())){
     if(!homeRaw&&pkMyNameBad()&&!badEl)pkCheckMyName();
     else{
-      pkStatus("代號含有不雅或敏感詞語，請換一個代號再開始。");
-      toast("代號含有不雅或敏感詞語，請換一個代號");
+      pkStatus("這個代號沒辦法使用，換一個試試。");
+      toast("這個代號沒辦法使用，換一個試試。");
       var fold=badEl&&badEl.closest?badEl.closest("details"):null;
       if(fold)fold.open=true;
       if(badEl&&badEl.offsetParent!==null){badEl.focus();badEl.select()}
