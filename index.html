@@ -328,7 +328,7 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
 .goal-stage.goalie-mode{background:linear-gradient(180deg,#1d6391 0%,#1a7a5e 52%,#149a4e 78%)}
 .goal-stage.goalie-mode .goal-frame{display:none} /* 站在門裡往外看，看不到球門框與門網 */
 .goal-stage.goalie-mode .gk-figure{display:none} /* 你就是守門員，畫面裡不出現自己 */
-/* 守門員區（crease）圓弧地面線：你腳下的白弧，射手不能踏進來；
+/* 守門區（crease）圓弧地面線：你腳下的白弧，射手不能踏進來；
    雙層弧線加強地面感，取代原本的球門框當範圍提示 */
 .crease{display:none;position:absolute;left:50%;bottom:-19%;width:96%;aspect-ratio:2/1;
   transform:translateX(-50%);border:5px solid rgba(255,255,255,.88);border-radius:50%;
@@ -1993,7 +1993,7 @@ body.watch-on .bottom-nav{display:none}
       <details class="fold-section"><summary>30 秒看懂袋棍球</summary>
       <div class="home-fold-body">
       <div class="steps">
-        <div class="step"><div class="no">01</div><h3>用網袋傳接球</h3><p>球桿前端有一個網袋（Pocket）。球員跑動中傳球、接球、護球，不能用手碰球（守門員在守門員區內只能用手撥地滾球，也不能用手撿球）。</p></div>
+        <div class="step"><div class="no">01</div><h3>用網袋傳接球</h3><p>球桿前端有一個網袋（Pocket）。球員跑動中傳球、接球、護球，不能用手碰球（守門員在守門區內只能用手撥地滾球，也不能用手撿球）。</p></div>
         <div class="step"><div class="no">02</div><h3>30 秒內必須射門</h3><p>拿到球權就開始倒數 30 秒，時間到還沒射門，球權就換給對手。所以比賽幾乎沒有冷場。</p></div>
         <div class="step"><div class="no">03</div><h3>得分後立刻重啟</h3><p>進球後不重新爭球，由失分方的守門員撿球、快速傳出，比賽馬上繼續攻防轉換。</p></div>
       </div>
@@ -2039,7 +2039,7 @@ body.watch-on .bottom-nav{display:none}
       <span class="clock-num">30s</span>
     </button>
     <div class="field-box" id="field-box">
-      <svg viewBox="0 0 720 402" role="img" aria-label="六人制袋棍球場俯視圖：左右對稱，兩端各有球門、守門員區與守門員，中間是中線與爭球圈，兩隊各 5 名跑者">
+      <svg viewBox="0 0 720 402" role="img" aria-label="六人制袋棍球場俯視圖：左右對稱，兩端各有球門、守門區與守門員，中間是中線與爭球圈，兩隊各 5 名球員">
         <rect width="720" height="402" fill="#1d8a4c"/>
         <rect x="30" width="82.5" height="402" fill="#1a7f45"/><rect x="195" width="82.5" height="402" fill="#1a7f45"/>
         <rect x="360" width="82.5" height="402" fill="#1a7f45"/><rect x="525" width="82.5" height="402" fill="#1a7f45"/>
@@ -2111,12 +2111,12 @@ body.watch-on .bottom-nav{display:none}
       <div class="flow-caption" id="flow-caption" role="status"></div>
     </div>
     <div class="field-legend" aria-label="圖例">
-      <span class="li"><span class="legend-dot" style="background:#123a6d;color:#fff">1</span>深藍隊跑者（1–5 號）</span>
-      <span class="li"><span class="legend-dot" style="background:#fff;color:#123a6d;border-color:#123a6d">1</span>白隊跑者（1–5 號）</span>
+      <span class="li"><span class="legend-dot" style="background:#123a6d;color:#fff">1</span>深藍隊球員（1–5 號）</span>
+      <span class="li"><span class="legend-dot" style="background:#fff;color:#123a6d;border-color:#123a6d">1</span>白隊球員（1–5 號）</span>
       <span class="li"><span class="legend-dot" style="background:#f5b301;color:#0b2a4a;border-color:#0b2a4a">GK</span>守門員（兩端各 1 人）</span>
       <span class="li"><span class="legend-goal"></span>球門（兩端各 1 座）</span>
     </div>
-    <p class="field-note">圖中站位只是示意：Sixes 沒有固定位置，5 名跑者進攻、防守都要跑全場。</p>
+    <p class="field-note">圖中站位只是示意：Sixes 沒有固定位置，5 名球員進攻、防守都要跑全場。</p>
     <div class="chip-row" id="field-chips"></div>
     <div class="info-panel" id="field-info"></div>
   </div>
@@ -2126,7 +2126,7 @@ body.watch-on .bottom-nav{display:none}
 <section class="screen" id="screen-challenge">
   <div class="wrap section">
     <h2>挑戰區</h2>
-    <p class="lead">射門靠眼力與時機，守門靠站位與反應，運球靠搖桿節奏，問答靠規則，開始一場 PK 賽，邀請大家進球場，選主隊、客隊或觀賽即時開打。</p>
+    <p class="lead">射門靠眼力與時機，守門靠站位與反應，運球靠搖桿節奏，問答靠規則，開始一場 PK 賽，邀請大家進球場，選主隊、客隊或觀賽即時開打。挑戰與 PK 都是遊戲玩法，球數、計時與速度估算都是遊戲設定，不是正式比賽規則；正式 Sixes 規則看學習區。</p>
     <div class="tabs" role="tablist" aria-label="挑戰模式">
       <button type="button" role="tab" aria-selected="true" aria-controls="panel-shoot" id="tab-shoot" class="sel" aria-label="射門模式"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>射門</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="panel-shoot" id="tab-goalie" aria-label="守門模式"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-goalie"/></svg>守門</button>
@@ -2289,7 +2289,7 @@ body.watch-on .bottom-nav{display:none}
       </div>
       <div class="clock-bar" aria-hidden="true"><i id="clock-fill"></i></div>
       <div class="fold-row"><details class="fold"><summary>球門比例說明</summary><p class="scale-note fold-body" id="scale-note"><b>先看比例：球門只有 1.83 × 1.83 公尺見方</b>，守門員身高約 1.8 公尺、幾乎跟球門同高。他的守門員桿（goalie stick）桿頭常見約 30 公分寬（規則內寬上限 38.1 公分）、比一般球桿寬，但不是網球拍；身體、護具加上桿子護住一側，站好就擋住超過一半門寬。注意看：他的桿子會左右換邊、高低換位，桿子在哪一側，那一側就更難打。</p>
-</details><details class="fold"><summary>玩法說明</summary><p class="shoot-tip fold-body" id="shoot-tip">每球有 6 秒出手時間（正式比賽是 30 秒射門計時），包含瞄準：先選角落，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回角落時點按出手。先看桿子護住哪一側，打反側或高低錯位的角落。</p>
+</details><details class="fold"><summary>玩法說明</summary><p class="shoot-tip fold-body" id="shoot-tip">遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依力量換算的遊戲估算。包含瞄準：先選角落，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回角落時點按出手。先看桿子護住哪一側，打反側或高低錯位的角落。</p>
 </details></div>
             <div class="goal-stage" id="goal-stage">
         <div class="goal-frame"></div>
@@ -2422,8 +2422,8 @@ body.watch-on .bottom-nav{display:none}
         <div class="sb sb-diff"><b id="cb-diff">新手</b><span>難度</span></div>
       </div>
       <div class="fold-row"><details class="fold"><summary>運球教學：先看懂再開始</summary><div class="cradle-tutorial fold-body" id="cradle-tutorial">
-        <h3>先看懂再開始：運球是搖桿護球，不是拍球</h3>
-        <p class="goal-line">目標：邊跑邊護球，跑完 <b>250 公尺</b>，掉球 3 次結束。<b>真實運球要點：桿頭在肩旁、手腕小弧搖桿讓球靠離心力貼網，防守者逼近就換手邊護球（split dodge）。</b></p>
+        <h3>先看懂再開始：運球（Cradling）是搖桿護球，不是拍球</h3>
+        <p class="goal-line">遊戲挑戰目標：邊跑邊護球，跑完 <b>250 公尺</b>，掉球 3 次結束（距離與掉球次數是遊戲設定）。<b>真實運球（Cradling）要點：桿頭在肩旁、手腕小弧搖桿讓球靠離心力貼網，防守者逼近就換手邊護球（Split Dodge）。</b></p>
         <div class="rhythm-demo">
           <div class="rhythm-visual" aria-hidden="true">
             <svg viewBox="0 0 120 110">
@@ -2515,7 +2515,7 @@ body.watch-on .bottom-nav{display:none}
         <b>球的穩定度</b><span class="aim-hint" id="cradle-hint">保持規律搖桿節奏</span>
         <div class="stability-track"><div class="stability-fill" id="stability-fill"></div></div>
       </div>
-      <p class="shoot-msg" id="cradle-msg" aria-live="polite">搖桿護球，跑完 250 公尺！掉球 3 次就結束。</p>
+      <p class="shoot-msg" id="cradle-msg" aria-live="polite">遊戲挑戰：搖桿護球，跑完 250 公尺！掉球 3 次就結束。</p>
             <div class="cradle-actions">
         <button class="btn ghost" id="cradle-left">左閃</button>
         <button class="btn green" id="cradle-rock">搖桿</button>
@@ -2544,7 +2544,7 @@ body.watch-on .bottom-nav{display:none}
         <div class="pk-card pk-main-card">
           <h3>即時 PK 對決</h3>
           <div id="pk-intro">
-            <p class="pk-sub">兩人輪流射門／守門，每人射 5 球，平手驟死。觀賽不限人數。</p>
+            <p class="pk-sub"><b>遊戲對決（非正式比賽規則）：</b>兩人輪流射門／守門、每球交換攻守，每人射 5 球，平手打遊戲驟死輪。觀賽不限人數。正式 Sixes 平手是打滿 3 分鐘延長賽，沒有驟死。</p>
           </div>
           <div class="pk-ctrl-row"><span class="control-label">操作方式</span>
             <div class="control-switch" role="group" aria-label="PK 操作方式切換">
@@ -2560,7 +2560,7 @@ body.watch-on .bottom-nav{display:none}
               autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"
               placeholder="例：藍鵲（不填顯示主隊／客隊）" aria-label="你的代號"
               aria-describedby="pk-name-error">
-            <p class="pk-name-error" id="pk-name-error" hidden>這個代號含有不雅詞語，請換一個代號。</p>
+            <p class="pk-name-error" id="pk-name-error" hidden>這個代號含有不雅或敏感詞語，請換一個代號。</p>
           </div>
           <div id="pk-entry">
             <button class="btn pk-create-btn" id="pk-create" type="button">開始一場 PK 賽</button>
@@ -2620,11 +2620,11 @@ body.watch-on .bottom-nav{display:none}
             <ul>
               <li><b>開賽：</b>一人開始 PK 賽，分享邀請或 QR；大家進場後自己選主隊、客隊或觀賽。</li>
               <li><b>上場：</b>主隊、客隊各一人，觀賽不限人數；主隊先射第一球。</li>
-              <li><b>每球交換攻守</b>，視角跟著換：射門看球門，守門是第一人稱看射手。</li>
-              <li><b>體感</b>要先校正完成才能開球；點按直接就緒，觀賽不擋開球。</li>
-              <li><b>代號：</b>填了會顯示在比分、結算與分享卡上；不能含不雅詞語，命中要換一個才能開始或進場。</li>
+              <li><b>每球交換攻守</b>（遊戲對決規則），視角跟著換：射門看球門，守門是第一人稱看射手。</li>
+              <li><b>體感</b>要先校正完成才能開球；點按直接就緒，觀賽不擋開球。（開球是遊戲開始；正式比賽每節開始是爭球 Draw。）</li>
+              <li><b>代號：</b>填了會顯示在比分、結算與分享卡上；不能含不雅或敏感詞語（政治、宗教、歧視等），命中要換一個才能開始或進場。</li>
               <li>球場碼只給要邀請的人，不要公開貼出。</li>
-              <li>這是遊戲對決，不是正式 Sixes 規則（正式比賽平手打滿 3 分鐘延長賽）。</li>
+              <li>每人射 5 球、每球交換攻守、平手遊戲驟死輪都是<b>遊戲對決規則，不是正式 Sixes 規則</b>；正式比賽平手打滿 3 分鐘延長賽，沒有驟死。</li>
             </ul>
           </div>
         </details>
@@ -2662,12 +2662,12 @@ body.watch-on .bottom-nav{display:none}
         </details>
         <details class="fold"><summary>同一支手機輪流（設定兩人代號）</summary>
         <div class="pk-card pk-help">
-          <p>射門員秘密選角落，把手機交給守門員選站位，再一起揭曉。</p>
+          <p>遊戲對決：射手秘密選角落，把手機交給守門員選站位，再一起揭曉。</p>
           <div class="pk-local-names">
             <label>主隊代號<input id="pk-local-home" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：藍鵲" aria-describedby="pk-local-name-error"></label>
             <label>客隊代號<input id="pk-local-guest" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：小明" aria-describedby="pk-local-name-error"></label>
           </div>
-          <p class="pk-name-error" id="pk-local-name-error" hidden>代號含有不雅詞語，請換一個代號。</p>
+          <p class="pk-name-error" id="pk-local-name-error" hidden>代號含有不雅或敏感詞語，請換一個代號。</p>
           <button class="btn green pk-create-btn" id="pk-local" type="button">開始輪流 PK</button>
         </div>
         </details>
@@ -2820,10 +2820,10 @@ body.watch-on .bottom-nav{display:none}
           <tr><td>球場</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">70 × 36 公尺</td><td data-label="男子十人制">約 100 × 55 公尺<br>（規則範圍：長 91.4–100、寬 50–60）</td><td data-label="女子十人制（國際賽）">約 100 × 55 公尺<br>（規則範圍：長 91.4–100、寬 50–60；WL 賽事長 100）</td></tr>
           <tr><td>比賽時間</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">4 節 × 8 分鐘，約 45 分鐘打完</td><td data-label="男子十人制">4 節 × 15 分鐘（國際賽）</td><td data-label="女子十人制（國際賽）">4 節 × 15 分鐘</td></tr>
           <tr><td>射門計時</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">30 秒，節奏最快</td><td data-label="男子十人制">80 秒（2026 年起實施，2027 年世錦賽執法）</td><td data-label="女子十人制（國際賽）">80 秒（2027 年起於 WL 賽事實施）</td></tr>
-          <tr><td>開球方式</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">每節開始爭球（Draw）；進球後守門員直接重啟</td><td data-label="男子十人制">每節與進球後都 Faceoff 爭球</td><td data-label="女子十人制（國際賽）">每節與進球後都 Draw 爭球</td></tr>
+          <tr><td>爭球與重啟</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">每節開始爭球（Draw）；進球後守門員直接重啟</td><td data-label="男子十人制">每節與進球後都 Faceoff 爭球</td><td data-label="女子十人制（國際賽）">每節與進球後都 Draw 爭球</td></tr>
           <tr><td>身體衝撞</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">男女都不可以，屬重大犯規</td><td data-label="男子十人制">允許規範內的身體衝撞</td><td data-label="女子十人制（國際賽）">不允許</td></tr>
           <tr><td>專職位置</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">沒有，5 名球員攻守都要跑</td><td data-label="男子十人制">有攻／中／守專職，守方用長桿</td><td data-label="女子十人制（國際賽）">有位置分工</td></tr>
-          <tr><td>主要裝備</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">男：頭盔＋手套＋牙套（2027 世錦賽起頭盔與護肩須認證）；女：牙套必備、護目鏡 2027 世錦賽起強制，軟式頭套選配、硬式頭盔禁止（守門員除外）</td><td data-label="男子十人制">頭盔、手套、牙套＋護肩等全套護具</td><td data-label="女子十人制（國際賽）">牙套必備；護目鏡目前選配（2029 年起 WL 賽事強制）</td></tr>
+          <tr><td>主要裝備</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">男：頭盔＋手套＋護齒套（2027 世錦賽起頭盔與護肩須認證）；女：護齒套必備、護目鏡 2027 世錦賽起強制，軟式頭套選配、硬式頭盔禁止（守門員除外）</td><td data-label="男子十人制">頭盔、手套、護齒套＋護肩等全套護具</td><td data-label="女子十人制（國際賽）">護齒套必備；護目鏡目前選配（2029 年起 WL 賽事強制）</td></tr>
         </tbody>
       </table>
     </div></div>
@@ -2831,21 +2831,21 @@ body.watch-on .bottom-nav{display:none}
 
     <details class="fold-section"><summary>Sixes 必懂 9 條（點開看）</summary>
     <div class="gloss-grid">
-      <div class="gloss"><span class="en">SHOT CLOCK</span><b>30 秒射門計時</b><p>取得球權後 30 秒內要完成射門，否則球權交換。射門碰到門柱／橫桿，或被守門員<b>在守門員區內</b>撲救碰到，計時會重置。</p></div>
+      <div class="gloss"><span class="en">SHOT CLOCK</span><b>30 秒射門計時</b><p>取得球權後 30 秒內要完成射門，否則球權交換。射門碰到門柱／橫桿，或被守門員<b>在守門區內</b>撲救碰到，計時會重置。</p></div>
       <div class="gloss"><span class="en">10-SECOND COUNT</span><b>10 秒過中線</b><p>在自己半場拿到球，要在 10 秒內把球帶或傳過中線，逼球隊快速推進。過了中線之後，就不能再把球帶回自己半場（見 Over and Back）。</p></div>
       <div class="gloss"><span class="en">OVER AND BACK</span><b>過中線不能回頭</b><p>球過中線進攻後，不能再回到自己半場，違例就換對手球權（有效射門、防守方最後碰球等情況除外）。這是觀眾最常看不懂的吹判之一。</p></div>
-      <div class="gloss"><span class="en">DRAW</span><b>爭球</b><p>只在每節開始（與延長賽）於中圈爭球；進球後不爭球，由守門員快速重啟。</p></div>
-      <div class="gloss"><span class="en">CREASE</span><b>守門員區</b><p>球門周圍半徑 3 公尺的圓圈。<b>進攻球員不能踏進對方守門員區，踩線就算違例</b>；只能站在區外伸桿撈地滾球，且不能碰守門員。持球者在區內最多停留 5 秒，守門員也不能越過中線。</p></div>
+      <div class="gloss"><span class="en">DRAW</span><b>爭球</b><p>只在每節開始（與延長賽）於爭球圈（Draw Circle）爭球；進球後不爭球，由守門員快速重啟。</p></div>
+      <div class="gloss"><span class="en">CREASE</span><b>守門區</b><p>球門周圍半徑 3 公尺的圓圈。<b>進攻球員不能踏進對方守門區，踩線就算違例</b>；只能站在區外伸桿撈地滾球，且不能碰守門員。持球者在區內最多停留 5 秒，守門員也不能越過中線。</p></div>
       <div class="gloss"><span class="en">GOAL</span><b>球門 1.83 × 1.83 公尺</b><p>橘色門框，約一人高。球完全越過門線才算得分，一球 1 分。</p></div>
       <div class="gloss"><span class="en">FOULS</span><b>犯規分兩級</b><p>輕微犯規（如推人）<b>先判球權給對手，只有對手原本持球時才罰下 30 秒</b>；重大犯規（如揮桿打人、身體衝撞）罰下 1 分鐘，累計 3 次重大犯規退場。</p></div>
-      <div class="gloss"><span class="en">MAN-UP</span><b>人數優勢</b><p>對手被罰下時形成 6 打 5，是得分的黃金時機，進攻會快速傳導找空檔。</p></div>
+      <div class="gloss"><span class="en">MAN-UP / MAN-DOWN</span><b>人數優勢／少打一人</b><p>對手被罰下時形成 6 打 5 人數優勢（Man-Up），是得分的黃金時機，進攻會快速傳導找空檔；少打一人的防守方叫 Man-Down。</p></div>
       <div class="gloss"><span class="en">OUT OF BOUNDS</span><b>出界球權</b><p>一般出界、或射門<b>直接</b>射偏出界，球權給對手。但射門先碰到<b>門柱／橫桿</b>或<b>守門員</b>再出界，進攻方保留球權並重置 30 秒射門計時。</p></div>
     </div>
 
     </details>
     <details class="fold-section"><summary>球員術語小字典（點開看）</summary>
     <div class="gloss-grid">
-      <div class="gloss"><span class="en">CRADLING</span><b>搖籃式護球</b><p>跑動時輕輕轉動球桿，讓球穩穩留在網袋裡不掉出來。</p></div>
+      <div class="gloss"><span class="en">CRADLING</span><b>運球護球</b><p>跑動時輕輕轉動球桿，讓球穩穩留在網袋裡不掉出來。</p></div>
       <div class="gloss"><span class="en">SCOOP / GROUND BALL</span><b>撈地滾球</b><p>球掉在地上時用桿頭貼地撈起，搶下地滾球常常就是一次進攻機會。</p></div>
       <div class="gloss"><span class="en">CLEAR</span><b>清球</b><p>防守成功或守門員撲救後，把球從自己半場安全送到前場發動進攻。</p></div>
       <div class="gloss"><span class="en">RIDE</span><b>反清球壓迫</b><p>進攻失手後就地壓迫對手清球，逼對方失誤、搶回球權。</p></div>
@@ -2891,7 +2891,7 @@ body.watch-on .bottom-nav{display:none}
     <div class="share-sub">
       <button class="btn" id="share-download" type="button">下載圖片</button>
       <button class="btn" id="share-copy" type="button">複製文字與連結</button>
-      <button class="btn" id="share-close" type="button">關閉</button>
+      <button class="btn" id="share-close" type="button">跳過</button>
     </div>
   </div>
 </div>
@@ -2997,48 +2997,48 @@ var LEVELS=[
 {title:"認識球場與位置",sub:"6 打 6、沒有專職位置，每個人都要攻守",color:"#0e7a45",
  lessons:[
   {tag:"賽制",h:"Sixes：每隊 6 人上場",p:"六人制每隊上場 <b>6 人：5 名球員＋1 名守門員</b>，整隊名單 12 人。最大的特色是<b>沒有專職位置</b>——不像十人制分攻、中、守，Sixes 的 5 名球員進攻要跑、防守也要退，體能與全能性決定一切。",fact:"6 v 6",factText:"5 名全能球員＋1 名守門員，名單共 12 人"},
-  {tag:"球場",h:"小球場，快節奏",p:"球場 <b>70 × 36 公尺</b>，比傳統十人制（約 100 × 55 公尺，規則範圍長 91.4–100、寬 50–60）小得多。球門是 <b>1.83 × 1.83 公尺</b>的橘色門框，門前有半徑 <b>3 公尺</b>的守門員區（Crease），球場中央是半徑 5 公尺的爭球圈。",fact:"70×36m",factText:"球場小、攻防轉換快，平均幾十秒就一次射門"},
-  {tag:"時間",h:"4 節 × 8 分鐘",p:"比賽打 <b>4 節、每節 8 分鐘</b>，節間休息 2 分鐘、中場 5 分鐘，整場約 <b>45 分鐘</b>打完——專為電視轉播與奧運設計。平手時打<b>3 分鐘延長賽並打滿整節</b>，時間到<b>領先者獲勝</b>——不是先進球就結束，也不用點球決勝；若仍平手，再打下一節 3 分鐘。",fact:"約45分",factText:"一場比賽不到一小時，比一集影集還短"}],
+  {tag:"球場",h:"小球場，快節奏",p:"球場 <b>70 × 36 公尺</b>，比傳統十人制（約 100 × 55 公尺，規則範圍長 91.4–100、寬 50–60）小得多。球門是 <b>1.83 × 1.83 公尺</b>的橘色門框，門前有半徑 <b>3 公尺</b>的守門區（Crease），球場中央是半徑 5 公尺的爭球圈。",fact:"70×36m",factText:"球場小、攻防轉換快，平均幾十秒就一次射門"},
+  {tag:"時間",h:"4 節 × 8 分鐘",p:"比賽打 <b>4 節、每節 8 分鐘</b>，節間休息 2 分鐘、中場 5 分鐘，整場約 <b>45 分鐘</b>打完——專為電視轉播與奧運設計。平手時打<b>3 分鐘延長賽並打滿整節</b>，時間到<b>領先者獲勝</b>——不是先進球就結束，也不用射門決勝；若仍平手，再打下一節 3 分鐘。",fact:"約45分",factText:"一場比賽不到一小時，比一集影集還短"}],
  questions:[
   {q:"Sixes 六人制，每隊同時上場幾個人？",opts:["5 人","6 人（5 名球員＋1 名守門員）","10 人","12 人"],a:1,ex:"上場 6 人，整隊名單 12 人，換人頻繁，所以節奏可以一直維持高速。"},
   {q:"Sixes 球場大約多大？",opts:["和足球場一樣大","70 × 36 公尺，比十人制小得多","室內籃球場大小","約 100 × 55 公尺"],a:1,ex:"70×36 公尺的小球場讓攻防轉換非常快，這正是 Sixes 好看的原因。"},
   {scen:"情境：教練說「我們沒有專職前鋒」",q:"這句話在 Sixes 是什麼意思？",opts:["球隊還沒招滿人","5 名球員攻守都要參與，沒有專職位置","前鋒被罰下場了","守門員要兼任前鋒"],a:1,ex:"Sixes 沒有攻／中／守專職分工，每個人都要進攻、防守、跑全場。"}]},
 
-{title:"傳接球基本功",sub:"網袋、搖籃護球、撈地滾球",color:"#0e8a8a",
+{title:"傳接球基本功",sub:"網袋、運球護球、撈地滾球",color:"#0e8a8a",
  lessons:[
   {tag:"球桿",h:"球住在網袋裡",p:"球桿前端的網袋（Pocket）是球的家。傳球像甩鞭子一樣把球送出，接球要<b>順勢後引卸力</b>。Sixes 全員用短桿（男子約 100–110 公分、女子約 90–110 公分），守門員的桿頭比較寬，方便擋球。",fact:"短桿",factText:"Sixes 沒有十人制守方用的長桿，全員短桿拚速度"},
-  {tag:"護球",h:"Cradling 搖籃式護球",p:"跑動時輕輕轉動球桿，讓球靠離心力穩穩待在網袋深處，這叫 <b>Cradling</b>。同時把桿護在身體外側、遠離防守者，才不會被一敲就掉球。左右手都要能傳接，是基本功中的基本功。",fact:"雙手",factText:"高手左右手都能傳、接、射，防守者很難預測"},
+  {tag:"護球",h:"Cradling 運球護球",p:"跑動時輕輕轉動球桿，讓球靠離心力穩穩待在網袋深處，這叫 <b>Cradling</b>。同時把桿護在身體外側、遠離防守者，才不會被一敲就掉球。左右手都要能傳接，是基本功中的基本功。",fact:"雙手",factText:"高手左右手都能傳、接、射，防守者很難預測"},
   {tag:"地滾球",h:"Scoop：貼地撈起",p:"球掉到地上叫地滾球（Ground Ball）。撈球時<b>壓低身體、桿頭貼地</b>往前推，像鏟子一樣把球鏟進網袋，再立刻護球加速。搶下地滾球，往往就是一次進攻的開始。",fact:"Ground Ball",factText:"教練常說：地滾球搶得贏，比賽就贏一半"}],
  questions:[
-  {scen:"情境：球掉在你腳邊，兩名對手衝過來",q:"正確的撈球方式是？",opts:["用手直接撿起來","壓低身體、桿頭貼地把球鏟進網袋","用腳把球踢給隊友","等裁判吹哨"],a:1,ex:"球員不能用手撿球（守門員在守門員區內也只能用手撥地滾球）。用桿頭貼地 Scoop 撈起最快也最安全。"},
-  {q:"跑動中輕輕轉動球桿護球，英文叫什麼？",opts:["Draw","Clear","Cradling","Check"],a:2,ex:"Cradling 是搖籃式護球，讓球穩穩留在網袋裡。Draw 是爭球、Clear 是清球、Check 是敲桿。"},
+  {scen:"情境：球掉在你腳邊，兩名對手衝過來",q:"正確的撈球方式是？",opts:["用手直接撿起來","壓低身體、桿頭貼地把球鏟進網袋","用腳把球踢給隊友","等裁判吹哨"],a:1,ex:"球員不能用手撿球（守門員在守門區內也只能用手撥地滾球）。用桿頭貼地 Scoop 撈起最快也最安全。"},
+  {q:"跑動中輕輕轉動球桿護球，英文叫什麼？",opts:["Draw","Clear","Cradling","Check"],a:2,ex:"Cradling 是運球護球，讓球穩穩留在網袋裡。Draw 是爭球、Clear 是清球、Check 是敲桿。"},
   {scen:"情境：你持球被兩人包夾，右邊隊友完全空檔",q:"最好的選擇是？",opts:["硬切過人拚射門","把球傳給空檔隊友","把球往地上丟","抱著球等支援"],a:1,ex:"袋棍球是傳球的運動。吸引防守後分球給空檔，是最有效率的進攻方式。"}]},
 
 {title:"射門得分",sub:"30 秒射門計時、射偏出界的例外",color:"#f26a1b",
  lessons:[
   {tag:"得分",h:"把球射進橘色球門",p:"球<b>完全越過門線</b>進入球門得 1 分。球門只有 1.83 公尺見方，守門員還站在前面，所以射手會瞄準<b>四個角落</b>、用假動作騙守門員先動，或等隊友傳出空檔再快速出手。",fact:"1 分",factText:"每一球都是 1 分，沒有三分球，拚的是進攻次數與效率"},
-  {tag:"計時",h:"30 秒射門計時",p:"取得球權的瞬間，<b>30 秒射門計時</b>開始倒數。時間到還沒射門，球權判給對手。射門碰到<b>門柱／橫桿</b>，或被守門員<b>在守門員區內</b>撲救碰到，計時會重置，進攻可以繼續；守門員在區外碰到不算重置。這條規則讓比賽幾乎沒有拖時間的空間。",fact:"30 秒",factText:"從拿到球到出手，只有半分鐘組織進攻"},
-  {tag:"重啟",h:"進球後，守門員快速重啟",p:"Sixes 進球後<b>不重新爭球</b>：失分方守門員在 5 秒內撿球，裁判鳴笛後 5 秒內要把球傳出守門員區，攻防立刻反轉。射偏出界要分兩種：<b>直接射偏出界，球權給對手</b>；但射門<b>先碰到門柱／橫桿或守門員再出界，進攻方保留球權，還重置 30 秒射門計時</b>。",fact:"5 秒",factText:"守門員撿球、傳出都要快，慢了就違例"}],
+  {tag:"計時",h:"30 秒射門計時",p:"取得球權的瞬間，<b>30 秒射門計時</b>開始倒數。時間到還沒射門，球權判給對手。射門碰到<b>門柱／橫桿</b>，或被守門員<b>在守門區內</b>撲救碰到，計時會重置，進攻可以繼續；守門員在區外碰到不算重置。這條規則讓比賽幾乎沒有拖時間的空間。",fact:"30 秒",factText:"從拿到球到出手，只有半分鐘組織進攻"},
+  {tag:"重啟",h:"進球後，守門員快速重啟",p:"Sixes 進球後<b>不重新爭球</b>：失分方守門員在 5 秒內撿球，裁判鳴笛後 5 秒內要把球傳出守門區，攻防立刻反轉。射偏出界要分兩種：<b>直接射偏出界，球權給對手</b>；但射門<b>先碰到門柱／橫桿或守門員再出界，進攻方保留球權，還重置 30 秒射門計時</b>。",fact:"5 秒",factText:"守門員撿球、傳出都要快，慢了就違例"}],
  questions:[
   {q:"取得球權後，幾秒內必須射門？",opts:["10 秒","24 秒","30 秒","60 秒"],a:2,ex:"Sixes 是 30 秒射門計時，比籃球的 24 秒稍長，但球場攻防更快。"},
   {scen:"情境：你大腳射門，球飛出底線，沒碰到任何人",q:"接下來球權歸誰？",opts:["還是你們，因為你是射門方","對手，因為球是你弄出界的","重新爭球","守門員猜拳決定"],a:1,ex:"直接射偏出界，球權給對手。但若射門先碰到門柱／橫桿或守門員再出界，進攻方保留球權並重置 30 秒——這題沒碰到任何人，所以是對手的球。"},
-  {q:"進球之後，比賽如何繼續？",opts:["中圈重新爭球","失分方守門員撿球快速傳出重啟","得分方在原地開球","休息 1 分鐘"],a:1,ex:"不爭球、守門員快速重啟，是 Sixes 節奏飛快的關鍵設計。"}]},
+  {q:"進球之後，比賽如何繼續？",opts:["在爭球圈重新爭球","失分方守門員撿球快速傳出重啟","得分方在原地開球","休息 1 分鐘"],a:1,ex:"不爭球、守門員快速重啟，是 Sixes 節奏飛快的關鍵設計。"}]},
 
 {title:"爭球與清球",sub:"Draw、10 秒過中線、攻防轉換",color:"#7c4dff",
  lessons:[
-  {tag:"爭球",h:"Draw：每節開始才爭球",p:"每節（與延長賽）開始，兩名球員在中圈爭球——女子把球夾在桿頭之間、鳴笛後同時向上拉，男子桿頭貼地搶球——這叫 <b>Draw</b>。Sixes 全場只有這幾次爭球，進球後不爭，所以每一節的開局球權特別珍貴。",fact:"每節 1 次",factText:"爭球次數少，搶到開局球權等於先攻優勢"},
+  {tag:"爭球",h:"Draw：每節開始才爭球",p:"每節（與延長賽）開始，兩名球員在爭球圈爭球——女子把球夾在桿頭之間、鳴笛後同時向上拉，男子桿頭貼地搶球——這叫 <b>Draw</b>。Sixes 全場只有這幾次爭球，進球後不爭，所以每一節的開局球權特別珍貴。",fact:"每節 1 次",factText:"爭球次數少，搶到開局球權等於先攻優勢"},
   {tag:"推進",h:"10 秒過中線",p:"在自己半場拿到球（例如守門員撲救後），全隊要在 <b>10 秒內把球送過中線</b>。傳球推進比自己帶球快，這也是為什麼 Sixes 球員拿到球第一件事是抬頭找隊友。過了中線就不能回頭：球進攻過中線後<b>不能再回到自己半場（Over and Back）</b>，違例就換對手球權——觀眾最常看不懂的吹判就是這條。",fact:"10 秒",factText:"清球拖太久會違例，球權直接交換"},
-  {tag:"清球",h:"Clear 與 Ride 的對決",p:"把球從防守半場安全送到前場叫 <b>Clear（清球）</b>；對手則會就地壓迫搶球，叫 <b>Ride（反清球）</b>。守門員撲救後的第一傳、後場球員的跑位接應，決定一支球隊的轉換速度。守門員本人不能越過中線。",fact:"轉換",factText:"Sixes 很多進球來自清球成功後的快速反擊"}],
+  {tag:"清球",h:"Clear 與 Ride 的對決",p:"把球從防守半場安全送到前場叫 <b>Clear（清球）</b>；對手則會就地壓迫搶球，叫 <b>Ride（反清球）</b>。守門員撲救後的快速傳出（Outlet Pass）、後場球員的跑位接應，決定一支球隊的轉換速度。守門員本人不能越過中線。",fact:"轉換",factText:"Sixes 很多進球來自清球成功後的快速反擊"}],
  questions:[
-  {q:"Sixes 什麼時候會在中圈爭球（Draw）？",opts:["每次進球後","每節與延長賽開始時","每次犯規後","球出界時"],a:1,ex:"只有每節開始爭球。進球後由守門員重啟，犯規與出界則判給一方球權。"},
+  {q:"Sixes 什麼時候會在爭球圈爭球（Draw）？",opts:["每次進球後","每節與延長賽開始時","每次犯規後","球出界時"],a:1,ex:"只有每節開始爭球。進球後由守門員重啟，犯規與出界則判給一方球權。"},
   {scen:"情境：守門員撲救成功，你在後場接到球",q:"你接下來最該做什麼？",opts:["慢慢帶球散步過中線","10 秒內把球傳或帶過中線發動反擊","把球傳回守門員","站在原地等隊友集合"],a:1,ex:"10 秒過中線的規則逼你快速清球，趁對手還沒退防完成打反擊。"},
-  {scen:"情境：你們已帶球過中線進攻，被壓迫後把球傳回自己半場",q:"裁判吹哨，原因是？",opts:["射門計時到了","Over and Back：球過中線後不能再回自己半場，球權換給對手","守門員越過中線","爭球違例"],a:1,ex:"Over and Back 違例，球權換給對手。順帶一提，守門員也不能越過中線，他的武器是撲救後快速的第一傳。"}]},
+  {scen:"情境：你們已帶球過中線進攻，被壓迫後把球傳回自己半場",q:"裁判吹哨，原因是？",opts:["射門計時到了","Over and Back：球過中線後不能再回自己半場，球權換給對手","守門員越過中線","爭球違例"],a:1,ex:"Over and Back 違例，球權換給對手。順帶一提，守門員也不能越過中線，他的武器是撲救後快速傳出（Outlet Pass）發動清球。"}]},
 
 {title:"犯規與人數優勢",sub:"不能衝撞身體、輕微先判球權、重大罰下 1 分鐘",color:"#d64545",
  lessons:[
   {tag:"身體接觸",h:"Sixes 禁止身體衝撞",p:"和男子十人制不同，Sixes <b>男女都不准身體衝撞（Body Check）</b>，撞人是重大犯規。防守靠的是腳步、站位與<b>敲桿（Check）</b>——用桿敲對手持球的桿或手套把球敲掉，但敲到頭、亂揮桿同樣犯規。",fact:"零衝撞",factText:"拚速度與技巧，不拚體格，男女規則幾乎一致"},
-  {tag:"罰則",h:"輕微先判球權、重大 1 分鐘",p:"推人、阻擋、非法掩護等<b>輕微犯規先判球權給對手，只有犯規當下對手原本持球時，才罰下 30 秒</b>；揮桿打人、衝撞身體等<b>重大犯規罰下 1 分鐘</b>，累計 <b>3 次重大犯規直接退場</b>。被罰下期間球隊少一人應戰。",fact:"球權 / 30s / 1min",factText:"輕微犯規先換球權，對手原本持球才罰下 30 秒；重大犯規罰下 1 分鐘"},
-  {tag:"人數優勢",h:"Man-Up：6 打 5 的黃金時刻",p:"對手有人被罰下時形成 <b>6 打 5 人數優勢</b>。進攻方快速傳導、拉開防守找空檔；少一人的防守方則縮小防線、拖時間等隊友回來。看懂人數優勢，是看懂比賽戰術的第一步。",fact:"6 打 5",factText:"人數優勢的得分率，是強隊與弱隊的分水嶺"}],
+  {tag:"罰則",h:"輕微先判球權、重大 1 分鐘",p:"推人、阻擋、非法掩護等<b>輕微犯規先判球權給對手，只有犯規當下對手原本持球時，才罰下 30 秒</b>；揮桿打人、衝撞身體等<b>重大犯規罰下 1 分鐘</b>，累計 <b>3 次重大犯規直接退場</b>。被罰下期間球隊少打一人應戰（Man-Down）。",fact:"球權 / 30s / 1min",factText:"輕微犯規先換球權，對手原本持球才罰下 30 秒；重大犯規罰下 1 分鐘"},
+  {tag:"人數優勢",h:"Man-Up：6 打 5 的黃金時刻",p:"對手有人被罰下時形成 <b>6 打 5 人數優勢</b>。進攻方快速傳導、拉開防守找空檔；少打一人的防守方（Man-Down）則縮小防線、拖時間等隊友回來。看懂人數優勢，是看懂比賽戰術的第一步。",fact:"6 打 5",factText:"人數優勢的得分率，是強隊與弱隊的分水嶺"}],
  questions:[
   {scen:"情境：防守者用肩膀把持球者撞倒在地",q:"在 Sixes 這是什麼判決？",opts:["合法防守，繼續比賽","重大犯規，罰下 1 分鐘","輕微犯規，口頭警告","持球者犯規"],a:1,ex:"Sixes 禁止身體衝撞，男女都一樣。撞人屬重大犯規，罰下 1 分鐘。"},
   {q:"推人、非法掩護這類輕微犯規，罰則是？",opts:["直接退場","先判球權給對手；對手原本持球時才罰下 30 秒","一律罰下 30 秒","全隊警告"],a:1,ex:"輕微犯規不是一律罰下：先判球權給對手，只有對手原本持球時才罰下 30 秒。重大犯規罰下 1 分鐘，累計 3 次退場。"},
@@ -3046,11 +3046,11 @@ var LEVELS=[
 
 {title:"裝備與三大賽制",sub:"頭盔、護目鏡，以及十人制差在哪",color:"#0b2a4a",
  lessons:[
-  {tag:"裝備",h:"男女裝備大不同",p:"男子球員戴<b>頭盔（附面罩）＋手套＋牙套</b>，從 <b>2027 年世界六人制錦標賽起，頭盔與護肩都須通過認證</b>；女子球員<b>牙套必備、護目鏡從 2027 年世錦賽起強制佩戴</b>，可選配符合標準的<b>軟式頭套</b>（戴頭套也要戴認證護目鏡），<b>硬式頭盔禁止</b>（守門員除外）。守門員裝備最齊全：頭盔、護喉、護胸、加厚手套，一樣都不能少。",fact:"牙套",factText:"不分男女與位置，牙套是所有人的必備裝備"},
+  {tag:"裝備",h:"男女裝備大不同",p:"男子球員戴<b>頭盔（附面罩）＋手套＋護齒套</b>，從 <b>2027 年世界六人制錦標賽起，頭盔與護肩都須通過認證</b>；女子球員<b>護齒套必備、護目鏡從 2027 年世錦賽起強制佩戴</b>，可選配符合標準的<b>軟式頭套</b>（戴頭套也要戴認證護目鏡），<b>硬式頭盔禁止</b>（守門員除外）。守門員裝備最齊全：頭盔、護喉、護胸、加厚手套，一樣都不能少。",fact:"護齒套",factText:"不分男女與位置，護齒套是所有人的必備裝備"},
   {tag:"十人制",h:"傳統 Field：10 打 10",p:"傳統十人制球場<b>約 100 × 55 公尺</b>（規則範圍：長 91.4–100、寬 50–60），男子分攻、中、守專職，守方用長桿、允許規範內的身體衝撞，每次進球後重新 Faceoff 爭球；國際女子十人制同樣 10 人上場、不准衝撞，進球後 Draw 爭球。兩者射門計時都是 <b>80 秒</b>（男子 2026 年起、女子 2027 年起實施）。節奏比 Sixes 慢，戰術更複雜。",fact:"10 v 10",factText:"Sixes 就是把十人制濃縮、加速後的奧運版本"},
   {tag:"Box",h:"Box：室內有牆壁的版本",p:"第三種賽制 <b>Box Lacrosse</b> 在室內冰球場大小的場地打，6 打 6、四周有牆壁，球打到牆會彈回來繼續打，接觸更激烈，在加拿大非常流行。看轉播時先分清楚是哪種賽制，規則就不會混淆。",fact:"3 種賽制",factText:"Sixes（奧運）／Field（十人制）／Box（室內）"}],
  questions:[
-  {q:"Sixes 男子球員的必備裝備是？",opts:["護目鏡＋牙套","頭盔（附面罩）＋手套＋牙套","護肩＋長桿","什麼都不用戴"],a:1,ex:"男子戴頭盔與手套，2027 世錦賽起頭盔與護肩都須認證；女子牙套必備、護目鏡 2027 年起強制，軟式頭套選配、硬式頭盔禁止；守門員另有護喉與護胸。"},
+  {q:"Sixes 男子球員的必備裝備是？",opts:["護目鏡＋護齒套","頭盔（附面罩）＋手套＋護齒套","護肩＋長桿","什麼都不用戴"],a:1,ex:"男子戴頭盔與手套，2027 世錦賽起頭盔與護肩都須認證；女子護齒套必備、護目鏡 2027 年起強制，軟式頭套選配、硬式頭盔禁止；守門員另有護喉與護胸。"},
   {q:"傳統十人制和 Sixes 最大的差別是？",opts:["十人制不用球桿","十人制人多、場大、有專職位置，節奏較慢","十人制在室內打","十人制沒有守門員"],a:1,ex:"十人制 10 打 10、球場約 100×55 公尺、有攻中守分工；Sixes 更小、更快、更全能。"},
   {scen:"情境：轉播畫面裡球打到牆壁彈回場內繼續打",q:"你正在看的是哪種賽制？",opts:["Sixes 六人制","女子十人制","Box 室內袋棍球","男子十人制"],a:2,ex:"有牆壁、球不死的是 Box。Sixes 與十人制都在戶外草地或人工草皮進行。"}]}
 ];
@@ -3061,22 +3061,22 @@ var QUIZ_PER_RUN=12;
 var QUIZ=[
 {q:"Sixes 每隊名單最多幾人？",opts:["6 人","10 人","12 人","18 人"],a:2,ex:"上場 6 人、名單 12 人，頻繁換人維持高速節奏。",
  no:["6 人是同時上場的人數，不是整隊名單。","10 人是傳統十人制的上場人數。","","18 人太多，Sixes 名單上限就是 12 人。"]},
-{q:"射門打中門柱彈回來，30 秒計時會怎樣？",opts:["繼續倒數","重置 30 秒","直接結束進攻","加 10 秒"],a:1,ex:"射門碰到門柱／橫桿，或被守門員在守門員區內撲救碰到，計時會重置；守門員在區外碰到不算重置。若碰到後出界，進攻方也保留球權。",
+{q:"射門打中門柱彈回來，30 秒計時會怎樣？",opts:["繼續倒數","重置 30 秒","直接結束進攻","加 10 秒"],a:1,ex:"射門碰到門柱／橫桿，或被守門員在守門區內撲救碰到，計時會重置；守門員在區外碰到不算重置。若碰到後出界，進攻方也保留球權。",
  no:["碰到門柱是少數會重置計時的情況，不是繼續倒數。","","進攻還沒結束，搶到球可以繼續打新的 30 秒。","沒有加 10 秒這種規則，是整段重置 30 秒。"]},
 {q:"在自己半場拿到球，幾秒內要過中線？",opts:["5 秒","10 秒","20 秒","不用過"],a:1,ex:"10 秒過中線，逼球隊快速清球推進。",
- no:["5 秒是守門員在守門員區內持球的上限。","","20 秒太久，10 秒就必須把球送過中線。","一定要過，拖太久違例、球權交換。"]},
-{q:"進攻球員可以踏進對方守門員區（Crease）搶球嗎？",opts:["可以，拚搶最重要","不行，踩線就算違例；只能在區外伸桿撈地滾球且不能碰守門員","只有球在地上時可以","只有最後一分鐘可以"],a:1,ex:"守門員區是球門周圍半徑 3 公尺的圓圈，進攻球員不能踏進去，踩線就算違例。只能伸桿撈地滾球，且不能碰守門員。",
+ no:["5 秒是守門員在守門區內持球的上限。","","20 秒太久，10 秒就必須把球送過中線。","一定要過，拖太久違例、球權交換。"]},
+{q:"進攻球員可以踏進對方守門區（Crease）搶球嗎？",opts:["可以，拚搶最重要","不行，踩線就算違例；只能在區外伸桿撈地滾球且不能碰守門員","只有球在地上時可以","只有最後一分鐘可以"],a:1,ex:"守門區是球門周圍半徑 3 公尺的圓圈，進攻球員不能踏進去，踩線就算違例。只能伸桿撈地滾球，且不能碰守門員。",
  no:["再拚也不能踩進去，踩線就違例。","","球在地上也只能在區外伸桿撈，腳不能進去。","沒有最後一分鐘的例外，任何時間都不能踏進去。"]},
 {q:"下列哪個動作在 Sixes 是重大犯規？",opts:["敲對手的球桿","用身體衝撞持球者","快速傳球","撈地滾球"],a:1,ex:"Sixes 禁止身體衝撞，男女都一樣，違者罰下 1 分鐘。",
  no:["敲對手持球的桿或手套（Check）是合法防守，敲到頭才犯規。","","快速傳球正是 Sixes 的進攻核心。","撈地滾球是基本功，完全合法。"]},
 {q:"累計幾次重大犯規會被退場？",opts:["2 次","3 次","5 次","不會退場"],a:1,ex:"3 次重大犯規退場，所以明星球員更要控制動作。",
  no:["2 次還不會退場，但已經很危險。","","5 次太多了，3 次就退場。","會退場，累計 3 次重大犯規就離場。"]},
-{q:"進球後比賽如何重啟？",opts:["中圈爭球","失分方守門員快速傳出","裁判拋球","得分方開球"],a:1,ex:"守門員 5 秒內撿球、鳴笛後 5 秒內傳出守門員區，攻防立刻反轉。",
- no:["爭球只在每節開始，進球後不爭球。","","裁判不拋球，由失分方守門員重啟。","是失分方守門員開球，不是得分方。"]},
+{q:"進球後比賽如何重啟？",opts:["在爭球圈爭球","失分方守門員快速傳出","裁判拋球","得分方開球"],a:1,ex:"守門員 5 秒內撿球、鳴笛後 5 秒內傳出守門區，攻防立刻反轉。",
+ no:["爭球只在每節開始，進球後不爭球。","","裁判不拋球，由失分方守門員重啟。","是失分方守門員重啟，不是得分方。"]},
 {q:"球門的尺寸是？",opts:["1 × 1 公尺","1.83 × 1.83 公尺","2.44 × 7.32 公尺","3 × 2 公尺"],a:1,ex:"1.83 公尺見方、橘色門框，約一人高（足球門是 7.32 公尺寬）。",
- no:["1 公尺太小，球門約一人高。","","那是足球門的尺寸，比袋棍球門大得多。","3 公尺是守門員區的半徑，不是球門寬。"]},
-{q:"女子 Sixes 球員主要裝備是？",opts:["全套護肩與頭盔","護目鏡＋牙套","長桿＋護膝","面罩＋護胸"],a:1,ex:"女子牙套必備、護目鏡 2027 年起強制，軟式頭套選配、硬式頭盔禁止（守門員除外）；男子頭盔＋手套，2027 世錦賽起頭盔與護肩須認證；守門員裝備最齊全。",
- no:["女子一般球員禁止硬式頭盔（守門員除外），以護目鏡＋牙套為主，軟式頭套是選配。","","Sixes 全員用短桿，沒有長桿。","面罩與護胸是守門員的裝備，不是一般女子球員。"]},
+ no:["1 公尺太小，球門約一人高。","","那是足球門的尺寸，比袋棍球門大得多。","3 公尺是守門區的半徑，不是球門寬。"]},
+{q:"女子 Sixes 球員主要裝備是？",opts:["全套護肩與頭盔","護目鏡＋護齒套","長桿＋護膝","面罩＋護胸"],a:1,ex:"女子護齒套必備、護目鏡 2027 年起強制，軟式頭套選配、硬式頭盔禁止（守門員除外）；男子頭盔＋手套，2027 世錦賽起頭盔與護肩須認證；守門員裝備最齊全。",
+ no:["女子一般球員禁止硬式頭盔（守門員除外），以護目鏡＋護齒套為主，軟式頭套是選配。","","Sixes 全員用短桿，沒有長桿。","面罩與護胸是守門員的裝備，不是一般女子球員。"]},
 {q:"袋棍球將以哪種形式重返 2028 洛杉磯奧運？",opts:["男子十人制","Box 室內","Sixes 六人制","女子十二人制"],a:2,ex:"Sixes 六人制男女都打，是袋棍球重返奧運的版本。",
  no:["十人制人多、場大，不是奧運版本。","Box 是室內有牆壁的版本，不是奧運項目。","","奧運打的是男女都有的 Sixes 六人制。"]},
 {q:"球已過中線進攻，又被傳回自己半場，會怎樣？",opts:["沒事，繼續進攻","Over and Back 違例，球權換給對手","重新爭球","射門計時重置"],a:1,ex:"Over and Back：球過中線後不能再回自己半場，違例換球權。",
@@ -3085,17 +3085,17 @@ var QUIZ=[
  no:["不是一律罰下：先判球權，對手原本持球時才罰下 30 秒。","","直接退場是累計 3 次重大犯規的罰則。","不只口頭警告，至少球權會判給對手。"]},
 {q:"Sixes 一場比賽怎麼打？",opts:["2 節 × 20 分鐘","4 節 × 8 分鐘","4 節 × 15 分鐘","3 節 × 20 分鐘"],a:1,ex:"4 節、每節 8 分鐘，節間休息 2 分鐘、中場 5 分鐘，整場約 45 分鐘打完。",
  no:["那是其他球類的節制，Sixes 是 4 節。","","4 節 × 15 分鐘是傳統十人制國際賽，Sixes 每節只有 8 分鐘。","Sixes 打 4 節，不是 3 節。"]},
-{q:"正規時間平手，接下來怎麼分勝負？",opts:["直接算和局","打滿 3 分鐘延長賽，時間到領先者勝；仍平手再打一節","先進球者立刻獲勝（驟死）","點球決勝"],a:1,ex:"延長賽打滿 3 分鐘，時間到領先者獲勝；不是先進球就結束，也不用點球決勝。若仍平手，再打下一節 3 分鐘。",
- no:["Sixes 要分出勝負，不算和局。","","不是驟死制：延長賽要打滿 3 分鐘，領先者勝。","不用點球決勝，繼續打延長賽。"]},
+{q:"正規時間平手，接下來怎麼分勝負？",opts:["直接算和局","打滿 3 分鐘延長賽，時間到領先者勝；仍平手再打一節","先進球者立刻獲勝（驟死）","射門決勝"],a:1,ex:"延長賽打滿 3 分鐘，時間到領先者獲勝；不是先進球就結束，也不用射門決勝。若仍平手，再打下一節 3 分鐘。",
+ no:["Sixes 要分出勝負，不算和局。","","不是驟死制：延長賽要打滿 3 分鐘，領先者勝。","不用射門決勝，繼續打延長賽。"]},
 {q:"球場中央的爭球圈，半徑是多少？",opts:["3 公尺","5 公尺","1.83 公尺","10 公尺"],a:1,ex:"爭球圈半徑 5 公尺，每節開始兩名球員在此爭球（Draw）。",
- no:["3 公尺是守門員區的半徑。","","1.83 公尺是球門的邊長。","10 公尺是球門到邊線（底線）的距離。"]},
-{q:"守門員區（Crease）的半徑是多少？",opts:["5 公尺","3 公尺","1.83 公尺","7 公尺"],a:1,ex:"守門員區是球門周圍半徑 3 公尺的圓圈，進攻球員不能踏進去。",
- no:["5 公尺是中圈爭球圈的半徑。","","1.83 公尺是球門邊長，不是守門員區。","守門員區沒那麼大，半徑只有 3 公尺。"]},
+ no:["3 公尺是守門區的半徑。","","1.83 公尺是球門的邊長。","10 公尺是球門到端線（底線，End Line）的距離。"]},
+{q:"守門區（Crease）的半徑是多少？",opts:["5 公尺","3 公尺","1.83 公尺","7 公尺"],a:1,ex:"守門區是球門周圍半徑 3 公尺的圓圈，進攻球員不能踏進去。",
+ no:["5 公尺是爭球圈的半徑。","","1.83 公尺是球門邊長，不是守門區。","守門區沒那麼大，半徑只有 3 公尺。"]},
 {q:"球門位在球場的哪裡？",opts:["貼著底線","距底線 10 公尺，門後還有空間可以繞","在中線上","貼著邊線"],a:1,ex:"球門距中線 25 公尺、距底線 10 公尺，門後有空間，進攻可以繞到門後組織。",
  no:["球門不貼底線，門後還留了 10 公尺。","","中線是爭球圈的位置，球門在兩端。","球門在球場兩端中央，不貼邊線。"]},
-{q:"守門員在守門員區內持球，最多可以停留幾秒？",opts:["10 秒","5 秒","30 秒","不限時間"],a:1,ex:"持球者在守門員區內最多 5 秒就要把球送出去，逼守門員快速發動反擊。",
+{q:"守門員在守門區內持球，最多可以停留幾秒？",opts:["10 秒","5 秒","30 秒","不限時間"],a:1,ex:"持球者在守門區內最多 5 秒就要把球送出去，逼守門員快速發動反擊。",
  no:["10 秒是全隊把球送過中線的時限。","","30 秒是射門計時，不是區內持球時限。","有限制，5 秒內必須把球傳出去。"]},
-{q:"守門員可以帶球越過中線進攻嗎？",opts:["可以，守門員也能射門得分","不可以，守門員不能越過中線","只有最後一分鐘可以","只要沒人防守就可以"],a:1,ex:"守門員不能越過中線，他的武器是撲救後快速的第一傳，由隊友完成反擊。",
+{q:"守門員可以帶球越過中線進攻嗎？",opts:["可以，守門員也能射門得分","不可以，守門員不能越過中線","只有最後一分鐘可以","只要沒人防守就可以"],a:1,ex:"守門員不能越過中線，他的武器是撲救後快速傳出（Outlet Pass），由隊友完成反擊。",
  no:["守門員不能越過中線，不能親自帶球進攻。","","沒有最後一分鐘的例外。","跟有沒有人防守無關，守門員就是不能過中線。"]},
 {q:"Clear（清球）指的是什麼？",opts:["每節開始的爭球","防守成功後把球從自己半場安全送到前場","敲掉對手的球","把球射進球門"],a:1,ex:"Clear 是把球從防守半場送到前場發動進攻；對手就地壓迫搶球則叫 Ride。",
  no:["爭球叫 Draw，只在每節開始。","","敲掉對手的球叫 Check，是防守動作。","射門得分是進攻的最後一步，清球是把球送到前場。"]},
@@ -3103,14 +3103,14 @@ var QUIZ=[
  no:["Sixes 禁止身體衝撞，不能騎人防守。","","換人跟 Ride 無關，Ride 是壓迫清球的戰術。","撲救是守門員的工作，Ride 是全隊的壓迫。"]},
 {q:"下列哪種防守動作是合法的？",opts:["用球桿敲對手持球的桿，把球敲掉","敲對手的頭盔嚇他","用肩膀把持球者撞倒","拉住對手的球衣"],a:0,ex:"Check 敲桿合法：敲對手持球的桿或手套把球敲掉；敲到頭、亂揮桿、身體衝撞都是犯規。",
  no:["","敲到頭是犯規，Check 只能敲桿或手套。","身體衝撞是重大犯規，罰下 1 分鐘。","拉球衣是犯規，防守靠腳步與敲桿。"]},
-{q:"Cradling（搖籃式護球）的目的是什麼？",opts:["把球拍在地上運球","輕輕轉動球桿，讓球靠離心力穩穩留在網袋裡","把球夾在腋下保護","用手扶住球不讓它掉"],a:1,ex:"跑動時小弧搖桿，球靠離心力貼住網袋深處；同時把桿護在身體外側，遠離防守者。",
+{q:"Cradling（運球護球）的目的是什麼？",opts:["把球拍在地上運球","輕輕轉動球桿，讓球靠離心力穩穩留在網袋裡","把球夾在腋下保護","用手扶住球不讓它掉"],a:1,ex:"跑動時小弧搖桿，球靠離心力貼住網袋深處；同時把桿護在身體外側，遠離防守者。",
  no:["袋棍球不是拍球，球住在網袋裡。","","球不能夾在腋下，要留在網袋裡搖桿護球。","球員不能用手扶球；守門員在區內也只能用手撥地滾球，不能撿球。"]},
 {scen:"情境：對手一人被罰下，你們 6 打 5",q:"人數優勢時進攻最好的打法是？",opts:["一人持球慢慢拖時間","快速傳導拉開防守，找空檔射門","全部人擠在門前","把球丟出界休息"],a:1,ex:"Man-Up 人數優勢要靠快速傳球製造空檔，趁對手少一人時得分；少一人的防守方會縮小防線拖時間。",
  no:["拖時間正中少一人防守方的下懷，要趁人多進攻。","","擠在一起反而沒有傳球空間，要拉開防守。","把球丟出界等於放棄人數優勢。"]},
-{q:"男子 Sixes 裝備在 2027 年有什麼新規定？",opts:["改用長桿","頭盔與護肩須通過認證","不用戴頭盔了","改戴護目鏡"],a:1,ex:"男子原本戴頭盔＋手套＋牙套，從 2027 年世界六人制錦標賽起，頭盔與護肩都須通過認證。",
+{q:"男子 Sixes 裝備在 2027 年有什麼新規定？",opts:["改用長桿","頭盔與護肩須通過認證","不用戴頭盔了","改戴護目鏡"],a:1,ex:"男子原本戴頭盔＋手套＋護齒套，從 2027 年世界六人制錦標賽起，頭盔與護肩都須通過認證。",
  no:["Sixes 全員短桿，2027 年也一樣。","","頭盔照戴，而且頭盔與護肩都要通過認證。","護目鏡是女子裝備，男子戴頭盔。"]},
-{q:"女子 Sixes 裝備在 2027 年有什麼新規定？",opts:["護目鏡強制佩戴","全員改戴頭盔","不用牙套了","改用長桿"],a:0,ex:"女子牙套必備，護目鏡從 2027 年世錦賽起強制佩戴；軟式頭套是符合標準的選配，硬式頭盔禁止（守門員除外）。",
- no:["","硬式頭盔禁止（守門員除外），軟式頭套才是選配；2027 年強制的是護目鏡。","牙套不分男女與位置，一直是必備。","Sixes 全員短桿，女子也一樣。"]},
+{q:"女子 Sixes 裝備在 2027 年有什麼新規定？",opts:["護目鏡強制佩戴","全員改戴頭盔","不用護齒套了","改用長桿"],a:0,ex:"女子護齒套必備，護目鏡從 2027 年世錦賽起強制佩戴；軟式頭套是符合標準的選配，硬式頭盔禁止（守門員除外）。",
+ no:["","硬式頭盔禁止（守門員除外），軟式頭套才是選配；2027 年強制的是護目鏡。","護齒套不分男女與位置，一直是必備。","Sixes 全員短桿，女子也一樣。"]},
 {scen:"情境：轉播畫面裡球打到牆壁彈回場內，比賽繼續",q:"你正在看的是哪種賽制？",opts:["Sixes 六人制","Box 室內袋棍球","女子十人制","男子十人制"],a:1,ex:"有牆壁、球不死的是 Box，在室內冰球場大小的場地 6 打 6；Sixes 與十人制都在戶外進行。",
  no:["Sixes 在戶外球場，沒有牆壁，球出界就判球權。","","女子十人制在戶外大球場，沒有牆壁。","男子十人制也在戶外，沒有牆壁。"]},
 {q:"傳統男子十人制和 Sixes 最大的差別是？",opts:["十人制不用球桿","十人制有攻中守專職、守方用長桿、允許規範內衝撞","十人制在室內打","十人制沒有守門員"],a:1,ex:"十人制 10 打 10、球場約 100×55 公尺、有專職位置；Sixes 沒有專職、全員短桿、禁止衝撞。",
@@ -3122,13 +3122,13 @@ var QUIZ=[
 ];
 
 var FIELD_SPOTS=[
-{id:"gk",label:"守門員",h:"守門員 Goalkeeper（金色 GK，兩端各 1 人）",p:"全隊唯一專職位置，站在自己球門前的守門員區裡。他的工作不只是撲救——撲救後<b>第一傳</b>的快慢，直接決定反擊能不能打起來。他不能越過中線，持球在區內最多 5 秒。"},
-{id:"player",label:"球員（跑者）",h:"球員 Field Player／跑者（每隊 5 人，編號 1–5）",p:"深藍隊與白隊各 5 名跑者，<b>沒有專職攻守</b>，英文常叫 <b>Runners</b>。圖中站位只是示意：進攻時全員壓上、防守時全員退回，換人像冰球一樣頻繁。體能、雙手傳接、快速決策缺一不可。"},
-{id:"crease",label:"守門員區",h:"守門員區 Crease（兩端球門前各一個圓圈）",p:"球門周圍<b>半徑 3 公尺</b>的圓圈。<b>進攻球員不能踏進對方守門員區，踩線就算違例</b>；只能站在區外伸桿撈地滾球，且不能碰守門員。持球者在區內最多停留 <b>5 秒</b>就要把球送出去。"},
+{id:"gk",label:"守門員",h:"守門員 Goalkeeper（金色 GK，兩端各 1 人）",p:"全隊唯一專職位置，站在自己球門前的守門區裡。他的工作不只是撲救——撲救後<b>快速傳出（Outlet Pass）</b>的快慢，直接決定反擊能不能打起來。他不能越過中線，持球在區內最多 5 秒。"},
+{id:"player",label:"球員",h:"球員 Field Player（每隊 5 人，編號 1–5）",p:"深藍隊與白隊各 5 名球員，<b>沒有專職攻守</b>，英文常叫 <b>Runners</b>。圖中站位只是示意：進攻時全員壓上、防守時全員退回，換人像冰球一樣頻繁。體能、雙手傳接、快速決策缺一不可。"},
+{id:"crease",label:"守門區",h:"守門區 Crease（兩端球門前各一個圓圈）",p:"球門周圍<b>半徑 3 公尺</b>的圓圈。<b>進攻球員不能踏進對方守門區，踩線就算違例</b>；只能站在區外伸桿撈地滾球，且不能碰守門員。持球者在區內最多停留 <b>5 秒</b>就要把球送出去。"},
 {id:"goal",label:"球門",h:"球門 Goal（兩端各一座橘色門框）",p:"<b>1.83 × 1.83 公尺</b>的橘色門框，位於距中線 25 公尺、距底線 10 公尺處，門後還有空間可以繞。球完全越過門線得 1 分。"},
 {id:"draw",label:"爭球圈",h:"爭球圈 Draw Circle（球場正中央）",p:"球場中央半徑 <b>5 公尺</b>的圓圈。<b>每節開始</b>兩名球員在此爭球（Draw），把球向上彈起再搶。進球後不爭球，這是 Sixes 和十人制很大的不同。"},
 {id:"midline",label:"中線",h:"中線 Center Line",p:"把球場分成左右對稱的兩半。在自己半場拿到球，<b>10 秒內</b>要把球送過中線；守門員則<b>不能越過中線</b>。球過中線進攻後<b>不能再回到自己半場（Over and Back）</b>，違例換球權。"},
-{id:"clock",label:"射門計時器",h:"射門計時器 Shot Clock（場外設備）",p:"計時器裝在<b>場外</b>（球門後方），不在球場裡面。取得球權就開始 <b>30 秒</b>倒數，時間到沒射門就交換球權；射門碰到門柱／橫桿，或被守門員<b>在守門員區內</b>撲救碰到，計時會重置。"},
+{id:"clock",label:"射門計時器",h:"射門計時器 Shot Clock（場外設備）",p:"計時器裝在<b>場外</b>（球門後方），不在球場裡面。取得球權就開始 <b>30 秒</b>倒數，時間到沒射門就交換球權；射門碰到門柱／橫桿，或被守門員<b>在守門區內</b>撲救碰到，計時會重置。"},
 {id:"oob",label:"邊線出界",h:"邊線與出界（球場最外框）",p:"一般出界、或射門<b>直接</b>射偏出界，球權給對手。但射門先碰到<b>門柱／橫桿</b>或<b>守門員</b>再出界，進攻方保留球權並重置 30 秒射門計時。"}
 ];
 
@@ -3260,8 +3260,14 @@ function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
 
 /* ---------- 成績分享卡：直式深綠卡（1080×1350），先預覽再分享 ----------
-   版面參考直式成績卡：上方遊戲名＋日期/模式，中間超大分數與總分/評語，
-   下方明細，最下方連結。分享走手機原生分享面板（可選 LINE 等 App），
+   卡面只留：遊戲名、模式、一行大分數（如 8 / 10 球）、情境句
+   「我在射門挑戰拿下「神射手」稱號」（稱號在句中放大、只出現一次；
+   闖關改「達成「滿星通關」成就」，PK 用贏家行，不全用稱號）、
+   一行關鍵明細、挑戰句、網址，不重複稱號/比分/代號。PK 卡只寫「遊戲對決」，雙方
+   代號放在主圖下方、比分上方一行（versus），明細不再重複；不寫每人
+   射 5 球、平手驟死等遊戲規則，免得誤會是正式規則
+   （正式 Sixes 平手打滿 3 分鐘延長賽，沒有驟死）。
+   分享走手機原生分享面板（可選 LINE 等 App），
    同時帶圖片、挑戰文字與 App 連結；不支援檔案分享時改下載圖片＋複製文字。
    協會資訊先不放：SHARE_BRAND 留空，卡片下方預留位置但不顯示任何假資訊；
    未來協會確認後填 name（顯示在預留位）與 url（改分享連結）即可。 */
@@ -3285,11 +3291,20 @@ function shareCardData(){
   if(big===undefined||big===null||big===""){
     var m=String(r.headline||"").match(/\d+/);big=m?m[0]:"★";
   }
+  var unit=c.unit||"";
+  var comment=(c.comment!==undefined?c.comment:(r.rank||""));
+  /* 分數一行呈現（8 / 10 球）；稱號只出現一次、放大強調。
+     PK 的 unit 是贏家行，改放稱號位置放大，比分維持一行。 */
+  var isPk=(c.kind==="pk");
   return {mode:r.mode,headline:r.headline,rank:r.rank||"",big:String(big),
-    unit:c.unit||"",comment:(c.comment!==undefined?c.comment:(r.rank||"")),
-    kind:c.kind||"",scenario:c.scenario||"",stars:c.stars,
+    score:isPk?String(big):String(big)+(unit?" "+unit:""),
+    title:isPk?unit:comment,
+    unit:unit,comment:comment,
+    kind:c.kind||"",scenario:c.scenario||"",stars:c.stars,versus:c.versus||"",
+    grade:c.grade||"",
     challenge:c.challenge||SHARE_CHALLENGE,
-    lines:(c.lines&&c.lines.length?c.lines:(r.detail?[r.detail]:[])).slice(0,3)};
+    lines:(c.lines&&c.lines.length?c.lines:(r.detail?[r.detail]:[]))
+      .filter(function(t){return t}).slice(0,1)};
 }
 function fitFont(x,text,maxW,weight,size){
   var s=size;
@@ -3488,13 +3503,21 @@ function cardStick(x,cx,cy,len,angle,color,withBall,goalie){
   x.restore();
   x.restore();
 }
-function cardGoal(x,gx,gy,gw,gh){
-  x.fillStyle="rgba(255,255,255,.06)";x.fillRect(gx,gy,gw,gh);
+function cardGoal(x,gx,gy,side){
+  /* 真實場地比例：球門正方形 1.83×1.83 公尺，守門區（Crease）是以
+     球門為中心的圓、半徑 3 公尺（＝邊長×3/1.83），球門在圓心。
+     主圖面板會裁切圓的上下，左右弧線完整呈現守門區範圍。 */
+  var cx=gx+side/2,cy=gy+side/2,cr=side*3/1.83;
+  x.fillStyle="rgba(255,255,255,.05)";
+  x.beginPath();x.arc(cx,cy,cr,0,Math.PI*2);x.fill();
+  x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=4;
+  x.beginPath();x.arc(cx,cy,cr,0,Math.PI*2);x.stroke();
+  x.fillStyle="rgba(255,255,255,.07)";x.fillRect(gx,gy,side,side);
   x.strokeStyle="rgba(255,255,255,.30)";x.lineWidth=2;
-  for(var vx=gx+22;vx<gx+gw;vx+=22){x.beginPath();x.moveTo(vx,gy);x.lineTo(vx,gy+gh);x.stroke()}
-  for(var hy=gy+22;hy<gy+gh;hy+=22){x.beginPath();x.moveTo(gx,hy);x.lineTo(gx+gw,hy);x.stroke()}
-  x.strokeStyle="#f26a1b";x.lineWidth=15;x.lineJoin="round";
-  x.strokeRect(gx,gy,gw,gh);
+  for(var vx=gx+22;vx<gx+side;vx+=22){x.beginPath();x.moveTo(vx,gy);x.lineTo(vx,gy+side);x.stroke()}
+  for(var hy=gy+22;hy<gy+side;hy+=22){x.beginPath();x.moveTo(gx,hy);x.lineTo(gx+side,hy);x.stroke()}
+  x.strokeStyle="#f26a1b";x.lineWidth=14;x.lineJoin="round";
+  x.strokeRect(gx,gy,side,side);
 }
 function cardStar(x,cx,cy,r,filled){
   x.beginPath();
@@ -3518,29 +3541,135 @@ function drawCardScene(x,d){
   x.fillStyle=g;x.fillRect(96,235,888,257);
   for(var i=0;i<6;i++){if(i%2){x.fillStyle="rgba(255,255,255,.045)";
     x.fillRect(96+i*148,235,148,257)}}
-  x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=4;
-  x.beginPath();x.arc(540,520,190,Math.PI,0);x.stroke();
   if(d.kind==="shoot"){
-    cardGoal(x,600,272,300,190);
+    cardGoal(x,648,264,186);
     x.strokeStyle="rgba(255,217,77,.85)";x.lineWidth=7;x.lineCap="round";
     [0,1,2].forEach(function(k){x.beginPath();
       x.moveTo(430-k*8,300+k*34);x.lineTo(545-k*8,292+k*30);x.stroke()});
     cardBall(x,592,300,30);
     cardStick(x,370,368,290,-.62,"#ffd94d",false);
   }else if(d.kind==="goalie"){
-    cardGoal(x,390,258,300,210);
-    /* 守門員：頭盔＋球衣＋大桿封角，球停在桿邊 */
-    x.fillStyle="#f2c79b";x.beginPath();x.arc(540,322,30,0,Math.PI*2);x.fill();
-    x.strokeStyle="#e8f2ea";x.lineWidth=7;
-    x.beginPath();x.arc(540,318,34,Math.PI*.95,Math.PI*2.05);x.stroke();
-    x.fillStyle="#12836b";x.beginPath();
-    if(x.roundRect)x.roundRect(492,352,96,86,22);else x.rect(492,352,96,86);
-    x.fill();
-    x.strokeStyle="#0d2b1c";x.lineWidth=17;x.lineCap="round";
-    x.beginPath();x.moveTo(516,436);x.lineTo(498,478);x.stroke();
-    x.beginPath();x.moveTo(564,436);x.lineTo(584,478);x.stroke();
-    /* 守門寬桿頭封住右上角，來球收進 pocket */
-    cardStick(x,672,368,250,.5,"#f26a1b",true,true);
+    cardGoal(x,405,252,220);
+    /* 守門員（王牌守門員）：頭盔面罩＋護胸＋雙手手套握住守門桿桿身
+       ＋腿部大護墊，比例比照遊戲內守門員，不做無手方塊人。
+       桿身軸線：中心 (620,372)、傾角 .48，雙手握點落在軸線上
+       上手 (602,406)、下手 (579,450)，手套畫在桿身上方握住。 */
+    x.fillStyle="rgba(0,0,0,.28)";
+    x.beginPath();x.ellipse(520,486,92,10,0,0,Math.PI*2);x.fill();
+    /* 腿部大護墊（膝部滾條＋側條＋鞋） */
+    [[482,-.07],[550,.07]].forEach(function(pad){
+      x.save();x.translate(pad[0],442);x.rotate(pad[1]);
+      var pg2=x.createLinearGradient(-23,0,23,0);
+      pg2.addColorStop(0,"#c9d8de");pg2.addColorStop(.4,"#ffffff");
+      pg2.addColorStop(1,"#a9bcc5");
+      x.fillStyle=pg2;x.strokeStyle="#33505e";x.lineWidth=3;
+      x.beginPath();
+      if(x.roundRect)x.roundRect(-23,-44,46,86,14);else x.rect(-23,-44,46,86);
+      x.fill();x.stroke();
+      x.strokeStyle="rgba(51,80,94,.45)";x.lineWidth=2.6;
+      [-26,-8,10,28].forEach(function(ry){
+        x.beginPath();x.moveTo(-20,ry);x.quadraticCurveTo(0,ry+6,20,ry);x.stroke()});
+      x.fillStyle="#12836b";x.fillRect(pad[1]<0?-23:15,-44,8,86);
+      x.fillStyle="#22303a";
+      x.beginPath();x.ellipse(2,46,24,8,0,0,Math.PI*2);x.fill();
+      x.restore();
+    });
+    /* 球褲 */
+    x.fillStyle="#123a4a";x.beginPath();
+    x.moveTo(466,396);x.lineTo(564,396);x.lineTo(572,438);
+    x.lineTo(528,438);x.lineTo(515,416);x.lineTo(502,438);x.lineTo(458,438);
+    x.closePath();x.fill();
+    /* 護胸：寬肩梯形＋分段墊線＋胸骨墊 */
+    var cg=x.createLinearGradient(460,326,570,412);
+    cg.addColorStop(0,"#17a37f");cg.addColorStop(1,"#0b6350");
+    x.fillStyle=cg;x.strokeStyle="#083f33";x.lineWidth=3;
+    x.beginPath();
+    x.moveTo(466,332);x.quadraticCurveTo(515,318,564,332);
+    x.quadraticCurveTo(572,372,556,410);x.lineTo(474,410);
+    x.quadraticCurveTo(458,372,466,332);x.closePath();x.fill();x.stroke();
+    x.strokeStyle="rgba(0,0,0,.24)";x.lineWidth=3;
+    [352,374,396].forEach(function(sy){
+      x.beginPath();x.moveTo(466,sy);x.quadraticCurveTo(515,sy+10,564,sy);x.stroke()});
+    x.fillStyle="rgba(255,255,255,.16)";x.strokeStyle="rgba(255,255,255,.4)";
+    x.lineWidth=2;x.beginPath();
+    if(x.roundRect)x.roundRect(499,336,32,64,10);else x.rect(499,336,32,64);
+    x.fill();x.stroke();
+    x.fillStyle="#ffffff";x.font="900 30px Archivo,'Noto Sans TC',sans-serif";
+    x.fillText("1",515,378);
+    /* 雙臂（球衣袖）：右手握桿身上段、左手跨身握下段 */
+    x.lineCap="round";x.lineJoin="round";
+    [[566,344,590,382,600,408],[464,344,512,426,579,450]].forEach(function(arm){
+      x.strokeStyle="#083f33";x.lineWidth=31;x.beginPath();
+      x.moveTo(arm[0],arm[1]);x.lineTo(arm[2],arm[3]);x.lineTo(arm[4],arm[5]);x.stroke();
+      x.strokeStyle="#12836b";x.lineWidth=24;x.beginPath();
+      x.moveTo(arm[0],arm[1]);x.lineTo(arm[2],arm[3]);x.lineTo(arm[4],arm[5]);x.stroke();
+      x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=5;x.beginPath();
+      x.moveTo(arm[0],arm[1]-6);x.lineTo(arm[2],arm[3]-6);x.stroke();
+    });
+    /* 肩蓋 */
+    [[464,338],[566,338]].forEach(function(sh){
+      x.fillStyle="#0d6e57";x.strokeStyle="#083f33";x.lineWidth=3;
+      x.beginPath();x.arc(sh[0],sh[1],21,0,Math.PI*2);x.fill();x.stroke();
+      x.strokeStyle="rgba(255,255,255,.5)";x.lineWidth=3;
+      x.beginPath();x.arc(sh[0],sh[1],15,Math.PI*1.05,Math.PI*1.55);x.stroke();
+    });
+    /* 守門寬桿頭封住右上角，來球收進 pocket（球桿同遊戲造型） */
+    cardStick(x,620,372,262,.48,"#f26a1b",true,true);
+    /* 雙手手套握住桿身（袖口＋手背＋指節線，長軸沿桿身） */
+    [[602,406],[579,450]].forEach(function(gl){
+      x.save();x.translate(gl[0],gl[1]);x.rotate(.48);
+      x.fillStyle="#0d6e57";x.strokeStyle="#083f33";x.lineWidth=2.6;
+      x.beginPath();
+      if(x.roundRect)x.roundRect(-18,-27,36,19,7);else x.rect(-18,-27,36,19);
+      x.fill();x.stroke();
+      var gg=x.createLinearGradient(-20,0,20,0);
+      gg.addColorStop(0,"#c9d8de");gg.addColorStop(.45,"#ffffff");
+      gg.addColorStop(1,"#a9bcc5");
+      x.fillStyle=gg;x.strokeStyle="#33505e";x.lineWidth=3;
+      x.beginPath();
+      if(x.roundRect)x.roundRect(-20,-11,40,36,13);else x.rect(-20,-11,40,36);
+      x.fill();x.stroke();
+      x.strokeStyle="rgba(51,80,94,.55)";x.lineWidth=2.4;
+      [-10,0,10].forEach(function(fx){
+        x.beginPath();x.moveTo(fx,-8);x.lineTo(fx,20);x.stroke()});
+      x.fillStyle="#e8f2ea";x.strokeStyle="#33505e";
+      x.beginPath();x.ellipse(-21,8,8,13,.5,0,Math.PI*2);x.fill();x.stroke();
+      x.restore();
+    });
+    /* 頭盔＋面罩：盔殼、耳蓋、面罩格柵、下巴杯、護喉 */
+    x.fillStyle="#e0aa7e";x.fillRect(503,308,24,20);
+    x.fillStyle="#f2c79b";
+    x.beginPath();x.ellipse(515,290,24,28,0,0,Math.PI*2);x.fill();
+    x.fillStyle="#22303a";
+    x.beginPath();x.arc(505,289,2.8,0,Math.PI*2);x.fill();
+    x.beginPath();x.arc(525,289,2.8,0,Math.PI*2);x.fill();
+    x.strokeStyle="#0d5c4a";x.lineWidth=15;x.lineCap="round";
+    x.beginPath();x.arc(515,288,31,Math.PI*.92,Math.PI*2.08);x.stroke();
+    x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=4;
+    x.beginPath();x.arc(515,288,34,Math.PI*1.18,Math.PI*1.52);x.stroke();
+    [[483,297],[547,297]].forEach(function(ear){
+      x.fillStyle="#0d5c4a";x.strokeStyle="#083f33";x.lineWidth=2.6;
+      x.beginPath();x.arc(ear[0],ear[1],11,0,Math.PI*2);x.fill();x.stroke();
+    });
+    x.strokeStyle="rgba(0,0,0,.32)";x.lineWidth=6;
+    x.beginPath();
+    if(x.roundRect)x.roundRect(489,267,52,46,13);else x.rect(489,267,52,46);
+    x.stroke();
+    x.strokeStyle="#eef6f8";x.lineWidth=3.6;
+    x.beginPath();
+    if(x.roundRect)x.roundRect(489,267,52,46,13);else x.rect(489,267,52,46);
+    x.stroke();
+    x.lineWidth=3;
+    [502,515,528].forEach(function(mx){
+      x.beginPath();x.moveTo(mx,269);x.lineTo(mx,311);x.stroke()});
+    [281,294,306].forEach(function(my){
+      x.beginPath();x.moveTo(491,my);x.lineTo(539,my);x.stroke()});
+    x.fillStyle="#0d5c4a";x.strokeStyle="#083f33";x.lineWidth=2.6;
+    x.beginPath();x.moveTo(497,311);x.lineTo(533,311);
+    x.lineTo(526,326);x.lineTo(504,326);x.closePath();x.fill();x.stroke();
+    x.fillStyle="rgba(216,238,244,.6)";x.strokeStyle="rgba(255,255,255,.75)";
+    x.beginPath();x.moveTo(499,326);x.lineTo(531,326);
+    x.lineTo(537,347);x.lineTo(493,347);x.closePath();x.fill();x.stroke();
   }else if(d.kind==="cradle"){
     x.strokeStyle="rgba(255,255,255,.4)";x.lineWidth=5;x.setLineDash([16,14]);
     x.beginPath();x.moveTo(300,492);x.lineTo(430,235);x.stroke();
@@ -3582,10 +3711,6 @@ function drawShareCard(){
   var glow=x.createRadialGradient(540,120,40,540,120,720);
   glow.addColorStop(0,"rgba(163,217,90,.16)");glow.addColorStop(1,"rgba(163,217,90,0)");
   x.fillStyle=glow;x.fillRect(0,0,1080,1350);
-  /* 淡淡球場線：中圈＋中線，不搶分數 */
-  x.strokeStyle="rgba(255,255,255,.07)";x.lineWidth=4;
-  x.beginPath();x.arc(540,560,330,0,Math.PI*2);x.stroke();
-  x.beginPath();x.moveTo(60,560);x.lineTo(1020,560);x.stroke();
   /* 外框 */
   x.strokeStyle="rgba(163,217,90,.8)";x.lineWidth=3;
   x.beginPath();
@@ -3595,53 +3720,136 @@ function drawShareCard(){
   /* 上方：遊戲名＋日期・模式 */
   x.fillStyle="#b7e26b";
   fitFont(x,"來玩袋棍球 Let's Lacrosse",920,"900",60);
-  x.fillText("來玩袋棍球 Let's Lacrosse",540,142);
-  var now=new Date();
-  var dateStr=now.getFullYear()+"/"+(now.getMonth()+1)+"/"+now.getDate();
+  x.fillText("來玩袋棍球 Let's Lacrosse",540,150);
   x.fillStyle="#b9cfc0";
-  fitFont(x,dateStr+"・"+d.mode,920,"700",37);
-  x.fillText(dateStr+"・"+d.mode,540,202);
+  fitFont(x,d.mode,920,"700",38);
+  x.fillText(d.mode,540,212);
   drawCardScene(x,d);
-  /* 中間：超大分數 */
-  x.fillStyle="#ffffff";
-  fitFont(x,d.big,900,"900",285);
-  x.fillText(d.big,540,752);
-  var unitLine=(d.unit||"")+(d.comment?(d.unit?"・":"")+d.comment:"");
-  if(unitLine){
-    x.fillStyle="#b7e26b";
-    fitFont(x,unitLine,920,"900",54);
-    x.fillText(unitLine,540,822);
+  /* 評級徽章（S 鑽石/A 金/B 銀/C 銅）：主圖右上角圓徽，漸層＋切面線，
+     不加文字行、不讓卡面變雜。PK 無評級。 */
+  if(d.grade){
+    var pal={S:["#ffffff","#bfe6ff","#6fb7e8","#eaf8ff","#0b4a6e"],
+             A:["#fff6c4","#f5b301","#b97e00","#ffe27a","#5c4300"],
+             B:["#ffffff","#d7e3ea","#8fa5b0","#eef4f6","#24343f"],
+             C:["#ffe2bd","#cd7f32","#8c4a12","#f0b27a","#4a2405"]}[d.grade];
+    if(pal){
+      var bx=918,by=292,br=46;
+      x.save();x.shadowColor="rgba(0,0,0,.38)";x.shadowBlur=14;x.shadowOffsetY=5;
+      var bg=x.createLinearGradient(bx-br,by-br,bx+br,by+br);
+      bg.addColorStop(0,pal[0]);bg.addColorStop(.42,pal[1]);
+      bg.addColorStop(.72,pal[2]);bg.addColorStop(1,pal[3]);
+      x.fillStyle=bg;x.beginPath();x.arc(bx,by,br,0,Math.PI*2);x.fill();x.restore();
+      /* 切面：裁切在圓內的多邊形面與稜線，鑽石 S 切面最密 */
+      x.save();x.beginPath();x.arc(bx,by,br-2,0,Math.PI*2);x.clip();
+      var facets=d.grade==="S"
+        ?[[0,-46,30,-30,0,-8],[-30,-30,0,-46,0,-8],[-46,4,-30,-30,0,-8],
+          [46,2,30,-30,0,-8],[-46,4,0,-8,-24,34],[46,2,24,34,0,-8],
+          [-24,34,0,-8,24,34],[-24,34,24,34,0,46]]
+        :[[0,-46,34,-24,0,-4],[-34,-24,0,-46,0,-4],[-46,10,0,-4,-20,40],
+          [46,8,20,40,0,-4],[-20,40,0,-4,20,40]];
+      facets.forEach(function(f,i){
+        x.beginPath();x.moveTo(bx+f[0],by+f[1]);x.lineTo(bx+f[2],by+f[3]);
+        x.lineTo(bx+f[4],by+f[5]);x.closePath();
+        x.fillStyle=i%2?"rgba(255,255,255,.20)":"rgba(0,0,0,.07)";x.fill();
+        x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=1.6;x.stroke();
+      });
+      /* 左上高光 */
+      x.save();x.translate(bx-16,by-20);x.rotate(-.6);
+      x.fillStyle="rgba(255,255,255,.55)";
+      x.beginPath();x.ellipse(0,0,20,9,0,0,Math.PI*2);x.fill();x.restore();
+      x.restore();
+      x.strokeStyle="#ffffff";x.lineWidth=5;
+      x.beginPath();x.arc(bx,by,br,0,Math.PI*2);x.stroke();
+      x.strokeStyle="rgba(0,0,0,.20)";x.lineWidth=2;
+      x.beginPath();x.arc(bx,by,br-7,0,Math.PI*2);x.stroke();
+      if(d.grade==="S"){ /* 鑽石閃光：四角星芒 */
+        x.fillStyle="rgba(255,255,255,.95)";x.beginPath();
+        var sx2=bx+30,sy2=by-32;
+        x.moveTo(sx2,sy2-15);x.quadraticCurveTo(sx2,sy2,sx2+15,sy2);
+        x.quadraticCurveTo(sx2,sy2,sx2,sy2+15);
+        x.quadraticCurveTo(sx2,sy2,sx2-15,sy2);
+        x.quadraticCurveTo(sx2,sy2,sx2,sy2-15);x.fill();
+      }
+      x.fillStyle=pal[4];
+      x.font="900 54px Archivo,'Noto Sans TC',sans-serif";
+      x.fillText(d.grade,bx,by+19);
+    }
   }
-  /* 稱號情境句 */
-  if(d.scenario){
+  /* PK：雙方代號在主圖下方、比分上方一行，比分與以下整組下移 */
+  var bigY=748,titleY=916,scenY=892,detailY=1002;
+  if(d.versus){
     x.fillStyle="#ffffff";
-    fitFont(x,d.scenario,920,"900",46);
-    x.fillText(d.scenario,540,890);
+    fitFont(x,d.versus,920,"800",46);
+    x.fillText(d.versus,540,558);
+    bigY=802;scenY=994;
   }
-  /* 下方明細 */
-  var y=d.scenario?952:900;
-  d.lines.forEach(function(line,i){
-    if(!line)return;
-    x.fillStyle=i===0?"#ffffff":"#c3d8c9";
-    fitFont(x,line,920,i===0?"800":"700",i===0?47:41);
-    x.fillText(line,540,y);y+=60;
-  });
+  /* 中間：一行大分數（8 / 10 球） */
+  x.fillStyle="#ffffff";
+  fitFont(x,d.score,900,"900",280);
+  x.fillText(d.score,540,bigY);
+  if(d.title&&d.kind!=="pk"&&d.scenario&&d.scenario.indexOf(d.title)>=0){
+    /* 情境句「我在射門挑戰拿下「神射手」稱號」：稱號在句中放大，
+       只出現這一次，上一行不再重複稱號 */
+    var parts=d.scenario.split(d.title);
+    var pre=parts[0],post=parts.slice(1).join(d.title);
+    var tSize=78,nSize=46,totalW=0;
+    while(true){
+      x.font="900 "+nSize+"px Archivo,'Noto Sans TC',sans-serif";
+      var wPre=x.measureText(pre).width,wPost=x.measureText(post).width;
+      x.font="900 "+tSize+"px Archivo,'Noto Sans TC',sans-serif";
+      var wTitle=x.measureText(d.title).width;
+      totalW=wPre+wTitle+wPost;
+      if(totalW<=920||tSize<=40)break;
+      tSize-=4;nSize-=2;
+    }
+    var sx=540-totalW/2;
+    x.textAlign="left";
+    x.font="900 "+nSize+"px Archivo,'Noto Sans TC',sans-serif";
+    x.fillStyle="#ffffff";x.fillText(pre,sx,scenY);sx+=wPre;
+    x.font="900 "+tSize+"px Archivo,'Noto Sans TC',sans-serif";
+    x.fillStyle="#b7e26b";x.fillText(d.title,sx,scenY);sx+=wTitle;
+    x.font="900 "+nSize+"px Archivo,'Noto Sans TC',sans-serif";
+    x.fillStyle="#ffffff";x.fillText(post,sx,scenY);
+    x.textAlign="center";
+  }else{
+    /* PK：贏家行放大（不重複代號）＋情境句 */
+    if(d.title){
+      x.fillStyle="#b7e26b";
+      fitFont(x,d.title,920,"900",78);
+      x.fillText(d.title,540,titleY);
+    }
+    if(d.scenario){
+      x.fillStyle="#ffffff";
+      fitFont(x,d.scenario,920,"900",47);
+      x.fillText(d.scenario,540,scenY);
+    }
+  }
+  /* 一行關鍵明細 */
+  if(d.lines.length){
+    x.fillStyle="#c3d8c9";
+    fitFont(x,d.lines[0],920,"700",43);
+    x.fillText(d.lines[0],540,detailY);
+  }
   x.fillStyle="#ffd94d";
-  fitFont(x,d.challenge,920,"900",46);
-  x.fillText(d.challenge,540,1140);
+  fitFont(x,d.challenge,920,"900",48);
+  x.fillText(d.challenge,540,d.lines.length?1128:1096);
   /* 預留位（未來協會名稱）：未填不顯示，版面留白不放假資訊 */
   if(SHARE_BRAND.name){
     x.fillStyle="#b9cfc0";
     fitFont(x,SHARE_BRAND.name,920,"700",38);
-    x.fillText(SHARE_BRAND.name,540,1192);
+    x.fillText(SHARE_BRAND.name,540,1196);
+  }else{
+    x.strokeStyle="rgba(163,217,90,.45)";x.lineWidth=3;x.lineCap="round";
+    x.beginPath();x.moveTo(440,1184);x.lineTo(640,1184);x.stroke();
   }
-  x.fillStyle="rgba(201,220,207,.75)";
-  fitFont(x,"娛樂數據・僅供參考",920,"600",30);
-  x.fillText("娛樂數據・僅供參考",540,1226);
+  /* 卡底統一小字：遊戲數據・僅供娛樂 */
+  x.fillStyle="rgba(201,220,207,.72)";
+  fitFont(x,"遊戲數據・僅供娛樂",920,"600",28);
+  x.fillText("遊戲數據・僅供娛樂",540,SHARE_BRAND.name?1232:1216);
   x.fillStyle="#b7e26b";
   var urlShow=publicGameUrl().replace(/^https?:\/\//,"").replace(/\/$/,"");
   fitFont(x,urlShow,920,"800",39);
-  x.fillText(urlShow,540,1274);
+  x.fillText(urlShow,540,1264);
   return cv;
 }
 function shareText(){
@@ -3681,6 +3889,13 @@ function shareResult(){ /* 結算按「分享成績卡」：先預覽直式卡�
   },"image/png");
 }
 function closeShareSheet(){$("#share-sheet").hidden=true}
+function autoSharePreview(delay){
+  /* 挑戰結算後自動跳圖卡預覽：先讓結算露臉一下，再出預覽；
+     使用者可分享，也可按「跳過」關閉。 */
+  setTimeout(function(){
+    if($("#share-sheet").hidden)shareResult();
+  },delay||900);
+}
 function downloadShare(){
   if(!shareBlob){toast("成績卡還在產生，再按一次");return}
   var a=document.createElement("a");
@@ -4010,8 +4225,15 @@ function renderQuestion(body,q,label,onNext){
 }
 function finishLevel(){
   var i=play.level,stars=play.correct;
+  var levelGrade=stars===3?"S":stars===2?"A":stars===1?"B":"C";
+  var wasAllDone=state.done.every(function(d){return d});
   if(stars>state.stars[i])state.stars[i]=stars;
   state.done[i]=true;renderProgress();renderLevels();
+  /* 闖關分享只在 6 關全部完成時出卡（總星數/成就），單關結算不分享 */
+  var allDone=state.done.every(function(d){return d});
+  var total=totalStars();
+  var grade=total>=18?"S":total>=14?"A":total>=9?"B":"C";
+  var achieve=total>=18?"滿星通關":total>=14?"全關完成":total>=9?"順利通關":"完成闖關";
   var msgs=["再看一次教學卡，你會抓到訣竅的。","過關了！再挑戰一次可以拿滿星。","很穩，只差一題就滿星。","滿星！這一關的規則你完全掌握了。"];
   var nextBtn = i<5
     ? '<button class="btn" id="go-next-level">前往第 '+(i+2)+' 關</button>'
@@ -4019,25 +4241,30 @@ function finishLevel(){
   $("#play-dots").innerHTML="";
   $("#play-body").innerHTML='<div class="result-card"><div class="result-stars">'+starStr(stars)+'</div>'
     +'<h3>第 '+(i+1)+' 關完成！答對 '+play.correct+' / 3 題</h3><p>'+msgs[stars]+'</p>'
+    +'<p><span class="rank-badge">'+levelGrade+' 級成就：'
+    +(stars===3?"滿星通關":stars===2?"穩健過關":stars===1?"順利過關":"入門學員")+'</span></p>'
+    +(allDone?'<p>全部 6 關完成！星星總計 '+total+' / 18，達成「'+grade+' 級'+achieve+'」成就。</p>':"")
     +'<div class="btn-row" style="justify-content:center">'+nextBtn
-    +'<button class="btn green" id="share-level">分享成績卡</button>'
+    +(allDone?'<button class="btn green" id="share-level">分享成績卡</button>':"")
     +'<button class="btn ghost" id="replay-level">重玩本關</button>'
     +'<button class="btn ghost" id="back-map">回地圖</button></div></div>';
-  setLastResult("闖關學習・第 "+(i+1)+" 關「"+LEVELS[i].title+"」",
-    "答對 "+play.correct+" / 3 題",
-    "本關 "+"★★★".slice(0,stars)+"☆☆☆".slice(0,3-stars)+"　星星總計 "+totalStars()+" / 18",
-    stars===3?"滿星通關":stars===2?"穩健過關":stars===1?"順利過關":"入門學員",
-    {big:play.correct,unit:"/ 3 題",kind:"level",stars:stars,
-     scenario:"闖關第 "+(i+1)+" 關完成「"+(stars===3?"滿星通關":stars===2?"穩健過關":stars===1?"順利過關":"入門學員")+"」",
-     share:"我在來玩袋棍球闖關第 "+(i+1)+" 關答對 "+play.correct+" / 3 題，拿到「"+(stars===3?"滿星通關":stars===2?"穩健過關":stars===1?"順利過關":"入門學員")+"」稱號，你能贏我嗎？",
-     lines:["本關 "+"★★★".slice(0,stars)+"☆☆☆".slice(0,3-stars),
-            "星星總計 "+totalStars()+" / 18"]});
-  $("#share-level").addEventListener("click",shareResult);
+  if(allDone){
+    setLastResult("闖關學習・全部完成",
+      "星星總計 "+total+" / 18","6 關全部完成",achieve,
+      {big:total,unit:"/ 18 星",kind:"level",
+       stars:total>=18?3:total>=12?2:1,grade:grade,
+       scenario:"我在闖關學習達成「"+achieve+"」成就",
+       share:"我在來玩袋棍球闖關學習完成全部 6 關，星星總計 "+total+" / 18，達成「"
+         +grade+" 級"+achieve+"」成就，你能贏我嗎？",
+       lines:["6 關全部完成"]});
+    $("#share-level").addEventListener("click",shareResult);
+    if(!wasAllDone)autoSharePreview(1100);
+  }
   if(i<5)$("#go-next-level").addEventListener("click",function(){startLevel(i+1)});
   else $("#go-challenge").addEventListener("click",function(){show("challenge")});
   $("#replay-level").addEventListener("click",function(){startLevel(i)});
   $("#back-map").addEventListener("click",function(){renderLevels();show("levels")});
-  if(i===5)toast("恭喜完成全部 6 關，你看得懂 Sixes 了！");
+  if(allDone&&!wasAllDone)toast("恭喜完成全部 6 關，你看得懂 Sixes 了！");
 }
 
 /* ---------- field ---------- */
@@ -4090,7 +4317,7 @@ function startFlow(){
   $("#clock-banner").classList.remove("sel");
   $("#field-info").innerHTML="<h3>攻防流動：全隊一起攻、一起守</h3><p>"
     +"看橙色邊的球：<b>射門被撲下 → 守門員快速重啟 → 10 秒過中線反擊 → 傳導射門</b>，"
-    +"兩隊輪流。注意沒有人站在原地等：進攻時 5 名跑者全壓上，失球瞬間全員退防——"
+    +"兩隊輪流。注意沒有人站在原地等：進攻時 5 名球員全壓上，失球瞬間全員退防——"
     +"這就是 Sixes 沒有專職位置的意思。點下方任一位置可停下看說明。</p>";
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced){
@@ -4222,7 +4449,7 @@ function startInfo(mode){
       :"桿頭在肩旁，照節奏點「搖桿」護球，閃防守跑完 250 公尺。",
     btn:calibNote?"先校正 →":"開始運球"};
   if(mode==="quiz")return{title:"規則問答",
-    line:QUIZ.length+" 題題庫隨機抽 "+QUIZ_PER_RUN+" 題、選項也隨機，每題 20 秒，答錯會說明為什麼。"
+    line:QUIZ.length+" 題題庫隨機抽 "+QUIZ_PER_RUN+" 題、選項也隨機，每題 20 秒（遊戲設定），答錯會說明為什麼。"
       +(state.quizBest?"你的最佳紀錄 "+state.quizBest+" / "+QUIZ_PER_RUN+" 題。":"")
       +"先看下方示意題，長得就像正式題目。",
     btn:"開始問答"};
@@ -4312,7 +4539,7 @@ function showQuizStart(){
     +'<div class="opt"><span class="letter">B</span><span>6 人（5 名球員＋1 守門員）</span></div>'
     +'<div class="opt"><span class="letter">C</span><span>10 人</span></div>'
     +'<div class="opt"><span class="letter">D</span><span>12 人</span></div>'
-    +'<p class="sample-note">題庫 30 題隨機抽 12 題，每題 20 秒，答錯會說明為什麼。按上方開始就計時。</p>'
+    +'<p class="sample-note">題庫 30 題隨機抽 12 題，每題 20 秒（遊戲設定），答錯會說明為什麼。按上方開始就計時。</p>'
     +'</div></div>';
 }
 
@@ -4462,10 +4689,10 @@ function setupMode(){
     $("#sb-goals-label").textContent="進球";
     $("#sb-streak-label").textContent="連續進球";
     shoot.left=10;shoot.goals=0;shoot.streak=0;updateShootBoard();
-    $("#shoot-msg").textContent="球門只有 1.83 公尺見方，守門員站好就擋住大半！";
+    $("#shoot-msg").textContent="遊戲挑戰：射 10 球進 1.83 公尺球門，守門員站好就擋住大半！";
     $("#shoot-tip").textContent=controlMode==="motion"
-      ?"球先坐在你的桿網裡，瞄準時桿頭帶著球微動，揮桿瞬間球才離網飛出。體感射門（統一握法：右手握下半部、手機上端是桿頭）：先瞄準——手機往右十字就往右、往左就往左、抬高往上、壓低往下（同方向、不相反），十字移到想打的角落後，往那個方向握緊輕揮。揮速決定力量，揮得越穩落點越準。先看守門員桿子護住哪一側，瞄另一邊；輕揮就好，不要甩出手機。"
-      :"球先坐在你的桿網裡，選好角落桿頭會帶著球往那邊偏，出手瞬間球才離網飛出。每球有 6 秒出手時間（正式比賽是 30 秒射門計時），包含瞄準：先選角落，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回角落時點按出手。先看桿子護住哪一側，打反側或高低錯位的角落。"+(isNoMotion()?"鍵盤也可以：按 1–4 選角落，空白鍵鎖力量、再按一次出手。":"");
+      ?"遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依揮速換算的遊戲估算。球先坐在你的桿網裡，瞄準時桿頭帶著球微動，揮桿瞬間球才離網飛出。體感射門（統一握法：右手握下半部、手機上端是桿頭）：先瞄準——手機往右十字就往右、往左就往左、抬高往上、壓低往下（同方向、不相反），十字移到想打的角落後，往那個方向握緊輕揮。揮速決定力量，揮得越穩落點越準。先看守門員桿子護住哪一側，瞄另一邊；輕揮就好，不要甩出手機。"
+      :"遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依力量換算的遊戲估算。球先坐在你的桿網裡，選好角落桿頭會帶著球往那邊偏，出手瞬間球才離網飛出。包含瞄準：先選角落，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回角落時點按出手。先看桿子護住哪一側，打反側或高低錯位的角落。"+(isNoMotion()?"鍵盤也可以：按 1–4 選角落，空白鍵鎖力量、再按一次出手。":"");
     $("#aim-title").textContent=controlMode==="motion"?"體感瞄準＋揮桿":"力量";
     $("#aim-hint").textContent=controlMode==="motion"?"手機往哪傾，十字就往哪移，再輕揮":"游標到白色甜蜜區時點按鎖定";
     $("#power-track").style.visibility=controlMode==="motion"?"hidden":"visible";$("#power-cursor").style.left="0%";
@@ -4478,16 +4705,16 @@ function setupMode(){
     $("#sb-streak-label").textContent="連續撲救";
     goalie.left=10;goalie.saves=0;goalie.streak=0;resetGkStick();
     updateGoalieBoard();
-    $("#shoot-msg").textContent="你就是守門員！射手在正前方，擋下他的 10 球。";
+    $("#shoot-msg").textContent="遊戲挑戰：你就是守門員！射手在正前方，擋下他的 10 球。";
     $("#shoot-tip").textContent=controlMode==="motion"
-      ?"這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向。體感守門（統一握法）：傾斜手機移動你的大桿——手機往右大桿往你的右邊、往左往左邊、抬高護上角；低球把手機壓低，桿頭會翻朝下貼地封住低角（同方向、不相反）。越後面球速越快，低球也越多。"
-      :"這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向，不要被假晃騙。用手指或滑鼠在畫面上滑動／點選，你的大桿就移到那裡：球往你的左邊來就往左擋、上角舉高；低球往那一側往下滑，桿頭會翻朝下貼地封住低角。越後面球速越快，低球也越多。"+(isNoMotion()?"鍵盤也可以：方向鍵或 WASD 移桿，往下壓封低角。":"");
+      ?"遊戲挑戰：面對 10 球，來球速度數字是遊戲估算。這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向。體感守門（統一握法）：傾斜手機移動你的大桿——手機往右大桿往你的右邊、往左往左邊、抬高護上角；低球把手機壓低，桿頭會翻朝下貼地封住低角（同方向、不相反）。越後面球速越快，低球也越多。"
+      :"遊戲挑戰：面對 10 球，來球速度數字是遊戲估算。這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向，不要被假晃騙。用手指或滑鼠在畫面上滑動／點選，你的大桿就移到那裡：球往你的左邊來就往左擋、上角舉高；低球往那一側往下滑，桿頭會翻朝下貼地封住低角。越後面球速越快，低球也越多。"+(isNoMotion()?"鍵盤也可以：方向鍵或 WASD 移桿，往下壓封低角。":"");
     $("#aim-title").textContent="守門";
     $("#aim-hint").textContent=controlMode==="motion"?"傾斜移大桿，低球壓低手機桿頭朝下封角":"滑動移大桿，低球往下滑桿頭朝下封角";
     $("#power-track").style.visibility="hidden";
     $("#shoot-start").textContent="開始 10 球守門挑戰";
     $(".goal-dim").innerHTML='守住左右高低 · 球門 <span class="num">1.83 m × 1.83 m</span> 在你身後';
-    $("#scale-note").innerHTML="<b>你站在 1.83 × 1.83 公尺球門的正中央往外看</b>，球門框在你身旁和身後，理論上你看不到框——所以畫面裡沒有框。腳下的白弧是守門員區（crease），射手不能踏進來；地面左右兩端的短線和橘點提示你要守到的左右邊界，剩下的就是守住左右高低。你的守門員桿桿頭寬約 30 公分、比一般球桿寬，前景這支大桿就是你的——身體先站中央，大桿護住一側，看球出手再往那邊撲。";
+    $("#scale-note").innerHTML="<b>你站在 1.83 × 1.83 公尺球門的正中央往外看</b>，球門框在你身旁和身後，理論上你看不到框——所以畫面裡沒有框。腳下的白弧是守門區（crease），射手不能踏進來；地面左右兩端的短線和橘點提示你要守到的左右邊界，剩下的就是守住左右高低。你的守門員桿桿頭寬約 30 公分、比一般球桿寬，前景這支大桿就是你的——身體先站中央，大桿護住一側，看球出手再往那邊撲。";
   }
   ensureFoldCloses();
   showStartOverlay();
@@ -4714,7 +4941,7 @@ function lockPower(){
   if(aimRaf)cancelAnimationFrame(aimRaf);
   var kmh=Math.round(55+shoot.power*1.05); /* 力量換算球速約 55–160 km/h */
   shoot.speedKmh=kmh;
-  $("#aim-title").textContent="準度 · 約 "+kmh+" km/h";
+  $("#aim-title").textContent="準度 · 遊戲估算約 "+kmh+" km/h";
   $("#aim-hint").textContent="十字回角落中央時點按出手";
   $("#power-track").style.visibility="hidden";
   var amp=shoot.power<35?3.2:shoot.power<=85?4.6:7.2; /* 力量越大，準度晃得越兇 */
@@ -4792,7 +5019,7 @@ function resolveShot(cx,cy){
   gk.style.left=diveX+"%";
   gk.style.transform="translateX(-50%) rotate("+(diveDir*9)+"deg)";
   shoot.left--;
-  var speedTag=' <span class="speed-tag">射門速度 <span class="num">'+shoot.speedKmh+'</span> km/h</span>';
+  var speedTag=' <span class="speed-tag">射門速度約 <span class="num">'+shoot.speedKmh+'</span> km/h（遊戲估算）</span>';
   setTimeout(function(){
     if(goal){shoot.goals++;shoot.streak++;
       $("#shoot-msg").innerHTML=(shoot.streak>=3?"連進 "+shoot.streak+" 球！你讀懂他的桿子了。"
@@ -4820,27 +5047,30 @@ function endShoot(){
   var th=difficulty==="elite"?[5,3,2]:difficulty==="advanced"?[6,4,2]:[7,5,3];
   var rank=shoot.goals>=th[0]?(difficulty==="elite"?"菁英神射手":"神射手")
     :shoot.goals>=th[1]?"主力射手":shoot.goals>=th[2]?"潛力新秀":"入門學員";
+  var grade=shoot.goals>=th[0]?"S":shoot.goals>=th[1]?"A":shoot.goals>=th[2]?"B":"C";
   $("#shoot-msg").textContent="挑戰結束！";
   var avgSpeed=shoot.shotsTaken?Math.round(shoot.speedSum/shoot.shotsTaken):0;
   $("#shoot-result").innerHTML='<div class="result-card"><h3>射門 10 次，進了 '+shoot.goals+' 球</h3>'
     +'<p>難度：<b>'+DIFF[difficulty].label+'</b></p>'
-    +'<p>'+(shoot.shotsTaken?"平均射門速度約 "+avgSpeed+" km/h（遊戲估算，依力量換算）"
-      +(shoot.fastestGoal?"，最快進球 "+shoot.fastestGoal+" km/h。":"。"):"")+'</p>'
+    +'<p>'+(shoot.shotsTaken?"射門速度是遊戲估算（依力量換算）：平均約 "+avgSpeed+" km/h"
+      +(shoot.fastestGoal?"，最快進球約 "+shoot.fastestGoal+" km/h":"")+"。":"")+'</p>'
     +'<p>'+(shoot.goals>=5?"很強——球門只有 1.83 公尺見方，守門員的身體加桿子護住大半，進 5 球以上代表你讀桿子位置與選角時機都抓得很準。正式比賽裡，射手還會用假動作騙守門員先移動。"
       :shoot.goals>=3?"這正是新手的合理成績。訣竅是先看桿子在哪一邊、舉高還是放低，再打反側或高低錯位的貼柱角落。"
       :"別灰心，球門只有 1.83 公尺見方、守門員幾乎同高，桿子還會換邊護住一側。避開桿子那一邊，桿子放低打上角、舉高打低角，再試一次。")+'</p>'
-    +'<span class="rank-badge">稱號：'+rank+'</span></div>';
+    +'<span class="rank-badge">'+grade+' 級稱號：'+rank+'</span></div>';
   setLastResult("射門挑戰・"+DIFF[difficulty].label+"難度",
     "射門 10 次，進了 "+shoot.goals+" 球",
-    "最佳紀錄進 "+state.shootBest+" 球"+(shoot.fastestGoal?"　最快進球 "+shoot.fastestGoal+" km/h":""),
+    "最佳紀錄進 "+state.shootBest+" 球"+(shoot.fastestGoal?"　最快進球約 "+shoot.fastestGoal+" km/h（遊戲估算）":""),
     rank,
-    {big:shoot.goals,unit:"/ 10 球",kind:"shoot",
-     scenario:"我在射門挑戰完成了「"+rank+"」稱號",
-     share:"我在來玩袋棍球射門挑戰 10 次進 "+shoot.goals+" 球，拿到「"+rank+"」稱號，你能贏我嗎？",
-     lines:[avgSpeed?"平均射門速度約 "+avgSpeed+" km/h":"",
-            shoot.fastestGoal?"最快進球 "+shoot.fastestGoal+" km/h":"",
-            "最佳紀錄進 "+state.shootBest+" 球"].filter(function(t){return t})});
+    {big:shoot.goals,unit:"/ 10 球",kind:"shoot",grade:grade,
+     scenario:"我在射門挑戰拿下「"+rank+"」稱號",
+     share:"我在來玩袋棍球射門挑戰 10 次進 "+shoot.goals+" 球，拿下「"+grade+" 級"+rank+"」稱號，你能贏我嗎？",
+     lines:[shoot.fastestGoal?"最快進球約 "+shoot.fastestGoal+" km/h（遊戲估算）"
+            :avgSpeed?"平均射門速度約 "+avgSpeed+" km/h（遊戲估算）"
+            :state.shootBest>shoot.goals?"最佳紀錄進 "+state.shootBest+" 球"
+            :"球門 1.83 公尺見方"]});
   $("#shoot-start").textContent="再挑戰一次";showResult("shoot-result","shoot-start");
+  autoSharePreview();
   syncScrollLock();
 }
 
@@ -4945,7 +5175,7 @@ function nextGoalieShot(){
 function releaseGoalieShot(){
   if(!goalie.playing||goalie.phase!=="windup")return;
   goalie.phase="flight";goalie.releaseAt=performance.now();
-  $("#shoot-msg").innerHTML='來了！<span class="speed-tag"><span class="num">'+goalie.shot.speedKmh+'</span> km/h</span> 看方向撲救！';
+  $("#shoot-msg").innerHTML='來了！<span class="speed-tag">約 <span class="num">'+goalie.shot.speedKmh+'</span> km/h（遊戲估算）</span> 看方向撲救！';
   var t=goalie.shot.target,flight=goalie.shot.flight;
   var ball=$("#ball");
   /* 出手 follow-through：身體解旋、桿頭甩向落點那一側，球在這一瞬間離網朝你飛來 */
@@ -4995,11 +5225,11 @@ function judgeGoalieShot(){
     var reactText="";
     if(goalie.reactMs!==null){
       goalie.reactSum+=goalie.reactMs;goalie.reactCount++;
-      reactText="（反應 "+Math.round(goalie.reactMs)+" 毫秒）";
+      reactText="（遊戲內計時：反應約 "+Math.round(goalie.reactMs)+" 毫秒）";
     }else reactText="（站位早就對了）";
     if(goalie.shot.speedKmh>goalie.fastestSave)goalie.fastestSave=goalie.shot.speedKmh;
     $("#shoot-msg").innerHTML=(goalie.streak>=3?"連續撲救 "+goalie.streak+" 球！":"擋下了！")
-      +'攔下往你'+dirLabel+'來的 <span class="speed-tag"><span class="num">'+goalie.shot.speedKmh+'</span> km/h</span> 射門，'
+      +'攔下往你'+dirLabel+'來的 <span class="speed-tag">約 <span class="num">'+goalie.shot.speedKmh+'</span> km/h（遊戲估算）</span> 射門，'
       +(lowShot&&pressEff>0.5&&!bodyCover?"桿頭下壓貼地封住低角，把球撥出去。"
         :dStick<=coverR&&!bodyCover?"大桿正擋在那裡，把球撥出去。"
         :"身體站位正確，球打在護具上。")+reactText;
@@ -5008,7 +5238,7 @@ function judgeGoalieShot(){
     /* 球從你身邊飛進門：越過鏡頭放大消失 */
     ball.style.transition="width .3s ease-in, opacity .3s";
     ball.style.width="19%";ball.style.opacity="0";
-    $("#shoot-msg").innerHTML='這球 '+goalie.shot.speedKmh+' km/h 往你的'+dirLabel+'進了——'
+    $("#shoot-msg").innerHTML='這球約 '+goalie.shot.speedKmh+' km/h（遊戲估算）往你的'+dirLabel+'進了——'
       +(t.y<30?"上角要把大桿舉高到那一側，提早看射手拉桿方向。"
       :t.y>62?"低角要往那一側往下壓桿頭貼地封角（滑到低角／壓低手機），只平移或只舉高都來不及。"
       :"先守中央，看球離網方向再往那邊撲，別被假動作帶走。");
@@ -5027,28 +5257,31 @@ function endGoalie(){
   var th=difficulty==="elite"?[6,4,3]:difficulty==="advanced"?[7,5,3]:[8,6,4];
   var rank=goalie.saves>=th[0]?(difficulty==="elite"?"菁英守門員":"王牌守門員")
     :goalie.saves>=th[1]?"主力守門員":goalie.saves>=th[2]?"潛力守門員":"入門學員";
+  var grade=goalie.saves>=th[0]?"S":goalie.saves>=th[1]?"A":goalie.saves>=th[2]?"B":"C";
   $("#shoot-msg").textContent="挑戰結束！";
   $("#shoot-result").innerHTML='<div class="result-card"><h3>面對 10 球，擋下 '+goalie.saves+' 球</h3>'
     +'<p>難度：<b>'+DIFF[difficulty].label+'</b></p>'
-    +'<p>'+(goalie.fastestSave?"你攔下最快的射門是 "+goalie.fastestSave+" km/h"
+    +'<p>'+(goalie.fastestSave?"來球速度是遊戲估算：你攔下最快的射門約 "+goalie.fastestSave+" km/h"
       +(goalie.shotsFaced?"，面對的平均球速約 "+Math.round(goalie.speedSum/goalie.shotsFaced)+" km/h":"")+"。"
       :"")
-    +(avg!==null?"平均反應時間約 "+avg+" 毫秒。":"")
-    +(goalie.saves>=6?"守得漂亮！你已經抓到訣竅：站中央、大桿護住一側，看射手拉桿與球離網方向再撲，不被假動作騙走。正式比賽撲救後還要立刻第一傳發動反擊。"
+    +(avg!==null?"平均反應時間約 "+avg+" 毫秒（遊戲內計時）。":"")
+    +(goalie.saves>=6?"守得漂亮！你已經抓到訣竅：站中央、大桿護住一側，看射手拉桿與球離網方向再撲，不被假動作騙走。正式比賽裡，撲救後常立刻快速傳出（Outlet Pass）發動反擊。"
       :goalie.saves>=4?"不錯的開始。記住三件事：站球門中央、大桿護住一側（上角舉高、低角往下壓桿頭貼地封角）、看球離網方向不看假動作。"
       :"守門本來就難，球門 1.83 公尺見方、球速又快，球還直朝你飛來。先站中央、大桿護住一側，等球出手再往那邊撲，低球記得往下壓桿頭貼地封角，不要被射手的假動作帶走，再試一次。")+'</p>'
-    +'<span class="rank-badge">稱號：'+rank+'</span></div>';
+    +'<span class="rank-badge">'+grade+' 級稱號：'+rank+'</span></div>';
   setLastResult("守門挑戰・"+DIFF[difficulty].label+"難度",
     "面對 10 球，擋下 "+goalie.saves+" 球",
-    "最佳紀錄擋下 "+state.goalieBest+" 球"+(goalie.fastestSave?"　攔下最快 "+goalie.fastestSave+" km/h":""),
+    "最佳紀錄擋下 "+state.goalieBest+" 球"+(goalie.fastestSave?"　攔下最快約 "+goalie.fastestSave+" km/h（遊戲估算）":""),
     rank,
-    {big:goalie.saves,unit:"/ 10 球",kind:"goalie",
-     scenario:"我在守門挑戰完成了「"+rank+"」稱號",
-     share:"我在來玩袋棍球守門挑戰面對 10 球擋下 "+goalie.saves+" 球，拿到「"+rank+"」稱號，你能贏我嗎？",
-     lines:[goalie.fastestSave?"攔下最快射門 "+goalie.fastestSave+" km/h":"",
-            avg!==null?"平均反應時間約 "+avg+" 毫秒":"",
-            "最佳紀錄擋下 "+state.goalieBest+" 球"].filter(function(t){return t})});
+    {big:goalie.saves,unit:"/ 10 球",kind:"goalie",grade:grade,
+     scenario:"我在守門挑戰拿下「"+rank+"」稱號",
+     share:"我在來玩袋棍球守門挑戰面對 10 球擋下 "+goalie.saves+" 球，拿下「"+grade+" 級"+rank+"」稱號，你能贏我嗎？",
+     lines:[goalie.fastestSave?"攔下最快射門約 "+goalie.fastestSave+" km/h（遊戲估算）"
+            :avg!==null?"平均反應約 "+avg+" 毫秒（遊戲內計時）"
+            :state.goalieBest>goalie.saves?"最佳紀錄擋下 "+state.goalieBest+" 球"
+            :"球門 1.83 公尺見方"]});
   $("#shoot-start").textContent="再挑戰一次";showResult("shoot-result","shoot-start");
+  autoSharePreview();
   syncScrollLock();
 }
 /* 玩家移動自己的大桿：滑動或點選畫面位置，桿頭就往那裡擋（以你的左右為準） */
@@ -5874,7 +6107,7 @@ function setupCradle(){
   $$(".cradle-fg-move").forEach(function(el){el.style.transform="none"});
   $("#cradle-fg-ball").setAttribute("transform","translate(150 206)");
   $("#cradle-result").innerHTML="";
-  $("#cradle-msg").textContent="桿頭在肩旁，手腕小弧搖桿護球，跑完 250 公尺！";
+  $("#cradle-msg").textContent="遊戲挑戰：桿頭在肩旁，手腕小弧搖桿護球，跑完 250 公尺！";
   $("#cradle-tip").textContent=controlMode==="motion"
     ?"體感版（統一握法）：手腕小弧搖桿讓球貼網，手機往右傾往右閃、往左傾往左閃；防守者逼近時換邊，就是 split dodge 換手護球。"
     :"點按版：照節奏點「搖桿」小弧護球，防守者逼近時點左閃／右閃換邊，球桿會換手邊護球（split dodge）。"+(isNoMotion()?"鍵盤也可以：空白鍵搖桿，←/→ 閃躲。":"");
@@ -6075,6 +6308,7 @@ function endCradle(finished){
   updateCradleBoard();
   var rank=finished&&cradle.drops===0?(difficulty==="elite"?"菁英運球大師":"運球大師")
     :dist>=200?"主力持球者":dist>=120?"潛力持球者":"入門學員";
+  var grade=finished&&cradle.drops===0?"S":dist>=200?"A":dist>=120?"B":"C";
   $("#cradle-msg").textContent=finished?"跑完全程！":"挑戰結束！";
   var causeHtml=cradle.dropCauses.length
     ?'<p><b>掉球原因：</b></p><p>'+cradle.dropCauses.map(function(c,i){
@@ -6084,18 +6318,17 @@ function endCradle(finished){
     +'<p>難度：<b>'+DIFF[difficulty].label+'</b>，閃過 '+cradle.dodges+' 名防守者。</p>'+causeHtml
     +'<p>'+(finished?"你已經抓到搖桿護球的感覺：規律搖桿讓球靠離心力留在網裡，跑動中還能換邊護球。"
       :"下次記住三件事：規律搖桿不要停、穩定度保持綠色區、防守者來了提早換跑道。太慢就加快搖，太用力就放輕。")
-    +'</p><span class="rank-badge">稱號：'+rank+'</span></div>';
+    +'</p><span class="rank-badge">'+grade+' 級稱號：'+rank+'</span></div>';
   setLastResult("運球挑戰・"+DIFF[difficulty].label+"難度",
     "運球 "+dist+" 公尺",
     "掉球 "+cradle.drops+" 次　閃過 "+cradle.dodges+" 名防守者　最佳 "+state.cradleBest+" 公尺",
     rank,
-    {big:dist,unit:"公尺",kind:"cradle",
-     scenario:"我在運球挑戰完成了「"+rank+"」稱號",
-     share:"我在來玩袋棍球運球挑戰跑了 "+dist+" 公尺、掉球 "+cradle.drops+" 次，拿到「"+rank+"」稱號，你能贏我嗎？",
-     lines:[finished?"跑完全程！":"掉球 "+cradle.drops+" 次",
-            "閃過 "+cradle.dodges+" 名防守者",
-            "最佳紀錄 "+state.cradleBest+" 公尺"]});
+    {big:dist,unit:"公尺",kind:"cradle",grade:grade,
+     scenario:"我在運球挑戰拿下「"+rank+"」稱號",
+     share:"我在來玩袋棍球運球挑戰跑了 "+dist+" 公尺、掉球 "+cradle.drops+" 次，拿下「"+grade+" 級"+rank+"」稱號，你能贏我嗎？",
+     lines:["掉球 "+cradle.drops+" 次・閃過 "+cradle.dodges+" 名防守者"]});
   $("#cradle-start").textContent="再挑戰一次";showResult("cradle-result","cradle-start");
+  autoSharePreview();
   syncScrollLock();
 }
 $("#cradle-start").addEventListener("click",function(){
@@ -6486,7 +6719,7 @@ function pkApplyGoalie(p){ /* 滑動與體感傾斜共用同一個守門移桿�
 function pkClamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
 function pkShooterOf(shot){return shot%2===1?"host":"guest"} /* 每球交換，主隊先射 */
 function pkShotLabel(shot){
-  return shot<=10?shot+" / 10":"驟死輪 "+Math.ceil((shot-10)/2);
+  return shot<=10?shot+" / 10":"遊戲驟死輪 "+Math.ceil((shot-10)/2);
 }
 function pkDecided(H){
   /* 回傳 "host"/"guest"/null：提前鎖定勝負或驟死輪分出勝負 */
@@ -6828,6 +7061,15 @@ function pkResultFx(v){
   $("#pk-fx-sub").textContent=sub;
   if(win&&wasHidden)pkConfetti($("#pk-confetti"));
   if(!win)$("#pk-confetti").innerHTML="";
+  /* 結算自動跳圖卡預覽（同一場只跳一次，可分享也可跳過） */
+  var shareKey=v.winner+"|"+v.scoreH+"-"+v.scoreG;
+  if(pk._shareKey!==shareKey){
+    pk._shareKey=shareKey;
+    setTimeout(function(){
+      if(pk.lastView&&pk.lastView.phase==="done"&&pk.lastView.winner
+        &&$("#share-sheet").hidden)pkOpenShareCard();
+    },1400);
+  }
 }
 function pkResultSound(v){
   if(v.phase==="result"&&v.lastResult){
@@ -6888,14 +7130,14 @@ function pkOnlineView(H,side){
   }else if(H.phase==="aim"){
     roleText=mine
       ?(controlMode==="motion"
-        ?(calib.done?"你是射門員：傾斜瞄角落，往那邊輕揮手機出手"
-                    :"你是射門員：體感未校正，先校正或切點按點角落")
-        :"你是射門員（射門視角）：點一個角落出手")
+        ?(calib.done?"你是射手：傾斜瞄角落，往那邊輕揮手機出手"
+                    :"你是射手：體感未校正，先校正或切點按點角落")
+        :"你是射手（射門視角）：點一個角落出手")
       :(controlMode==="motion"
         ?(calib.done?"你是守門員：傾斜手機移桿擋住角落"
                     :"你是守門員：體感未校正，先校正或切點按滑動移桿")
         :"你是守門員（守門視角）：滑動移大桿，低球下滑封角");
-    if(!msg)msg=H.shot>10?"驟死輪：兩人各射一球，只有一人進球者勝。"
+    if(!msg)msg=H.shot>10?"遊戲驟死輪（遊戲對決規則）：兩人各射一球，只有一人進球者勝。"
       :"第 "+H.shot+" 球，"+pkNameOf(shooter)+"射門。";
   }else if(H.phase==="flight"){
     roleText=mine?"球已出手！"
@@ -7270,7 +7512,11 @@ function pkCleanName(v){
   return String(v||"").replace(/[\u0000-\u001f\u007f<>]/g,"")
     .replace(/\s+/g," ").trim().slice(0,10);
 }
-/* 代號不雅詞語限制：中英文常見髒話、辱罵與性暗示詞彙。
+/* 代號不雅/敏感詞語限制：中英文常見髒話、辱罵與性暗示詞彙，
+   加上政治人物/政黨/政治口號、宗教神祇與宗教辱罵、種族/族群歧視
+   與仇恨言論。一般宗教身分/職稱（基督徒、天主教徒、和尚、牧師）、
+   族群身分（黑人、原住民、穆斯林）、國家與一般政治詞（台灣、總統、
+   選舉）不擋；基督城、聖母峰、太陽花、阿拉伯等正常詞彙也不誤擋。
    檢查前先正規化：全形轉半形（NFKC）、小寫、簡體常見字轉繁體、
    leetspeak（@→a、1→i、$→s…）、去掉空格與符號（幹*你*娘、f.u.c.k
    都拼回來比對）、連續重複字壓縮（fuuuck）。短英文詞（cock／dick／
@@ -7299,16 +7545,67 @@ var PK_BAD_SUB=[
   "vagina","dildo","caonima","nmsl"];
 var PK_BAD_TOKEN={cock:1,dick:1,pussy:1,sex:1,anal:1,nude:1,boob:1,boobs:1,
   tit:1,tits:1,cum:1,cunt:1,ass:1,fuk:1,chink:1,cnm:1,tmd:1};
+var PK_SENSITIVE_SUB=[
+  /* 政治人物（知名現任/歷任領袖與主要候選人） */
+  "蔣介石","蔣經國","李登輝","陳水扁","馬英九","蔡英文","賴清德","柯文哲",
+  "韓國瑜","侯友宜","郭台銘","朱立倫","蘇貞昌","游錫堃","呂秀蓮","宋楚瑜",
+  "黃國昌","傅崐萁","蔣萬安","盧秀燕","蕭美琴",
+  "毛澤東","周恩來","鄧小平","江澤民","胡錦濤","習近平","溫家寶","李克強",
+  "朱鎔基","趙紫陽","王岐山","林鄭月娥","梁振英","希特勒","史達林",
+  /* 政黨與政治/極端組織 */
+  "國民黨","民進黨","民眾黨","時代力量","台灣基進","親民黨","台聯黨","綠黨",
+  "共產黨","中共","共和黨","民主黨","保守黨","工黨","自民黨","公明黨",
+  "納粹","法西斯","塔利班","哈馬斯","哈瑪斯","真主黨","基地組織",
+  /* 政治口號與敏感政治詞 */
+  "台獨","港獨","藏獨","疆獨","獨派","統派","藍營","綠營","賣台","台姦","漢姦",
+  "親共","反共","武統","留島不留人","中國統一","統一台灣","台灣獨立","香港獨立",
+  "西藏獨立","新疆獨立","光復香港","時代革命","反送中","抗中保台","法輪功",
+  "法輪大法","六四","天安門","白紙革命","太陽花學運","白色恐怖",
+  /* 宗教神祇與宗教辱罵（身分/職稱不擋，見 OK_STRIP） */
+  "耶穌","基督","耶和華","上帝","天主","聖母","真主","穆罕默德",
+  "可蘭經","古蘭經","佛祖","佛陀","釋迦牟尼","觀世音","阿彌陀佛","南無","菩薩",
+  "玉皇大帝","媽祖","關聖帝君","關公","土地公","城隍","閻羅王","閻王",
+  "撒旦","路西法","宙斯","濕婆","梵天","毗濕奴","神明","神像","神壇","佛像",
+  "異教徒","邪教","神棍","禿驢","賊禿",
+  /* 種族/族群歧視與仇恨言論 */
+  "黑鬼","黑奴","尼哥","支那","支豬","支豚","台巴子","大陸妹","外省豬","本省豬",
+  "番仔","生番","熟番","日本鬼子","小日本","倭寇","韓國棒子","高麗棒子",
+  "印度阿三","外籍新娘","菲傭","印傭","黃種人","回子","人妖","基佬","娘炮",
+  "白人至上","種族清洗","種族滅絕","南京大屠殺","滅族",
+  "中國人滾","台灣人滾","外國人滾","滾出台灣",
+  "chingchong","wetback","raghead","towelhead","zipperhead","redskin","sandnigger"];
+var PK_SENSITIVE_TOKEN={trump:1,biden:1,obama:1,putin:1,zelensky:1,hitler:1,
+  stalin:1,kmt:1,dpp:1,tpp:1,isis:1,nazi:1,nazis:1,jesus:1,christ:1,god:1,
+  allah:1,muhammad:1,buddha:1,satan:1,lucifer:1,jehovah:1,beaner:1,kike:1,
+  spic:1,gook:1,coon:1,honky:1,squaw:1,paki:1,fag:1,dyke:1,tranny:1};
+PK_BAD_SUB=PK_BAD_SUB.concat(PK_SENSITIVE_SUB);
+for(var pkSensK in PK_SENSITIVE_TOKEN)PK_BAD_TOKEN[pkSensK]=1;
 var PK_NAME_CHAR_MAP={"妈":"媽","贱":"賤","鸡":"雞","阴":"陰","龟":"龜",
   "脑":"腦","废":"廢","杂":"雜","种":"種","骚":"騷","货":"貨","茎":"莖",
   "睾":"睪","阳":"陽","懒":"懶","经":"經","兽":"獸","猪":"豬","头":"頭",
   "门":"門","爱":"愛","约":"約","点":"點","体":"體","处":"處","强":"強",
-  "奸":"姦","恋":"戀","马":"馬","摆":"擺","干":"幹","残":"殘","装":"裝"};
+  "奸":"姦","恋":"戀","马":"馬","摆":"擺","干":"幹","残":"殘","装":"裝",
+  "习":"習","泽":"澤","涛":"濤","锦":"錦","邓":"鄧","韩":"韓","国":"國","赖":"賴",
+  "铭":"銘","伦":"倫","苏":"蘇","贞":"貞","锡":"錫","黄":"黃","万":"萬","卢":"盧",
+  "萧":"蕭","党":"黨","众":"眾","时":"時","亲":"親","绿":"綠","产":"產","独":"獨",
+  "轮":"輪","华":"華","统":"統","卖":"賣","汉":"漢","圣":"聖","玛":"瑪","亚":"亞",
+  "观":"觀","萨":"薩","关":"關","阎":"閻","罗":"羅","湿":"濕","稣":"穌","释":"釋",
+  "弥":"彌","极":"極","营":"營","蓝":"藍","湾":"灣","陆":"陸","蒋":"蔣","陈":"陳",
+  "吕":"呂","莲":"蓮","谢":"謝","长":"長","东":"東","来":"來","温":"溫","宝":"寶",
+  "镕":"鎔","赵":"趙","郑":"鄭","纳":"納","进":"進","联":"聯","组":"組","织":"織",
+  "杀":"殺","灭":"滅","绝":"絕","场":"場","学":"學","运":"運","动":"動","达":"達",
+  "广":"廣","历":"歷","称":"稱","语":"語","维":"維","尔":"爾","恶":"惡","军":"軍",
+  "肠":"腸","庙":"廟","坛":"壇","像":"像"};
 /* 含敏感子字串的正常詞彙先拿掉再比對，避免誤擋 */
-var PK_NAME_OK_STRIP=["垃圾車","垃圾桶","垃圾分類","垃圾袋","做愛心"];
+var PK_NAME_OK_STRIP=["垃圾車","垃圾桶","垃圾分類","垃圾袋","做愛心",
+  "基督城","聖母峰","菩薩心腸","天主教","基督教","基督徒","六十四"];
 function pkNameBad(v){
   var clean=pkCleanName(v);
   if(!clean)return false;
+  /* 純數字政治/歧視代稱與納粹符號：以原始輸入比對，避免 leetspeak
+     正規化把數字吃掉；前後須非數字，免得誤擋一般數字代號 */
+  if(/(^|[^0-9])(1450|8964|426)([^0-9]|$)/.test(clean))return true;
+  if(clean.indexOf("卐")>=0)return true;
   var s=clean;
   try{s=s.normalize("NFKC")}catch(e){}
   s=s.toLowerCase().replace(/./g,function(ch){
@@ -7353,8 +7650,8 @@ function pkCheckMyName(){ /* 開始/進場/選邊前把關：命中提示換代�
   pkMarkNameInput($("#pk-my-name"),$("#pk-name-error"),bad);
   if(!bad)return true;
   pk.myName="";
-  pkStatus("這個代號含有不雅詞語，請換一個代號再開始。");
-  toast("代號含有不雅詞語，請換一個代號");
+  pkStatus("這個代號含有不雅或敏感詞語，請換一個代號再開始。");
+  toast("代號含有不雅或敏感詞語，請換一個代號");
   var el=$("#pk-my-name");
   if(el&&el.offsetParent!==null){el.focus();el.select()}
   return false;
@@ -7393,7 +7690,7 @@ function pkResultShareText(mode,side,winner,scoreH,scoreG,nameH,nameG){
     var winScenario="我（"+myWinName+"）剛以 "+winScore+"："+loseScore
       +" 贏了（"+oppWinName+"）的 PK 賽";
     return{scenario:winScenario,share:winScenario+"，你也來挑戰我！",
-      challenge:null};
+      cardTitle:"我贏了",cardScenario:"打完一場 PK 賽，手感正熱",challenge:null};
   }
   if(side==="host"||side==="guest"){
     var myScore=side==="host"?scoreH:scoreG;
@@ -7402,12 +7699,13 @@ function pkResultShareText(mode,side,winner,scoreH,scoreG,nameH,nameG){
       +(side==="host"?nameG:nameH)+"）打完一場 PK 賽，比分 "
       +myScore+"："+oppScore;
     return{scenario:loseScenario,share:loseScenario+"，再來一場！",
+      cardTitle:"我輸了",cardScenario:"這一場先記在帳上",
       challenge:"再來一場，下一場討回來！"};
   }
   var neutralScenario="（"+nameH+"）剛跟（"+nameG+"）打完一場 PK 賽，比分 "
     +scoreH+"："+scoreG;
   return{scenario:neutralScenario,share:neutralScenario+"，你也來挑戰！",
-    challenge:null};
+    cardTitle:"贏家出爐",cardScenario:"一場 PK 賽打完",challenge:null};
 }
 function pkScoreLabel(){return pkNameOf("host")+" : "+pkNameOf("guest")}
 function pkScoreText(h,g){
@@ -7433,7 +7731,7 @@ function pkApplyMyName(){ /* 打字即同步（節流）：名單、對手、觀
    命中不雅詞語即時紅框提示，且只同步空代號，不把不雅代號送出去 */
   var nameBad=pkMyNameBad();
   pkMarkNameInput($("#pk-my-name"),$("#pk-name-error"),nameBad);
-  if(!nameBad&&$("#pk-status").textContent.indexOf("不雅詞語")>=0)pkStatus("");
+  if(!nameBad&&$("#pk-status").textContent.indexOf("敏感詞語")>=0)pkStatus("");
   pkReadMyName();pkSyncNames();
   var me=pk.members.filter(function(m){return m.id===pk.myId})[0];
   if(me)me.name=pk.myName;
@@ -8293,7 +8591,7 @@ function pkScan(){
       pkStatus("相機開啟失敗，請改用貼上配對碼。");
     });
 }
-/* 回合制：同一支手機，射門員秘密選角落 → 交給守門員選站位 → 揭曉 */
+/* 回合制：同一支手機，射手秘密選角落 → 交給守門員選站位 → 揭曉 */
 function pkLocalView(L){
   var shooter=pkShooterOf(L.shot);
   var shooterName=pkNameOf(shooter);
@@ -8306,7 +8604,7 @@ function pkLocalView(L){
     roleText:"",msg:""};
   if(L.phase==="cover-shooter"){
     v.roleText="回合制 PK";
-    v.coverText="第 "+L.shot+" 球：把手機交給射門員（"+shooterName+"）";
+    v.coverText="第 "+L.shot+" 球：把手機交給射手（"+shooterName+"）";
     v.msg="守門員先不要看畫面。";
   }else if(L.phase==="aim"){
     v.roleText=shooterName+(controlMode==="motion"
@@ -8319,7 +8617,7 @@ function pkLocalView(L){
   }else if(L.phase==="cover-goalie"){
     v.roleText="回合制 PK";
     v.coverText="已選好角落。把手機交給守門員（"+goalieName+"）";
-    v.msg="射門員不要提示方向。";
+    v.msg="射手不要提示方向。";
   }else if(L.phase==="goalie"){
     v.roleText=goalieName+(controlMode==="motion"&&calib.done
       ?" 守門（守門視角）：傾斜手機選站位":" 守門（守門視角）：滑動移大桿，低球下滑封角");
@@ -8357,8 +8655,8 @@ function pkStartLocal(){
   if(badEl||(!homeRaw&&pkMyNameBad())){
     if(!homeRaw&&pkMyNameBad()&&!badEl)pkCheckMyName();
     else{
-      pkStatus("代號含有不雅詞語，請換一個代號再開始。");
-      toast("代號含有不雅詞語，請換一個代號");
+      pkStatus("代號含有不雅或敏感詞語，請換一個代號再開始。");
+      toast("代號含有不雅或敏感詞語，請換一個代號");
       var fold=badEl&&badEl.closest?badEl.closest("details"):null;
       if(fold)fold.open=true;
       if(badEl&&badEl.offsetParent!==null){badEl.focus();badEl.select()}
@@ -8579,7 +8877,7 @@ function watchRender(s){
   }
   var phase=$("#watch-phase"),sub=$("#watch-sub"),banner=$("#watch-banner");
   banner.className="watch-banner";banner.textContent="";
-  var shotLabel=s.shot>10?"驟死輪":"第 "+s.shot+" 球";
+  var shotLabel=s.shot>10?"遊戲驟死輪":"第 "+s.shot+" 球";
   if(s.phase==="waiting"){
     setRoles("主隊","","客隊","");
     phase.textContent=s.started?nameH+"、"+nameG+"連線中…":"等待開賽者開球…";
@@ -8640,6 +8938,18 @@ function watchRender(s){
   var watchShareBtn=$("#watch-share-result");
   if(watchShareBtn)watchShareBtn.hidden=!((s.phase==="done"||s.phase==="ended")
     &&(s.winner==="host"||s.winner==="guest"));
+  /* 觀賽結算自動跳圖卡預覽（同一場只跳一次，可分享也可跳過） */
+  if((s.phase==="done"||s.phase==="ended")
+    &&(s.winner==="host"||s.winner==="guest")){
+    var wKey=s.winner+"|"+s.scoreH+"-"+s.scoreG;
+    if(watch._shareKey!==wKey){
+      watch._shareKey=wKey;
+      setTimeout(function(){
+        if(watch.state&&(watch.state.phase==="done"||watch.state.phase==="ended")
+          &&$("#share-sheet").hidden)watchOpenShareCard();
+      },1400);
+    }
+  }else watch._shareKey=null;
 }
 function watchCleanup(){
   watch.gen++;
@@ -8793,23 +9103,24 @@ $("#pk-watch-share-close").addEventListener("click",function(){
   $("#pk-watch-share").hidden=true;
 });
 $("#watch-exit").addEventListener("click",pkExitWatch);
-$("#watch-share-result").addEventListener("click",function(){
+function watchOpenShareCard(){
   var s=watch.state;
   if(!s||(s.phase!=="done"&&s.phase!=="ended")
     ||!(s.winner==="host"||s.winner==="guest"))return;
   var nameH=pkSafeName(s.nameH)||"主隊",nameG=pkSafeName(s.nameG)||"客隊";
   var winnerName=s.winner==="host"?nameH:nameG;
-  setLastResult("PK 觀賽・"+nameH+" vs "+nameG,
+  setLastResult("PK 觀賽・遊戲對決",
     winnerName+" 以 "+s.scoreH+"："+s.scoreG+" 獲勝",
-    "每人射 5 球・平手驟死輪","",
-    {big:s.scoreH+" : "+s.scoreG,unit:winnerName+" 獲勝",kind:"pk",
+    "","",
+    {big:s.scoreH+" : "+s.scoreG,unit:"贏家出爐",kind:"pk",
      scenario:"我剛觀賞了一場精采 PK 賽",
      challenge:"看得我也想下場試試身手！",
      share:"我剛觀賞了一場（"+nameH+"）對（"+nameG+"）"
        +s.scoreH+"："+s.scoreG+" 的精采 PK 賽，看得我也想下場試試身手！",
-     lines:[nameH+" vs "+nameG,"每人射 5 球・平手驟死輪"]});
+     versus:nameH+" vs "+nameG});
   shareResult();
-});
+}
+$("#watch-share-result").addEventListener("click",watchOpenShareCard);
 $("#watch-fullscreen").addEventListener("click",function(){
   var el=$("#watch-screen");
   try{
@@ -8880,7 +9191,7 @@ $("#pk-local-guest").addEventListener("input",pkMarkLocalNames);
 $("#pk-my-name").addEventListener("keydown",function(e){
   if(e.key==="Enter")e.target.blur();
 });
-$("#pk-share-result").addEventListener("click",function(){
+function pkOpenShareCard(){
   var v=pk.lastView;
   if(!v||v.phase!=="done"||!v.winner)return;
   /* 分享句依贏/輸/中性調整口吻（pkResultShareText），雙方代號都帶
@@ -8890,15 +9201,15 @@ $("#pk-share-result").addEventListener("click",function(){
   var text=pkResultShareText(pk.mode,pk.side,v.winner,
     v.scoreH,v.scoreG,nameH,nameG);
   var scenario=text.scenario,share=text.share,challenge=text.challenge;
-  setLastResult("PK 球賽・"+nameH+" vs "+nameG,
+  setLastResult("PK 遊戲對決",
     winnerName+" 以 "+v.scoreH+"："+v.scoreG+" 獲勝",
-    "每人射 5 球・平手驟死輪",
-    pk.mode!=="local"&&v.winner===pk.side?"PK 贏家":"",
-    {big:v.scoreH+" : "+v.scoreG,unit:winnerName+" 獲勝",kind:"pk",
-     scenario:scenario,share:share,challenge:challenge,
-     lines:[nameH+" vs "+nameG,"每人射 5 球・平手驟死輪"]});
+    "","",
+    {big:v.scoreH+" : "+v.scoreG,unit:text.cardTitle||"贏家出爐",kind:"pk",
+     scenario:text.cardScenario||scenario,share:share,challenge:challenge,
+     versus:nameH+" vs "+nameG});
   shareResult();
-});
+}
+$("#pk-share-result").addEventListener("click",pkOpenShareCard);
 /* PK 操作方式切換：點按保留、隨時可切；體感共用統一握法校正 */
 $$(".pk-ctrl-btn").forEach(function(b){
   b.addEventListener("click",function(){
@@ -9047,6 +9358,7 @@ function finishQuiz(){
   var total=quiz.order.length;
   if(quiz.score>state.quizBest){state.quizBest=quiz.score;renderProgress()}
   var rank=quiz.score>=11?"教練團等級":quiz.score>=8?"資深球迷":quiz.score>=6?"入門畢業生":"入門學員";
+  var grade=quiz.score>=11?"S":quiz.score>=8?"A":quiz.score>=6?"B":"C";
   var review="";
   if(quiz.missed.length){
     review='<div class="quiz-review"><h4>錯題回顧（'+quiz.missed.length+' 題）</h4>'
@@ -9064,22 +9376,22 @@ function finishQuiz(){
     +'<h3>答對 '+quiz.score+' / '+total+' 題</h3>'
     +'<p>'+(quiz.score>=8?"規則掌握得很好，下次看轉播你能幫朋友解說了。"
       :"先看下方錯題回顧把觀念補起來，再挑戰一次會抽到不同題目。")+'</p>'
-    +'<span class="rank-badge">稱號：'+rank+'</span>'
+    +'<span class="rank-badge">'+grade+' 級稱號：'+rank+'</span>'
     +'<div class="btn-row" style="justify-content:center"><button class="btn" id="quiz-again">再挑戰一次</button>'
     +'<button class="btn green" id="share-quiz">分享成績卡</button>'
     +'<button class="btn ghost" id="quiz-levels">去闖關學習</button></div>'
     +review+'</div>';
   setLastResult("規則問答","答對 "+quiz.score+" / "+total+" 題",
     "最佳紀錄 "+state.quizBest+" / "+total+" 題",rank,
-    {big:quiz.score,unit:"/ "+total+" 題",kind:"quiz",
-     scenario:"我在規則問答完成了「"+rank+"」稱號",
-     share:"我在來玩袋棍球規則問答答對 "+quiz.score+" / "+total+" 題，拿到「"+rank+"」稱號，你能贏我嗎？",
-     lines:[quiz.missed.length?"錯題 "+quiz.missed.length+" 題，複習後再戰":"全對，沒有錯題",
-            "最佳紀錄 "+state.quizBest+" / "+total+" 題"]});
+    {big:quiz.score,unit:"/ "+total+" 題",kind:"quiz",grade:grade,
+     scenario:"我在規則問答拿下「"+rank+"」稱號",
+     share:"我在來玩袋棍球規則問答答對 "+quiz.score+" / "+total+" 題，拿下「"+grade+" 級"+rank+"」稱號，你能贏我嗎？",
+     lines:[quiz.missed.length?"錯題複習後再戰":"題庫 "+QUIZ.length+" 題，下一局換題目"]});
   saveProgress();
   $("#share-quiz").addEventListener("click",shareResult);
   $("#quiz-again").addEventListener("click",startQuiz);
   $("#quiz-levels").addEventListener("click",function(){show("levels")});
+  autoSharePreview();
 }
 
 
