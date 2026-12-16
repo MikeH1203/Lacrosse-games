@@ -1374,10 +1374,14 @@ details.fold[open] .rhythm-beats i{animation:rhythmBeat 2.6s ease-in-out infinit
    3 名裁判慢跑輪換角色提早落位，不跟球員拚速度。 */
 .field-box .flow-ball,.field-box .flow-trail,.field-box .flow-pass,.field-box .flow-event{opacity:0;pointer-events:none}
 .field-box .flow-stick{opacity:0}
-.field-box .flow-caption{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;
+/* 說明字幕在球場外（球場正下方、圖例上方），不疊在場內擋下半部球員/裁判；
+   固定兩行高，換句時版面不跳。流動時隱藏站位註腳，騰出空間給字幕，
+   一屏版面不被擠爆（桌機/平板另有球場縮放，見下方媒體查詢）。 */
+.flow-caption{display:none;flex:none;margin-top:8px;min-height:54px;
   background:rgba(7,25,45,.92);color:#fff;border-radius:12px;padding:8px 12px;
-  font-size:13px;font-weight:800;line-height:1.45;text-align:center;display:none}
-.field-box.flow-on .flow-caption{display:block}
+  font-size:13px;font-weight:800;line-height:1.45;text-align:center}
+.field-box.flow-on + .flow-caption{display:flex;align-items:center;justify-content:center}
+#screen-field:has(.field-box.flow-on) .field-note{display:none}
 .field-box.flow-on .hl{opacity:0!important;animation:none}
 .field-box.flow-on .flow-ball{opacity:1}
 .field-box.flow-on .flow-stick{opacity:.9}
@@ -1412,8 +1416,12 @@ details.fold[open] .rhythm-beats i{animation:rhythmBeat 2.6s ease-in-out infinit
   #screen-field .clock-banner{grid-column:1;grid-row:2;padding:5px 14px;margin-bottom:6px}
   #screen-field .field-box{grid-column:1;grid-row:3;justify-self:center;
     width:min(100%,max(320px,calc((var(--app-h) - var(--navh) - 162px)*1.795)))}
-  #screen-field .field-legend{grid-column:1;grid-row:4}
-  #screen-field .field-note{grid-column:1;grid-row:5}
+  /* 流動時字幕在球場下方佔一列（註腳同時隱藏）：球場略縮，左欄仍一屏完整 */
+  #screen-field:has(.field-box.flow-on) .field-box{
+    width:min(100%,max(320px,calc((var(--app-h) - var(--navh) - 204px)*1.795)))}
+  #screen-field .flow-caption{grid-column:1;grid-row:4}
+  #screen-field .field-legend{grid-column:1;grid-row:5}
+  #screen-field .field-note{grid-column:1;grid-row:6}
   #screen-field .field-side{grid-column:2;grid-row:2/7;display:flex;flex-direction:column;
     gap:12px;min-height:0}
   #screen-field .chip-row{margin:0}
@@ -1424,6 +1432,9 @@ details.fold[open] .rhythm-beats i{animation:rhythmBeat 2.6s ease-in-out infinit
 @media(min-width:640px) and (max-width:899px){
   #screen-field .field-box{margin-inline:auto;
     width:min(100%,max(300px,calc((var(--app-h) - var(--navh) - 312px)*1.795)))}
+  /* 流動時字幕佔球場下方一列：球場略縮，圖例/按鈕/說明仍同屏 */
+  #screen-field:has(.field-box.flow-on) .field-box{
+    width:min(100%,max(300px,calc((var(--app-h) - var(--navh) - 348px)*1.795)))}
 }
 
 /* ===== 桌機全站檢查（首頁/闖關/球場/挑戰/速查）=====
@@ -2574,8 +2585,8 @@ body.watch-on .bottom-nav{display:none}
         <text x="360" y="392" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">70 m</text>
         <text x="16" y="194" fill="#fff" font-size="15" font-weight="bold" transform="rotate(-90 16 194)" text-anchor="middle">36 m</text>
       </svg>
-      <div class="flow-caption" id="flow-caption" role="status"></div>
     </div>
+    <div class="flow-caption" id="flow-caption" role="status"></div>
     <div class="field-legend" aria-label="圖例">
       <span class="li"><span class="legend-dot" style="background:#123a6d;color:#fff">1</span>深藍隊球員（1–5 號）</span>
       <span class="li"><span class="legend-dot" style="background:#fff;color:#123a6d;border-color:#123a6d">1</span>白隊球員（1–5 號）</span>
