@@ -136,7 +136,7 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
 .mode-card h3{margin:2px 0 6px;font-size:19px;font-weight:900}
 .mode-card p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px}
 .mode-card .go{margin-top:10px;font-weight:900;color:var(--orange);font-size:14px}
-/* 首頁能力條：一行文字融入玩法區，不加框不堆色塊；前兩項是入口（射門／PK 直達） */
+/* 首頁能力條：一行文字融入玩法區，不加框不堆色塊；前兩項是入口（射門／射門對決 直達） */
 .cap-strip{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 12px;
   font-size:13.5px;font-weight:800;color:var(--muted);line-height:1.4}
 .cap-strip button{background:none;border:0;padding:2px 0;font:inherit;color:var(--ink);
@@ -145,7 +145,7 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
 .cap-strip .cap-dot{color:var(--orange);font-weight:900}
 .cap-strip .cap-plain{white-space:nowrap}
 @media(max-width:639px){.cap-strip{flex-wrap:nowrap;gap:6px;margin:0 0 7px;font-size:12.5px}}
-/* 首頁 PK 獨立入口：重點新功能一條深色橫幅直達 PK 頁籤，高度從玩法格借、不堆疊 */
+/* 首頁 射門對決 獨立入口：重點新功能一條深色橫幅直達 射門對決頁籤，高度從玩法格借、不堆疊 */
 .pk-banner{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
   background:var(--navy);color:#fff;border:0;border-radius:16px;padding:12px 14px;
   margin:0 0 12px;box-shadow:var(--shadow)}
@@ -1241,9 +1241,9 @@ body.game-lock{position:fixed;inset:0;width:100%}
 }
 
 /* ===== 首頁兩大主軸：學習／體感遊戲 =====
-   取代四張玩法卡＋能力條＋PK 橫幅三層堆疊：一屏只剩兩個大入口，
+   取代四張玩法卡＋能力條＋射門對決 橫幅三層堆疊：一屏只剩兩個大入口，
    每張卡標題一行、說明一行、四個子入口一列，內容高度遠小於分到的格子，
-   不用 overflow:hidden 硬裁，文字不會被切。PK 在體感卡內橘底突出。 */
+   不用 overflow:hidden 硬裁，文字不會被切。射門對決 在體感卡內橘底突出。 */
 .axis-grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:760px){.axis-grid{grid-template-columns:1fr 1fr}}
 .axis-card{background:var(--surface);border:1.5px solid transparent;border-radius:var(--radius);
@@ -1283,7 +1283,7 @@ body.game-lock{position:fixed;inset:0;width:100%}
   #screen-home .axis-subs button{min-height:38px;padding:7px 1px}
 }
 
-/* ===== 首頁簡化：進度收成一行、PK 標新功能 =====
+/* ===== 首頁簡化：進度收成一行、射門對決 標新功能 =====
    主視覺一句話講完規格（不再四格數據），進度只剩 XP/星星＋進度條＋下一步，
    兩大主軸卡拿到更多高度，文字不裁切。重置只在有進度時出現。 */
 .progress-strip{display:flex;align-items:center;gap:10px;padding:10px 14px}
@@ -1378,7 +1378,8 @@ details.fold[open] .rhythm-beats i:nth-child(2){animation-delay:.65s}
 details.fold[open] .rhythm-beats i:nth-child(3){animation-delay:1.3s}
 details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 
-/* ===== 即時 PK 原型（WebRTC 點對點／手動配對／回合制）===== */
+/* ===== 即時射門對決 原型（WebRTC 點對點／手動配對／回合制）===== */
+#screen-challenge #tab-pk{flex:1.55;white-space:nowrap} /* 四字頁籤給寬一點，手機不換行 */
 #screen-challenge[data-tab="pk"] .control-row,
 #screen-challenge[data-tab="pk"] .start-bar{display:none!important}
 #panel-pk{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;
@@ -1447,7 +1448,7 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 .pk-conn[data-state="lost"] i{background:var(--red)}
 .pk-wait-actions{margin-top:8px}
 .pk-wait-actions[hidden]{display:none}
-/* PK 三視角（與前面射門／守門模式同一套畫面）：
+/* 射門對決 三視角（與前面射門／守門模式同一套畫面）：
    射門視角＝球門框＋守門員全身＋你的前景桿（球在桿網 pocket）；
    守門視角＝守門員第一人稱（站在門裡看不到框，crease 地面弧＋射手正面對你＋你的前景大桿，
    左右以守門員自己為準，所以與射門視角左右鏡像）；
@@ -1504,7 +1505,7 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
   background:radial-gradient(circle at 35% 30%,#fff,#cfd8dc);
   box-shadow:0 4px 10px rgba(0,0,0,.4);transform:translate(-50%,-50%);
   left:50%;top:88.6%;pointer-events:none}
-/* PK 體感射門瞄準十字：傾斜移動，角落亮起後輕揮出手 */
+/* 射門對決 體感射門瞄準十字：傾斜移動，角落亮起後輕揮出手 */
 .pk-aim{position:absolute;z-index:8;width:34px;height:34px;margin:-17px 0 0 -17px;
   left:50%;top:43%;pointer-events:none;display:none;border:3px solid rgba(255,217,77,.95);
   border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.45)}
@@ -1536,7 +1537,7 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 #pk-msg{min-height:44px}
 .pk-game-actions{justify-content:center;margin-top:4px}
 .pk-ctrl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 2px}
-/* PK 首次設定摺頁：大按鈕選點按/體感，選完收合；之後記住偏好不再跳出。
+/* 射門對決 首次設定摺頁：大按鈕選點按/體感，選完收合；之後記住偏好不再跳出。
    沿用開始設定的分段選擇器，底色改淺色融入大廳卡片，不另堆色塊。 */
 .pk-setup{border:1.5px solid rgba(245,179,1,.65)}
 .pk-setup[hidden]{display:none}
@@ -1549,17 +1550,17 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 #screen-challenge .pk-ctrl-row .control-label{display:inline;font-weight:900;font-size:14.5px}
 .pk-game-actions .control-switch button{padding:6px 14px;min-height:34px;font-size:13.5px}
 html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
-/* PK 面板內部可捲（開賽表單），舞台拖曳不捲頁 */
+/* 射門對決 面板內部可捲（開賽表單），舞台拖曳不捲頁 */
 #panel-pk,#panel-pk *{touch-action:pan-y;overscroll-behavior:contain;
   -webkit-user-select:text;user-select:text}
 #panel-pk .pk-stage,#panel-pk .pk-stage *{touch-action:none;-webkit-user-select:none;user-select:none}
 #panel-pk input,#panel-pk textarea{touch-action:manipulation;
   scroll-margin-top:96px;scroll-margin-bottom:28px}
-/* 打字中：底部導覽先收起（不浮在鍵盤上跳），PK 面板底部留白讓輸入框
+/* 打字中：底部導覽先收起（不浮在鍵盤上跳），射門對決 面板底部留白讓輸入框
    能捲到鍵盤上方；版面高度由 --app-h 凍結，不跟鍵盤縮放 */
 body.kb-typing .bottom-nav{display:none}
 body.kb-typing .pk-lobby{padding-bottom:42vh}
-/* ===== PK 球賽：一個人開賽邀請大家，進球場後選選手一/選手二/觀賽（像選搖桿）===== */
+/* ===== 射門對決：一個人開賽邀請大家，進球場後選選手一/選手二/觀賽（像選搖桿）===== */
 .pk-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
 .pk-steps li{font-size:12.5px;font-weight:900;color:var(--muted);background:var(--surface2);
   border:1px solid var(--line);border-radius:999px;padding:5px 11px}
@@ -1692,7 +1693,7 @@ body.watch-on .bottom-nav{display:none}
   .watch-score{font-size:clamp(64px,20vw,110px)}
 }
 
-/* ===== 第一批：LINE/FB 提示、PK 名字、連線備案 ===== */
+/* ===== 第一批：LINE/FB 提示、射門對決 名字、連線備案 ===== */
 .inapp-banner{background:var(--navy);color:#fff;padding:12px 16px calc(12px);
   display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;
   position:relative;z-index:60}
@@ -1733,7 +1734,7 @@ body.watch-on .bottom-nav{display:none}
   text-overflow:ellipsis}
 @media(max-width:420px){.pk-local-names{grid-template-columns:1fr 1fr;gap:8px}}
 
-/* ===== PK 簡化：一屏只留開賽動作，說明收進摺疊 ===== */
+/* ===== 射門對決 簡化：一屏只留開賽動作，說明收進摺疊 ===== */
 .pk-lobby{gap:8px}
 .pk-sub{margin:0!important;font-size:14px}
 .pk-name-row{margin:12px 0 0}
@@ -1770,7 +1771,7 @@ body.watch-on .bottom-nav{display:none}
 .pk-room-secondary{justify-content:center}
 .pk-room-secondary .btn{color:var(--muted)}
 @media(max-width:420px){.pk-join-label{display:none}}
-/* ===== PK 參賽／觀賽＋中圈爭球（Draw）===== */
+/* ===== 射門對決 參賽／觀賽＋中圈爭球（Draw）===== */
 .pk-slots{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pk-slot[data-role="play"] .slot-name{color:var(--green)}
 .pk-slot.sel[data-role="play"]{border-color:var(--green);background:rgba(20,154,78,.10)}
@@ -1949,7 +1950,7 @@ body.watch-on .bottom-nav{display:none}
   var banner=document.getElementById("inapp-banner");
   var isIOS=/iPhone|iPad|iPod/i.test(ua);
   document.getElementById("inapp-text").innerHTML=
-    "你正在 <b>"+app+" 內建瀏覽器</b>開啟，體感與 PK 連線可能不穩。"
+    "你正在 <b>"+app+" 內建瀏覽器</b>開啟，體感與射門對決連線可能不穩。"
     +"建議點右上角「⋯」選「用 "+(isIOS?"Safari":"Chrome")+" 開啟」，"
     +"或複製連結貼到 "+(isIOS?"Safari":"Chrome")+"。";
   banner.hidden=false;
@@ -2030,14 +2031,14 @@ body.watch-on .bottom-nav{display:none}
         <div class="axis-card axis-game" data-axis="game">
           <div class="axis-head">
             <span class="mode-ico" style="background:var(--orange)"><svg class="lax-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg></span>
-            <span class="axis-title"><h3 id="home-game-title">體感遊戲</h3><p id="home-game-desc">揮手機玩，PK 即時球賽</p></span>
+            <span class="axis-title"><h3 id="home-game-title">體感遊戲</h3><p id="home-game-desc">揮手機玩，射門對決即時開打</p></span>
             <span class="axis-rec">推薦先走這條</span>
           </div>
           <div class="axis-subs">
             <button type="button" data-tab-go="shoot">射門</button>
             <button type="button" data-tab-go="goalie">守門</button>
             <button type="button" data-tab-go="cradle">運球</button>
-            <button type="button" class="axis-pk" data-tab-go="pk">PK 球賽<span class="axis-new">新功能</span></button>
+            <button type="button" class="axis-pk" data-tab-go="pk">射門對決<span class="axis-new">新功能</span></button>
           </div>
         </div>
       </div>
@@ -2182,13 +2183,13 @@ body.watch-on .bottom-nav{display:none}
 <section class="screen" id="screen-challenge">
   <div class="wrap section">
     <h2>挑戰區</h2>
-    <p class="lead">射門靠眼力與時機，守門靠站位與反應，運球靠搖桿節奏，問答靠規則，開始一場 PK 賽，邀請大家進球場，選參賽或觀賽，先中圈爭球決定先攻再開打。挑戰與 PK 都是遊戲玩法，球數、計時與速度估算都是遊戲設定，不是正式比賽規則；正式 Sixes 規則看學習區。</p>
+    <p class="lead">射門靠眼力與時機，守門靠站位與反應，運球靠搖桿節奏，問答靠規則，開始一場射門對決，邀請大家進球場，選參賽或觀賽，先中圈爭球決定先攻再開打。挑戰與射門對決都是遊戲玩法，球數、計時與速度估算都是遊戲設定，不是正式比賽規則；正式 Sixes 規則看學習區。</p>
     <div class="tabs" role="tablist" aria-label="挑戰模式">
       <button type="button" role="tab" aria-selected="true" aria-controls="panel-shoot" id="tab-shoot" class="sel" aria-label="射門模式"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>射門</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="panel-shoot" id="tab-goalie" aria-label="守門模式"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-goalie"/></svg>守門</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="panel-cradle" id="tab-cradle" aria-label="運球模式"><svg class="tab-ico flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>運球</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="panel-quiz" id="tab-quiz" aria-label="規則問答"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.6 2.6 0 1 1 3.9 2.2c-.9.4-1.5 1-1.5 2.1"/><circle cx="12" cy="17.2" r="1.15" fill="currentColor" stroke="none"/></svg>問答</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="panel-pk" id="tab-pk" aria-label="即時 PK 球賽"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>PK</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panel-pk" id="tab-pk" aria-label="即時射門對決"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>射門對決</button>
     </div>
 
     <div class="control-row">
@@ -2241,7 +2242,7 @@ body.watch-on .bottom-nav{display:none}
       </svg>
       <div>
         <h3>統一握法：手機就是球桿</h3>
-        <p><b>右手握住手機下半部</b>（桿身下段），手機直立、螢幕朝自己，<b>手機上端就是桿頭</b>；左手可輕扶輔助。射門、守門、運球、PK 全部同一握法，不用換手。</p>
+        <p><b>右手握住手機下半部</b>（桿身下段），手機直立、螢幕朝自己，<b>手機上端就是桿頭</b>；左手可輕扶輔助。射門、守門、運球、射門對決全部同一握法，不用換手。</p>
         <p class="grip-dirs">手機往右，畫面就往右 · 手機往左，畫面就往左 · 抬高桿頭＝高球 · 壓低＝低球（方向不相反）</p>
         <p><b>安全提醒：</b>握緊手機、確認周圍有空間，輕揮輕傾就好，<b>不要甩出手機</b>。力量依揮速估算，不用拚命用力。</p>
         <button class="btn green" id="grip-close" style="margin-top:10px">知道了</button>
@@ -2252,7 +2253,7 @@ body.watch-on .bottom-nav{display:none}
       <div class="calib-head"><h3>體感校正</h3>
         <button class="btn ghost" id="calib-to-tap" type="button">改用點按</button>
         <details class="calib-fold"><summary>說明</summary><div class="calib-fold-body">
-          <p><b>握法：</b>右手握手機下半部、手機直立螢幕朝自己、上端是桿頭，左手輔助可選。校正和射門、守門、運球、PK 都用這個握法，不要換。</p>
+          <p><b>握法：</b>右手握手機下半部、手機直立螢幕朝自己、上端是桿頭，左手輔助可選。校正和射門、守門、運球、射門對決都用這個握法，不要換。</p>
           <p><b>方向：</b>手機往右十字往右、往左往左、抬高往上、壓低往下，同方向不相反；裝置感應正負號相反會在方向測試自動補償。方向測試還會記住你四個方向舒服的最大角度，自動配好每個方向的靈敏度，傾多少十字就走多少，不用拚命傾到底。</p>
           <p><b>反向開關：</b>覺得方向相反就打開，例如往右傾十字卻往左，開「左右反向」馬上對調；校正中途也能切換，不用重校，三模式共用。</p>
           <p><b>敏感度：</b>預設中低，十字移動較穩、容易停在角落附近；覺得要傾很多才動，再往右調高。</p>
@@ -2582,11 +2583,11 @@ body.watch-on .bottom-nav{display:none}
     </div>
 
 
-    <div id="panel-pk" role="tabpanel" aria-label="即時 PK 球賽" style="display:none">
+    <div id="panel-pk" role="tabpanel" aria-label="即時射門對決" style="display:none">
       <div class="pk-lobby" id="pk-lobby">
         <div class="pk-card pk-setup" id="pk-setup" hidden>
-          <div class="pk-setup-head"><h3>先選操作方式</h3><span class="ctrl-first-hint">第一次 PK</span></div>
-          <div class="ctrl-seg" role="group" aria-label="PK 操作方式選擇">
+          <div class="pk-setup-head"><h3>先選操作方式</h3><span class="ctrl-first-hint">第一次射門對決</span></div>
+          <div class="ctrl-seg" role="group" aria-label="射門對決操作方式選擇">
             <button type="button" class="ctrl-seg-btn pk-ctrl-btn pk-setup-btn sel" data-ctrl="tap" aria-pressed="true">
               <span class="ctrl-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.5 3"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>點按</span>
               <small>手指點按／滑動</small>
@@ -2598,12 +2599,12 @@ body.watch-on .bottom-nav{display:none}
           </div>
         </div>
         <div class="pk-card pk-main-card">
-          <h3>即時 PK 對決</h3>
+          <h3>即時射門對決</h3>
           <div id="pk-intro">
             <p class="pk-sub"><b>遊戲對決（非正式比賽規則）：</b>兩人參賽、第三人起觀賽；先中圈爭球（Draw）決定先攻，也可以兩人同意自由選擇先後。之後輪流射門／守門、每球交換攻守，每人射 5 球，平手打遊戲驟死輪。正式 Sixes 平手是打滿 3 分鐘延長賽，沒有驟死。</p>
           </div>
           <div class="pk-ctrl-row"><span class="control-label">操作方式</span>
-            <div class="control-switch" role="group" aria-label="PK 操作方式切換">
+            <div class="control-switch" role="group" aria-label="射門對決操作方式切換">
               <button type="button" class="pk-ctrl-btn sel" data-ctrl="tap" aria-pressed="true">點按</button>
               <button type="button" class="pk-ctrl-btn" data-ctrl="motion" aria-pressed="false">體感</button>
             </div>
@@ -2619,7 +2620,7 @@ body.watch-on .bottom-nav{display:none}
             <p class="pk-name-error" id="pk-name-error" hidden>這個代號沒辦法使用，換一個試試。</p>
           </div>
           <div id="pk-entry">
-            <button class="btn pk-create-btn" id="pk-create" type="button">開始一場 PK 賽</button>
+            <button class="btn pk-create-btn" id="pk-create" type="button">開始一場射門對決</button>
             <div class="pk-join-row">
               <span class="pk-join-label">有球場碼？</span>
               <input id="pk-join-code" class="pk-code-input" type="text" inputmode="text"
@@ -2670,7 +2671,7 @@ body.watch-on .bottom-nav{display:none}
         <details class="fold"><summary>玩法說明</summary>
           <div class="pk-card pk-help">
             <ul>
-              <li><b>開賽：</b>一人開始 PK 賽（開賽者先參賽），分享邀請或 QR；大家進場後選「參賽」或「觀賽」。</li>
+              <li><b>開賽：</b>一人開始射門對決（開賽者先參賽），分享邀請或 QR；大家進場後選「參賽」或「觀賽」。</li>
               <li><b>上場：</b>參賽兩人滿額，第三人起觀賽，觀賽不限人數。</li>
               <li><b>中圈爭球（Draw）決定先攻：</b>兩支球桿在中圈夾住球，隨機時機哨音響起、畫面閃「搶球！」，同時向上撥球搶球權，搶到者先攻；太早動判違例，對方先攻。點按是點球／向上滑搶球，體感是向上揮桿撈球，兩人可用不同操作方式。也可以<b>自由選擇先後</b>：兩人同意同一人先攻，就跳過爭球直接開打。</li>
               <li><b>每球交換攻守</b>（遊戲對決規則），視角跟著換：射門看球門，守門是第一人稱看射手。</li>
@@ -2715,7 +2716,7 @@ body.watch-on .bottom-nav{display:none}
             <label>選手二代號<input id="pk-local-guest" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：小明" aria-describedby="pk-local-name-error"></label>
           </div>
           <p class="pk-name-error" id="pk-local-name-error" hidden>這個代號沒辦法使用，換一個試試。</p>
-          <button class="btn green pk-create-btn" id="pk-local" type="button">開始輪流 PK</button>
+          <button class="btn green pk-create-btn" id="pk-local" type="button">開始輪流射門對決</button>
         </div>
         </details>
       </div>
@@ -2859,7 +2860,7 @@ body.watch-on .bottom-nav{display:none}
           <button class="btn green" id="pk-confirm" type="button" hidden>確定站位</button>
           <button class="btn green" id="pk-rematch" type="button" hidden>再戰一場</button>
           <button class="btn" id="pk-share-result" type="button" hidden>分享成績卡</button>
-          <div class="control-switch" role="group" aria-label="PK 操作方式切換">
+          <div class="control-switch" role="group" aria-label="射門對決操作方式切換">
             <button type="button" class="pk-ctrl-btn sel" data-ctrl="tap" aria-pressed="true">點按</button>
             <button type="button" class="pk-ctrl-btn" data-ctrl="motion" aria-pressed="false">體感</button>
           </div>
@@ -2968,7 +2969,7 @@ body.watch-on .bottom-nav{display:none}
   </div>
 </div>
 
-<div class="watch-screen" id="watch-screen" aria-label="PK 觀賽">
+<div class="watch-screen" id="watch-screen" aria-label="射門對決觀賽">
   <div class="watch-top">
     <span class="watch-live" id="watch-live" data-state="waiting"><i></i><span id="watch-live-text">連線中…</span></span>
     <span class="watch-code num" id="watch-code"></span>
@@ -3057,8 +3058,8 @@ body.watch-on .bottom-nav{display:none}
   <button class="nav-btn" data-nav="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>速查</button>
 </div></nav>
 <div class="toast" id="toast" role="status"></div>
-<!-- PK 連線/QR 函式庫改延遲載入（ensurePkLibs）：只玩學習/單機挑戰的人不用下載，
-     進 PK 頁籤或從邀請連結進場時才載；既有 waitLib 輪詢會等它到。 -->
+<!-- 射門對決 連線/QR 函式庫改延遲載入（ensurePkLibs）：只玩學習/單機挑戰的人不用下載，
+     進 射門對決頁籤或從邀請連結進場時才載；既有 waitLib 輪詢會等它到。 -->
 <script>
 "use strict";
 var $=function(s){return document.querySelector(s)};
@@ -3236,7 +3237,7 @@ function clampInt(v,lo,hi){v=Math.floor(+v);return isFinite(v)?Math.max(lo,Math.
     prefs.invertX=!!pf.invertX;prefs.invertY=!!pf.invertY;
     prefs.sensVal=clampInt(pf.sensVal===undefined?35:pf.sensVal,0,100);
     prefs.ctrlChosen=!!pf.ctrlChosen;
-    /* 舊玩家已親自選過操作方式＝挑戰設定已完成，不再強制展開；PK 首次仍展開一次 */
+    /* 舊玩家已親自選過操作方式＝挑戰設定已完成，不再強制展開；射門對決 首次仍展開一次 */
     prefs.setupSeen=pf.setupSeen===undefined?prefs.ctrlChosen:!!pf.setupSeen;
     prefs.pkSetupSeen=!!pf.pkSetupSeen;
     prefs.muted=!!pf.muted;
@@ -3336,8 +3337,8 @@ function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
    整寬、卡面球小；六種卡共用同一條基線格線。
    卡面只留：遊戲名、模式、一行大分數（如 8 / 10 球）、情境句
    「我在射門挑戰拿下「神射手」稱號」（稱號在句中放大、只出現一次；
-   闖關改「達成「滿星通關」成就」，PK 用贏家行，不全用稱號）、
-   一行關鍵明細、挑戰句、網址，不重複稱號/比分/代號。PK 卡只寫「遊戲對決」，雙方
+   闖關改「達成「滿星通關」成就」，射門對決 用贏家行，不全用稱號）、
+   一行關鍵明細、挑戰句、網址，不重複稱號/比分/代號。射門對決卡只寫「射門對決」，雙方
    代號放在主圖下方、比分上方一行（versus），明細不再重複；不寫每人
    射 5 球、平手驟死等遊戲規則，免得誤會是正式規則
    （正式 Sixes 平手打滿 3 分鐘延長賽，沒有驟死）。
@@ -3368,7 +3369,7 @@ function shareCardData(){
   var unit=c.unit||"";
   var comment=(c.comment!==undefined?c.comment:(r.rank||""));
   /* 分數一行呈現（8 / 10 球）；稱號只出現一次、放大強調。
-     PK 的 unit 是贏家行，改放稱號位置放大，比分維持一行。 */
+     射門對決 的 unit 是贏家行，改放稱號位置放大，比分維持一行。 */
   var isPk=(c.kind==="pk");
   return {mode:r.mode,headline:r.headline,rank:r.rank||"",big:String(big),
     score:isPk?String(big):String(big)+(unit?" "+unit:""),
@@ -3801,7 +3802,7 @@ function drawShareCard(){
   x.fillText(d.mode,540,202);
   drawCardScene(x,d);
   /* 評級獎牌（S 鑽石/A 金/B 銀/C 銅）：卡面最大視覺焦點，置中壓在
-     主圖下緣（直徑 208），漸層＋切面＋雙圈，不加文字行。PK 無評級，
+     主圖下緣（直徑 208），漸層＋切面＋雙圈，不加文字行。射門對決 無評級，
      改由雙方代號佔同一帶，六種卡共用下方基線格線。 */
   if(d.grade){
     var pal={S:["#ffffff","#bfe6ff","#6fb7e8","#eaf8ff","#0b4a6e"],
@@ -3860,13 +3861,13 @@ function drawShareCard(){
     }
   }
   /* 基線格線（六種卡共用）：分數 764／稱號句 892／明細 972／挑戰句 1076。
-     PK 無獎牌，雙方代號佔獎牌同一帶（主圖下方、比分上方一行）。 */
+     射門對決 無獎牌，雙方代號佔獎牌同一帶（主圖下方、比分上方一行）。 */
   var bigY=764,titleY=892,scenY=892,detailY=972;
   if(d.versus){
     x.fillStyle="#ffffff";
     fitFont(x,d.versus,920,"800",46);
     x.fillText(d.versus,540,586);
-    scenY=972; /* PK 情境句落在明細那一行，不與稱號行重疊 */
+    scenY=972; /* 射門對決 情境句落在明細那一行，不與稱號行重疊 */
   }
   /* 中間：一行大分數（8 / 10 球）——夠大但不擠滿整寬，焦點讓給獎牌 */
   x.fillStyle="#ffffff";
@@ -3897,7 +3898,7 @@ function drawShareCard(){
     x.fillStyle="#ffffff";x.fillText(post,sx,scenY);
     x.textAlign="center";
   }else{
-    /* PK：贏家行放大（不重複代號）＋情境句 */
+    /* 射門對決：贏家行放大（不重複代號）＋情境句 */
     if(d.title){
       x.fillStyle="#b7e26b";
       fitFont(x,d.title,920,"900",92);
@@ -3909,7 +3910,7 @@ function drawShareCard(){
       x.fillText(d.scenario,540,scenY);
     }
   }
-  /* 一行關鍵明細（PK 情境句已佔此行，PK 無明細不重疊） */
+  /* 一行關鍵明細（射門對決 情境句已佔此行，射門對決 無明細不重疊） */
   if(d.lines.length&&!d.versus){
     x.fillStyle="#c3d8c9";
     fitFont(x,d.lines[0],920,"700",40);
@@ -4113,7 +4114,7 @@ function show(name){
   if(current==="challenge"&&name!=="challenge"){
     stopPlay();stopQuizTimer();
     if(typeof pkGameInProgress==="function"&&pkGameInProgress())
-      toast("PK 比賽還在進行中，點下方「挑戰」回來繼續。");
+      toast("射門對決還在進行中，點下方「挑戰」回來繼續。");
   }
   if(name!=="field"&&typeof stopFlow==="function")stopFlow();
   current=name;
@@ -4128,7 +4129,7 @@ function show(name){
     /* 先瞬間捲到頂再鎖定，body top=0，舞台不位移 */
     if(!document.body.classList.contains("game-lock"))scrollTopInstant(0);
     syncScrollLock();
-    maybeShowPkSetup(); /* 停在 PK 頁籤回來：首次 PK 設定同理 */
+    maybeShowPkSetup(); /* 停在 射門對決頁籤回來：首次 射門對決 設定同理 */
   }else{
     syncScrollLock(); /* 先解鎖還原位置，再捲到新頁面頂部 */
     scrollTopInstant(0);
@@ -4212,7 +4213,7 @@ document.addEventListener("dragstart",function(e){
 });
 $$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.nav)})});
 $$("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go)})});
-/* 首頁兩大主軸子入口直達挑戰頁籤：學習的規則問答、體感的射門/守門/運球/PK */
+/* 首頁兩大主軸子入口直達挑戰頁籤：學習的規則問答、體感的射門/守門/運球/射門對決 */
 $$("[data-tab-go]").forEach(function(b){
   b.addEventListener("click",function(){show("challenge");switchTab(b.dataset.tabGo)});
 });
@@ -4422,8 +4423,8 @@ function stopFlow(){
     chip.textContent="▶ 攻防流動"}
 }
 
-/* ---------- PK 函式庫延遲載入 ----------
-   mqtt（信令）與 qrcode 只在 PK/觀賽用到，首頁與單機模式不下載。
+/* ---------- 射門對決 函式庫延遲載入 ----------
+   mqtt（信令）與 qrcode 只在 射門對決/觀賽用到，首頁與單機模式不下載。
    載入失敗清掉旗標，讓「重新進場」等重試入口能再載一次；
    pkSetupRoomMqtt / 觀賽 / pkDrawQr 既有的輪詢等待會接住載入時間。 */
 var pkLibsRequested=false;
@@ -4441,7 +4442,7 @@ function ensurePkLibs(){
     document.head.appendChild(sc);
   });
 }
-/* PK 比賽進行中（線上已開球未結束／本機輪流未結束）：切走時提醒，不中斷連線 */
+/* 射門對決 比賽進行中（線上已開球未結束／本機輪流未結束）：切走時提醒，不中斷連線 */
 function pkGameInProgress(){
   if(typeof pk==="undefined")return false;
   if(pk.mode==="online"&&pk.started&&pk.H&&pk.H.phase!=="done")return true;
@@ -4459,7 +4460,7 @@ $("#tab-pk").addEventListener("click",function(){switchTab("pk")});
 function switchTab(t){
   var prevTab=$("#screen-challenge").dataset.tab;
   if(prevTab==="pk"&&t!=="pk"&&pkGameInProgress())
-    toast("PK 比賽還在進行中，點上方 PK 頁籤回來繼續。");
+    toast("射門對決還在進行中，點上方「射門對決」頁籤回來繼續。");
   if(t==="pk")ensurePkLibs();
   $("#screen-challenge").dataset.tab=t;
   $("#tab-shoot").classList.toggle("sel",t==="shoot");
@@ -4564,7 +4565,7 @@ function syncPlatformWording(){
   }
   /* 首頁體感卡說明：桌機不提揮手機，改點按文案 */
   var gameDesc=$("#home-game-desc");
-  if(gameDesc)gameDesc.textContent=desk?"點按玩，PK 即時球賽":"揮手機玩，PK 即時球賽";
+  if(gameDesc)gameDesc.textContent=desk?"點按玩，射門對決即時開打":"揮手機玩，射門對決即時開打";
   var gameTitle=$("#home-game-title");
   if(gameTitle)gameTitle.textContent=desk?"挑戰遊戲":"體感遊戲";
   if(typeof pkSyncCtrlUI==="function")pkSyncCtrlUI();
@@ -5514,7 +5515,7 @@ var calibUI=1,calibWrongTimer=null;
 var CALIB_STATUS=["第 1 步：先把手機握對。","第 2 步：靜止一下，讓手機記住正中央。",
   "第 3 步：跟著箭頭做，做對自動下一步。","第 4 步：設定可跳過，順手就開始。"];
 function calibPlayLabel(done){
-  if($("#screen-challenge").dataset.tab==="pk")return (done?"校正完成，":"調整完成，")+"回到 PK";
+  if($("#screen-challenge").dataset.tab==="pk")return (done?"校正完成，":"調整完成，")+"回到射門對決";
   return (done?"校正完成，":"調整完成，")+(playMode==="cradle"?"開始運球":playMode==="goalie"?"開始守門":"開始射門");
 }
 function setCalibStep(n){
@@ -5608,7 +5609,7 @@ $("#calib-play").addEventListener("click",function(){
   if(controlMode==="motion")$("#calib-reopen").classList.add("on");
   if($("#screen-challenge").dataset.tab==="pk"){
     pkSyncCtrlUI();pkRefreshView();
-    toast("體感校正完成：PK 射門傾斜瞄角落輕揮，守門傾斜移桿");
+    toast("體感校正完成：射門對決傾斜瞄角落輕揮，守門傾斜移桿");
     return;
   }
   if(playMode==="cradle")$("#cradle-start").click();
@@ -5728,13 +5729,13 @@ function calibDone(){
   calibState="idle";calib.done=true;
   if(calibTestTimer)clearTimeout(calibTestTimer);
   if(calibWrongTimer)clearTimeout(calibWrongTimer);
-  $("#motion-status").textContent="體感已校正（統一握法，手機往右畫面往右）：射門瞄準角落再輕揮，守門移向來球，運球手腕搖桿頭畫小弧，PK 射門揮手機、守門傾斜移桿。";
+  $("#motion-status").textContent="體感已校正（統一握法，手機往右畫面往右）：射門瞄準角落再輕揮，守門移向來球，運球手腕搖桿頭畫小弧，射門對決揮手機射門、守門傾斜移桿。";
   setCalibStep(4);
   $("#calib-play").textContent=calibPlayLabel(true);
   $("#calib-status").textContent="校正完成！已記住你的傾斜範圍（左 "+Math.round(calib.rangeL)
     +"°、右 "+Math.round(calib.rangeR)+"°、上 "+Math.round(calib.rangeU)+"°、下 "
     +Math.round(calib.rangeD)+"°），四個方向自動配好靈敏度，順手就按開始。";
-  pkSyncReadiness(); /* 面板還開著先算校正中，按「回到 PK」才正式就緒 */
+  pkSyncReadiness(); /* 面板還開著先算校正中，按「回到 射門對決」才正式就緒 */
   calibLiveUpdate();
 }
 /* 方向測試同時量範圍：傾到舒服的最大角度停住 350ms，取停住期間
@@ -5848,11 +5849,11 @@ function setControlUI(){
   $("#grip-open").style.display=controlMode==="motion"?"":"none";
   if(controlMode!=="motion")$("#motion-safety").classList.remove("on");
   syncCtrlSeg(); /* 開始條展開裡的大選擇器跟著同步 */
-  pkSyncCtrlUI(); /* PK 開賽畫面與遊戲中的點按/體感切換同步 */
+  pkSyncCtrlUI(); /* 射門對決 開賽畫面與遊戲中的點按/體感切換同步 */
 }
 /* 玩家是否已親自選過操作方式：選過後「先選操作方式」提示與脈衝消失 */
 var ctrlChosen=false;
-var setupSeen=false,pkSetupSeen=false; /* setupSeen 為舊版摺頁偏好（保留相容）；pkSetupSeen＝PK 首次設定是否完成 */
+var setupSeen=false,pkSetupSeen=false; /* setupSeen 為舊版摺頁偏好（保留相容）；pkSetupSeen＝射門對決 首次設定是否完成 */
 function markCtrlChosen(){
   ctrlChosen=true;
   $("#screen-challenge").classList.add("ctrl-chosen");
@@ -5879,7 +5880,7 @@ function chooseControl(mode,fromStartCard){
     controlMode="tap";setControlUI();saveProgress();
     $("#calib-panel").classList.remove("on");
     $("#calib-reopen").classList.remove("on");
-    $("#motion-status").textContent="點按：射門選角落鎖力量與準度，守門滑動移動，運球節奏點按，PK 射門點角落、守門滑動移桿。";
+    $("#motion-status").textContent="點按：射門選角落鎖力量與準度，守門滑動移動，運球節奏點按，射門對決點角落射門、守門滑動移桿。";
     if(playMode==="cradle")setupCradle();else setupMode();
     pkRefreshView();
     return;
@@ -5962,7 +5963,7 @@ window.addEventListener("deviceorientation",function(e){
     goalie.headTY=Math.max(11,Math.min(83,58+rb*(rb>0?2.1:1.7)*sensGain()));
     if(rb>9)goalie.pressHoldUntil=performance.now()+420;
   }
-  /* PK 體感（統一握法、同方向）：射門傾斜移十字瞄角落（輕揮判讀在 devicemotion）；
+  /* 射門對決 體感（統一握法、同方向）：射門傾斜移十字瞄角落（輕揮判讀在 devicemotion）；
      守門傾斜移桿封角。點按角落／滑動移桿仍可同時用，隨時可切回點按 */
   var pkRole=(typeof pkMotionRole==="function")?pkMotionRole():null;
   if(pkRole==="shoot"){
@@ -6030,7 +6031,7 @@ window.addEventListener("devicemotion",function(e){
     }
     return;
   }
-  /* PK 爭球體感：哨音響起向上揮桿撈球；哨音前揮＝違例（判定在 pkDrawAttempt） */
+  /* 射門對決 爭球體感：哨音響起向上揮桿撈球；哨音前揮＝違例（判定在 pkDrawAttempt） */
   if(typeof pk!=="undefined"&&pk.mode==="online"&&pk.H&&pk.H.phase==="draw"
     &&controlMode==="motion"&&calib.done
     &&(pk.H.draw.stage==="armed"||pk.H.draw.stage==="go")){
@@ -6050,7 +6051,7 @@ window.addEventListener("devicemotion",function(e){
     }
     return;
   }
-  /* PK 體感射門：傾斜瞄準的角落亮起後，往那邊握緊輕揮出手；
+  /* 射門對決 體感射門：傾斜瞄準的角落亮起後，往那邊握緊輕揮出手；
      落點取揮桿前約 120ms 的十字位置，避免揮動旋轉帶偏 */
   if(typeof pkMotionRole==="function"&&pkMotionRole()==="shoot"){
     if(performance.now()-(pk.aimSince||0)<700)return; /* 換攻守/揭曉後先穩住，避免誤觸 */
@@ -6517,10 +6518,10 @@ bindCradleTap("#cradle-right",function(){cradleLane(1)});
 })();
 
 
-/* ---------- 即時 PK：開始一場 PK 賽，邀請大家，進球場選參賽／觀賽 ----------
+/* ---------- 即時射門對決：開始一場 射門對決，邀請大家，進球場選參賽／觀賽 ----------
    遊戲對決模式（非正式 Sixes 規則）：每球交換攻守、每人射 5 球、
    平手驟死輪（兩人各射一球，只有一人進球者勝）。
-   流程：一個人開始一場 PK 賽（開賽者先參賽），產生進場邀請/QR/球場碼，
+   流程：一個人開始一場 射門對決（開賽者先參賽），產生進場邀請/QR/球場碼，
    大家進到同一個球場後選參賽或觀賽；參賽兩人滿額，第三人起觀賽。
    兩位參賽者到齊、就緒（體感須校正完成）後由開賽者開始比賽，先中圈
    爭球（Draw）決定先攻，兩人同意自由選擇先後可跳過爭球。選手一裝置
@@ -6563,7 +6564,7 @@ var pk={mode:null,side:null,pc:null,dc:null,mqtt:null,mqttClients:[],code:"",sid
   /* watchCode 就是球場碼：同一個球場，觀賽不另給碼 */
 var pkInviteUrl=""; /* 進場邀請短連結（?pk=球場碼，進球場後選參賽／觀賽） */
 var pkWatchUrl=""; /* 觀賽連結（?watch=球場碼，直接進同一個球場觀賽） */
-var pkAim={x:.5,y:.5},pkAimHist=[]; /* PK 體感射門十字（舞台比例，傾斜控制） */
+var pkAim={x:.5,y:.5},pkAimHist=[]; /* 射門對決 體感射門十字（舞台比例，傾斜控制） */
 function pkStatus(t){$("#pk-status").textContent=t||""}
 function pkSetConn(state,text){
   var el=$("#pk-conn");if(!el)return;
@@ -6665,7 +6666,7 @@ function pkStartHeartbeat(){
     }
   },1000);
 }
-/* PK 體感：與射門/守門/運球共用統一握法校正（右手握下半部、上端是桿頭、同方向）。
+/* 射門對決 體感：與射門/守門/運球共用統一握法校正（右手握下半部、上端是桿頭、同方向）。
    射門＝傾斜瞄角落＋輕揮出手；守門＝傾斜移桿。點按角落/滑動移桿永遠保留可切換。 */
 function pkMotionRole(){ /* "shoot" | "goalie" | null：目前這支手機的體感角色 */
   if(controlMode!=="motion"||!calib.done)return null;
@@ -6697,7 +6698,7 @@ function pkUpdateAimUI(){
   $$(".pk-corner").forEach(function(b){
     b.classList.toggle("motion-sel",+b.dataset.corner===sel)});
 }
-/* PK 同理：首次進 PK 先展開操作方式摺頁，選完收合再開賽，之後記住偏好。
+/* 射門對決 同理：首次進 射門對決 先展開操作方式摺頁，選完收合再開賽，之後記住偏好。
    桌機沒有體感可選，不跳摺頁也不把關。進場邀請自動進球場不把關（點開就進球場選參賽／觀賽，
    摺頁在大廳與遊戲中切換仍看得到），把關只擋主動按的開賽/進場/回合制。 */
 function pkSetupNeeded(){return !pkSetupSeen&&!isNoMotion()}
@@ -6718,7 +6719,7 @@ function pkGateSetup(){
   toast("先選操作方式（點按／體感），選完再開賽");
   return true;
 }
-/* 體感校正把關：選體感的選手校正完成（且回到 PK 畫面）才算就緒；
+/* 體感校正把關：選體感的選手校正完成（且回到 射門對決 畫面）才算就緒；
    選點按直接就緒，觀賽不擋。就緒狀態同步到球場名單與點對點連線，
    兩位參賽者都選體感時，兩邊都校正完成開賽者才能開球、選手一才開打。 */
 function pkMyCtrl(){return controlMode==="motion"?"motion":"tap"}
@@ -6964,7 +6965,7 @@ function pkHostDrawTick(H,now){
   }
 }
 
-/* ---------- PK 三視角投影與場景 ----------
+/* ---------- 射門對決 三視角投影與場景 ----------
    邏輯座標不變（角落 .17/.83、.16/.84，站位與球路同舊版，判定/連線協定照舊），
    只換投影：射門視角把邏輯點映到球門框內（角落＝前面射門模式的四角位置），
    守門視角左右鏡像（你的左邊＝射手的右邊）、上下映到守門模式的來球範圍，
@@ -7669,11 +7670,11 @@ function pkLeave(toLobby,suppressNotify){
      選手二離開＝釋放參賽資格等接替；其他人離開只更新名單。 */
   if(!suppressNotify&&pk.mode==="online"&&pk.viaMqtt&&pk.roomState!=="idle"&&clients.length){
     if(pk.isCreator&&!pk.started){
-      pkPublishRoster({ended:true,endMsg:"開賽者已離場，這場球賽結束了。可以自己開始一場新的 PK 賽，邀請大家進球場。"},true);
+      pkPublishRoster({ended:true,endMsg:"開賽者已離場，這場球賽結束了。可以自己開始一場新的射門對決，邀請大家進球場。"},true);
       delayClose=true;
     }else if(pk.side==="host"&&pk.started){
       pkWatchPublish(true,"ended");
-      pkPublishRoster({ended:true,endMsg:"參賽者已離場，比賽結束。可以再開始一場新的 PK 賽，邀請大家進球場。"},true);
+      pkPublishRoster({ended:true,endMsg:"參賽者已離場，比賽結束。可以再開始一場新的射門對決，邀請大家進球場。"},true);
       delayClose=true;
     }else if(pk.myId){
       pkMqttPublish("member",{kind:"leave",id:pk.myId,role:pk.myTeam},true);
@@ -7870,7 +7871,7 @@ function pkRandId(){
 function pkTeamName(role){ /* 對外只分參賽／觀賽；home/guest 只是內部連線身分 */
   return role==="home"||role==="guest"?"參賽":role==="watch"?"觀賽":"未選";
 }
-/* ----- PK 代號：填了就到處顯示代號，沒填回選手一/選手二（舊版對手相容）-----
+/* ----- 射門對決 代號：填了就到處顯示代號，沒填回選手一/選手二（舊版對手相容）-----
    同步路徑：球場名單（選參賽／觀賽/觀賽投影）、點對點 ready/state、手動配對碼、
    觀賽賽況。代號一律 textContent 呈現，長度與字元先清洗；
    不雅詞語檢查不過的代號一律不顯示、不廣播（pkSafeName 回空字串），
@@ -8041,9 +8042,9 @@ function pkTeamLabel(side){
   var n=pkRawName(side),who=(side==="host"||side==="home")?"選手一":"選手二";
   return n?n+"（"+who+"）":who;
 }
-/* PK 結算分享句：依結果調整口吻，雙方代號都帶，比分以說話者為先。
-   贏家「我（藍鵲）剛以 3：2 贏了（小明）的 PK 賽，你也來挑戰我！」
-   輸家「我（藍鵲）剛跟（小明）打完一場 PK 賽，比分 2：3，再來一場！」
+/* 射門對決 結算分享句：依結果調整口吻，雙方代號都帶，比分以說話者為先。
+   贏家「我（藍鵲）剛以 3：2 贏了（小明）的 射門對決，你也來挑戰我！」
+   輸家「我（藍鵲）剛跟（小明）打完一場射門對決，比分 2：3，再來一場！」
    本機輪流以贏家口吻；中性身分（平手/觀賽）用雙方代號陳述。
    scenario 是分享卡上的情境句，share 是分享文字（後接 App 連結）。 */
 function pkResultShareText(mode,side,winner,scoreH,scoreG,nameH,nameG){
@@ -8055,24 +8056,24 @@ function pkResultShareText(mode,side,winner,scoreH,scoreG,nameH,nameG){
     var myWinName=mode==="local"?winnerName:(side==="host"?nameH:nameG);
     var oppWinName=mode==="local"?loserName:(side==="host"?nameG:nameH);
     var winScenario="我（"+myWinName+"）剛以 "+winScore+"："+loseScore
-      +" 贏了（"+oppWinName+"）的 PK 賽";
+      +" 贏了（"+oppWinName+"）的射門對決";
     return{scenario:winScenario,share:winScenario+"，你也來挑戰我！",
-      cardTitle:"我贏了",cardScenario:"打完一場 PK 賽，手感正熱",challenge:null};
+      cardTitle:"我贏了",cardScenario:"打完一場射門對決，手感正熱",challenge:null};
   }
   if(side==="host"||side==="guest"){
     var myScore=side==="host"?scoreH:scoreG;
     var oppScore=side==="host"?scoreG:scoreH;
     var loseScenario="我（"+(side==="host"?nameH:nameG)+"）剛跟（"
-      +(side==="host"?nameG:nameH)+"）打完一場 PK 賽，比分 "
+      +(side==="host"?nameG:nameH)+"）打完一場射門對決，比分 "
       +myScore+"："+oppScore;
     return{scenario:loseScenario,share:loseScenario+"，再來一場！",
       cardTitle:"我輸了",cardScenario:"這一場先記在帳上",
       challenge:"再來一場，下一場討回來！"};
   }
-  var neutralScenario="（"+nameH+"）剛跟（"+nameG+"）打完一場 PK 賽，比分 "
+  var neutralScenario="（"+nameH+"）剛跟（"+nameG+"）打完一場射門對決，比分 "
     +scoreH+"："+scoreG;
   return{scenario:neutralScenario,share:neutralScenario+"，你也來挑戰！",
-    cardTitle:"贏家出爐",cardScenario:"一場 PK 賽打完",challenge:null};
+    cardTitle:"贏家出爐",cardScenario:"一場射門對決打完",challenge:null};
 }
 function pkScoreLabel(){return pkNameOf("host")+" : "+pkNameOf("guest")}
 function pkScoreText(h,g){
@@ -8564,7 +8565,7 @@ function pkRoomEnded(msg){
   pkLeave(false,true);
   if(code)$("#pk-join-code").value=code;
   show("challenge");switchTab("pk");
-  pkStatus(msg||"這場球賽已經結束。可以開始一場新的 PK 賽，邀請大家進球場。");
+  pkStatus(msg||"這場球賽已經結束。可以開始一場新的射門對決，邀請大家進球場。");
 }
 function pkOnRoster(m){
   if(!pkRoomActive())return;
@@ -8760,7 +8761,7 @@ function pkStartRoomTimer(gen){
         if(pk.isCreator)pkCreateRoom();else pkJoinRoom(pk.code,pk.autoWatch)});
     }else if(!pk.isCreator&&pk.roomState==="lobby"&&!pk.lastRosterAt
       &&Date.now()-pk.roomEnteredAt>12000){
-      pkStatus("還沒找到這個球場。確認球場碼正確、開賽者頁面保持開啟；也可以重新進場，或自己開始一場新的 PK 賽。");
+      pkStatus("還沒找到這個球場。確認球場碼正確、開賽者頁面保持開啟；也可以重新進場，或自己開始一場新的射門對決。");
       pkShowWaitActions("重新進場",function(){pkJoinRoom(pk.code,pk.autoWatch)});
     }
   },2500);
@@ -9009,7 +9010,7 @@ function pkLocalView(L){
     v.msg=L.draw&&L.draw.msg?L.draw.msg
       :"兩人準備好後聽哨音搶球，也可以自由選擇先後。";
   }else if(L.phase==="cover-shooter"){
-    v.roleText="回合制 PK";
+    v.roleText="回合制射門對決";
     v.coverText="第 "+L.shot+" 球：把手機交給射手（"+shooterName+"）";
     v.msg="守門員先不要看畫面。";
   }else if(L.phase==="aim"){
@@ -9021,7 +9022,7 @@ function pkLocalView(L){
       :"選好後畫面會遮住，再交給守門員。";
     v.cornersOn=true;
   }else if(L.phase==="cover-goalie"){
-    v.roleText="回合制 PK";
+    v.roleText="回合制射門對決";
     v.coverText="已選好角落。把手機交給守門員（"+goalieName+"）";
     v.msg="射手不要提示方向。";
   }else if(L.phase==="goalie"){
@@ -9070,7 +9071,7 @@ function pkStartLocal(){
     return;
   }
   if(!pkMyReady()){
-    pkStatus("你選了體感，校正完成（或切回點按）後才能開始回合制 PK。");
+    pkStatus("你選了體感，校正完成（或切回點按）後才能開始回合制射門對決。");
     if(motionReady)openCalibration();else chooseControl("motion",false);
     return;
   }
@@ -9502,7 +9503,7 @@ function pkExitWatch(){
     pkLeave(false,true);
     show("challenge");switchTab("pk");
     if(code)$("#pk-join-code").value=code;
-    pkStatus("已離開觀賽，比賽不受影響。可以重新進球場選參賽或觀賽，或開始一場新的 PK 賽。");
+    pkStatus("已離開觀賽，比賽不受影響。可以重新進球場選參賽或觀賽，或開始一場新的射門對決。");
   }
 }
 function pkAutoWatchFromLink(){ /* 觀賽連結：進同一個球場直接選觀賽，等開賽者開球 */
@@ -9530,7 +9531,7 @@ function pkShareWatch(){
   if(!pkWatchUrl)return;
   if(navigator.share){
     navigator.share({title:"來玩袋棍球 Let's Lacrosse 觀賽",
-      text:"來玩袋棍球 PK 觀賽：打開連結進球場觀賽，看"
+      text:"來玩袋棍球射門對決觀賽：打開連結進球場觀賽，看"
         +(pkRawName("host")||pkRawName("guest")
           ?pkNameOf("host")+" vs "+pkNameOf("guest"):"兩位參賽者")
         +"即時賽況（球場碼 "+pk.watchCode+"）",
@@ -9557,14 +9558,14 @@ function watchOpenShareCard(){
     ||!(s.winner==="host"||s.winner==="guest"))return;
   var nameH=pkSafeName(s.nameH)||"選手一",nameG=pkSafeName(s.nameG)||"選手二";
   var winnerName=s.winner==="host"?nameH:nameG;
-  setLastResult("PK 觀賽・遊戲對決",
+  setLastResult("射門對決觀賽",
     winnerName+" 以 "+s.scoreH+"："+s.scoreG+" 獲勝",
     "","",
     {big:s.scoreH+" : "+s.scoreG,unit:"贏家出爐",kind:"pk",
-     scenario:"我剛觀賞了一場精采 PK 賽",
+     scenario:"我剛觀賞了一場精采射門對決",
      challenge:"看得我也想下場試試身手！",
      share:"我剛觀賞了一場（"+nameH+"）對（"+nameG+"）"
-       +s.scoreH+"："+s.scoreG+" 的精采 PK 賽，看得我也想下場試試身手！",
+       +s.scoreH+"："+s.scoreG+" 的精采射門對決，看得我也想下場試試身手！",
      versus:nameH+" vs "+nameG});
   shareResult();
 }
@@ -9583,7 +9584,7 @@ document.addEventListener("visibilitychange",function(){
     watchRequestWakeLock();
 });
 
-/* PK 操作綁定 */
+/* 射門對決 操作綁定 */
 $("#pk-create").addEventListener("click",function(){if(!pkGateSetup())pkCreateRoom()});
 $("#pk-join").addEventListener("click",function(){
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
@@ -9630,7 +9631,7 @@ $("#pk-start").addEventListener("click",pkStartRoomGame);
 $("#pk-room-leave").addEventListener("click",function(){
   var wasCreator=pk.isCreator&&!pk.started;
   pkLeave(true);
-  pkStatus(wasCreator?"已離場，這場球賽結束了。可以開始一場新的 PK 賽，邀請大家進球場。":"已離開球場。");
+  pkStatus(wasCreator?"已離場，這場球賽結束了。可以開始一場新的射門對決，邀請大家進球場。":"已離開球場。");
 });
 $$(".pk-manual-team-btn").forEach(function(btn){
   btn.addEventListener("click",function(){
@@ -9644,10 +9645,10 @@ $("#pk-copy-link").addEventListener("click",function(){
 $("#pk-share-invite").addEventListener("click",function(){
   if(!pkInviteUrl)return;
   pkReadMyName();
-  var text="來玩袋棍球 PK："+(pk.myName?pk.myName+"邀請你":"")
+  var text="來玩袋棍球射門對決："+(pk.myName?pk.myName+"邀請你":"")
     +"點連結進球場，進來選參賽或觀賽（參賽兩人滿額，球場碼 "+pk.code+"）";
   if(navigator.share){
-    navigator.share({title:"來玩袋棍球 Let's Lacrosse PK",text:text,url:pkInviteUrl})
+    navigator.share({title:"來玩袋棍球 Let's Lacrosse 射門對決",text:text,url:pkInviteUrl})
       .catch(function(){});
   }else pkCopyText(pkInviteUrl,"進場邀請已複製，傳給大家點開進球場選參賽或觀賽。");
 });
@@ -9680,7 +9681,7 @@ function pkOpenShareCard(){
   var text=pkResultShareText(pk.mode,pk.side,v.winner,
     v.scoreH,v.scoreG,nameH,nameG);
   var scenario=text.scenario,share=text.share,challenge=text.challenge;
-  setLastResult("PK 遊戲對決",
+  setLastResult("射門對決",
     winnerName+" 以 "+v.scoreH+"："+v.scoreG+" 獲勝",
     "","",
     {big:v.scoreH+" : "+v.scoreG,unit:text.cardTitle||"贏家出爐",kind:"pk",
@@ -9689,7 +9690,7 @@ function pkOpenShareCard(){
   shareResult();
 }
 $("#pk-share-result").addEventListener("click",pkOpenShareCard);
-/* PK 操作方式切換：點按保留、隨時可切；體感共用統一握法校正 */
+/* 射門對決 操作方式切換：點按保留、隨時可切；體感共用統一握法校正 */
 $$(".pk-ctrl-btn").forEach(function(b){
   b.addEventListener("click",function(){
     var mode=b.dataset.ctrl;
@@ -9876,7 +9877,7 @@ function finishQuiz(){
 
 /* ---------- 鍵盤操作（桌機） ----------
    射門 1–4 選角落、空白/Enter 鎖力量與準度；守門方向鍵/WASD 移桿；
-   運球空白搖桿、←/→ 閃躲；PK 1–4 射角落、方向鍵移守門桿；
+   運球空白搖桿、←/→ 閃躲；射門對決 1–4 射角落、方向鍵移守門桿；
    問答/闖關測驗 1–4 或 A–D 作答、Enter 繼續。
    只在對應模式進行中攔截；輸入框打字、修飾鍵組合一律放行。 */
 document.addEventListener("keydown",function(e){
