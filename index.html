@@ -257,6 +257,17 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
 .clock-banner .clock-num{margin-left:auto;font-family:"Archivo",sans-serif;font-weight:900;
   font-size:26px;color:var(--gold);white-space:nowrap}
 .clock-banner.sel{border-color:var(--gold)}
+/* 攻防流動時計時器連動：底部進度條跟著倒數縮短（深藍進攻藍條、白隊進攻白條），
+   撲救／進球重置瞬間金框＋數字跳一下 */
+.clock-banner{position:relative;overflow:hidden}
+.clock-track{position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:rgba(255,255,255,.16);opacity:0;transition:opacity .3s ease}
+.clock-banner.clock-live .clock-track{opacity:1}
+#clock-bar{display:block;height:100%;width:100%;background:var(--gold);
+  transform-origin:left center}
+.clock-banner.clock-reset{border-color:var(--gold)}
+.clock-banner.clock-reset .clock-num{animation:clockPop .5s ease}
+@keyframes clockPop{0%{transform:scale(1.35)}100%{transform:scale(1)}}
 .field-box{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
   border:1px solid var(--line);background:#1d8a4c}
 .field-box svg{display:block;width:100%;height:auto}
@@ -2390,8 +2401,9 @@ body.watch-on .bottom-nav{display:none}
     <p class="lead">Sixes 球場 <b>70 × 36 公尺</b>，比傳統十人制球場（約 100 × 55 公尺）小得多，左右完全對稱：兩端各一個球門與守門員，場上另有 3 名裁判。點下方按鈕（或直接點球場），對應的位置會發光標示。</p>
     <button class="clock-banner" id="clock-banner" aria-label="射門計時器說明">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6M12 2.5V5"/></svg>
-      <span><b>射門計時器</b><br>裝在場外（球門後方），不在場內</span>
-      <span class="clock-num">30s</span>
+      <span><b>射門計時器</b><br><span id="clock-sub">裝在場外（球門後方），不在場內</span></span>
+      <span class="clock-num" id="clock-num">30s</span>
+      <span class="clock-track" aria-hidden="true"><i id="clock-bar"></i></span>
     </button>
     <div class="field-box" id="field-box">
       <svg viewBox="0 0 720 402" role="img" aria-label="六人制袋棍球場俯視圖：左右對稱，兩端各有球門、守門區與守門員，中間是中線與爭球圈，兩隊各 5 名球員，3 名裁判呈三角形站位">
@@ -3750,7 +3762,7 @@ var FIELD_SPOTS=[
 {id:"goal",label:"球門",h:"球門 Goal（兩端各一座橘色門框）",p:"<b>1.83 × 1.83 公尺</b>的橘色門框，位於距中線 25 公尺、距底線 10 公尺處，門後還有空間可以繞。球完全越過門線得 1 分。"},
 {id:"draw",label:"爭球圈",h:"爭球圈 Draw Circle（球場正中央）",p:"球場中央半徑 <b>5 公尺</b>的圓圈。<b>每節開始</b>兩名球員在此爭球（Draw）：女子空中背面對背面夾球、哨音向上拋，男子地面爭球、桿與手套貼地。進球後不爭球，這是 Sixes 和十人制很大的不同。"},
 {id:"midline",label:"中線",h:"中線 Center Line",p:"把球場分成左右對稱的兩半。在自己半場拿到球，<b>10 秒內</b>要把球送過中線；守門員則<b>不能越過中線</b>。球過中線進攻後<b>不能再回到自己半場（Over and Back）</b>，違例換球權。"},
-{id:"clock",label:"射門計時器",h:"射門計時器 Shot Clock（場外設備）",p:"計時器裝在<b>場外</b>（球門後方），不在球場裡面。取得球權就開始 <b>30 秒</b>倒數，時間到沒射門就交換球權；射門碰到門柱／橫桿，或被守門員<b>在守門區內</b>撲救碰到，計時會重置。"},
+{id:"clock",label:"射門計時器",h:"射門計時器 Shot Clock（場外設備）",p:"計時器裝在<b>場外</b>（球門後方），不在球場裡面。取得球權就開始 <b>30 秒</b>倒數，時間到沒射門就交換球權；射門碰到門柱／橫桿，或被守門員<b>在守門區內</b>撲救碰到，計時會重置。按「<b>攻防流動</b>」看模擬比賽：上方計時器跟著倒數，<b>撲救／進球就重置</b>、換邊進攻。"},
 {id:"oob",label:"邊線出界",h:"邊線與出界（球場最外框）",p:"一般出界、或射門<b>直接</b>射偏出界，球權給對手。但射門先碰到<b>門柱／橫桿</b>或<b>守門員</b>再出界，進攻方保留球權並重置 30 秒射門計時。"}
 ];
 
@@ -5011,6 +5023,53 @@ var FLOW_PHASES=[
  [23,"白隊清球落位，深藍盯人跟跑回防"],
  [27.4,"傳切配合：傳球後切入甩開盯人——再被撲下"],
  [29.7,"回到起點再看一次"]];
+/* 射門計時器連動：跟攻防流動同一條時間軸倒數（動畫是即時速度，
+   每波進攻約 6–10 秒就出手，計時還沒走完就重置）。
+   重置點＝射門抵達球門的瞬間：撲救（6.75／22.5／29.35）與進球（12.75），
+   重置後換另一隊進攻、重新 30 秒。最後一次撲救重置後停在 30 秒，
+   跟著畫面淡出回到起點再開始倒數。 */
+var FLOW_CLOCK=[
+ [0,"深藍隊",null],
+ [6.75,"白隊","撲救"],
+ [12.75,"深藍隊","進球"],
+ [22.5,"白隊","撲救"],
+ [29.35,"深藍隊","撲救"]];
+var flowClockKey="";
+function updateFlowClock(t){
+  var seg=FLOW_CLOCK[0];
+  FLOW_CLOCK.forEach(function(s){if(t>=s[0])seg=s});
+  var raw=t-seg[0];
+  var elapsed=(seg===FLOW_CLOCK[FLOW_CLOCK.length-1])?0:raw;
+  var remain=Math.max(0,30-elapsed);
+  var flash=!!seg[2]&&raw<1.15;
+  var num=Math.ceil(remain-0.001)+"s";
+  var sub=flash?seg[2]+"！計時重置 · "+seg[1]+"進攻"
+    :seg[1]+"進攻 · 撲救／進球重置";
+  var key=num+"|"+sub;
+  if(key!==flowClockKey){
+    flowClockKey=key;
+    $("#clock-num").textContent=num;
+    $("#clock-sub").textContent=sub;
+    $("#clock-bar").style.background=flash?"var(--gold)"
+      :(seg[1]==="深藍隊"?"#6cb2ff":"#ffffff");
+    var banner=$("#clock-banner");
+    if(flash&&!banner.classList.contains("clock-reset")){
+      banner.classList.remove("clock-reset");void banner.offsetWidth;
+      banner.classList.add("clock-reset");
+    }else if(!flash)banner.classList.remove("clock-reset");
+  }
+  $("#clock-bar").style.transform="scaleX("+(remain/30).toFixed(3)+")";
+}
+function resetFlowClock(){
+  flowClockKey="";
+  var banner=$("#clock-banner");
+  if(!banner)return;
+  banner.classList.remove("clock-live","clock-reset");
+  $("#clock-num").textContent="30s";
+  $("#clock-sub").textContent="裝在場外（球門後方），不在場內";
+  var bar=$("#clock-bar");
+  bar.style.background="var(--gold)";bar.style.transform="scaleX(1)";
+}
 function flowTangent(track,j,k){
   if(j===0){var p=track[0],q=track[1];return (q[k]-p[k])/(q[0]-p[0])*0.7}
   if(j===track.length-1){var p2=track[j-1],q2=track[j];return (q2[k]-p2[k])/(q2[0]-p2[0])*0.7}
@@ -5108,8 +5167,11 @@ function flowFrame(now){
   ev.setAttribute("opacity",evShown?alpha.toFixed(2):"0");
   var txt=FLOW_PHASES[0][1];
   FLOW_PHASES.forEach(function(p){if(t>=p[0])txt=p[1]});
+  /* 模擬比賽比分：白隊快攻進球（12.75）後 0:1，循環回到起點歸零 */
+  txt=((t>=12.75&&t<29.7)?"深藍 0 : 1 白隊":"深藍 0 : 0 白隊")+"｜"+txt;
   var cap=$("#flow-caption");
   if(cap.textContent!==txt)cap.textContent=txt;
+  updateFlowClock(t);
   flowRAF=requestAnimationFrame(flowFrame);
 }
 function startFlow(){
@@ -5119,14 +5181,20 @@ function startFlow(){
   chip.classList.add("sel");chip.setAttribute("aria-pressed","true");
   chip.textContent="■ 停止流動";
   $$("#field-chips .chip[data-id]").forEach(function(c){c.classList.remove("sel")});
-  $("#clock-banner").classList.remove("sel");
-  $("#field-info").innerHTML="<h3>攻防流動：盯人、擋拆、快攻、X 位置</h3><p>"
-    +"看守方<b>站在球門側盯人跟跑</b>，進攻用<b>擋拆</b>與<b>切入分球</b>甩開防守、"
-    +"吸引補防；撲救後 <b>Outlet 快攻</b>兩翼拉開。球還能繞到<b>球門後方 X 位置</b>"
-    +"餵給門前切入。條紋裁判只慢跑輪換角色、提早落位，不跟球員拚速度。"
+  $("#clock-banner").classList.remove("sel","clock-reset");
+  $("#clock-banner").classList.add("clock-live");
+  flowClockKey="";updateFlowClock(0);
+  $("#field-info").innerHTML="<h3>攻防流動：模擬比賽四波攻守</h3><p>"
+    +"連續看四波：<b>深藍擋拆被撲 → 白隊快攻進球 → 深藍繞球門後方 X 位置被撲 → "
+    +"白隊傳切被撲</b>，下方字幕有比分。守方<b>站在球門側盯人跟跑</b>，進攻用"
+    +"<b>擋拆</b>與<b>切入分球</b>甩開防守、吸引補防；撲救後 <b>Outlet 快攻</b>兩翼拉開。"
+    +"條紋裁判只慢跑輪換角色、提早落位，不跟球員拚速度。"
+    +"上方<b>射門計時器跟著倒數</b>：每次<b>撲救／進球就重置 30 秒</b>、換邊進攻——"
+    +"每波進攻都在計時走完前就出手，這就是 Sixes 的快。"
     +"點下方任一位置可停下看說明。</p>";
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced){
+    $("#clock-sub").textContent="攻防流動中：撲救／進球重置 30 秒";
     $("#flow-caption").textContent="攻防流動：盯人跟跑 → 擋拆 → 快攻 → 切入分球 → X 位置餵球，裁判慢跑輪換（系統已減少動態）";
     return;
   }
@@ -5136,6 +5204,7 @@ function startFlow(){
 function stopFlow(){
   if(!flowOn)return;
   flowOn=false;cancelAnimationFrame(flowRAF);flowRAF=null;flowTrail=[];
+  resetFlowClock();
   $("#field-box").classList.remove("flow-on");
   $$("#field-box .fp[data-flow]").forEach(function(g){
     g.removeAttribute("transform");g.style.opacity=""});
