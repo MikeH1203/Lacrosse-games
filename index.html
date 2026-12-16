@@ -1380,6 +1380,35 @@ details.fold[open] .rhythm-beats i{animation:rhythmBeat 2.6s ease-in-out infinit
   #screen-field .info-panel{padding:11px 14px;margin-bottom:2px}
   #screen-field .info-panel p{font-size:14px;line-height:1.55}}
 
+/* ===== 桌機認識球場：球場依可用高度縮放，不被底欄切 =====
+   病因：球場寬跟著欄寬等比放大（1080 欄寬→約 587 高），加上標題與
+   計時器就超過一屏，overflow:hidden 把球場下半＋圖例/按鈕/說明全裁掉，
+   底欄再蓋住裁切處。修法：寬螢幕改兩欄——左欄標題/計時器/球場/圖例，
+   右欄選項按鈕＋說明面板；球場寬同時受欄寬與剩餘高度（--app-h 扣
+   底欄與左欄其他列約 184px，再乘球場長寬比 720/402）限制，
+   任何視窗高都完整露出。手機版面不動。 */
+@media(min-width:900px){
+  #screen-field>.wrap{max-width:1360px;display:grid;
+    grid-template-columns:minmax(0,1fr) 340px;
+    grid-template-rows:auto auto auto auto auto minmax(0,1fr);
+    column-gap:16px;align-content:start}
+  #screen-field h2{grid-column:1/-1;grid-row:1}
+  #screen-field .lead{display:none} /* 一屏版面本就隱藏介紹段，不參與 grid 排位 */
+  #screen-field .clock-banner{grid-column:1;grid-row:2}
+  #screen-field .field-box{grid-column:1;grid-row:3;justify-self:center;
+    width:min(100%,max(320px,calc((var(--app-h) - var(--navh) - 184px)*1.791)))}
+  #screen-field .field-legend{grid-column:1;grid-row:4}
+  #screen-field .field-note{grid-column:1;grid-row:5}
+  #screen-field .chip-row{grid-column:2;grid-row:2/4;align-self:start;margin:0}
+  #screen-field .info-panel{grid-column:2;grid-row:4/7;align-self:stretch;min-height:0}
+}
+/* 中寬（平板／小筆電）：維持單欄，但球場同樣依剩餘高度縮放置中，
+   圖例、按鈕與說明面板（最低 56px）都留在同一屏 */
+@media(min-width:640px) and (max-width:899px){
+  #screen-field .field-box{margin-inline:auto;
+    width:min(100%,max(300px,calc((var(--app-h) - var(--navh) - 336px)*1.791)))}
+}
+
 /* 節拍點延遲修正：選擇器權重要高過 details[open] 的 animation 簡寫 */
 details.fold[open] .rhythm-beats i:nth-child(2){animation-delay:.65s}
 details.fold[open] .rhythm-beats i:nth-child(3){animation-delay:1.3s}
