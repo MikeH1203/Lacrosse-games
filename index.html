@@ -899,6 +899,7 @@ body{padding-bottom:var(--navh)}
 #screen-field .field-note{margin:5px 2px 0;font-size:12px;flex:none}
 #screen-field .chip-row{margin:8px 0;gap:6px;flex:none}
 #screen-field .chip{padding:6px 12px;font-size:13px;min-height:34px}
+#screen-field .field-side{display:contents} /* 手機：按鈕＋說明直接參與直式排版；桌機改右欄容器（見下方桌機段） */
 #screen-field .info-panel{flex:1;min-height:56px;overflow-y:auto;padding:14px 16px}
 #screen-field .info-panel h3{font-size:17px;margin-bottom:5px}
 #screen-field .info-panel p{line-height:1.6;font-size:14.5px}
@@ -1386,7 +1387,12 @@ details.fold[open] .rhythm-beats i{animation:rhythmBeat 2.6s ease-in-out infinit
    底欄再蓋住裁切處。修法：寬螢幕改兩欄——左欄標題/計時器/球場/圖例，
    右欄選項按鈕＋說明面板；球場寬同時受欄寬與剩餘高度（--app-h 扣
    底欄與左欄其他列約 184px，再乘球場長寬比 720/402）限制，
-   任何視窗高都完整露出。手機版面不動。 */
+   任何視窗高都完整露出。手機版面不動。
+   右欄包成 .field-side 跨計時器列到最底列、欄內直式 flex：舊版說明
+   面板只跨圖例/註腳兩列，長文把 auto 列高撐爆一屏，面板底部被
+   overflow:hidden 切掉又被底欄蓋住（只剩標題露在底緣）。改跨整欄後
+   面板 flex:0 1 auto＋min-height:0 依內容高顯示（不拉出一大片空白），
+   空間不足才縮小、長文內部捲動，面板上下緣永遠完整在一屏內。 */
 @media(min-width:900px){
   #screen-field>.wrap{max-width:1360px;display:grid;
     grid-template-columns:minmax(0,1fr) 340px;
@@ -1399,8 +1405,10 @@ details.fold[open] .rhythm-beats i{animation:rhythmBeat 2.6s ease-in-out infinit
     width:min(100%,max(320px,calc((var(--app-h) - var(--navh) - 184px)*1.791)))}
   #screen-field .field-legend{grid-column:1;grid-row:4}
   #screen-field .field-note{grid-column:1;grid-row:5}
-  #screen-field .chip-row{grid-column:2;grid-row:2/4;align-self:start;margin:0}
-  #screen-field .info-panel{grid-column:2;grid-row:4/7;align-self:stretch;min-height:0}
+  #screen-field .field-side{grid-column:2;grid-row:2/7;display:flex;flex-direction:column;
+    gap:12px;min-height:0}
+  #screen-field .chip-row{margin:0}
+  #screen-field .info-panel{flex:0 1 auto;min-height:0;overflow-y:auto}
 }
 /* 中寬（平板／小筆電）：維持單欄，但球場同樣依剩餘高度縮放置中，
    圖例、按鈕與說明面板（最低 56px）都留在同一屏 */
@@ -2527,8 +2535,10 @@ body.watch-on .bottom-nav{display:none}
       <span class="li"><span class="legend-dot legend-ref"></span>裁判（場上 3 人）</span>
     </div>
     <p class="field-note">圖中站位只是示意：Sixes 沒有固定位置，5 名球員進攻、防守都要跑全場；3 名裁判呈三角形包住攻勢，跟著攻守轉換移動。</p>
-    <div class="chip-row" id="field-chips"></div>
-    <div class="info-panel" id="field-info"></div>
+    <div class="field-side">
+      <div class="chip-row" id="field-chips"></div>
+      <div class="info-panel" id="field-info"></div>
+    </div>
   </div>
 </section>
 
