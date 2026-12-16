@@ -317,6 +317,8 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
   font-size:12px;transform:translate(-50%,-50%);z-index:4;padding:0}
 .corner:hover{background:rgba(155,225,93,.55)}
 .corner:disabled{opacity:.85}
+.corner.sel,.corner.motion-sel{background:rgba(255,217,77,.55);border-style:solid;border-color:#ffd94d;
+  box-shadow:0 0 0 4px rgba(255,217,77,.35)}
 /* 守門員約 1.8 公尺高，幾乎與 1.83 公尺球門同高（蹲姿約占門高九成），含大桿寬約占門寬六成 */
 .gk-figure{overflow:visible;position:absolute;bottom:20.2%;height:70%;aspect-ratio:160/190;width:auto;
   transform:translateX(-50%);z-index:3;transition:none}
@@ -1526,6 +1528,11 @@ html.no-motion .draw-ctrl-btn[data-ctrl="motion"]{display:none}
 .pk-corner[data-corner="1"]{left:82.5%;top:12.5%}
 .pk-corner[data-corner="2"]{left:17.5%;top:74%}
 .pk-corner[data-corner="3"]{left:82.5%;top:74%}
+.pk-corner[data-corner="4"]{left:50%;top:12.5%}
+.pk-corner[data-corner="5"]{left:17.5%;top:43.25%}
+.pk-corner[data-corner="6"]{left:82.5%;top:43.25%}
+.pk-corner[data-corner="7"]{left:50%;top:74%}
+.pk-corner[data-corner="8"]{left:50%;top:43.25%}
 .pk-corner:disabled{opacity:.35}
 .pk-corner.motion-sel{background:rgba(255,217,77,.55);border-style:solid;border-color:#ffd94d;
   box-shadow:0 0 0 4px rgba(255,217,77,.35)}
@@ -1600,11 +1607,18 @@ html.no-motion .draw-ctrl-btn[data-ctrl="motion"]{display:none}
 #pk-game.pk-done .pk-goal-dim,#pk-game.pk-done .pk-corner{display:none}
 #pk-game.pk-done #pk-msg{position:absolute;width:1px;height:1px;margin:0;padding:0;
   overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-#pk-game.pk-done .pk-stage{width:min(100%,520px,calc((var(--app-h) - 252px)*.952))}
+#pk-game.pk-done .pk-stage{width:min(100%,520px,calc((var(--app-h) - 322px)*.952))}
 #pk-game.pk-done .pk-game-actions{width:min(100%,520px);margin:12px auto 0;gap:10px;
   flex-wrap:wrap;align-items:stretch}
-#pk-game.pk-done #pk-rematch,#pk-game.pk-done #pk-share-result{
-  flex:1 1 calc(50% - 5px);min-width:0;min-height:52px;padding:13px 8px;
+.pk-rematch-box{display:flex;flex-direction:column;gap:6px}
+.pk-rematch-box[hidden]{display:none}
+.pk-rematch-box>span{font-weight:900;font-size:14.5px;text-align:center}
+.pk-rematch-btns{display:flex;gap:8px}
+.pk-rematch-btns .btn{flex:1 1 0;min-width:0;min-height:48px;padding:10px 4px;
+  font-size:15.5px;white-space:nowrap}
+#pk-game.pk-done #pk-rematch{flex:1 1 100%}
+#pk-game.pk-done #pk-share-result{
+  flex:1 1 100%;min-width:0;min-height:52px;padding:13px 8px;
   font-size:16.5px;white-space:nowrap}
 #pk-game.pk-done .pk-game-actions .control-switch{flex:1.45 1 0;min-width:0}
 #pk-game.pk-done .pk-game-actions .control-switch button{flex:1;min-width:0;
@@ -1613,9 +1627,9 @@ html.no-motion .draw-ctrl-btn[data-ctrl="motion"]{display:none}
   flex:1 1 0;min-width:0;min-height:42px;padding:8px 4px;font-size:13.5px;white-space:nowrap}
 #pk-game.pk-done #pk-reconnect,#pk-game.pk-done #pk-game-local{flex:1 1 100%;order:9}
 @media(max-height:640px){
-  #pk-game.pk-done .pk-stage{width:min(100%,520px,calc((var(--app-h) - 236px)*.952))}
+  #pk-game.pk-done .pk-stage{width:min(100%,520px,calc((var(--app-h) - 306px)*.952))}
   #pk-game.pk-done .pk-game-actions{margin-top:9px;gap:8px}
-  #pk-game.pk-done #pk-rematch,#pk-game.pk-done #pk-share-result{min-height:48px;font-size:16px}
+  #pk-game.pk-done #pk-share-result{min-height:48px;font-size:16px}
 }
 html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
 /* 射門對決 面板內部可捲（開賽表單），舞台拖曳不捲頁 */
@@ -1705,6 +1719,8 @@ body.watch-on .bottom-nav{display:none}
 .watch-team.home .watch-score{color:var(--host-light)}.watch-team.guest .watch-score{color:var(--guest-light)}
 .watch-score{font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:900;line-height:1;
   font-size:clamp(76px,15vw,190px);text-shadow:0 10px 34px rgba(0,0,0,.45)}
+.watch-score.pop{animation:watchScorePop .45s ease}
+@keyframes watchScorePop{0%{transform:scale(1)}35%{transform:scale(1.18)}100%{transform:scale(1)}}
 .watch-role{display:inline-block;font-weight:900;font-size:clamp(14px,2vw,20px);
   border-radius:999px;padding:6px 18px;background:rgba(255,255,255,.14);color:#d9ecdf}
 .watch-role.shooting{background:#f26a1b;color:#fff}
@@ -1726,6 +1742,9 @@ body.watch-on .bottom-nav{display:none}
   border:2.5px dashed #fff;background:rgba(155,225,93,.4);transform:translate(-50%,-50%)}
 .watch-corner[data-corner="0"]{left:17.5%;top:12.5%}.watch-corner[data-corner="1"]{left:82.5%;top:12.5%}
 .watch-corner[data-corner="2"]{left:17.5%;top:74%}.watch-corner[data-corner="3"]{left:82.5%;top:74%}
+.watch-corner[data-corner="4"]{left:50%;top:12.5%}
+.watch-corner[data-corner="5"]{left:17.5%;top:43.25%}.watch-corner[data-corner="6"]{left:82.5%;top:43.25%}
+.watch-corner[data-corner="7"]{left:50%;top:74%}.watch-corner[data-corner="8"]{left:50%;top:43.25%}
 .watch-banner{position:absolute;inset:0;z-index:12;display:none;flex-direction:column;gap:10px;
   align-items:center;justify-content:center;
   text-align:center;padding:20px;background:rgba(7,25,45,.5);
@@ -2478,7 +2497,7 @@ body.watch-on .bottom-nav{display:none}
         <button type="button" id="ctrl-tap" class="sel" aria-pressed="true">點按</button>
         <button type="button" id="ctrl-motion" aria-pressed="false">體感</button>
       </div>
-      <span class="motion-status" id="motion-status">點按：射門選角落鎖力量與準度，守門滑動移動。</span>
+      <span class="motion-status" id="motion-status">點按：射門選瞄準點鎖力量與準度，守門滑動移動。</span>
       <button class="btn ghost" id="grip-open" style="display:none">握法</button>
       <button class="btn ghost" id="calib-reopen">重新校正</button>
     </div>
@@ -2536,7 +2555,7 @@ body.watch-on .bottom-nav{display:none}
           <p><b>握法：</b>右手握手機下半部、手機直立螢幕朝自己、上端是桿頭，左手輔助可選。校正和射門、守門、運球、射門對決都用這個握法，不要換。</p>
           <p><b>方向：</b>手機往右十字往右、往左往左、抬高往上、壓低往下，同方向不相反；裝置感應正負號相反會在方向測試自動補償。方向測試還會記住你四個方向舒服的最大角度，自動配好每個方向的靈敏度，傾多少十字就走多少，不用拚命傾到底。</p>
           <p><b>反向開關：</b>覺得方向相反就打開，例如往右傾十字卻往左，開「左右反向」馬上對調；校正中途也能切換，不用重校，三模式共用。</p>
-          <p><b>敏感度：</b>預設中低，十字移動較穩、容易停在角落附近；覺得要傾很多才動，再往右調高。爭球門檻只跟著微調，不會變得神經質。</p>
+          <p><b>敏感度：</b>預設中低，十字移動較穩、容易停在瞄準點附近；覺得要傾很多才動，再往右調高。爭球門檻只跟著微調，不會變得神經質。</p>
           <p><b>爭球動作：</b>女子哨音響起整支手機<b>往上揮</b>（像把球往上撥）；男子哨音響起先<b>往下壓</b>、壓住（畫面會提示）再<b>往上撥回來</b>。輕揮就好、不用甩，手抖和小晃動不算，Set 後提早撥才判違例。</p>
         </div></details>
       </div>
@@ -2627,7 +2646,7 @@ body.watch-on .bottom-nav{display:none}
       </div>
       <div class="clock-bar" aria-hidden="true"><i id="clock-fill"></i></div>
       <div class="fold-row"><details class="fold"><summary>球門比例說明</summary><p class="scale-note fold-body" id="scale-note"><b>先看比例：球門只有 1.83 × 1.83 公尺見方</b>，守門員身高約 1.8 公尺、幾乎跟球門同高。他的守門員桿（goalie stick）桿頭常見約 30 公分寬（規則內寬上限 38.1 公分）、比一般球桿寬，但不是網球拍；身體、護具加上桿子護住一側，站好就擋住超過一半門寬。注意看：他的桿子會左右換邊、高低換位，桿子在哪一側，那一側就更難打。</p>
-</details><details class="fold"><summary>玩法說明</summary><p class="shoot-tip fold-body" id="shoot-tip">遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依力量換算的遊戲估算。包含瞄準：先選角落，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回角落時點按出手。先看桿子護住哪一側，打反側或高低錯位的角落。</p>
+</details><details class="fold"><summary>玩法說明</summary><p class="shoot-tip fold-body" id="shoot-tip">遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依力量換算的遊戲估算。九個瞄準點：四角、上中下中左中右中與中央。先選一個點，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回瞄準點時點按出手。角落最刁鑽；中路有身體和桿子守著，等守門員移位或桿子換邊時再打。</p>
 </details></div>
             <div class="goal-stage" id="goal-stage">
         <div class="goal-frame"></div>
@@ -2733,8 +2752,13 @@ body.watch-on .bottom-nav{display:none}
         </svg>
         <div class="react-flash" id="react-flash"></div>
         <button class="corner" data-corner="tl" style="left:17.5%;top:12.5%" aria-label="射左上角">左上</button>
+        <button class="corner" data-corner="tc" style="left:50%;top:12.5%" aria-label="射上中">上中</button>
         <button class="corner" data-corner="tr" style="left:82.5%;top:12.5%" aria-label="射右上角">右上</button>
+        <button class="corner" data-corner="ml" style="left:17.5%;top:43.25%" aria-label="射左中">左中</button>
+        <button class="corner" data-corner="c" style="left:50%;top:43.25%" aria-label="射中央">中央</button>
+        <button class="corner" data-corner="mr" style="left:82.5%;top:43.25%" aria-label="射右中">右中</button>
         <button class="corner" data-corner="bl" style="left:17.5%;top:74%" aria-label="射左下角">左下</button>
+        <button class="corner" data-corner="bc" style="left:50%;top:74%" aria-label="射下中">下中</button>
         <button class="corner" data-corner="br" style="left:82.5%;top:74%" aria-label="射右下角">右下</button>
         <div class="ball" id="ball"></div>
         <div class="acc-cursor" id="acc-cursor" aria-hidden="true"></div>
@@ -2895,7 +2919,7 @@ body.watch-on .bottom-nav{display:none}
             </div>
             <button type="button" class="btn ghost pk-small" id="pk-calib" hidden>體感校正</button>
           </div>
-          <p class="pk-note" id="pk-ctrl-hint">點按：點角落射門，滑動移桿守門。</p>
+          <p class="pk-note" id="pk-ctrl-hint">點按：點瞄準點射門，滑動移桿守門。</p>
           <div class="pk-rule-row"><span class="control-label">爭球規則</span>
             <div class="control-switch" role="group" aria-label="爭球規則選擇，創建比賽的人選">
               <button type="button" class="pk-rule-btn sel" data-rule="women" aria-pressed="true">女子規則</button>
@@ -3010,7 +3034,7 @@ body.watch-on .bottom-nav{display:none}
         </details>
         <details class="fold"><summary>同一支手機輪流（設定兩人代號）</summary>
         <div class="pk-card pk-help">
-          <p>遊戲對決：先中圈爭球決定先攻（哨音響起，左右兩邊點自己的名字搶球；也可以自由選擇先後），之後射手秘密選角落，把手機交給守門員選站位，再一起揭曉。</p>
+          <p>遊戲對決：先中圈爭球決定先攻（哨音響起，左右兩邊點自己的名字搶球；也可以自由選擇先後），之後射手秘密選瞄準點，把手機交給守門員選站位，再一起揭曉。</p>
           <div class="pk-local-names">
             <div class="local-player"><label>選手一代號<input id="pk-local-home" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：藍鵲" aria-describedby="pk-local-name-error"></label>
               <div class="color-swatches local" id="pk-local-colors-h" role="group" aria-label="選手一的顏色"></div></div>
@@ -3120,8 +3144,13 @@ body.watch-on .bottom-nav{display:none}
           <g class="js-gk-head-front" transform="translate(200 260) rotate(-18)"><use href="#lax-goalie-front" x="-60" y="-72" width="120" height="144"/></g>
         </svg>
           <button class="pk-corner" data-corner="0" type="button" aria-label="射左上角">左上</button>
+          <button class="pk-corner" data-corner="4" type="button" aria-label="射上中">上中</button>
           <button class="pk-corner" data-corner="1" type="button" aria-label="射右上角">右上</button>
+          <button class="pk-corner" data-corner="5" type="button" aria-label="射左中">左中</button>
+          <button class="pk-corner" data-corner="8" type="button" aria-label="射中央">中央</button>
+          <button class="pk-corner" data-corner="6" type="button" aria-label="射右中">右中</button>
           <button class="pk-corner" data-corner="2" type="button" aria-label="射左下角">左下</button>
+          <button class="pk-corner" data-corner="7" type="button" aria-label="射下中">下中</button>
           <button class="pk-corner" data-corner="3" type="button" aria-label="射右下角">右下</button>
           <div class="pk-ball" id="pk-ball" aria-hidden="true"></div>
           <div class="pk-aim" id="pk-aim" aria-hidden="true"></div>
@@ -3200,7 +3229,14 @@ body.watch-on .bottom-nav{display:none}
         <p class="shoot-msg" id="pk-msg" aria-live="polite">連線中，準備爭球…</p>
         <div class="pk-actions pk-game-actions">
           <button class="btn green" id="pk-confirm" type="button" hidden>確定站位</button>
-          <button class="btn green" id="pk-rematch" type="button" hidden>再戰一場</button>
+          <div class="pk-rematch-box" id="pk-rematch" hidden role="group" aria-label="再戰一場，選擇爭球方式">
+            <span>再戰一場</span>
+            <div class="pk-rematch-btns">
+              <button class="btn green pk-rematch-btn" type="button" data-choice="women">女子爭球</button>
+              <button class="btn green pk-rematch-btn" type="button" data-choice="men">男子爭球</button>
+              <button class="btn green pk-rematch-btn" type="button" data-choice="free">自選先後</button>
+            </div>
+          </div>
           <button class="btn" id="pk-share-result" type="button" hidden>分享成績卡</button>
           <div class="control-switch" role="group" aria-label="射門對決操作方式切換">
             <button type="button" class="pk-ctrl-btn sel" data-ctrl="tap" aria-pressed="true">點按</button>
@@ -3454,6 +3490,11 @@ body.watch-on .bottom-nav{display:none}
         <div class="watch-corner" data-corner="1"></div>
         <div class="watch-corner" data-corner="2"></div>
         <div class="watch-corner" data-corner="3"></div>
+        <div class="watch-corner" data-corner="4"></div>
+        <div class="watch-corner" data-corner="5"></div>
+        <div class="watch-corner" data-corner="6"></div>
+        <div class="watch-corner" data-corner="7"></div>
+        <div class="watch-corner" data-corner="8"></div>
         <div class="pk-ball" id="watch-ball" aria-hidden="true"></div>
         <div class="confetti" id="watch-confetti" aria-hidden="true"></div>
         <div class="watch-banner" id="watch-banner"></div>
@@ -3573,7 +3614,7 @@ var LEVELS=[
 
 {title:"射門得分",sub:"30 秒射門計時、射偏出界的例外",color:"#f26a1b",
  lessons:[
-  {tag:"得分",h:"把球射進橘色球門",p:"球<b>完全越過門線</b>進入球門得 1 分。球門只有 1.83 公尺見方，守門員還站在前面，所以射手會瞄準<b>四個角落</b>、用假動作騙守門員先動，或等隊友傳出空檔再快速出手。",fact:"1 分",factText:"每一球都是 1 分，沒有三分球，拚的是進攻次數與效率"},
+  {tag:"得分",h:"把球射進橘色球門",p:"球<b>完全越過門線</b>進入球門得 1 分。球門只有 1.83 公尺見方，守門員還站在前面，所以射手會瞄準<b>球門角落與空檔</b>，守門員移位時中路也會露出空檔，用假動作騙守門員先動，或等隊友傳出空檔再快速出手。",fact:"1 分",factText:"每一球都是 1 分，沒有三分球，拚的是進攻次數與效率"},
   {tag:"計時",h:"30 秒射門計時",p:"取得球權的瞬間，<b>30 秒射門計時</b>開始倒數。時間到還沒射門，球權判給對手。射門碰到<b>門柱／橫桿</b>，或被守門員<b>在守門區內</b>撲救碰到，計時會重置，進攻可以繼續；守門員在區外碰到不算重置。這條規則讓比賽幾乎沒有拖時間的空間。",fact:"30 秒",factText:"從拿到球到出手，只有半分鐘組織進攻"},
   {tag:"重啟",h:"進球後，守門員快速重啟",p:"Sixes 進球後<b>不重新爭球</b>：失分方守門員在 5 秒內撿球，裁判鳴笛後 5 秒內要把球傳出守門區，攻防立刻反轉。射偏出界要分兩種：<b>直接射偏出界，球權給對手</b>；但射門<b>先碰到門柱／橫桿或守門員再出界，進攻方保留球權，還重置 30 秒射門計時</b>。",fact:"5 秒",factText:"守門員撿球、傳出都要快，慢了就違例"}],
  questions:[
@@ -5063,9 +5104,9 @@ function startInfo(mode){
       +"先看下方示意題，長得就像正式題目。",
     btn:"開始問答"};
   return{title:"射門模式",
-    line:motion?"傾斜瞄準角落，往那邊輕揮，10 球進 1.83 公尺球門。"
-      :desk?"用滑鼠點角落（或按 1–4）瞄準，空白鍵鎖力量與準度，10 球進 1.83 公尺球門。"
-      :"點角落瞄準，鎖力量與準度，10 球進 1.83 公尺球門。",
+    line:motion?"傾斜瞄準九個點，往那邊輕揮，10 球進 1.83 公尺球門。"
+      :desk?"用滑鼠點瞄準點（或按 1–9）瞄準，空白鍵鎖力量與準度，10 球進 1.83 公尺球門。"
+      :"點九個瞄準點之一，鎖力量與準度，10 球進 1.83 公尺球門。",
     btn:calibNote?"先校正 →":"開始射門"};
 }
 /* 平台文案：桌機滑鼠點按；iOS 體感需授權先講明；Android/鴻蒙直接可用、
@@ -5209,6 +5250,21 @@ function stickHeadStage(gkX,pose){
 }
 
 /* ---------- shoot / goalie games ---------- */
+/* 射門九個瞄準點：四角＋上下左右＋中央（舞台 %）。角落最刁鑽，
+   中路有守門員身體與桿子守著，等他移位或桿子換邊時再打。 */
+var SHOOT_POINTS=[
+  {id:"tl",label:"左上",x:17.5,y:12.5},{id:"tc",label:"上中",x:50,y:12.5},
+  {id:"tr",label:"右上",x:82.5,y:12.5},{id:"ml",label:"左中",x:17.5,y:43.25},
+  {id:"c",label:"中央",x:50,y:43.25},{id:"mr",label:"右中",x:82.5,y:43.25},
+  {id:"bl",label:"左下",x:17.5,y:74},{id:"bc",label:"下中",x:50,y:74},
+  {id:"br",label:"右下",x:82.5,y:74}];
+function shootPointLabel(cx,cy){
+  var best=SHOOT_POINTS[0],bd=1e9;
+  SHOOT_POINTS.forEach(function(pt){
+    var d=(pt.x-cx)*(pt.x-cx)+(pt.y-cy)*(pt.y-cy);
+    if(d<bd){bd=d;best=pt}});
+  return best.label;
+}
 var shoot={playing:false,left:10,goals:0,streak:0,gkX:50,dir:1,raf:null,clockTimer:null,clockLeft:6,speedF:1,nextStick:0,phase:'idle',phaseAt:0,cornerX:17.5,cornerY:12.5,power:0,accX:0,accY:0,speedKmh:0,shotsTaken:0,speedSum:0,fastestGoal:0};
 /* 守門第一人稱：玩家直接控制前景大桿的桿頭位置（舞台 %，以守門員自己左右為準），
    headX/headY 是桿頭目前位置，headTX/headTY 是玩家指的目標，桿頭以有限速度跟上 */
@@ -5301,8 +5357,8 @@ function setupMode(){
     shoot.left=10;shoot.goals=0;shoot.streak=0;updateShootBoard();
     $("#shoot-msg").textContent="遊戲挑戰：射 10 球進 1.83 公尺球門，守門員站好就擋住大半！";
     $("#shoot-tip").textContent=controlMode==="motion"
-      ?"遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依揮速換算的遊戲估算。球先坐在你的桿網裡，瞄準時桿頭帶著球微動，揮桿瞬間球才離網飛出。體感射門（統一握法：右手握下半部、手機上端是桿頭）：先瞄準——手機往右十字就往右、往左就往左、抬高往上、壓低往下（同方向、不相反），十字移到想打的角落後，往那個方向握緊輕揮。揮速決定力量，揮得越穩落點越準。先看守門員桿子護住哪一側，瞄另一邊；輕揮就好，不要甩出手機。"
-      :"遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依力量換算的遊戲估算。球先坐在你的桿網裡，選好角落桿頭會帶著球往那邊偏，出手瞬間球才離網飛出。包含瞄準：先選角落，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回角落時點按出手。先看桿子護住哪一側，打反側或高低錯位的角落。"+(isNoMotion()?"鍵盤也可以：按 1–4 選角落，空白鍵鎖力量、再按一次出手。":"");
+      ?"遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依揮速換算的遊戲估算。球先坐在你的桿網裡，瞄準時桿頭帶著球微動，揮桿瞬間球才離網飛出。體感射門（統一握法：右手握下半部、手機上端是桿頭）：先瞄準——手機往右十字就往右、往左就往左、抬高往上、壓低往下（同方向、不相反），十字移到想打的點（四角、上下左右、中央，亮起的就是最近的點）後，往那個方向握緊輕揮。揮速決定力量，揮得越穩落點越準。角落最刁鑽，中路有身體和桿子守著，等他移位再打；輕揮就好，不要甩出手機。"
+      :"遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依力量換算的遊戲估算。球先坐在你的桿網裡，選好瞄準點桿頭會帶著球往那邊偏，出手瞬間球才離網飛出。九個瞄準點：四角、上中下中左中右中與中央。先選一個點，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回瞄準點時點按出手。角落最刁鑽；中路有身體和桿子守著，等守門員移位或桿子換邊時再打。"+(isNoMotion()?"鍵盤也可以：按 1–9 照九宮格選瞄準點，空白鍵鎖力量、再按一次出手。":"");
     $("#aim-title").textContent=controlMode==="motion"?"體感瞄準＋揮桿":"力量";
     $("#aim-hint").textContent=controlMode==="motion"?"手機往哪傾，十字就往哪移，再輕揮":"游標到白色甜蜜區時點按鎖定";
     $("#power-track").style.visibility=controlMode==="motion"?"hidden":"visible";$("#power-cursor").style.left="0%";
@@ -5317,8 +5373,8 @@ function setupMode(){
     updateGoalieBoard();
     $("#shoot-msg").textContent="遊戲挑戰：你就是守門員！射手在正前方，擋下他的 10 球。";
     $("#shoot-tip").textContent=controlMode==="motion"
-      ?"遊戲挑戰：面對 10 球，來球球速依難度校準（新手 70–120、進階 85–140、菁英 100–160 km/h，遊戲估算），飛行時間放慢呈現讓你來得及反應，真實比賽快得多。這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向。體感守門（統一握法）：傾斜手機移動你的大桿——手機往右大桿往你的右邊、往左往左邊、抬高護上角；低球把手機壓低，桿頭會翻朝下貼地封住低角（同方向、不相反）。越後面球速越快，低球也越多。"
-      :"遊戲挑戰：面對 10 球，來球球速依難度校準（新手 70–120、進階 85–140、菁英 100–160 km/h，遊戲估算），飛行時間放慢呈現讓你來得及反應，真實比賽快得多。這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向，不要被假晃騙。用手指或滑鼠在畫面上滑動／點選，你的大桿就移到那裡：球往你的左邊來就往左擋、上角舉高；低球往那一側往下滑，桿頭會翻朝下貼地封住低角。越後面球速越快，低球也越多。"+(isNoMotion()?"鍵盤也可以：方向鍵或 WASD 移桿，往下壓封低角。":"");
+      ?"遊戲挑戰：面對 10 球，來球球速依難度校準（新手 70–120、進階 85–140、菁英 100–160 km/h，遊戲估算），飛行時間放慢呈現讓你來得及反應，真實比賽快得多。這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向。體感守門（統一握法）：傾斜手機移動你的大桿——手機往右大桿往你的右邊、往左往左邊、抬高護上角；低球把手機壓低，桿頭會翻朝下貼地封住低角（同方向、不相反）。越後面球速越快，低球也越多。來球九個點都有，中央中路靠站正用身體擋，別被假動作帶走。"
+      :"遊戲挑戰：面對 10 球，來球球速依難度校準（新手 70–120、進階 85–140、菁英 100–160 km/h，遊戲估算），飛行時間放慢呈現讓你來得及反應，真實比賽快得多。這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向，不要被假晃騙。用手指或滑鼠在畫面上滑動／點選，你的大桿就移到那裡：球往你的左邊來就往左擋、上角舉高；低球往那一側往下滑，桿頭會翻朝下貼地封住低角。越後面球速越快，低球也越多。來球九個點都有，中央中路靠站正用身體擋，別被假動作帶走。"+(isNoMotion()?"鍵盤也可以：方向鍵或 WASD 移桿，往下壓封低角。":"");
     $("#aim-title").textContent="守門";
     $("#aim-hint").textContent=controlMode==="motion"?"傾斜移大桿，低球壓低手機桿頭朝下封角":"滑動移大桿，低球往下滑桿頭朝下封角";
     $("#power-track").style.visibility="hidden";
@@ -5484,6 +5540,7 @@ function updateShootBoard(){
 function nextShot(){
   if(shoot.left<=0){endShoot();return}
   shoot.phase='aim';shoot.phaseAt=performance.now();hideAim();resetBall();
+  $$(".corner").forEach(function(b){b.classList.remove("sel","motion-sel")});
   shoot.speedF=0.85+Math.random()*0.4;
   shoot.nextStick=performance.now()+(900+Math.random()*800)*DIFF[difficulty].stickMul;
   var gk=$("#gk");gk.style.transition="none";gk.style.transform="translateX(-50%)";gk.style.left=shoot.gkX+"%";
@@ -5495,9 +5552,9 @@ function nextShot(){
     aimCur={x:50,y:43};aimHist=[];swing=null;
     var acc=$("#acc-cursor");acc.classList.add("on");
     acc.style.left="50%";acc.style.top="43%";
-    $("#shoot-msg").textContent="第 "+(11-shoot.left)+" 球：十字移到桿子反側角落，往那邊輕揮！";
+    $("#shoot-msg").textContent="第 "+(11-shoot.left)+" 球：十字移到想打的點，往那邊輕揮！";
   }else{
-    $("#shoot-msg").textContent="第 "+(11-shoot.left)+" 球：點桿子反側的角落！";
+    $("#shoot-msg").textContent="第 "+(11-shoot.left)+" 球：點一個瞄準點，四角最刁、中路等他移位！";
   }
   shoot.clockTotal=controlMode==="motion"?8:6;
   shoot.clockLeft=shoot.clockTotal;
@@ -5516,9 +5573,10 @@ function shootTimeout(){
   $("#shoot-msg").textContent="時間到！這球沒出手，球權交換。";
   setTimeout(nextShot,1300);
 }
-/* 選角落 → 力量游標 → 準度游標 → 出手判定 */
+/* 選瞄準點 → 力量游標 → 準度游標 → 出手判定 */
 var aimRaf=null;
 function hideAim(){
+  $$(".corner").forEach(function(b){b.classList.remove("motion-sel")});
   $("#aim-ui").classList.remove("on");
   $("#acc-cursor").classList.remove("on");
   if(aimRaf)cancelAnimationFrame(aimRaf);
@@ -5527,9 +5585,10 @@ function hideAim(){
 $$(".corner").forEach(function(btn){
   btn.addEventListener("click",function(){
     if(controlMode!=="tap"||playMode!=="shoot"||!shoot.playing||shoot.phase!=="aim")return;
-    var corner=btn.dataset.corner;
-    shoot.cornerX=(corner==="tl"||corner==="bl")?17.5:82.5;
-    shoot.cornerY=(corner==="tl"||corner==="tr")?12.5:74;
+    var pt=SHOOT_POINTS.filter(function(q){return q.id===btn.dataset.corner})[0];
+    if(!pt)return;
+    shoot.cornerX=pt.x;shoot.cornerY=pt.y;
+    $$(".corner").forEach(function(b){b.classList.toggle("sel",b===btn)});
     shoot.phase="power";shoot.phaseAt=performance.now();
     $("#aim-title").textContent="力量";
     $("#aim-hint").textContent="游標到白色甜蜜區時點按鎖定";
@@ -5552,7 +5611,7 @@ function lockPower(){
   var kmh=Math.min(160,Math.round(55+shoot.power*1.05)); /* 力量換算球速約 55–160 km/h，160 封頂 */
   shoot.speedKmh=kmh;
   $("#aim-title").textContent="準度 · 遊戲估算約 "+kmh+" km/h";
-  $("#aim-hint").textContent="十字回角落中央時點按出手";
+  $("#aim-hint").textContent="十字回瞄準點中央時點按出手";
   $("#power-track").style.visibility="hidden";
   var amp=shoot.power<35?3.2:shoot.power<=85?4.6:7.2; /* 力量越大，準度晃得越兇 */
   var t0=performance.now(),acc=$("#acc-cursor");
@@ -5597,14 +5656,17 @@ function resolveShot(cx,cy){
   var outside=cx<12||cx>88||cy<7||cy>79.4;
   var nearPost=outside&&(cx>=8&&cx<=92&&cy>=3&&cy<=84);
   /* 判定依落點、球速、身體＋桿頭覆蓋：守門員往落點方向撲、桿子換到該側
-     （上角舉高、低角放低貼地）；桿子出手前若在反側或高低錯位，換位來不及 */
-  var diveDir=cx>=shoot.gkX?1:-1;
+     （高球舉高、中路高度放中段、低球放低貼地；正中路桿子不換邊、只換高低，
+     身體守中央）；桿子出手前若在反側或高低錯位，換位來不及 */
+  var diveDir=Math.abs(cx-shoot.gkX)<6?stickSide:(cx>=shoot.gkX?1:-1);
   var diveX=shoot.gkX+diveDir*Math.min(12*DIFF[difficulty].diveReach,
     Math.abs(shoot.gkX-cx)*0.35*DIFF[difficulty].diveReach);
-  var diveLevel=cy<40?"high":"low";
+  var diveLevel=cy<28?"high":cy<58?"mid":"low";
   var head=stickHeadStage(diveX,stickPose(diveDir,diveLevel));
   var dStick=Math.hypot(cx-head.x,cy-head.y);
-  var dBody=Math.max(0,Math.abs(cx-diveX)-9)+(cy<25?7:0);
+  var bodyGap=Math.abs(cx-diveX);
+  /* 上中在頭盔正上方：身體正對時覆蓋較好，移位露空檔才好打 */
+  var dBody=Math.max(0,bodyGap-9)+(cy<25?(bodyGap<13?3:7):0);
   var d=Math.min(dStick,dBody+4);
   var sideMatch=stickSide===diveDir;
   var heightMatch=stickLevel===diveLevel||(stickLevel==="ready"&&diveLevel==="high");
@@ -5629,17 +5691,21 @@ function resolveShot(cx,cy){
   gk.style.left=diveX+"%";
   gk.style.transform="translateX(-50%) rotate("+(diveDir*9)+"deg)";
   shoot.left--;
+  var aimLabel=shootPointLabel(cx,cy);
+  var middleShot=aimLabel==="中央"||aimLabel==="上中"||aimLabel==="下中";
   var speedTag=' <span class="speed-tag">射門速度約 <span class="num">'+shoot.speedKmh+'</span> km/h（遊戲估算）</span>';
   setTimeout(function(){
     if(goal){shoot.goals++;shoot.streak++;
       $("#shoot-msg").innerHTML=(shoot.streak>=3?"連進 "+shoot.streak+" 球！你讀懂他的桿子了。"
+        :middleShot?"進球！趁他移位打穿"+aimLabel+"。"
         :!sideMatch?"進球！打桿子反側，他換邊來不及。"
         :shoot.speedKmh>125?"進球！球速太快，他搆不到。"
-        :"進球！落點夠貼柱。")+speedTag;
+        :"進球！"+aimLabel+"落點夠刁。")+speedTag;
     }else{shoot.streak=0;
       $("#shoot-msg").innerHTML=(nearPost?"擦柱出去！就差一點點。"
         :outside?"射偏了！球飛出門框外。"
         :shoot.speedKmh<85?"被撲下——力量太小、球速太慢。"
+        :middleShot?"被身體擋下！中路他站得正，等他移位或換角落打。"
         :sideMatch&&heightMatch?"被桿子擋下！換邊或換高低打。"
         :"差一點！被他撲出去了。")+speedTag;
     }
@@ -5664,9 +5730,9 @@ function endShoot(){
     +'<p>難度：<b>'+DIFF[difficulty].label+'</b></p>'
     +'<p>'+(shoot.shotsTaken?"射門速度是遊戲估算（依力量換算）：平均約 "+avgSpeed+" km/h"
       +(shoot.fastestGoal?"，最快進球約 "+shoot.fastestGoal+" km/h":"")+"。":"")+'</p>'
-    +'<p>'+(shoot.goals>=5?"很強——球門只有 1.83 公尺見方，守門員的身體加桿子護住大半，進 5 球以上代表你讀桿子位置與選角時機都抓得很準。正式比賽裡，射手還會用假動作騙守門員先移動。"
-      :shoot.goals>=3?"這正是新手的合理成績。訣竅是先看桿子在哪一邊、舉高還是放低，再打反側或高低錯位的貼柱角落。"
-      :"別灰心，球門只有 1.83 公尺見方、守門員幾乎同高，桿子還會換邊護住一側。避開桿子那一邊，桿子放低打上角、舉高打低角，再試一次。")+'</p>'
+    +'<p>'+(shoot.goals>=5?"很強——球門只有 1.83 公尺見方，守門員的身體加桿子護住大半，進 5 球以上代表你讀桿子位置與選點時機都抓得很準。正式比賽裡，射手還會用假動作騙守門員先移動。"
+      :shoot.goals>=3?"這正是新手的合理成績。訣竅是先看桿子在哪一邊、舉高還是放低，再打反側、高低錯位的角落，或等他移位打中路空檔。"
+      :"別灰心，球門只有 1.83 公尺見方、守門員幾乎同高，桿子還會換邊護住一側。避開桿子那一邊，桿子放低打上角、舉高打低角，中路等他移位再打，再試一次。")+'</p>'
     +'<span class="rank-badge" style="background:'
     +pkColorById(pk.myColor).dark+';color:#fff">'+grade+' 級稱號：'+rank+'</span></div>';
   setLastResult("射門挑戰・"+DIFF[difficulty].label+"難度",
@@ -5720,10 +5786,12 @@ function goalieLoop(ts){
   applyGkStick();
   goalie.raf=requestAnimationFrame(goalieLoop);
 }
-/* 來球落點以守門員自己方向為準：x 小＝你的左邊、x 大＝你的右邊，貼著左右邊界打（判定範圍不變） */
+/* 來球落點以守門員自己方向為準：x 小＝你的左邊、x 大＝你的右邊。
+   九個點同射門：四角＋上下左右＋中央；中央靠站正用身體擋，
+   射手偶爾偷打中路，考你有沒有被假動作帶走（出現率低，見下方權重） */
 var GOALIE_TARGETS=[
   {x:14,y:12},{x:86,y:12},{x:14,y:80},{x:86,y:80},
-  {x:16,y:46},{x:84,y:46},{x:50,y:10},{x:50,y:82}];
+  {x:16,y:46},{x:84,y:46},{x:50,y:10},{x:50,y:82},{x:50,y:46}];
 function goalieDirLabel(t){
   var side=t.x<42?"左":t.x>58?"右":"";
   var high=t.y<30?"上":t.y>62?"下":"";
@@ -5748,10 +5816,12 @@ function nextGoalieShot(){
     var roll=Math.random();
     pool=roll<D.lowRate?lowT:roll<D.lowRate+D.highRate?highT:midT;
   }
+  /* 中路（中央）偷襲出現率壓低：中段池裡左右中各佔兩份、中央一份 */
+  if(pool===midT)pool=midT.concat(midT.filter(function(q){return q.x!==50}));
   var target=pool[Math.floor(Math.random()*pool.length)];
   if(target.y>62)goalie.lowCount++;else if(target.y<30)goalie.highCount++;
   var feint=round>=D.feintFrom&&Math.random()<D.feintRate; /* 難度越高假動作越早、越常出現 */
-  var fakeSide=target.x<50?1:-1;
+  var fakeSide=target.x<50?1:target.x>50?-1:(Math.random()<0.5?-1:1);
   /* 低球多給一點飛行時間，讓桿頭下壓封角來得及完成（下壓動畫約 170 毫秒） */
   var flight=Math.round(Math.max(600,960-round*36)*D.goalieFlight)+(target.y>62?70:0);
   /* 球速在該難度校準區間內隨球數漸進（首球近下限、末球近上限）＋小幅隨機，
@@ -5854,7 +5924,8 @@ function judgeGoalieShot(){
     ball.style.transition="width .3s ease-in, opacity .3s";
     ball.style.width="19%";ball.style.opacity="0";
     $("#shoot-msg").innerHTML='這球約 '+goalie.shot.speedKmh+' km/h（遊戲估算・放慢呈現）往你的'+dirLabel+'進了——'
-      +(t.y<30?"上角要把大桿舉高到那一側，提早看射手拉桿方向。"
+      +(t.x===50&&t.y===46?"中路要站中央用身體擋，別被假動作帶走。"
+      :t.y<30?"上角要把大桿舉高到那一側，提早看射手拉桿方向。"
       :t.y>62?"低角要往那一側往下壓桿頭貼地封角（滑到低角／壓低手機），只平移或只舉高都來不及。"
       :"先守中央，看球離網方向再往那邊撲，別被假動作帶走。");
   }
@@ -6139,7 +6210,7 @@ $("#calib-play").addEventListener("click",function(){
   if(controlMode==="motion")$("#calib-reopen").classList.add("on");
   if($("#screen-challenge").dataset.tab==="pk"){
     pkSyncCtrlUI();pkRefreshView();
-    toast("體感校正完成：射門對決傾斜瞄角落輕揮，守門傾斜移桿");
+    toast("體感校正完成：射門對決傾斜瞄準點輕揮，守門傾斜移桿");
     return;
   }
   if($("#screen-challenge").dataset.tab==="draw"){
@@ -6265,7 +6336,7 @@ function calibDone(){
   calibState="idle";calib.done=true;
   if(calibTestTimer)clearTimeout(calibTestTimer);
   if(calibWrongTimer)clearTimeout(calibWrongTimer);
-  $("#motion-status").textContent="體感已校正（統一握法，手機往右畫面往右）：射門瞄準角落再輕揮，守門移向來球，運球手腕搖桿頭畫小弧，射門對決揮手機射門、守門傾斜移桿。";
+  $("#motion-status").textContent="體感已校正（統一握法，手機往右畫面往右）：射門瞄準點再輕揮，守門移向來球，運球手腕搖桿頭畫小弧，射門對決揮手機射門、守門傾斜移桿。";
   setCalibStep(4);
   $("#calib-play").textContent=calibPlayLabel(true);
   $("#calib-status").textContent="校正完成！已記住你的傾斜範圍（左 "+Math.round(calib.rangeL)
@@ -6417,7 +6488,7 @@ function chooseControl(mode,fromStartCard){
     controlMode="tap";setControlUI();saveProgress();
     $("#calib-panel").classList.remove("on");
     $("#calib-reopen").classList.remove("on");
-    $("#motion-status").textContent="點按：射門選角落鎖力量與準度，守門滑動移動，運球節奏點按，射門對決點角落射門、守門滑動移桿。";
+    $("#motion-status").textContent="點按：射門選瞄準點鎖力量與準度，守門滑動移動，運球節奏點按，射門對決點瞄準點射門、守門滑動移桿。";
     if(playMode==="cradle")setupCradle();else setupMode();
     pkRefreshView();
     return;
@@ -6476,6 +6547,10 @@ window.addEventListener("deviceorientation",function(e){
     var tx=50+softOff(relGamma()*1.5*sensGain(),32.5,24);
     var ty=43+softOff(relBeta()*1.35*sensGain(),31,23);
     aimCur.x+=(tx-aimCur.x)*0.32;aimCur.y+=(ty-aimCur.y)*0.32;
+    /* 九個瞄準點亮起離十字最近的一個，輕揮就打那一帶 */
+    var nearLabel=shootPointLabel(aimCur.x,aimCur.y);
+    $$(".corner").forEach(function(b){
+      b.classList.toggle("motion-sel",b.textContent===nearLabel)});
     var accEl=$("#acc-cursor");
     accEl.style.left=aimCur.x+"%";accEl.style.top=aimCur.y+"%";
     var nowA=performance.now();
@@ -7173,7 +7248,26 @@ bindCradleTap("#cradle-right",function(){cradleLane(1)});
    （同時連三個 broker 去重，避免大家落到不同 broker），球員對打走
    WebRTC DataChannel 點對點；連不上退進階手動連線（兩位球員），
    再不行退回合制（同一支手機輪流）。 */
-var PK_CORNERS=[{x:.17,y:.16},{x:.83,y:.16},{x:.17,y:.84},{x:.83,y:.84}];
+/* 九個瞄準點：0–3 四角（舊版編號不變，連線協定相容）、4 上中、5 左中、
+   6 右中、7 下中、8 中央。守門對應防守：中路有身體守著，
+   撲救半徑比角落大（見 pkSaveRadius），守中央就露角落、撲角落就露中路。 */
+var PK_CORNERS=[{x:.17,y:.16},{x:.83,y:.16},{x:.17,y:.84},{x:.83,y:.84},
+  {x:.5,y:.16},{x:.17,y:.5},{x:.83,y:.5},{x:.5,y:.84},{x:.5,y:.5}];
+var PK_POINT_LABELS=["左上","右上","左下","右下","上中","左中","右中","下中","中央"];
+function pkTargetLabel(target){
+  if(!target)return"瞄準點";
+  var best=0,bd=1e9;
+  PK_CORNERS.forEach(function(c,i){
+    var d=(c.x-target.x)*(c.x-target.x)+(c.y-target.y)*(c.y-target.y);
+    if(d<bd){bd=d;best=i}});
+  return PK_POINT_LABELS[best];
+}
+function pkSaveRadius(target){
+  if(!target)return 0.30;
+  if(target.x===.5&&target.y===.5)return 0.42; /* 中央：身體正對，站正就擋下 */
+  if(target.x===.5||target.y===.5)return 0.36; /* 上下左右中路：身體＋桿子覆蓋較大 */
+  return 0.30; /* 四角最刁鑽，維持原判定 */
+}
 var PK_BROKERS=["wss://broker.emqx.io:8084/mqtt",
   "wss://broker.hivemq.com:8884/mqtt",
   "wss://test.mosquitto.org:8081/mqtt"];
@@ -7340,6 +7434,7 @@ var pk={mode:null,side:null,pc:null,dc:null,mqtt:null,mqttClients:[],code:"",sid
   localColorG:pkColorId(prefs.myColor)==="orange"?"blue":"orange",
   /* 中圈爭球本機狀態：哨音時刻以本機計時，搶球反應時間送權威端判定 */
   drawRule:"women", /* 爭球規則：創建比賽的人選 women 女子空中／men 男子地面，觀賽同步 */
+  rematchChoice:null, /* 再戰選擇：women／men／free（自選先後），開打時套用 */
   drawLocal:{armId:0,whistleAt:0,grabbed:false,timer:null,goShown:false,lastSwingAt:0,pressedAt:0}};
   /* watchCode 就是球場碼：同一個球場，觀賽不另給碼 */
 var pkInviteUrl=""; /* 進場邀請短連結（?pk=球場碼，進球場後選參賽／觀賽） */
@@ -7462,9 +7557,12 @@ function pkMotionRole(){ /* "shoot" | "goalie" | null：目前這支手機的體
   }
   return null;
 }
-function pkAimCorner(x,y){ /* 十字所在象限＝目標角落；太靠近中央不選，避免亂射 */
-  if(Math.abs(x-.5)<.09&&Math.abs(y-.5)<.09)return -1;
-  return (y>=.5?2:0)+(x>=.5?1:0);
+function pkAimCorner(x,y){ /* 十字離哪個瞄準點最近就選哪個（中央也是有效點） */
+  var best=0,bd=1e9;
+  PK_CORNERS.forEach(function(c,i){
+    var d=(c.x-x)*(c.x-x)+(c.y-y)*(c.y-y);
+    if(d<bd){bd=d;best=i}});
+  return best;
 }
 function pkUpdateAimUI(){
   var role=pkMotionRole(),aim=$("#pk-aim");
@@ -7550,12 +7648,12 @@ function pkSyncCtrlUI(){
   }
   if(hint){
     hint.textContent=isNoMotion()
-      ?"桌機：點角落（或按 1–4）射門，滑動或方向鍵移桿守門。"
+      ?"桌機：點瞄準點（或按 1–9）射門，滑動或方向鍵移桿守門。"
       :motion&&(!motionReady||!calib.done)
       ?"體感未校正：先點「體感校正」，或切回點按。"
       :motion
-      ?"體感：傾斜瞄角落輕揮射門，傾斜移桿守門（低球壓低手機）。"
-      :"點按：點角落射門，滑動移桿守門。";
+      ?"體感：傾斜瞄準點輕揮射門，傾斜移桿守門（低球壓低手機）。"
+      :"點按：點瞄準點射門，滑動移桿守門。";
   }
   var setup=$("#pk-setup");
   if(setup)setup.hidden=!pkSetupNeeded()
@@ -7588,7 +7686,7 @@ function pkMotionShoot(sw){
   var idx=pkAimCorner(sw.aimX,sw.aimY);
   if(idx<0){ /* 還沒瞄到角落就揮：不亂射，提示先瞄準 */
     pk.aimSince=performance.now();
-    $("#pk-msg").textContent="先傾斜手機瞄準一個角落（角落亮起），再往那邊輕揮。";
+    $("#pk-msg").textContent="先傾斜手機瞄準一個點（瞄準點亮起），再往那邊輕揮。";
     return;
   }
   pkShootCorner(idx);
@@ -7619,11 +7717,45 @@ function pkShooterOf(shot,first){ /* 每球交換攻守；先攻由中圈爭球�
   return shot%2===1?f:(f==="host"?"guest":"host");
 }
 function pkNewDraw(rule){
-  return{stage:"ready",rule:rule==="men"?"men":"women",
+  return{stage:"ready",rule:rule==="men"?"men":"women",freeOnly:false,
     readyH:false,readyG:false,pickH:null,pickG:null,
     armId:0,delay:0,grabH:null,grabG:null,grabAtH:0,grabAtG:0,
     winner:null,early:null,earlyH:false,earlyG:false,earlyAt:0,
     how:"",msg:"",goAt:0,decidedAt:0};
+}
+function pkSyncDrawRuleUI(){
+  $$(".pk-rule-btn").forEach(function(b){
+    var on=(b.dataset.rule==="men")===(pk.drawRule==="men");
+    b.classList.toggle("sel",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  var hint=$("#pk-rule-hint");
+  if(hint)hint.textContent=pk.drawRule==="men"
+    ?"男子地面爭球：桿頭垂直貼地、背面相對夾球，哨音夾球撥球。點按快速點／向自己滑、體感先往下壓再往上撥。裁判喊 Down 就位、Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）"
+    :"女子空中爭球：桿頭背面對背面夾球，哨音向上撥球。點按向上滑、體感整支手機往上揮。就位後裁判放球喊 Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）";
+}
+function pkSetDrawRule(rule){
+  pk.drawRule=rule==="men"?"men":"women";
+  pkSyncDrawRuleUI();
+  if(pkRoomActive()&&pkIsCoordinator())pkPublishRoster();
+}
+/* 再戰一場三選一：女子爭球／男子爭球／自選先後（跳過爭球，兩人選同一人先攻）。
+   線上由選手一裝置開打：選手二按了把選擇送過去；同機直接開新局。 */
+function pkRematch(choice){
+  if(choice!=="women"&&choice!=="men"&&choice!=="free")choice=pk.drawRule;
+  if(pk.mode==="local"){
+    if(choice!=="free")pkSetDrawRule(choice);
+    pkStartLocal(choice==="free");
+  }else if(pk.side==="host"){
+    pk.rematchChoice=choice;
+    if(choice!=="free")pkSetDrawRule(choice);
+    pkTryStartHostGame();
+  }else{
+    pkSend({t:"rematch",choice:choice});
+    toast("已送出再戰選擇（"
+      +(choice==="free"?"自選先後":choice==="men"?"男子爭球":"女子爭球")
+      +"），等對方開打…");
+  }
 }
 function pkDrawRuleLabel(rule){return rule==="men"?"男子規則・地面爭球":"女子規則・空中爭球"}
 function pkShotLabel(shot){
@@ -7685,7 +7817,7 @@ function pkDrawMaybeArm(H){
   }
 }
 function pkHostDrawReady(side){
-  var H=pk.H;if(!H||H.phase!=="draw")return;
+  var H=pk.H;if(!H||H.phase!=="draw"||H.draw.freeOnly)return;
   if(side==="host")H.draw.readyH=true;else H.draw.readyG=true;
   pkBroadcast(true);pkHostRender();
   pkDrawMaybeArm(H); /* 兩人都準備好會在裡面廣播 armed 給觀賽 */
@@ -7698,8 +7830,10 @@ function pkHostDrawPick(side,target){
   var D=H.draw;
   if(D.pickH&&D.pickG&&D.pickH===D.pickG){pkDrawDecide(H,D.pickH,"free");return}
   D.msg=D.pickH&&D.pickG
-    ?"自由選擇先後意見不同：改選，或兩人按準備好用爭球決定。"
-    :pkNameOf(side)+"提議"+pkNameOf(target)+"先攻，等對方同意（或按準備好爭球）。";
+    ?(D.freeOnly?"自由選擇先後意見不同：改選到兩人一致為止。"
+      :"自由選擇先後意見不同：改選，或兩人按準備好用爭球決定。")
+    :pkNameOf(side)+"提議"+pkNameOf(target)+"先攻，等對方同意"
+      +(D.freeOnly?"。":"（或按準備好爭球）。");
   H.msg=D.msg;
   pkBroadcast(true);pkHostRender();
   if(pk.viaMqtt)pkWatchPublish(true);
@@ -8235,8 +8369,10 @@ function pkOnlineView(H,side){
   var roleText,msg=H.msg;
   if(H.phase==="draw"){
     var D=H.draw||{};
-    roleText=D.stage==="done"?"爭球結果":"中圈爭球（Draw）決定先攻";
+    roleText=D.stage==="done"?"爭球結果"
+      :D.freeOnly?"自由選擇先後":"中圈爭球（Draw）決定先攻";
     if(!msg)msg=D.stage==="done"?(D.msg||"")
+      :D.freeOnly?"兩人選同一人先攻，跳過爭球直接開打。"
       :"兩人準備好後聽哨音搶球，也可以自由選擇先後。";
   }else if(H.phase==="done"){
     roleText="比賽結束";
@@ -8245,11 +8381,11 @@ function pkOnlineView(H,side){
   }else if(H.phase==="aim"){
     roleText=mine
       ?(controlMode==="motion"
-        ?(calib.done?"你是射手：傾斜瞄角落，往那邊輕揮手機出手"
-                    :"你是射手：體感未校正，先校正或切點按點角落")
-        :"你是射手（射門視角）：點一個角落出手")
+        ?(calib.done?"你是射手：傾斜瞄準點，往那邊輕揮手機出手"
+                    :"你是射手：體感未校正，先校正或切點按點瞄準點")
+        :"你是射手（射門視角）：點一個瞄準點出手")
       :(controlMode==="motion"
-        ?(calib.done?"你是守門員：傾斜手機移桿擋住角落"
+        ?(calib.done?"你是守門員：傾斜手機移桿擋住來球"
                     :"你是守門員：體感未校正，先校正或切點按滑動移桿")
         :"你是守門員（守門視角）：滑動移大桿，低球下滑封角");
     if(!msg)msg=H.shot>10?"遊戲驟死輪（遊戲對決規則）：兩人各射一球，只有一人進球者勝。"
@@ -8317,9 +8453,10 @@ function pkDrawRender(v){
     DL.armId=0;DL.whistleAt=0;DL.goShown=false;DL.grabbed=false;DL.motion=null;
     ov.classList.remove("go");
   }
-  ov.classList.toggle("rule-men",D.rule==="men");
-  $("#pk-draw-title").innerHTML=(D.rule==="men"?"男子地面爭球":"女子空中爭球")
-    +" <span>DRAW</span>";
+  ov.classList.toggle("rule-men",D.rule==="men"&&!D.freeOnly);
+  $("#pk-draw-title").innerHTML=D.freeOnly&&D.stage!=="done"
+    ?"自由選擇先後"
+    :(D.rule==="men"?"男子地面爭球":"女子空中爭球")+" <span>DRAW</span>";
   $("#pk-draw-name-h").textContent=pkNameOf("host");
   $("#pk-draw-name-g").textContent=pkNameOf("guest");
   /* 進入 armed：排本機哨音（同一隨機時機，各裝置以自己哨音計時） */
@@ -8346,6 +8483,10 @@ function pkDrawRender(v){
   }else if(D.stage==="armed"||D.stage==="go"){
     signal.textContent="Set 靜止";
     hint.textContent=pkDrawInstruction(D.rule);
+  }else if(D.freeOnly){
+    signal.textContent="誰先攻？";
+    hint.textContent=D.msg||(local?"點先攻的人，跳過爭球直接開打。"
+      :"兩人選同一人先攻，跳過爭球直接開打。");
   }else{
     signal.textContent=D.rule==="men"?"Down 就位":"就位放球";
     var readyTxt=local?""
@@ -8356,6 +8497,9 @@ function pkDrawRender(v){
   /* 準備好＋自由選擇先後：只在 ready 階段出現，哨音階段畫面只剩搶球 */
   var actions=$("#pk-draw-actions"),readyBtn=$("#pk-draw-ready");
   actions.hidden=D.stage!=="ready";
+  readyBtn.hidden=!!D.freeOnly; /* 自選先後不爭球，只選先攻的人 */
+  var freeLabel=document.querySelector("#pk-draw-free > span");
+  if(freeLabel)freeLabel.textContent=D.freeOnly?"選先攻的人":"或自由選擇先後";
   if(D.stage==="ready"){
     if(local){
       readyBtn.disabled=false;
@@ -8646,6 +8790,7 @@ function pkBroadcast(force){
     draw:H.draw?{stage:H.draw.stage,readyH:H.draw.readyH,readyG:H.draw.readyG,
       pickH:H.draw.pickH,pickG:H.draw.pickG,armId:H.draw.armId,
       delay:H.draw.delay,winner:H.draw.winner,early:H.draw.early,rule:H.draw.rule,
+      freeOnly:!!H.draw.freeOnly,
       how:H.draw.how,msg:H.draw.msg}:null,shot:H.shot,
     scoreH:H.scoreH,scoreG:H.scoreG,history:H.history||[],goalie:H.goalie,ball:H.ball,
     msg:H.msg,winner:H.winner,leftSec:H.leftSec,
@@ -8687,12 +8832,13 @@ function pkHostTick(){
     H.ball={x:.5+(H.target.x-.5)*e,y:1.04+(H.target.y-1.04)*e,scale:.55+.45*e};
     if(p>=1){
       var dx=H.goalie.x-H.target.x,dy=H.goalie.y-H.target.y;
-      var saved=Math.sqrt(dx*dx+dy*dy)<0.30;
+      var saved=Math.sqrt(dx*dx+dy*dy)<pkSaveRadius(H.target);
       if(!saved){if(pkShooterOf(H.shot,H.first)==="host")H.scoreH++;else H.scoreG++}
       (H.history=H.history||[]).push({shot:H.shot,shooter:pkShooterOf(H.shot,H.first),
         result:saved?"save":"goal"});
       H.phase="result";H.resultUntil=now+1700;
-      H.msg=saved?"被撲下了！守門員封住角落。":"進球！射進角落。";
+      H.msg=saved?"被撲下了！守門員封住"+pkTargetLabel(H.target)+"。"
+        :"進球！射進"+pkTargetLabel(H.target)+"。";
       pkBroadcast(true);
     }else pkBroadcast(false);
     pkHostRender();
@@ -8720,7 +8866,13 @@ function pkTryStartHostGame(){
   return false;
 }
 function pkStartHostGame(){
+  var choice=pk.rematchChoice;pk.rematchChoice=null;
   pk.H=pkNewMatch();
+  if(choice==="free"){
+    pk.H.draw.freeOnly=true;
+    pk.H.draw.msg="自由選擇先後：兩人選同一人先攻，跳過爭球。";
+    pk.H.msg=pk.H.draw.msg;
+  }
   clearInterval(pk.hostTimer);
   pk.hostTimer=setInterval(pkHostTick,50);
   pkBroadcast(true);pkHostRender();
@@ -8770,7 +8922,13 @@ function pkOnMessage(raw){
       pk.H.goalie={x:pkClamp(+m.x||.5,.12,.88),y:pkClamp(+m.y||.5,.14,.86)};
       pkBroadcast(false);pkHostRender();
     }
-    else if(m.t==="rematch"&&pk.H.phase==="done")pkTryStartHostGame();
+    else if(m.t==="rematch"&&pk.H.phase==="done"){
+      if(m.choice==="women"||m.choice==="men"||m.choice==="free"){
+        pk.rematchChoice=m.choice;
+        if(m.choice!=="free")pkSetDrawRule(m.choice);
+      }
+      pkTryStartHostGame();
+    }
   }
 }
 function pkCleanupConn(keepClients){
@@ -9821,7 +9979,7 @@ function pkEnterStartedRole(){
     pkPublishRoster();
     pkWatchPublish(true);
     clearInterval(pk.watchPubTimer);
-    pk.watchPubTimer=setInterval(function(){pkWatchPublish(true)},2000);
+    pk.watchPubTimer=setInterval(function(){pkWatchPublish(true)},1000); /* 每秒重發：晚進場、漏訊息、倒數都更快補齊 */
     pkHomeSendOffer(false);
   }else{
     pk.side="guest";
@@ -10173,8 +10331,10 @@ function pkLocalView(L){
     cornersOn:false,coverText:null,confirmText:null,rematch:false,
     roleText:"",msg:""};
   if(L.phase==="draw"){
-    v.roleText=L.draw&&L.draw.stage==="done"?"爭球結果":"中圈爭球（Draw）決定先攻";
+    v.roleText=L.draw&&L.draw.stage==="done"?"爭球結果"
+      :L.draw&&L.draw.freeOnly?"自由選擇先後":"中圈爭球（Draw）決定先攻";
     v.msg=L.draw&&L.draw.msg?L.draw.msg
+      :L.draw&&L.draw.freeOnly?"點先攻的人，跳過爭球直接開打。"
       :"兩人準備好後聽哨音搶球，也可以自由選擇先後。";
   }else if(L.phase==="cover-shooter"){
     v.roleText="回合制射門對決";
@@ -10182,15 +10342,15 @@ function pkLocalView(L){
     v.msg="守門員先不要看畫面。";
   }else if(L.phase==="aim"){
     v.roleText=shooterName+(controlMode==="motion"
-      ?(calib.done?" 射門：傾斜瞄角落，輕揮手機出手":" 射門：體感未校正，先校正或切點按")
-      :" 射門（射門視角）：秘密點一個角落");
+      ?(calib.done?" 射門：傾斜瞄準點，輕揮手機出手":" 射門：體感未校正，先校正或切點按")
+      :" 射門（射門視角）：秘密點一個瞄準點");
     v.msg=controlMode==="motion"&&calib.done
-      ?"角落亮起後輕揮，畫面會遮住，再交給守門員。"
+      ?"瞄準點亮起後輕揮，畫面會遮住，再交給守門員。"
       :"選好後畫面會遮住，再交給守門員。";
     v.cornersOn=true;
   }else if(L.phase==="cover-goalie"){
     v.roleText="回合制射門對決";
-    v.coverText="已選好角落。把手機交給守門員（"+goalieName+"）";
+    v.coverText="已選好瞄準點。把手機交給守門員（"+goalieName+"）";
     v.msg="射手不要提示方向。";
   }else if(L.phase==="goalie"){
     v.roleText=goalieName+(controlMode==="motion"&&calib.done
@@ -10200,7 +10360,7 @@ function pkLocalView(L){
       :"選好站位按「確定站位」揭曉。";
     v.confirmText="確定站位";
   }else if(L.phase==="flight"){
-    v.roleText="揭曉！";v.msg="球飛向角落…";
+    v.roleText="揭曉！";v.msg="球飛向瞄準點…";
   }else if(L.phase==="result"){
     v.roleText="本球結果";v.msg=L.msg;v.confirmText="下一球";
   }else if(L.phase==="done"){
@@ -10222,7 +10382,7 @@ function pkMarkLocalNames(){ /* 本地兩人代號即時檢查，回傳第一個
   if(err)err.hidden=!(homeBad||guestBad);
   return homeBad?homeEl:guestBad?guestEl:null;
 }
-function pkStartLocal(){
+function pkStartLocal(freeOnly){
   /* 兩人代號都要通過不雅詞語檢查；選手一沒填時用自己的代號，也要檢查 */
   var badEl=pkMarkLocalNames();
   var homeRaw=pkCleanName(($("#pk-local-home")||{}).value);
@@ -10254,6 +10414,10 @@ function pkStartLocal(){
     colorG:pkResolveColors(pk.localColorH,pk.localColorG).guest,
     goalie:{x:.5,y:.5},ball:{x:.5,y:1.04,scale:.55},target:null,msg:"",winner:null,
     lastResult:null};
+  if(freeOnly){
+    pk.local.draw.freeOnly=true;
+    pk.local.draw.msg="自由選擇先後：點先攻的人，跳過爭球。";
+  }
   pkStatus("");pkLocalRender();
 }
 function pkLocalDrawArm(msg){
@@ -10295,10 +10459,11 @@ function pkLocalReveal(){
     if(p>=1){
       clearInterval(pk.localTimer);
       var dx=L.goalie.x-L.target.x,dy=L.goalie.y-L.target.y;
-      var saved=Math.sqrt(dx*dx+dy*dy)<0.30;
+      var saved=Math.sqrt(dx*dx+dy*dy)<pkSaveRadius(L.target);
       if(!saved){if(pkShooterOf(L.shot,L.first)==="host")L.scoreH++;else L.scoreG++}
       L.phase="result";L.lastResult=saved?"save":"goal";
-      L.msg=saved?"被撲下了！守門員站位封住角落。":"進球！守門員沒擋住這個角落。";
+      L.msg=saved?"被撲下了！守門員站位封住"+pkTargetLabel(L.target)+"。"
+        :"進球！守門員沒擋住"+pkTargetLabel(L.target)+"。";
     }
     pkLocalRender();
   },50);
@@ -10307,7 +10472,7 @@ function pkLocalReveal(){
    選手一是唯一發布者：賽況以球場碼衍生金鑰加密，經同一個球場的 watch 主題廣播；
    觀賽在球場裡選「觀賽」後唯讀訂閱，永遠不發布賽況、不能影響比賽。
    觀賽同時連三個免費信令 broker，哪個收到就顯示哪個（以序號去重），
-   避免選手一與觀賽端落到不同 broker 收不到。選手一每 2 秒重發一次賽況，
+   避免選手一與觀賽端落到不同 broker 收不到。選手一每 1 秒重發一次賽況，
    觀賽晚進場也立刻同步；逾時沒收到就標示訊號中斷、保留最後賽況。 */
 function pkBuildWatchUrl(code){
   var meta=document.querySelector('meta[property="og:url"]');
@@ -10329,6 +10494,7 @@ function pkWatchState(phaseOverride){
     phase:phase,first:H?H.first:null,
     /* 爭球全同步給觀賽：Down 準備狀態、Set 哨音倒數（goIn）、兩桿出手、違例與結果 */
     draw:H&&H.draw?{stage:H.draw.stage,winner:H.draw.winner,rule:H.draw.rule,
+      freeOnly:!!H.draw.freeOnly,
       early:H.draw.early,how:H.draw.how,msg:H.draw.msg,armId:H.draw.armId||0,
       readyH:!!H.draw.readyH,readyG:!!H.draw.readyG,
       pickH:H.draw.pickH||null,pickG:H.draw.pickG||null,
@@ -10343,6 +10509,7 @@ function pkWatchState(phaseOverride){
     goalie:reveal&&H?H.goalie:{x:.5,y:.5},
     ball:reveal&&H?H.ball:{x:.5,y:1.04,scale:.55},
     target:reveal&&H&&H.target?{x:H.target.x,y:H.target.y}:null,
+    flightAge:H&&H.flightAt?Math.max(0,Math.round(performance.now()-H.flightAt)):0,
     msg:H?H.msg:"",winner:H?H.winner:null,
     nameH:pk.nameH,nameG:pk.nameG,colorH:pk.colorH,colorG:pk.colorG,
     leftSec:H?H.leftSec:15,started:!!pk.started,guestIn:!!pk.everConnected,
@@ -10354,7 +10521,7 @@ function pkWatchPublish(force,phaseOverride){
   var clients=(pk.mqttClients||[]).filter(function(c){return c.connected});
   if(!clients.length)return;
   var now=performance.now();
-  if(!force&&now-pk.watchLastPub<120)return; /* 球飛行約每 120ms 更新一次 */
+  if(!force&&now-pk.watchLastPub<50)return; /* 球飛行跟主機 tick 同步約每 50ms 更新，觀賽端再補間到 60fps */
   if(pk.watchBusy&&phaseOverride!=="ended"){pk.watchPubPending=true;return} /* 加密中又有新狀態：排隊補發最新版，不丟棄 */
   pk.watchLastPub=now;pk.watchBusy=true;
   var gen=pk.gen,topic=pk.watchTopicBase+"watch";
@@ -10423,12 +10590,14 @@ function watchDrawRender(s,nameH,nameG){
   var violated=(earlyH||earlyG)&&(D.stage==="armed"||D.stage==="go");
   ov.hidden=false;
   pkApplyColorVars(ov,s.colorH,s.colorG); /* 桿身與選手同色、桿頭白色（同選手畫面） */
-  ov.classList.toggle("rule-men",men);
-  $("#watch-draw-title").innerHTML=(men?"男子地面爭球":"女子空中爭球")+" <span>DRAW</span>";
+  ov.classList.toggle("rule-men",men&&!D.freeOnly);
+  $("#watch-draw-title").innerHTML=D.freeOnly&&D.stage!=="done"
+    ?"自由選擇先後"
+    :(men?"男子地面爭球":"女子空中爭球")+" <span>DRAW</span>";
   var chipH=$("#watch-draw-name-h"),chipG=$("#watch-draw-name-g");
   chipH.textContent=nameH;chipG.textContent=nameG;
-  chipH.classList.toggle("not-ready",D.stage==="ready"&&D.readyH===false);
-  chipG.classList.toggle("not-ready",D.stage==="ready"&&D.readyG===false);
+  chipH.classList.toggle("not-ready",!D.freeOnly&&D.stage==="ready"&&D.readyH===false);
+  chipG.classList.toggle("not-ready",!D.freeOnly&&D.stage==="ready"&&D.readyG===false);
   /* 哨音排程：進入 armed 且是新一輪才排；重發賽況（每 2 秒）不重排、不重響 */
   if(D.stage==="ready"){
     watchDrawStop();watch._drawArmId=null;watch._drawGoShown=false;
@@ -10478,12 +10647,54 @@ function watchDrawRender(s,nameH,nameG){
     signal.textContent="Set 靜止";
     hint.textContent=D.msg||(men?"桿頭垂直地面、背面相對夾球，靜止等哨音…"
       :"背面對背面夾球，靜止等哨音…");
+  }else if(D.freeOnly){
+    signal.textContent="誰先攻？";
+    hint.textContent=D.msg||"兩人自由選擇先後，選同一人先攻。";
   }else{
     signal.textContent=men?"Down 就位":"就位放球";
     hint.textContent=D.msg||(nameH+(D.readyH?"已準備":"準備中")+"・"
       +nameG+(D.readyG?"已準備":"準備中")
       +(men?"。Down 就位後 Set 靜止等哨音。":"。就位放球後 Set 靜止等哨音。"));
   }
+}
+/* 觀賽補間：賽況約每 50ms 到一次，球路與守門員在本機以 rAF 補到 60fps，
+   不再一格一格跳。球以 flightAge 對齊飛行進度（700ms，同選手端），
+   守門員顯示位置平滑追上最新站位；比分/結果仍以賽況到達當下立刻更新。 */
+function watchAnimStart(){
+  if(watch._animRaf)return;
+  var step=function(ts){
+    watch._animRaf=null;
+    if(!document.body.classList.contains("watch-on"))return;
+    var s=watch.state;
+    if(!s||(s.phase!=="flight"&&s.phase!=="result"))return;
+    var ball=$("#watch-ball"),stage=$("#watch-stage");
+    /* 守門員平滑追站位 */
+    if(!watch._gkDisp)watch._gkDisp={x:s.goalie.x,y:s.goalie.y};
+    var dt=Math.min(50,ts-(watch._animTs||ts));watch._animTs=ts;
+    var k=1-Math.exp(-dt/65);
+    watch._gkDisp.x+=(s.goalie.x-watch._gkDisp.x)*k;
+    watch._gkDisp.y+=(s.goalie.y-watch._gkDisp.y)*k;
+    var gkCx=pkDrawGkFigure($("#watch-gk-figure"),watch._gkDisp);
+    $("#watch-gk-label").style.left=gkCx+"%";
+    if(s.phase==="flight"&&watch._flight){
+      var f=watch._flight;
+      var q=Math.min(1,f.q0+(ts-f.t0)/700);
+      var e=q*q*(3-2*q);
+      var end=pkShootMap(f.target);
+      ball.style.left=(50+(end.x-50)*e)+"%";
+      ball.style.top=(88.6+(end.y-88.6)*e)+"%";
+      ball.style.width=(8.6-3.8*e)+"%";ball.style.opacity="1";
+      if(q<1||Math.hypot(s.goalie.x-watch._gkDisp.x,s.goalie.y-watch._gkDisp.y)>0.004)
+        watch._animRaf=requestAnimationFrame(step);
+    }else if(Math.hypot(s.goalie.x-watch._gkDisp.x,s.goalie.y-watch._gkDisp.y)>0.004){
+      watch._animRaf=requestAnimationFrame(step);
+    }
+  };
+  watch._animRaf=requestAnimationFrame(step);
+}
+function watchAnimStop(){
+  if(watch._animRaf)cancelAnimationFrame(watch._animRaf);
+  watch._animRaf=null;watch._flight=null;watch._animTs=0;
 }
 function watchRender(s){
   s.shot=Math.max(1,parseInt(s.shot,10)||1);
@@ -10500,9 +10711,13 @@ function watchRender(s){
   var nameH=pkSafeName(s.nameH)||"選手一",nameG=pkSafeName(s.nameG)||"選手二";
   var watchPair=pkResolveColors(s.colorH||"blue",s.colorG||"orange");
   s.colorH=watchPair.host;s.colorG=watchPair.guest;
-  pkApplyColorVars($("#watch-screen"),s.colorH,s.colorG);
-  $("#watch-name-h").textContent=nameH;
-  $("#watch-name-g").textContent=nameG;
+  var nameKey=nameH+"|"+nameG+"|"+s.colorH+"|"+s.colorG;
+  if(watch._nameKey!==nameKey){
+    watch._nameKey=nameKey;
+    pkApplyColorVars($("#watch-screen"),s.colorH,s.colorG);
+    $("#watch-name-h").textContent=nameH;
+    $("#watch-name-g").textContent=nameG;
+  }
   watchDrawRender(s,nameH,nameG); /* 爭球階段蓋上兩桿動畫，非爭球自動隱藏 */
   var shooter=pkShooterOf(s.shot,s.first),shooterName=shooter==="host"?nameH:nameG;
   var keeperName=shooter==="host"?nameG:nameH;
@@ -10516,14 +10731,26 @@ function watchRender(s){
     banner.className="watch-banner on";
   }
   var history=s.history||[];
-  $("#watch-score-h").textContent=s.scoreH;
-  $("#watch-score-g").textContent=s.scoreG;
-  watchDots($("#watch-dots-h"),"host",history);
-  watchDots($("#watch-dots-g"),"guest",history);
-  function saves(team){return history.filter(function(h){
-    return h.shooter!==team&&h.result==="save"}).length}
-  $("#watch-stats-h").textContent="進球 "+s.scoreH+" · 撲救 "+saves("host");
-  $("#watch-stats-g").textContent="進球 "+s.scoreG+" · 撲救 "+saves("guest");
+  /* 比分列只在真的變了才重繪（飛行補間期間不重建 DOM），進球比分跳一下 */
+  var scoreKey=s.scoreH+"|"+s.scoreG+"|"+history.length+"|"
+    +(history.length?history[history.length-1].result:"");
+  if(watch._scoreKey!==scoreKey){
+    var prevH=watch._prevScoreH,prevG=watch._prevScoreG;
+    watch._scoreKey=scoreKey;watch._prevScoreH=s.scoreH;watch._prevScoreG=s.scoreG;
+    var elH=$("#watch-score-h"),elG=$("#watch-score-g");
+    elH.textContent=s.scoreH;elG.textContent=s.scoreG;
+    [[elH,prevH,s.scoreH],[elG,prevG,s.scoreG]].forEach(function(pair){
+      if(typeof pair[1]==="number"&&pair[2]>pair[1]){
+        pair[0].classList.remove("pop");void pair[0].offsetWidth;
+        pair[0].classList.add("pop");
+      }});
+    watchDots($("#watch-dots-h"),"host",history);
+    watchDots($("#watch-dots-g"),"guest",history);
+    function saves(team){return history.filter(function(h){
+      return h.shooter!==team&&h.result==="save"}).length}
+    $("#watch-stats-h").textContent="進球 "+s.scoreH+" · 撲救 "+saves("host");
+    $("#watch-stats-g").textContent="進球 "+s.scoreG+" · 撲救 "+saves("guest");
+  }
   var stage=$("#watch-stage");
   stage.dataset.phase=s.phase;
   /* 觀賽桿色：前景桿＝射手、守門員人物＝守門者，攻守交換跟著換色 */
@@ -10538,7 +10765,7 @@ function watchRender(s){
   /* 轉播視角：球門＋守門員全身＋射手前景桿（與射門視角同一套畫面、同一投影）。
      瞄準期守門員固定中立站位、射手只搖桿護球，就算收到異常賽況也不露意圖；
      出手飛行起才揭曉站位、球路與目標角落。 */
-  var gkPos=reveal?s.goalie:{x:.5,y:.5};
+  var gkPos=reveal?(watch._gkDisp||s.goalie):{x:.5,y:.5};
   var gkCx=pkDrawGkFigure($("#watch-gk-figure"),gkPos);
   var gkLabel=$("#watch-gk-label");
   gkLabel.textContent=keeperName+"守門";
@@ -10548,16 +10775,35 @@ function watchRender(s){
   shooterLabel.textContent=shooterName+"射門";
   shooterLabel.className="watch-shooter-label "+(shooter==="host"?"team-home":"team-guest");
   var ball=$("#watch-ball");
-  if(reveal&&(s.phase==="flight"||s.phase==="result"||s.phase==="done")){
+  if(s.phase==="flight"&&s.target&&typeof s.target.x==="number"){
+    /* 飛行補間：以 flightAge 對齊進度，本機 rAF 平滑推進；
+       賽況進度大幅領先（網路卡頓後補送）才重新對齊，不倒退 */
+    var qState=pkClamp((typeof s.flightAge==="number"?s.flightAge:0)/700,0,1);
+    var nowF=performance.now();
+    if(!watch._flight||watch._flight.shot!==s.shot){
+      watch._flight={shot:s.shot,target:{x:s.target.x,y:s.target.y},
+        q0:qState,t0:nowF};
+      watch._gkDisp={x:0.5,y:0.5};
+      pkPocketSwing(stage,pkShootMap(s.target).x); /* 出手瞬間整支桿往落點甩出 */
+    }else{
+      watch._flight.target={x:s.target.x,y:s.target.y};
+      var qLocal=Math.min(1,watch._flight.q0+(nowF-watch._flight.t0)/700);
+      if(qState-qLocal>0.18){watch._flight.q0=qState;watch._flight.t0=nowF}
+    }
+    watchAnimStart();
+  }else if(reveal&&(s.phase==="result"||s.phase==="done")){
+    watch._flight=null;
     var p=pkClamp((s.ball.scale-.55)/.45,0,1);
     var end=(s.target&&typeof s.target.x==="number"&&typeof s.target.y==="number")
       ?pkShootMap(s.target):pkShootMap(s.ball);
     var vx=50+(end.x-50)*p,vy=88.6+(end.y-88.6)*p;
-    if(s.phase!=="flight"&&lastResult==="save"){vx+=(vx<50?-7:7);vy+=9}
+    if(lastResult==="save"){vx+=(vx<50?-7:7);vy+=9}
     ball.style.left=vx+"%";ball.style.top=vy+"%";
     ball.style.width=(8.6-3.8*p)+"%";ball.style.opacity="1";
-    pkPocketSwing(stage,end.x); /* 出手瞬間整支桿往落點甩出，軸線不歪 */
+    pkPocketSwing(stage,end.x);
+    watchAnimStart(); /* 守門員平滑滑到最終站位 */
   }else{
+    watchAnimStop();watch._gkDisp={x:0.5,y:0.5};
     pkSetPocket(stage,ball,performance.now()); /* 球在射手桿網 pocket 裡搖桿 */
     pkSceneLoopStart();
   }
@@ -10612,8 +10858,10 @@ function watchRender(s){
       /* 結果由爭球動畫呈現（球進贏家 pocket），不再用橫幅蓋住 */
     }else{
       setRoles("爭球中","","爭球中","");
-      phase.textContent="中圈爭球（Draw）・"+pkDrawRuleLabel(D.rule);
-      sub.textContent=(D.earlyH||D.earlyG)&&(D.stage==="armed"||D.stage==="go")
+      phase.textContent=D.freeOnly?"自由選擇先後"
+        :"中圈爭球（Draw）・"+pkDrawRuleLabel(D.rule);
+      sub.textContent=D.freeOnly?(D.msg||"兩人選同一人先攻，跳過爭球。")
+        :(D.earlyH||D.earlyG)&&(D.stage==="armed"||D.stage==="go")
         ?"提早動了，違例！球權給對方…"
         :D.stage==="go"?"搶球！兩桿撥球中…"
         :D.stage==="armed"?"Set 靜止，等哨音…"
@@ -10628,10 +10876,10 @@ function watchRender(s){
       +(s.connLost?" · 選手連線不穩，比賽暫停中":"");
     watchSetLive(s.connLost?"stale":"ok",s.connLost?"比賽暫停中":"直播中");
   }else if(s.phase==="flight"){
-    if(shooter==="host")setRoles("已出手","shooting","封角中","keeping");
-    else setRoles("封角中","keeping","已出手","shooting");
+    if(shooter==="host")setRoles("已出手","shooting","封堵中","keeping");
+    else setRoles("封堵中","keeping","已出手","shooting");
     phase.textContent=shotLabel+"：球飛出去了！";
-    sub.textContent=keeperName+"守門員封角中…";
+    sub.textContent=keeperName+"守門員封堵中…";
     watchSetLive("ok","直播中");
   }else if(s.phase==="result"){
     if(shooter==="host")setRoles("本球射門","shooting","本球守門","keeping");
@@ -10685,6 +10933,8 @@ function watchRender(s){
   }else watch._shareKey=null;
 }
 function watchCleanup(){
+  watchAnimStop();watch._gkDisp=null;watch._scoreKey=null;watch._nameKey=null;
+  watch._prevScoreH=watch._prevScoreG=null;watch._seenRaw=[];
   watchDrawStop();watch._drawArmId=null;watch._drawGoShown=false;
   watch.gen++;
   watch.clients.forEach(function(c){try{c.end(true)}catch(e){}});
@@ -10760,7 +11010,13 @@ function pkEnterWatch(code){
         });
         client.on("message",function(topic,payload){
           if(gen!==watch.gen)return;
-          pkWatchUnseal(payload.toString(),code).then(function(s){
+          var raw=payload.toString();
+          /* 三個 broker 送同一份密文：解密前先去重，不重複解密/渲染 */
+          if(!watch._seenRaw)watch._seenRaw=[];
+          if(watch._seenRaw.indexOf(raw)>=0)return;
+          watch._seenRaw.push(raw);
+          if(watch._seenRaw.length>60)watch._seenRaw.splice(0,watch._seenRaw.length-60);
+          pkWatchUnseal(raw,code).then(function(s){
             if(gen!==watch.gen||!s||s.v!==1)return;
             if(s.seq&&s.seq<=watch.lastSeq)return; /* 多 broker 去重 */
             if(s.seq)watch.lastSeq=s.seq;
@@ -10881,17 +11137,7 @@ $("#pk-join-code").addEventListener("keydown",function(e){
   if(e.key==="Enter"&&!pkGateSetup()){e.target.blur();pkJoinRoom()}
 });
 $$(".pk-rule-btn").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    pk.drawRule=btn.dataset.rule==="men"?"men":"women";
-    $$(".pk-rule-btn").forEach(function(b){
-      var on=b===btn;b.classList.toggle("sel",on);
-      b.setAttribute("aria-pressed",on?"true":"false");
-    });
-    $("#pk-rule-hint").textContent=pk.drawRule==="men"
-      ?"男子地面爭球：桿頭垂直貼地、背面相對夾球，哨音夾球撥球。點按快速點／向自己滑、體感先往下壓再往上撥。裁判喊 Down 就位、Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）"
-      :"女子空中爭球：桿頭背面對背面夾球，哨音向上撥球。點按向上滑、體感整支手機往上揮。就位後裁判放球喊 Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）";
-    if(pkRoomActive()&&pkIsCoordinator())pkPublishRoster();
-  });
+  btn.addEventListener("click",function(){pkSetDrawRule(btn.dataset.rule)});
 });
 $$(".pk-slot").forEach(function(btn){
   btn.addEventListener("click",function(){pkClaimTeam(btn.dataset.role)});
@@ -11041,10 +11287,8 @@ $("#pk-reconnect").addEventListener("click",function(){
     $("#pk-msg").textContent="正在自動重新連線，比賽先暫停…";
   }else pkStartReconnect();
 });
-$("#pk-rematch").addEventListener("click",function(){
-  if(pk.mode==="local")pkStartLocal();
-  else if(pk.side==="host")pkTryStartHostGame();
-  else pkSend({t:"rematch"});
+$$(".pk-rematch-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){pkRematch(btn.dataset.choice)});
 });
 $("#pk-cover-go").addEventListener("click",function(){
   var L=pk.local;if(!L)return;
@@ -11186,8 +11430,8 @@ function finishQuiz(){
 
 
 /* ---------- 鍵盤操作（桌機） ----------
-   射門 1–4 選角落、空白/Enter 鎖力量與準度；守門方向鍵/WASD 移桿；
-   運球空白搖桿、←/→ 閃躲；射門對決 1–4 射角落、方向鍵移守門桿；
+   射門 1–9 照九宮格選瞄準點、空白/Enter 鎖力量與準度；守門方向鍵/WASD 移桿；
+   運球空白搖桿、←/→ 閃躲；射門對決 1–9 射瞄準點、方向鍵移守門桿；
    問答/闖關測驗 1–4 或 A–D 作答、Enter 繼續。
    只在對應模式進行中攔截；輸入框打字、修飾鍵組合一律放行。 */
 document.addEventListener("keydown",function(e){
@@ -11228,9 +11472,11 @@ document.addEventListener("keydown",function(e){
         e.preventDefault();pkDrawAttempt();return;
       }
     }
-    var ci=["1","2","3","4"].indexOf(k);
+    var ci=["1","2","3","4","5","6","7","8","9"].indexOf(k);
     if(ci>=0){
-      var corner=document.querySelector('.pk-corner[data-corner="'+ci+'"]');
+      /* 鍵盤 1–9 照九宮格位置：1左上 2上中 3右上 4左中 5中央 6右中 7左下 8下中 9右下 */
+      var corner=document.querySelector('.pk-corner[data-corner="'
+        +[0,4,1,5,8,6,2,7,3][ci]+'"]');
       if(corner&&!corner.disabled&&corner.offsetParent!==null){
         e.preventDefault();corner.click();
       }
@@ -11254,10 +11500,14 @@ document.addEventListener("keydown",function(e){
   }
   if(tab==="shoot"||tab==="goalie"){
     if(playMode==="shoot"&&shoot.playing){
-      var si=["1","2","3","4"].indexOf(k);
+      var si=["1","2","3","4","5","6","7","8","9"].indexOf(k);
       if(si>=0&&shoot.phase==="aim"){
         e.preventDefault();
-        $$(".corner")[si].click();return;
+        /* 鍵盤 1–9 照九宮格位置選瞄準點 */
+        var ptBtn=document.querySelector('.corner[data-corner="'
+          +["tl","tc","tr","ml","c","mr","bl","bc","br"][si]+'"]');
+        if(ptBtn)ptBtn.click();
+        return;
       }
       if((k===" "||k==="Enter")&&!e.repeat
         &&(shoot.phase==="power"||shoot.phase==="accuracy")
