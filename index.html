@@ -344,7 +344,7 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
 .goal-stage.goalie-mode{background:linear-gradient(180deg,#1d6391 0%,#1a7a5e 52%,#149a4e 78%)}
 .goal-stage.goalie-mode .goal-frame{display:none} /* 站在門裡往外看，看不到球門框與門網 */
 .goal-stage.goalie-mode .gk-figure{display:none} /* 你就是守門員，畫面裡不出現自己 */
-/* 守門區（crease）圓弧地面線：你腳下的白弧，射手不能踏進來；
+/* 守門圈（crease）圓弧地面線：你腳下的白弧，射手不能踏進來；
    雙層弧線加強地面感，取代原本的球門框當範圍提示 */
 .crease{display:none;position:absolute;left:50%;bottom:-19%;width:96%;aspect-ratio:2/1;
   transform:translateX(-50%);border:5px solid rgba(255,255,255,.88);border-radius:50%;
@@ -1361,7 +1361,7 @@ details.fold[open] .rhythm-beats i{animation:rhythmBeat 2.6s ease-in-out infinit
 @media(max-width:380px){.rhythm-visual{flex-basis:78px}.rhythm-visual svg{width:78px;height:72px}}
 
 /* 球場攻防流動：逐人跑位劇本（JS 時間軸，30.4 秒循環）
-   盯人跟跑、擋拆、Outlet 快攻、切入分球、球門後方 X 位置餵球；
+   盯人跟跑、掩護、Outlet 快攻、切入分球、球門後方 X 位置餵球；
    3 名裁判慢跑輪換角色提早落位，不跟球員拚速度。 */
 .field-box .flow-ball,.field-box .flow-trail,.field-box .flow-pass,.field-box .flow-event{opacity:0;pointer-events:none}
 .field-box .flow-stick{opacity:0}
@@ -1455,7 +1455,7 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 #screen-challenge[data-tab="draw"] .start-bar{display:none!important}
 #panel-pk{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-/* ===== 爭球挑戰（單人）：選規則＋操作＋對手難度，聽哨音搶球 10 次 ===== */
+/* ===== 開球挑戰（單人）：選規則＋操作＋對手難度，聽哨音搶球 10 次 ===== */
 #panel-draw{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch;gap:8px;padding-bottom:6px}
 .draw-solo-setup{flex:none;display:flex;align-items:center;justify-content:center;
@@ -2008,14 +2008,14 @@ body.watch-on .bottom-nav{display:none}
 .fg-sleeve{stroke:var(--fg-grip,var(--my-grip))}
 .cradle-player .fig-jersey{fill:var(--my-dark)}
 
-/* ===== 射門對決 參賽／觀賽＋中圈爭球（Draw）===== */
+/* ===== 射門對決 參賽／觀賽＋中圈開球（Draw）===== */
 .pk-slots{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pk-slot[data-role="play"] .slot-name{color:var(--green)}
 .pk-slot.sel[data-role="play"]{border-color:var(--my-color,var(--green));background:color-mix(in srgb,var(--my-color,var(--green)) 12%,transparent)}
 .pk-slot .slot-who{white-space:normal}
 .pk-draw{position:absolute;inset:0;z-index:13;display:flex;flex-direction:column;
   align-items:center;gap:3px;padding:10px 14px 12px;text-align:center;color:#fff;
-  /* 不透明底：爭球畫面不透出底下舞台的殘字 */
+  /* 不透明底：開球畫面不透出底下舞台的殘字 */
   background:linear-gradient(180deg,#07253f,#0a3d28);
   touch-action:none;-webkit-user-select:none;user-select:none}
 .pk-draw[hidden]{display:none}
@@ -2035,7 +2035,7 @@ body.watch-on .bottom-nav{display:none}
 .draw-name.guest{color:var(--guest-light);box-shadow:inset 0 0 0 1.5px var(--guest)}
 .draw-vs-sep{margin:0 7px;color:#cfe6d8;font-size:12px}
 .draw-vs-info{margin-left:9px;color:#d9ecdf}
-/* 爭球兩支桿：桿頭白色、網袋自然白；選手色只在桿身＋握把＋桿尾＋手套＋撥球箭頭 */
+/* 開球兩支桿：桿頭白色、網袋自然白；選手色只在桿身＋握把＋桿尾＋手套＋撥球箭頭 */
 
 .pk-draw-scene .stick-l .draw-shaft{fill:var(--host-shaft)}
 .pk-draw-scene .stick-r .draw-shaft{fill:var(--guest-shaft)}
@@ -2047,7 +2047,7 @@ body.watch-on .bottom-nav{display:none}
 .pk-draw-scene .men-glove.glove-r{fill:var(--guest-dark)}
 .pk-draw-scene .women-air .arrow-l{stroke:var(--host)}
 .pk-draw-scene .women-air .arrow-r{stroke:var(--guest)}
-/* 觀賽爭球：唯讀同步同一場景（Down／Set／搶球／違例／結果），不接受操作 */
+/* 觀賽開球：唯讀同步同一場景（就位／準備／搶球／違例／結果），不接受操作 */
 .watch-draw{pointer-events:none;touch-action:auto}
 .draw-name.not-ready{opacity:.5}
 .pk-draw.violation .pk-draw-signal{color:#ffb59d;background:rgba(122,24,10,.72)}
@@ -2074,10 +2074,10 @@ body.watch-on .bottom-nav{display:none}
 .pk-draw.done.win-guest .pk-draw-hint{color:#ffe3cb}
 /* 場景區可縮放（min-height:0）：矮螢幕時 SVG 等比縮小，文字永遠不被裁切 */
 .pk-draw-field{position:relative;z-index:1;flex:1 1 auto;min-height:0;width:100%}
-/* 爭球場景（單一 SVG，viewBox 0 0 520 300，座標固定）：兩支大桿（桿頭＋桿身同軸，
+/* 開球場景（單一 SVG，viewBox 0 0 520 300，座標固定）：兩支大桿（桿頭＋桿身同軸，
    繞 pocket 中心旋轉），球徑 32。圖層：後層網→球→前層網。
-   女子空中爭球：兩桿同高水平、桿頭背面對背面、球夾在兩桿頭之間，金色箭頭示意
-   哨音向上撥球；男子地面爭球：兩桿上下兩列平行貼地（不交叉）、背面相對夾球，
+   女子空中開球：兩桿同高水平、桿頭背面對背面、球夾在兩桿頭之間，金色箭頭示意
+   哨音向上撥球；男子地面開球：兩桿上下兩列平行貼地（不交叉）、背面相對夾球，
    地面線＋陰影＋手套示意貼地，哨音兩桿向外撥、球彈起。
    結果贏家桿轉正、球坐在他的 pocket 裡被前層網蓋住，另一支空桿垂下。 */
 .pk-draw-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -2085,7 +2085,7 @@ body.watch-on .bottom-nav{display:none}
   transform-origin:0 0;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s ease}
 .pk-draw-scene .stick-front{opacity:0}
 .pk-draw.done .pk-draw-scene .stick-front{opacity:1}
-/* 準備／聽哨音（女子空中爭球）：同高水平、背面對背面夾球（右桿鏡像翻面） */
+/* 準備／聽哨音（女子空中開球）：同高水平、背面對背面夾球（右桿鏡像翻面） */
 .pk-draw-scene .stick-l{transform:translate(174px,152px) rotate(90deg) scale(1.35)}
 .pk-draw-scene .stick-r{transform:translate(346px,152px) rotate(-90deg) scale(-1.35,1.35)}
 .pk-draw-scene .draw-ball{transform:translate(260px,152px) scale(1)}
@@ -2093,7 +2093,7 @@ body.watch-on .bottom-nav{display:none}
 .pk-draw.rule-men .pk-draw-scene .women-air,
 .pk-draw.go .pk-draw-scene .women-air,
 .pk-draw.done .pk-draw-scene .women-air{opacity:0}
-/* 男子地面爭球：兩桿平行兩列貼地、背面相對夾球（絕不交叉） */
+/* 男子地面開球：兩桿平行兩列貼地、背面相對夾球（絕不交叉） */
 .pk-draw-scene .men-ground{opacity:0;transition:opacity .3s ease}
 .pk-draw.rule-men .pk-draw-scene .men-ground{opacity:1}
 .pk-draw-scene .men-glove{transition:opacity .3s ease}
@@ -2209,7 +2209,7 @@ body.watch-on .bottom-nav{display:none}
   <path d="M-19 -49Q0 -55 19 -49Q28 -45 27 -33C26 -19 21 -3 15.5 13C11.5 25 7.5 35 6.5 47L-6.5 47C-7.5 35 -11.5 25 -15.5 13C-21 -3 -26 -19 -27 -33Q-28 -45 -19 -49Z" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.5"/>
 </symbol>
 
-<!-- 爭球專用桿頭（桿頭白色、網袋自然白，選手色只在桿身以下）：
+<!-- 開球專用桿頭（桿頭白色、網袋自然白，選手色只在桿身以下）：
      back＝背面（準備／哨音時兩桿背面相對）：無射門繩、網面凹陷變暗、中央背脊、
      scoop 邊帶＋側牆厚度（+x 偏移的深色側牆，畫面上在下方，桿頭垂直地面的厚度感）；
      front＝正面（結果時轉正）：pocket 深度＋白色射門繩蓋在球上，與背面一眼分清。 -->
@@ -2354,7 +2354,7 @@ body.watch-on .bottom-nav{display:none}
     <div class="hero-copy"><div class="wrap">
       <span class="kicker">2028 洛杉磯奧運項目 · SIXES 六人制</span>
       <h1>來玩<span class="hl">袋棍球</span><span class="hero-en">Let's Lacrosse</span></h1>
-      <p class="hero-sub">6 對 6、30 秒射門——傳接射門，5 分鐘看懂奧運六人制。</p>
+      <p class="hero-sub">6 對 6、30 秒進攻時間計時——傳接射門，5 分鐘看懂奧運六人制。</p>
     </div></div>
   </header>
 
@@ -2398,7 +2398,7 @@ body.watch-on .bottom-nav{display:none}
             <button type="button" data-tab-go="shoot">射門</button>
             <button type="button" data-tab-go="goalie">守門</button>
             <button type="button" data-tab-go="cradle">運球</button>
-            <button type="button" data-tab-go="draw">爭球挑戰</button>
+            <button type="button" data-tab-go="draw">開球挑戰</button>
             <button type="button" class="axis-pk" data-tab-go="pk" style="grid-column:1/-1">射門對決<span class="axis-new">新功能</span></button>
           </div>
         </div>
@@ -2411,9 +2411,9 @@ body.watch-on .bottom-nav{display:none}
       <details class="fold-section"><summary>30 秒看懂袋棍球</summary>
       <div class="home-fold-body">
       <div class="steps">
-        <div class="step"><div class="no">01</div><h3>用網袋傳接球</h3><p>球桿前端有一個網袋（Pocket）。球員跑動中傳球、接球、護球，不能用手碰球（守門員在守門區內只能用手撥地滾球，也不能用手撿球）。</p></div>
-        <div class="step"><div class="no">02</div><h3>30 秒內必須射門</h3><p>拿到球權就開始倒數 30 秒，時間到還沒射門，球權就換給對手。所以比賽幾乎沒有冷場。</p></div>
-        <div class="step"><div class="no">03</div><h3>得分後立刻重啟</h3><p>進球後不重新爭球，由失分方的守門員撿球、快速傳出，比賽馬上繼續攻防轉換。</p></div>
+        <div class="step"><div class="no">01</div><h3>用網袋傳接球</h3><p>球桿前端有一個網袋（Pocket）。球員跑動中傳球、接球、護球，不能用手持球、接球或撿球（守門員在守門圈內只能用手拍打或引導地面球）。</p></div>
+        <div class="step"><div class="no">02</div><h3>30 秒內必須射門</h3><p>取得球權就啟動 30 秒進攻時間計時，時間到還沒射門，球權就換給對手。所以比賽幾乎沒有冷場。</p></div>
+        <div class="step"><div class="no">03</div><h3>得分後立刻重啟</h3><p>進球後不重新開球，由失分方的守門員在 5 秒內撿球、快速傳出，比賽馬上繼續攻防轉換。</p></div>
       </div>
       <div class="callout">
         <h3>為什麼現在要認識 Sixes？</h3>
@@ -2451,14 +2451,14 @@ body.watch-on .bottom-nav{display:none}
   <div class="wrap section">
     <h2>認識球場</h2>
     <p class="lead">Sixes 球場 <b>70 × 36 公尺</b>，比傳統十人制球場（約 100 × 55 公尺）小得多，左右完全對稱：兩端各一個球門與守門員，場上另有 3 名裁判。點下方按鈕（或直接點球場），對應的位置會發光標示。</p>
-    <button class="clock-banner" id="clock-banner" aria-label="射門計時器說明">
+    <button class="clock-banner" id="clock-banner" aria-label="進攻時間計時器說明">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6M12 2.5V5"/></svg>
-      <span><b>射門計時器</b><br><span id="clock-sub">裝在場外（球門後方），不在場內</span></span>
+      <span><b>進攻時間計時器</b><br><span id="clock-sub">裝在兩端底線外，不在場內</span></span>
       <span class="clock-num" id="clock-num">30s</span>
       <span class="clock-track" aria-hidden="true"><i id="clock-bar"></i></span>
     </button>
     <div class="field-box" id="field-box">
-      <svg viewBox="0 0 720 402" role="img" aria-label="六人制袋棍球場俯視圖：左右對稱，兩端各有球門、守門區與守門員，中間是中線與爭球圈，兩隊各 5 名球員，3 名裁判呈三角形站位">
+      <svg viewBox="0 0 720 402" role="img" aria-label="六人制袋棍球場俯視圖：左右對稱，兩端各有球門、守門圈與守門員，中間是中場線與開球圈，兩隊各 5 名球員，3 名裁判呈三角形站位">
         <defs>
           <pattern id="refStripes" width="7" height="7" patternUnits="userSpaceOnUse">
             <rect width="7" height="7" fill="#fff"/><rect width="3.5" height="7" fill="#14202e"/>
@@ -2512,8 +2512,8 @@ body.watch-on .bottom-nav{display:none}
             <circle cx="147" cy="194" r="15" fill="#f5b301" stroke="#0b2a4a" stroke-width="3"/><text x="147" y="199" fill="#0b2a4a" font-size="12">GK</text></g>
           <g class="fp" data-flow="gkr" data-spot="gk" style="--ax:-6px;--ay:-6px;--bx:0px;--by:0px"><line class="flow-stick" x1="573" y1="194" x2="603" y2="194" stroke="#8a5a00" stroke-width="4.5" stroke-linecap="round"/>
             <circle cx="573" cy="194" r="15" fill="#f5b301" stroke="#0b2a4a" stroke-width="3"/><text x="573" y="199" fill="#0b2a4a" font-size="12">GK</text></g>
-          <!-- 裁判 3 人（條紋）：三角形包住右門攻勢——Lead 在門線延長線、
-               Single Side 在守門區上方、Trail 在中線附近；攻防流動反擊左門時
+          <!-- 裁判 3 人（條紋）：三角形包住右門攻勢——Lead 在球門線延伸（GLE）、
+               Single Side 在守門圈上方、Trail 在中場線附近；攻防流動反擊左門時
                三人鏡像跑到左端，角色互換（--bx 為鏡像位移） -->
           <g class="fp" data-flow="lead" data-spot="ref" style="--ax:0px;--ay:0px;--bx:-472px;--by:0px"><circle cx="596" cy="258" r="12.5" fill="url(#refStripes)" stroke="#0b2a4a" stroke-width="3"/></g>
           <g class="fp" data-flow="single" data-spot="ref" style="--ax:0px;--ay:0px;--bx:-376px;--by:0px"><circle cx="548" cy="138" r="12.5" fill="url(#refStripes)" stroke="#0b2a4a" stroke-width="3"/></g>
@@ -2561,12 +2561,12 @@ body.watch-on .bottom-nav{display:none}
 <section class="screen" id="screen-challenge">
   <div class="wrap section">
     <h2>挑戰區</h2>
-    <p class="lead">射門靠眼力與時機，守門靠站位與反應，運球靠搖桿節奏，問答靠規則，開始一場射門對決，邀請大家進球場，選參賽或觀賽，先中圈爭球決定先攻再開打。挑戰與射門對決都是遊戲玩法，球數、計時與速度估算都是遊戲設定，不是正式比賽規則；正式 Sixes 規則看學習區。</p>
+    <p class="lead">射門靠眼力與時機，守門靠站位與反應，運球靠搖桿節奏，問答靠規則，開始一場射門對決，邀請大家進球場，選參賽或觀賽，先中圈開球決定先攻再開打。挑戰與射門對決都是遊戲玩法，球數、計時與速度估算都是遊戲設定，不是正式比賽規則；正式 Sixes 規則看學習區。</p>
     <div class="tabs" role="tablist" aria-label="挑戰模式">
       <button type="button" role="tab" aria-selected="true" aria-controls="panel-shoot" id="tab-shoot" class="sel" aria-label="射門模式"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>射門</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="panel-shoot" id="tab-goalie" aria-label="守門模式"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-goalie"/></svg>守門</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="panel-cradle" id="tab-cradle" aria-label="運球模式"><svg class="tab-ico flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>運球</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="panel-draw" id="tab-draw" aria-label="爭球挑戰"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>爭球</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panel-draw" id="tab-draw" aria-label="開球挑戰"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>開球</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="panel-quiz" id="tab-quiz" aria-label="規則問答"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.6 2.6 0 1 1 3.9 2.2c-.9.4-1.5 1-1.5 2.1"/><circle cx="12" cy="17.2" r="1.15" fill="currentColor" stroke="none"/></svg>問答</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="panel-pk" id="tab-pk" aria-label="即時射門對決"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-lax-stick"/></svg>射門對決</button>
     </div>
@@ -2635,8 +2635,8 @@ body.watch-on .bottom-nav{display:none}
           <p><b>握法：</b>右手握手機下半部、手機直立螢幕朝自己、上端是桿頭，左手輔助可選。校正和射門、守門、運球、射門對決都用這個握法，不要換。</p>
           <p><b>方向：</b>手機往右十字往右、往左往左、抬高往上、壓低往下，同方向不相反；裝置感應正負號相反會在方向測試自動補償。方向測試還會記住你四個方向舒服的最大角度，自動配好每個方向的靈敏度，傾多少十字就走多少，不用拚命傾到底。</p>
           <p><b>反向開關：</b>覺得方向相反就打開，例如往右傾十字卻往左，開「左右反向」馬上對調；校正中途也能切換，不用重校，三模式共用。</p>
-          <p><b>敏感度：</b>預設中低，十字移動較穩、容易停在瞄準點附近；覺得要傾很多才動，再往右調高。爭球門檻只跟著微調，不會變得神經質。</p>
-          <p><b>爭球動作：</b>女子哨音響起整支手機<b>往上揮</b>（像把球往上撥）；男子哨音響起先<b>往下壓</b>、壓住（畫面會提示）再<b>往上撥回來</b>。輕揮就好、不用甩，手抖和小晃動不算，Set 後提早撥才判違例。</p>
+          <p><b>敏感度：</b>預設中低，十字移動較穩、容易停在瞄準點附近；覺得要傾很多才動，再往右調高。開球門檻只跟著微調，不會變得神經質。</p>
+          <p><b>開球動作：</b>女子哨音響起整支手機<b>往上揮</b>（像把球往上撥）；男子哨音響起先<b>往下壓</b>、壓住（畫面會提示）再<b>往上撥回來</b>。輕揮就好、不用甩，手抖和小晃動不算，「準備（Set）」後提早撥才判違例。</p>
         </div></details>
       </div>
       <div class="calib-dots" aria-hidden="true">
@@ -2662,7 +2662,7 @@ body.watch-on .bottom-nav{display:none}
         <path d="M62 122h34M62 134h30" stroke="rgba(11,42,63,.45)" stroke-width="3" stroke-linecap="round"/>
       </svg>
           <p class="calib-big">右手握住手機下半部</p>
-          <p class="calib-sub">手機直立、螢幕朝自己，<b>手機上端就是桿頭</b>。握緊就好，不要甩。爭球也用這個握法：女子往上揮、男子先往下壓再往上撥。</p>
+          <p class="calib-sub">手機直立、螢幕朝自己，<b>手機上端就是桿頭</b>。握緊就好，不要甩。開球也用這個握法：女子往上揮、男子先往下壓再往上撥。</p>
         </section>
         <section class="calib-step" data-cstep="2">
           <div class="ring-wrap" aria-hidden="true">
@@ -2682,7 +2682,7 @@ body.watch-on .bottom-nav{display:none}
         </section>
         <section class="calib-step" data-cstep="4">
           <p class="calib-big">設定（可跳過）</p>
-          <p class="calib-sub">預設<b>同方向、敏感度中低</b>，不用改也可以直接開始。爭球輕揮就好，小晃動不算；覺得方向相反或太鈍，再調下面。</p>
+          <p class="calib-sub">預設<b>同方向、敏感度中低</b>，不用改也可以直接開始。開球輕揮就好，小晃動不算；覺得方向相反或太鈍，再調下面。</p>
           <div class="calib-settings">
             <div class="invert-row">
               <button type="button" class="invert-toggle" id="invert-x" aria-pressed="false">
@@ -2726,7 +2726,7 @@ body.watch-on .bottom-nav{display:none}
       </div>
       <div class="clock-bar" aria-hidden="true"><i id="clock-fill"></i></div>
       <div class="fold-row"><details class="fold"><summary>球門比例說明</summary><p class="scale-note fold-body" id="scale-note"><b>先看比例：球門只有 1.83 × 1.83 公尺見方</b>，守門員身高約 1.8 公尺、幾乎跟球門同高。他的守門員桿（goalie stick）桿頭常見約 30 公分寬（規則內寬上限 38.1 公分）、比一般球桿寬，但不是網球拍；身體、護具加上桿子護住一側，站好就擋住超過一半門寬。注意看：他的桿子會左右換邊、高低換位，桿子在哪一側，那一側就更難打。</p>
-</details><details class="fold"><summary>玩法說明</summary><p class="shoot-tip fold-body" id="shoot-tip">遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依力量換算的遊戲估算。本遊戲參考射門距離約 9.1 公尺（約 10 碼）；正式比賽沒有固定射門距離，看場上位置出手。九個瞄準點：四角、上中下中左中右中與中央。先選一個點，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回瞄準點時點按出手。角落最刁鑽；中路有身體和桿子守著，等守門員移位或桿子換邊時再打。</p>
+</details><details class="fold"><summary>玩法說明</summary><p class="shoot-tip fold-body" id="shoot-tip">遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒進攻時間計時 Shot Clock），球速數字是依力量換算的遊戲估算。本遊戲參考射門距離約 9.1 公尺（約 10 碼）；正式比賽沒有固定射門距離，看場上位置出手。九個瞄準點：四角、上中下中左中右中與中央。先選一個點，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回瞄準點時點按出手。角落最刁鑽；中路有身體和桿子守著，等守門員移位或桿子換邊時再打。</p>
 </details></div>
             <div class="goal-stage" id="goal-stage">
         <div class="goal-frame"></div>
@@ -2990,7 +2990,7 @@ body.watch-on .bottom-nav{display:none}
         <div class="pk-card pk-main-card">
           <h3>即時射門對決</h3>
           <div id="pk-intro">
-            <p class="pk-sub"><b>遊戲對決（非正式比賽規則）：</b>兩人參賽、第三人起觀賽；先中圈爭球（Draw）決定先攻，創建比賽的人選女子或男子規則（兩種爭球方式不同，順便認識規則），也可以兩人同意自由選擇先後。之後輪流射門／守門、每球交換攻守，每人射 5 球，平手打遊戲驟死輪。正式 Sixes 平手是打滿 3 分鐘延長賽，沒有驟死。</p>
+            <p class="pk-sub"><b>遊戲對決（非正式比賽規則）：</b>兩人參賽、第三人起觀賽；先中圈開球（Draw）決定先攻，創建比賽的人選女子或男子規則（兩種開球方式不同，順便認識規則），也可以兩人同意自由選擇先後。之後輪流射門／守門、每球交換攻守，每人射 5 球，平手打遊戲驟死輪。正式 Sixes 平手是打滿 3 分鐘延長賽，沒有驟死。</p>
           </div>
           <div class="pk-ctrl-row"><span class="control-label">操作方式</span>
             <div class="control-switch" role="group" aria-label="射門對決操作方式切換">
@@ -3000,13 +3000,13 @@ body.watch-on .bottom-nav{display:none}
             <button type="button" class="btn ghost pk-small" id="pk-calib" hidden>體感校正</button>
           </div>
           <p class="pk-note" id="pk-ctrl-hint">點按：點瞄準點射門，滑動移桿守門。</p>
-          <div class="pk-rule-row"><span class="control-label">爭球規則</span>
-            <div class="control-switch" role="group" aria-label="爭球規則選擇，創建比賽的人選">
+          <div class="pk-rule-row"><span class="control-label">開球規則</span>
+            <div class="control-switch" role="group" aria-label="開球規則選擇，創建比賽的人選">
               <button type="button" class="pk-rule-btn sel" data-rule="women" aria-pressed="true">女子規則</button>
               <button type="button" class="pk-rule-btn" data-rule="men" aria-pressed="false">男子規則</button>
             </div>
           </div>
-          <p class="pk-note" id="pk-rule-hint">女子空中爭球：桿頭背面對背面夾球，哨音向上撥球。點按向上滑、體感整支手機往上揮。就位後裁判放球喊 Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）</p>
+          <p class="pk-note" id="pk-rule-hint">女子空中開球：桿頭背面對背面夾球，哨音向上撥球。點按向上滑、體感整支手機往上揮。就位後裁判放球喊「準備（Set）」 靜止等哨音。（創建比賽的人選，觀賽同步顯示）</p>
           <div class="pk-name-row">
             <label for="pk-my-name">代號</label>
             <input id="pk-my-name" class="pk-name-input" type="text" maxlength="10"
@@ -3054,11 +3054,11 @@ body.watch-on .bottom-nav{display:none}
             </div>
             <div class="pk-slots" role="group" aria-label="選擇參賽或觀賽">
               <button type="button" class="pk-slot" data-role="play" aria-pressed="false">
-                <span class="slot-name">參賽</span><span class="slot-desc" id="pk-slot-play-desc">兩人上場・爭球決定先攻</span>
+                <span class="slot-name">參賽</span><span class="slot-desc" id="pk-slot-play-desc">兩人上場・開球決定先攻</span>
                 <span class="slot-who" id="pk-slot-play">0 / 2 人</span>
               </button>
               <button type="button" class="pk-slot" data-role="watch" aria-pressed="false">
-                <span class="slot-name">觀賽</span><span class="slot-desc">看爭球與每一球</span>
+                <span class="slot-name">觀賽</span><span class="slot-desc">看開球與每一球</span>
                 <span class="slot-who" id="pk-slot-watch">0 人</span>
               </button>
             </div>
@@ -3077,11 +3077,11 @@ body.watch-on .bottom-nav{display:none}
             <ul>
               <li><b>開賽：</b>一人開始射門對決（開賽者先參賽），分享邀請或 QR；大家進場後選「參賽」或「觀賽」，參賽者等開賽者開始，兩人到齊開賽者按「開始比賽」即可。</li>
               <li><b>上場：</b>參賽兩人滿額，第三人起觀賽，觀賽不限人數。</li>
-              <li><b>中圈爭球（Draw）決定先攻（遊戲簡化呈現）：</b>創建比賽的人選「女子規則」或「男子規則」，觀賽同步顯示所選規則。<b>女子空中爭球：</b>桿頭背面對背面、右側牆向下、球夾在桿頭上半部，哨音向上撥球；點按向上滑、體感整支手機往上揮。<b>男子地面爭球：</b>桿與手套貼地、桿頭垂直地面、背面相對夾球，哨音夾球撥球；點按快速點／向自己方向滑、體感先整支手機往下壓、再往上撥回來（壓住畫面會提示）。裁判用語：<b>Down＝就位</b>（男子裁判喊 Down 就位；女子就位後裁判放球），<b>Set＝靜止等哨音</b>，哨音響起搶球。男女都一樣：Set 後靜止，哨音前先動判違例、球權給對方（畫面顯示「提早動了，違例！對方先攻」）；兩人都違例或判不出來，重新爭球。也可以<b>自由選擇先後</b>：兩人同意同一人先攻，就跳過爭球直接開打。</li>
+              <li><b>中圈開球（Draw）決定先攻（遊戲簡化呈現）：</b>創建比賽的人選「女子規則」或「男子規則」，觀賽同步顯示所選規則。<b>女子空中開球：</b>桿頭背面對背面、右側牆向下、球夾在桿頭上方三分之一處，哨音向上撥球；點按向上滑、體感整支手機往上揮。<b>男子地面開球：</b>桿與手套貼地、桿頭垂直地面、背面相對夾球，哨音夾球撥球；點按快速點／向自己方向滑、體感先整支手機往下壓、再往上撥回來（壓住畫面會提示）。裁判用語：<b>就位</b>（男女就位後裁判放球），<b>「準備（Set）」＝靜止等哨音</b>，哨音響起搶球。男女都一樣：「準備（Set）」後靜止，哨音前先動判違例、球權給對方（畫面顯示「提早動了，違例！對方先攻」）；兩人都違例或判不出來，重新開球。也可以<b>自由選擇先後</b>：兩人同意同一人先攻，就跳過開球直接開打。</li>
               <li><b>射門力量與準度（同單人射門，參考距離約 9.1 公尺）：</b>點按先選瞄準點，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱容易被撲下、太強準度會飄甚至射偏），最後等準度十字晃回瞄準點時點按出手，落點就是十字停下的位置。體感傾斜瞄準、輕揮出手，揮速決定力量、揮得越穩落點越準。球速是依力量換算的遊戲估算，封頂 160 km/h；守門員在你選力量準度與球飛行時都能移桿封角。</li>
               <li><b>每球交換攻守</b>（遊戲對決規則），視角跟著換：射門看球門，守門是第一人稱看射手。</li>
-              <li><b>體感</b>要先校正完成才能開始比賽；點按直接就緒，觀賽不擋開始。爭球是遊戲簡化呈現：正式 Sixes 每節開始在中圈爭球，男女方式不同（女子空中、男子地面），進球後不爭球、由守門員快速重啟。</li>
-              <li><b>代號與顏色：</b>填代號時選你的顏色，爭球桿、代號標籤、比分、結算與分享卡都用同一色；兩人選同色會自動錯開區分。沒辦法使用的代號要換一個才能開始或進場。</li>
+              <li><b>體感</b>要先校正完成才能開始比賽；點按直接就緒，觀賽不擋開始。開球是遊戲簡化呈現：正式 Sixes 每節開始在中圈開球，男女方式不同（女子空中、男子地面），進球後不開球、由守門員快速重啟。</li>
+              <li><b>代號與顏色：</b>填代號時選你的顏色，開球桿、代號標籤、比分、結算與分享卡都用同一色；兩人選同色會自動錯開區分。沒辦法使用的代號要換一個才能開始或進場。</li>
               <li>球場碼只給要邀請的人，不要公開貼出。</li>
               <li>每人射 5 球、每球交換攻守、平手遊戲驟死輪都是<b>遊戲對決規則，不是正式 Sixes 規則</b>；正式比賽平手打滿 3 分鐘延長賽，沒有驟死。</li>
             </ul>
@@ -3089,7 +3089,7 @@ body.watch-on .bottom-nav{display:none}
         </details>
         <details class="fold pk-manual-fold"><summary>連不上？手動配對</summary>
           <div class="pk-card pk-manual">
-            <p>公開信令連不上時才用（沒有觀賽）：兩人都是參賽者，一人產生邀請 QR，對手掃完產生回覆 QR，開賽者再掃回就連上；連上後一樣先中圈爭球決定先攻，也可以兩人同意自由選擇先後。</p>
+            <p>公開信令連不上時才用（沒有觀賽）：兩人都是參賽者，一人產生邀請 QR，對手掃完產生回覆 QR，開賽者再掃回就連上；連上後一樣先中圈開球決定先攻，也可以兩人同意自由選擇先後。</p>
             <div class="pk-actions">
               <button class="btn" id="pk-manual-host" type="button">我參賽開賽：產生邀請 QR</button>
               <button class="btn green" id="pk-manual-guest" type="button">我參賽進場：掃／貼邀請碼</button>
@@ -3115,7 +3115,7 @@ body.watch-on .bottom-nav{display:none}
         </details>
         <details class="fold"><summary>同一支手機輪流（設定兩人代號）</summary>
         <div class="pk-card pk-help">
-          <p>遊戲對決：先中圈爭球決定先攻（哨音響起，左右兩邊點自己的名字搶球；也可以自由選擇先後），之後射手秘密選瞄準點，把手機交給守門員選站位，再一起揭曉。</p>
+          <p>遊戲對決：先中圈開球決定先攻（哨音響起，左右兩邊點自己的名字搶球；也可以自由選擇先後），之後射手秘密選瞄準點，把手機交給守門員選站位，再一起揭曉。</p>
           <div class="pk-local-names">
             <div class="local-player"><label>選手一代號<input id="pk-local-home" type="text" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例：藍鵲" aria-describedby="pk-local-name-error"></label>
               <div class="color-swatches local" id="pk-local-colors-h" role="group" aria-label="選手一的顏色"></div></div>
@@ -3246,11 +3246,11 @@ body.watch-on .bottom-nav{display:none}
             <p id="pk-cover-text"></p>
             <button class="btn" id="pk-cover-go" type="button">我準備好了</button>
           </div>
-          <div class="pk-draw" id="pk-draw" hidden role="group" aria-label="中圈爭球決定先攻">
-            <div class="pk-draw-title" id="pk-draw-title">女子空中爭球 <span>DRAW</span></div>
+          <div class="pk-draw" id="pk-draw" hidden role="group" aria-label="中圈開球決定先攻">
+            <div class="pk-draw-title" id="pk-draw-title">女子空中開球 <span>DRAW</span></div>
             <div class="pk-draw-vs" id="pk-draw-vs"><span class="draw-name host" id="pk-draw-name-h">選手一</span><span class="draw-vs-sep">vs</span><span class="draw-name guest" id="pk-draw-name-g">選手二</span></div>
             <div class="pk-draw-field" id="pk-draw-field">
-              <!-- 爭球場景：左＝選手一、右＝選手二。女子同高水平背面對背面夾球（金箭頭＝向上撥）；
+              <!-- 開球場景：左＝選手一、右＝選手二。女子同高水平背面對背面夾球（金箭頭＝向上撥）；
                    男子兩列平行貼地背面相對夾球。結果球進贏家 pocket。桿身與桿頭同軸（x=0）。 -->
               <svg class="pk-draw-scene" id="pk-draw-scene" viewBox="0 0 520 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                 <circle cx="260" cy="152" r="94" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
@@ -3315,14 +3315,14 @@ body.watch-on .bottom-nav{display:none}
             <div class="power-cursor" id="pk-power-cursor" style="left:0%"></div>
           </div>
         </div>
-        <p class="shoot-msg" id="pk-msg" aria-live="polite">連線中，準備爭球…</p>
+        <p class="shoot-msg" id="pk-msg" aria-live="polite">連線中，準備開球…</p>
         <div class="pk-actions pk-game-actions">
           <button class="btn green" id="pk-confirm" type="button" hidden>確定站位</button>
-          <div class="pk-rematch-box" id="pk-rematch" hidden role="group" aria-label="再戰一場，選擇爭球方式">
+          <div class="pk-rematch-box" id="pk-rematch" hidden role="group" aria-label="再戰一場，選擇開球方式">
             <span>再戰一場</span>
             <div class="pk-rematch-btns">
-              <button class="btn green pk-rematch-btn" type="button" data-choice="women">女子爭球</button>
-              <button class="btn green pk-rematch-btn" type="button" data-choice="men">男子爭球</button>
+              <button class="btn green pk-rematch-btn" type="button" data-choice="women">女子開球</button>
+              <button class="btn green pk-rematch-btn" type="button" data-choice="men">男子開球</button>
               <button class="btn green pk-rematch-btn" type="button" data-choice="free">自選先後</button>
             </div>
           </div>
@@ -3340,13 +3340,13 @@ body.watch-on .bottom-nav{display:none}
       </div>
     </div>
 
-    <!-- 爭球挑戰（單人）：選男子／女子規則、點按／體感與對手難度
+    <!-- 開球挑戰（單人）：選男子／女子規則、點按／體感與對手難度
          （新手／進階／菁英，成功反應門檻不同），聽哨音搶球 10 次，
          計成功次數與反應時間，提早動判違例，結算評級稱號＋分享卡標示難度・評級。
-         舞台沿用射門對決爭球場景（同一套桿與姿勢），左桿＝你、右桿＝對手。 -->
-    <div id="panel-draw" role="tabpanel" aria-label="爭球挑戰" style="display:none">
+         舞台沿用射門對決開球場景（同一套桿與姿勢），左桿＝你、右桿＝對手。 -->
+    <div id="panel-draw" role="tabpanel" aria-label="開球挑戰" style="display:none">
       <div class="draw-solo-setup">
-        <div class="control-switch" role="group" aria-label="爭球規則選擇">
+        <div class="control-switch" role="group" aria-label="開球規則選擇">
           <button type="button" class="draw-rule-btn sel" data-rule="women" aria-pressed="true">女子空中</button>
           <button type="button" class="draw-rule-btn" data-rule="men" aria-pressed="false">男子地面</button>
         </div>
@@ -3364,8 +3364,8 @@ body.watch-on .bottom-nav{display:none}
         </div>
       </div>
       <div class="draw-solo-stage" id="ds-stage">
-        <div class="pk-draw" id="ds-draw" role="group" aria-label="爭球挑戰舞台">
-          <div class="pk-draw-title" id="ds-title">女子空中爭球 <span>DRAW</span></div>
+        <div class="pk-draw" id="ds-draw" role="group" aria-label="開球挑戰舞台">
+          <div class="pk-draw-title" id="ds-title">女子空中開球 <span>DRAW</span></div>
           <div class="pk-draw-vs" id="ds-vs">聽哨音搶球・共 10 次</div>
           <div class="pk-draw-field">
             <svg class="pk-draw-scene" viewBox="0 0 520 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -3416,8 +3416,8 @@ body.watch-on .bottom-nav{display:none}
         </div>
       </div>
       <div id="ds-result" aria-live="polite"></div>
-      <div class="fold-row"><details class="fold"><summary>爭球規則學習點</summary>
-        <p class="scale-note fold-body"><b>正式 Sixes 只在每節開始（與延長賽）於中圈爭球圈爭球（Draw）</b>，進球後不爭球、由守門員快速重啟。<b>女子空中爭球：</b>桿頭背面對背面、右側牆向下、球夾在桿頭上半部，哨音向上撥球。<b>男子地面爭球：</b>桿與手套貼地、桿頭垂直地面、背面相對夾球，哨音夾球撥球。裁判用語：<b>Down＝就位</b>（男子裁判喊 Down；女子就位後裁判放球）、<b>Set＝靜止等哨音</b>，哨音響起搶球；Set 後提早動判違例、球權給對方。本挑戰 10 次與成功門檻是遊戲設定：對手難度新手 0.65 秒、進階 0.50 秒、菁英 0.38 秒內搶到算成功，評級標準也依難度不同。</p>
+      <div class="fold-row"><details class="fold"><summary>開球規則學習點</summary>
+        <p class="scale-note fold-body"><b>正式 Sixes 只在每節開始（與延長賽）於中圈開球圈開球（Draw）</b>，進球後不開球、由守門員快速重啟。<b>女子空中開球：</b>桿頭背面對背面、右側牆向下、球夾在桿頭上方三分之一處，哨音向上撥球。<b>男子地面開球：</b>桿與手套貼地、桿頭垂直地面、背面相對夾球，哨音夾球撥球。裁判用語：<b>就位</b>（男女就位後裁判放球）、<b>「準備（Set）」＝靜止等哨音</b>，哨音響起搶球；「準備（Set）」後提早動判違例、球權給對方。本挑戰 10 次與成功門檻是遊戲設定：對手難度新手 0.65 秒、進階 0.50 秒、菁英 0.38 秒內搶到算成功，評級標準也依難度不同。</p>
       </details></div>
     </div>
 
@@ -3431,7 +3431,7 @@ body.watch-on .bottom-nav{display:none}
 <section class="screen" id="screen-rules">
   <div class="wrap section">
     <h2>規則速查</h2>
-    <p class="lead">三種賽制先分清：奧運 <b>Sixes 六人制</b>、傳統<b>十人制</b>、室內 <b>Box</b>。點下面分段展開。</p>
+    <p class="lead">三種賽制先分清：奧運 <b>Sixes 六人制袋棍球</b>、傳統<b>十人制</b>、室內 <b>Box</b>。中文用詞依中華民國袋棍球運動協會六人制譯本，數字依 World Lacrosse 現行規則書。點下面分段展開。</p>
     <details class="fold-section"><summary>賽制對照表（Sixes／男子十人制／女子十人制）</summary>
     <div class="table-card"><div class="table-scroll">
       <table>
@@ -3439,45 +3439,52 @@ body.watch-on .bottom-nav{display:none}
         <tbody>
           <tr><td>上場人數</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">6 人（5 名球員＋1 守門員），名單 12 人</td><td data-label="男子十人制">10 人（3 攻、3 中、3 守、1 門）</td><td data-label="女子十人制（國際賽）">10 人（美國大學／高中為 12 人）</td></tr>
           <tr><td>球場</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">70 × 36 公尺</td><td data-label="男子十人制">約 100 × 55 公尺<br>（規則範圍：長 91.4–100、寬 50–60）</td><td data-label="女子十人制（國際賽）">約 100 × 55 公尺<br>（規則範圍：長 91.4–100、寬 50–60；WL 賽事長 100）</td></tr>
-          <tr><td>比賽時間</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">4 節 × 8 分鐘，約 45 分鐘打完</td><td data-label="男子十人制">4 節 × 15 分鐘（國際賽）</td><td data-label="女子十人制（國際賽）">4 節 × 15 分鐘</td></tr>
-          <tr><td>射門計時</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">30 秒，節奏最快</td><td data-label="男子十人制">80 秒（2026 年起實施，2027 年世錦賽執法）</td><td data-label="女子十人制（國際賽）">80 秒（2027 年起於 WL 賽事實施）</td></tr>
-          <tr><td>爭球與重啟</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">每節開始爭球（Draw）：女子空中背面對背面夾球向上拋、男子地面爭球；進球後守門員直接重啟</td><td data-label="男子十人制">每節與進球後都 Faceoff 爭球</td><td data-label="女子十人制（國際賽）">每節與進球後都 Draw 爭球</td></tr>
-          <tr><td>身體衝撞</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">男女都不可以，屬重大犯規</td><td data-label="男子十人制">允許規範內的身體衝撞</td><td data-label="女子十人制（國際賽）">不允許</td></tr>
+          <tr><td>比賽時間</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">4 節 × 8 分鐘，約 45 分鐘打完<br>（台灣國內賽事依協會譯本註記：4 節 × 6 分鐘）</td><td data-label="男子十人制">4 節 × 15 分鐘（國際賽）</td><td data-label="女子十人制（國際賽）">4 節 × 15 分鐘</td></tr>
+          <tr><td>進攻時間計時</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">30 秒，節奏最快</td><td data-label="男子十人制">80 秒（2026 年起實施，2027 年世錦賽執法）</td><td data-label="女子十人制（國際賽）">80 秒（2027 年起於 WL 賽事實施）</td></tr>
+          <tr><td>開球與重啟</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">每節與延長賽開始於開球圈開球（Draw）：女子空中背面對背面夾球向上拋、男子地面開球；進球後守門員 5 秒內撿球快速重啟</td><td data-label="男子十人制">每節與進球後都 Faceoff 開球</td><td data-label="女子十人制（國際賽）">每節與進球後都 Draw 開球</td></tr>
+          <tr><td>身體碰撞</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">男女都不可以，屬嚴重犯規</td><td data-label="男子十人制">允許規範內的身體碰撞</td><td data-label="女子十人制（國際賽）">不允許</td></tr>
           <tr><td>專職位置</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">沒有，5 名球員攻守都要跑</td><td data-label="男子十人制">有攻／中／守專職，守方用長桿</td><td data-label="女子十人制（國際賽）">有位置分工</td></tr>
-          <tr><td>主要裝備</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">男：頭盔＋手套＋護齒套（2027 世錦賽起頭盔與護肩須認證）；女：護齒套必備、護目鏡 2027 世錦賽起強制，軟式頭套選配、硬式頭盔禁止（守門員除外）</td><td data-label="男子十人制">頭盔、手套、護齒套＋護肩等全套護具</td><td data-label="女子十人制（國際賽）">護齒套必備；護目鏡目前選配（2029 年起 WL 賽事強制）</td></tr>
+          <tr><td>主要裝備</td><td data-label="Sixes 六人制（奧運）" class="hl-cell">男：頭盔（附面罩）＋手套＋護齒套（2027 世錦賽起頭盔與護肩須認證，護肩並須防心臟震盪認證）；女：護齒套必備、護目鏡 2027 世錦賽起強制，軟式頭套選配、硬式頭盔禁止（守門員除外）；守門員另須護胸、護喉，2027 年起護胸與頭盔須認證</td><td data-label="男子十人制">頭盔、手套、護齒套＋護肩等全套護具</td><td data-label="女子十人制（國際賽）">護齒套必備；護目鏡目前選配（2029 年起 WL 賽事強制）</td></tr>
         </tbody>
       </table>
     </div></div>
     </details>
 
-    <details class="fold-section"><summary>Sixes 必懂 9 條（點開看）</summary>
+    <details class="fold-section"><summary>Sixes 必懂 12 條（點開看）</summary>
     <div class="gloss-grid">
-      <div class="gloss"><span class="en">SHOT CLOCK</span><b>30 秒射門計時</b><p>取得球權後 30 秒內要完成射門，否則球權交換。射門碰到門柱／橫桿，或被守門員<b>在守門區內</b>撲救碰到，計時會重置。</p></div>
-      <div class="gloss"><span class="en">10-SECOND COUNT</span><b>10 秒過中線</b><p>在自己半場拿到球，要在 10 秒內把球帶或傳過中線，逼球隊快速推進。過了中線之後，就不能再把球帶回自己半場（見 Over and Back）。</p></div>
-      <div class="gloss"><span class="en">OVER AND BACK</span><b>過中線不能回頭</b><p>球過中線進攻後，不能再回到自己半場，違例就換對手球權（有效射門、防守方最後碰球等情況除外）。這是觀眾最常看不懂的吹判之一。</p></div>
-      <div class="gloss"><span class="en">DRAW</span><b>爭球</b><p>只在每節開始（與延長賽）於爭球圈（Draw Circle）爭球，男女不同：女子空中爭球，桿頭背面對背面、右側牆向下、球夾桿頭上半部，哨音向上拋；男子地面爭球，桿與手套貼地、桿頭垂直地面、背面相對。進球後不爭球，由守門員快速重啟。</p></div>
-      <div class="gloss"><span class="en">CREASE</span><b>守門區</b><p>球門周圍半徑 3 公尺的圓圈。<b>進攻球員不能踏進對方守門區，踩線就算違例</b>；只能站在區外伸桿撈地滾球，且不能碰守門員。持球者在區內最多停留 5 秒，守門員也不能越過中線。</p></div>
-      <div class="gloss"><span class="en">GOAL</span><b>球門 1.83 × 1.83 公尺</b><p>橘色門框，約一人高。球完全越過門線才算得分，一球 1 分。</p></div>
-      <div class="gloss"><span class="en">FOULS</span><b>犯規分兩級</b><p>輕微犯規（如推人）<b>先判球權給對手，只有對手原本持球時才罰下 30 秒</b>；重大犯規（如揮桿打人、身體衝撞）罰下 1 分鐘，累計 3 次重大犯規退場。</p></div>
-      <div class="gloss"><span class="en">MAN-UP / MAN-DOWN</span><b>人數優勢／少打一人</b><p>對手被罰下時形成 6 打 5 人數優勢（Man-Up），是得分的黃金時機，進攻會快速傳導找空檔；少打一人的防守方叫 Man-Down。</p></div>
-      <div class="gloss"><span class="en">OUT OF BOUNDS</span><b>出界球權</b><p>一般出界、或射門<b>直接</b>射偏出界，球權給對手。但射門先碰到<b>門柱／橫桿</b>或<b>守門員</b>再出界，進攻方保留球權並重置 30 秒射門計時。</p></div>
+      <div class="gloss"><span class="en">SHOT CLOCK</span><b>30 秒進攻時間計時</b><p>取得球權後 30 秒內要完成有效射門，否則球權交換。射門碰到門柱／門楣，或被守門員<b>在守門圈內</b>擋下，計時重置；有效射門須出手時桿頭在<b>球門線延伸（GLE）</b>以上，且在計時歸零前出手。</p></div>
+      <div class="gloss"><span class="en">10-SECOND COUNT</span><b>10 秒倒計時：過中場線</b><p>在防守半場取得球權，要在 10 秒內把球帶或傳過中場線（持球者雙腳須進進攻半場，或飛行中的球越線且不觸線），逼球隊快速推進。過了中場線之後，就不能再把球帶回防守半場（見回場）。</p></div>
+      <div class="gloss"><span class="en">OVER AND BACK</span><b>回場</b><p>球進入進攻半場後，不能因進攻方動作觸及或越過中場線回到防守半場，違例就換對手球權（有效射門、防守方最後碰球等情況除外）。這是觀眾最常看不懂的吹判之一。</p></div>
+      <div class="gloss"><span class="en">DRAW</span><b>開球</b><p>只在每節開始（與延長賽）於開球圈（Draw Circle）開球，男女不同：女子空中開球，桿頭背面對背面、右側牆向下、球夾桿頭上方三分之一處，哨音向上拋；男子地面開球，桿與手套貼地、桿頭垂直地面、背面相對、球夾桿頭上方二分之一處。就位放球後裁判喊「準備（Set）」，靜止等哨音。進球後不開球，由守門員快速重啟。</p></div>
+      <div class="gloss"><span class="en">CREASE</span><b>守門圈</b><p>球門周圍半徑 3 公尺的圓圈。<b>進攻球員不能踏進對方守門圈，踩線就算違例</b>；只能站在圈外伸桿撈地面球，且不能碰守門員。防守球員（含守門員）在守門圈內持球最多 5 秒；守門員身體觸及或越過中場線判越位。</p></div>
+      <div class="gloss"><span class="en">GOAL</span><b>球門 1.83 × 1.83 公尺</b><p>橘色門框，約一人高，距中場線 25 公尺、距底線 10 公尺。球完全越過球門線平面才算得分，一球 1 分。</p></div>
+      <div class="gloss"><span class="en">FOULS</span><b>犯規分三級</b><p>輕微犯規（如阻擾、違規掩護、頂人）<b>先判球權給對手，只有對手原本持球時才停賽 30 秒</b>；嚴重犯規（如揮擊、違規身體碰撞、橫桿頂人、絆人）停賽 1 分鐘，累計 3 次嚴重犯規犯滿退場；驅逐性犯規直接退場，並由<b>駐守球員（In-Home）</b>代罰 2 分鐘。</p></div>
+      <div class="gloss"><span class="en">MAN-UP / MAN-DOWN</span><b>人數優勢／少打一人</b><p>對手在處罰區罰時停賽時形成 6 打 5 人數優勢（Man-Up），是得分的黃金時機，進攻會快速傳導找空檔；少打一人的防守方叫 Man-Down。</p></div>
+      <div class="gloss"><span class="en">TIMEOUT</span><b>球隊暫停</b><p>每隊每半場 <b>1 次、每次 60 秒</b>。只能在進攻半場持球時，或死球且判有球權時請求；教練或持球者可喊暫停。</p></div>
+      <div class="gloss"><span class="en">SUBSTITUTION</span><b>換人</b><p>隨時可經<b>換人區</b>換人，替補須等被換球員離場後才能進場；中場線兩側都可換，守門員換守門員須在防守半場。</p></div>
+      <div class="gloss"><span class="en">ALTERNATE POSSESSION</span><b>交替球權</b><p>裁判無法判定球權歸屬時，依交替球權輪流判給兩隊；開賽擲幣勝方選防守球門或第一次交替球權。</p></div>
+      <div class="gloss"><span class="en">OUT OF BOUNDS</span><b>出界球權</b><p>持球者踩線或出界、一般無人控球出界、或射門<b>直接</b>射偏出界，球權給對手。但無人控球的射門先碰到<b>門柱／門楣</b>或<b>守門員</b>再出界，進攻方保留球權並重置 30 秒進攻時間計時。</p></div>
     </div>
 
     </details>
     <details class="fold-section"><summary>球員術語小字典（點開看）</summary>
     <div class="gloss-grid">
       <div class="gloss"><span class="en">CRADLING</span><b>運球護球</b><p>跑動時輕輕轉動球桿，讓球穩穩留在網袋裡不掉出來。</p></div>
-      <div class="gloss"><span class="en">SCOOP / GROUND BALL</span><b>撈地滾球</b><p>球掉在地上時用桿頭貼地撈起，搶下地滾球常常就是一次進攻機會。</p></div>
-      <div class="gloss"><span class="en">CLEAR</span><b>清球</b><p>防守成功或守門員撲救後，把球從自己半場安全送到前場發動進攻。</p></div>
-      <div class="gloss"><span class="en">RIDE</span><b>反清球壓迫</b><p>進攻失手後就地壓迫對手清球，逼對方失誤、搶回球權。</p></div>
-      <div class="gloss"><span class="en">CHECK</span><b>敲桿</b><p>用球桿敲擊對手持球的桿或手套，把球敲掉；敲到頭或亂揮就是犯規。</p></div>
+      <div class="gloss"><span class="en">SCOOP / GROUND BALL</span><b>撈地面球</b><p>球掉在地上時用桿頭貼地撈起，搶下地面球常常就是一次進攻機會。</p></div>
+      <div class="gloss"><span class="en">CLEAR</span><b>清場</b><p>防守成功或守門員撲救後，把球從防守半場安全送到進攻半場發動進攻。</p></div>
+      <div class="gloss"><span class="en">RIDE</span><b>抓人壓迫</b><p>進攻失手後就地壓迫對手清場，逼對方失誤、搶回球權。</p></div>
+      <div class="gloss"><span class="en">CHECK</span><b>敲桿</b><p>合法敲擊對手持球的桿或握桿手套，把球敲掉；揮擊（Slashing）、敲到頭或頸部就是犯規。</p></div>
       <div class="gloss"><span class="en">DODGE</span><b>閃切過人</b><p>持球者用變向、假動作甩開防守者，創造射門或傳球空間。</p></div>
+      <div class="gloss"><span class="en">PICK</span><b>掩護</b><p>進攻球員站穩不動擋住防守者去路，隊友貼著掩護甩開盯人；移動中撞人或伸桿擋人是違規掩護。</p></div>
+      <div class="gloss"><span class="en">PLAY-ON / SLOW WHISTLE</span><b>暫緩判罰／暫緩吹哨</b><p>無人控球時防守輕微犯規，裁判喊「繼續比賽（Play-On）」先不吹哨；進攻持球時防守犯規，裁判舉手暫緩吹哨，讓進攻先完成這一波。</p></div>
+      <div class="gloss"><span class="en">WALLING</span><b>人牆</b><p>兩名以上防守者靜止並排堵在門前或守門圈內形成人牆、不主動防守，屬嚴重犯規。</p></div>
+      <div class="gloss"><span class="en">IN-HOME</span><b>駐守球員</b><p>賽前由主教練指定（守門員除外），代罰未指定球員、教練團或守門員的罰時。</p></div>
     </div>
 
     </details>
     <details class="fold-section"><summary>規則來源與延伸閱讀</summary>
-    <p class="src" style="margin-top:0">規則依據 World Lacrosse（世界袋棍球總會）官方規則書整理：Sixes 2026–2028 版、男子十人制 2025–2027 版、女子十人制 2025–2026 版，裝備時程另依總會 2026 年裝備安全標準公告。入門教學簡化呈現，正式比賽以最新規則書與賽事規程為準。<br>
-    官方來源：<a href="https://worldlacrosse.sport/playing-rules/" target="_blank" rel="noopener">World Lacrosse 規則頁</a> ·
+    <p class="src" style="margin-top:0">中文用詞依中華民國袋棍球運動協會《六人制袋棍球》中文譯本（2025–2026）；數字與判罰依 World Lacrosse（世界袋棍球總會）現行官方規則書：Sixes 2026–2028 版、男子十人制 2025–2027 版、女子十人制 2025–2026 版，兩者不同時以總會現行版為準。入門教學簡化呈現，正式比賽以最新規則書與賽事規程為準。<br>
+    官方來源：<a href="https://chinesetaipeilacrosse.org/officiating-rules" target="_blank" rel="noopener">中華民國袋棍球運動協會裁判與規則</a> · <a href="https://worldlacrosse.sport/playing-rules/" target="_blank" rel="noopener">World Lacrosse 規則頁</a> ·
     <a href="https://worldlacrosse.sport/wp-content/uploads/2026/05/26-28-Sixes-Rule-Book_v2_0526.pdf" target="_blank" rel="noopener">Sixes 規則書（2026–2028）</a> ·
     <a href="https://worldlacrosse.sport/wp-content/uploads/2026/01/WL_Mens-Rules_25-27_FINAL_1.1.pdf" target="_blank" rel="noopener">男子十人制規則書（2025–2027）</a> ·
     <a href="https://worldlacrosse.sport/wp-content/uploads/2025/03/2025_2026-WF-Rulebook_FINALv1.1-1.pdf" target="_blank" rel="noopener">女子十人制規則書（2025–2026）</a> ·
@@ -3487,14 +3494,14 @@ body.watch-on .bottom-nav{display:none}
     </details>
     <div class="callout" style="margin-top:14px">
       <h3>先記三件事</h3>
-      <p><b>6 打 6</b>、沒有專職位置；拿到球 <b>30 秒內射門</b>；進球後不爭球，由<b>守門員快速重啟</b>。記住這三件，就看得懂大半比賽。</p>
+      <p><b>6 打 6</b>、沒有專職位置；拿到球 <b>30 秒內射門</b>；進球後不開球，由<b>守門員快速重啟</b>。記住這三件，就看得懂大半比賽。</p>
     </div>
   </div>
 </section>
 
 <div class="pk-watch-share" id="pk-watch-share" hidden role="dialog" aria-label="觀賽連結">
   <h3>觀賽</h3>
-  <p>掃 QR 或開連結，會直接進同一個球場觀賽，看爭球結果與比分。觀賽只能看，不會影響比賽；也可以傳進場邀請，讓他進來自己選「觀賽」。</p>
+  <p>掃 QR 或開連結，會直接進同一個球場觀賽，看開球結果與比分。觀賽只能看，不會影響比賽；也可以傳進場邀請，讓他進來自己選「觀賽」。</p>
   <canvas id="pk-watch-share-qr" width="400" height="400" hidden role="img" aria-label="觀賽 QR code，掃描後直接觀賽"></canvas>
   <p class="pk-invite-link" id="pk-watch-share-link"></p>
   <div class="pk-actions" style="justify-content:center">
@@ -3587,9 +3594,9 @@ body.watch-on .bottom-nav{display:none}
         <div class="pk-ball" id="watch-ball" aria-hidden="true"></div>
         <div class="confetti" id="watch-confetti" aria-hidden="true"></div>
         <div class="watch-banner" id="watch-banner"></div>
-        <!-- 觀賽爭球：與選手同一套場景同步播放 Down／Set／搶球、兩桿動作、違例與結果 -->
-        <div class="pk-draw watch-draw" id="watch-draw" hidden role="group" aria-label="觀賽中圈爭球">
-          <div class="pk-draw-title" id="watch-draw-title">女子空中爭球 <span>DRAW</span></div>
+        <!-- 觀賽開球：與選手同一套場景同步播放 就位／準備／搶球、兩桿動作、違例與結果 -->
+        <div class="pk-draw watch-draw" id="watch-draw" hidden role="group" aria-label="觀賽中圈開球">
+          <div class="pk-draw-title" id="watch-draw-title">女子空中開球 <span>DRAW</span></div>
           <div class="pk-draw-vs"><span class="draw-name host" id="watch-draw-name-h">選手一</span><span class="draw-vs-sep">vs</span><span class="draw-name guest" id="watch-draw-name-g">選手二</span></div>
           <div class="pk-draw-field">
             <svg class="pk-draw-scene" id="watch-draw-scene" viewBox="0 0 520 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -3647,7 +3654,7 @@ body.watch-on .bottom-nav{display:none}
   </div>
   <div class="watch-bottom">
     <div class="watch-phase" id="watch-phase">等待賽況…</div>
-    <div class="watch-sub" id="watch-sub">比賽開始後，這裡會即時顯示爭球與每一球。</div>
+    <div class="watch-sub" id="watch-sub">比賽開始後，這裡會即時顯示開球與每一球。</div>
     <button type="button" class="watch-share-btn" id="watch-share-result" hidden>分享成績卡</button>
   </div>
 </div>
@@ -3684,57 +3691,57 @@ var LEVELS=[
 {title:"認識球場與位置",sub:"6 打 6、沒有專職位置，每個人都要攻守",color:"#0e7a45",
  lessons:[
   {tag:"賽制",h:"Sixes：每隊 6 人上場",p:"六人制每隊上場 <b>6 人：5 名球員＋1 名守門員</b>，整隊名單 12 人。最大的特色是<b>沒有專職位置</b>——不像十人制分攻、中、守，Sixes 的 5 名球員進攻要跑、防守也要退，體能與全能性決定一切。",fact:"6 v 6",factText:"5 名全能球員＋1 名守門員，名單共 12 人"},
-  {tag:"球場",h:"小球場，快節奏",p:"球場 <b>70 × 36 公尺</b>，比傳統十人制（約 100 × 55 公尺，規則範圍長 91.4–100、寬 50–60）小得多。球門是 <b>1.83 × 1.83 公尺</b>的橘色門框，門前有半徑 <b>3 公尺</b>的守門區（Crease），球場中央是半徑 5 公尺的爭球圈。",fact:"70×36m",factText:"球場小、攻防轉換快，平均幾十秒就一次射門"},
-  {tag:"時間",h:"4 節 × 8 分鐘",p:"比賽打 <b>4 節、每節 8 分鐘</b>，節間休息 2 分鐘、中場 5 分鐘，整場約 <b>45 分鐘</b>打完——專為電視轉播與奧運設計。平手時打<b>3 分鐘延長賽並打滿整節</b>，時間到<b>領先者獲勝</b>——不是先進球就結束，也不用射門決勝；若仍平手，再打下一節 3 分鐘。",fact:"約45分",factText:"一場比賽不到一小時，比一集影集還短"}],
+  {tag:"球場",h:"小球場，快節奏",p:"球場 <b>70 × 36 公尺</b>，比傳統十人制（約 100 × 55 公尺，規則範圍長 91.4–100、寬 50–60）小得多。球門是 <b>1.83 × 1.83 公尺</b>的橘色門框，門前有半徑 <b>3 公尺</b>的守門圈（Crease），球場中央是半徑 5 公尺的開球圈。",fact:"70×36m",factText:"球場小、攻防轉換快，平均幾十秒就一次射門"},
+  {tag:"時間",h:"4 節 × 8 分鐘",p:"國際賽打 <b>4 節、每節 8 分鐘</b>，節間休息 2 分鐘、中場休息 5 分鐘，整場約 <b>45 分鐘</b>打完——專為電視轉播與奧運設計（台灣國內賽事依協會譯本註記為每節 6 分鐘）。平手時打<b>3 分鐘延長賽並打滿整節</b>，時間到<b>領先者獲勝</b>——不是先進球就結束，也不用射門決勝；若仍平手，再打下一節 3 分鐘。",fact:"約45分",factText:"一場比賽不到一小時，比一集影集還短"}],
  questions:[
   {q:"Sixes 六人制，每隊同時上場幾個人？",opts:["5 人","6 人（5 名球員＋1 名守門員）","10 人","12 人"],a:1,ex:"上場 6 人，整隊名單 12 人，換人頻繁，所以節奏可以一直維持高速。"},
   {q:"Sixes 球場大約多大？",opts:["和足球場一樣大","70 × 36 公尺，比十人制小得多","室內籃球場大小","約 100 × 55 公尺"],a:1,ex:"70×36 公尺的小球場讓攻防轉換非常快，這正是 Sixes 好看的原因。"},
-  {scen:"情境：教練說「我們沒有專職前鋒」",q:"這句話在 Sixes 是什麼意思？",opts:["球隊還沒招滿人","5 名球員攻守都要參與，沒有專職位置","前鋒被罰下場了","守門員要兼任前鋒"],a:1,ex:"Sixes 沒有攻／中／守專職分工，每個人都要進攻、防守、跑全場。"}]},
+  {scen:"情境：教練說「我們沒有專職前鋒」",q:"這句話在 Sixes 是什麼意思？",opts:["球隊還沒招滿人","5 名球員攻守都要參與，沒有專職位置","前鋒被判罰時停賽了","守門員要兼任前鋒"],a:1,ex:"Sixes 沒有攻／中／守專職分工，每個人都要進攻、防守、跑全場。"}]},
 
-{title:"傳接球基本功",sub:"網袋、運球護球、撈地滾球",color:"#0e8a8a",
+{title:"傳接球基本功",sub:"網袋、運球護球、撈地面球",color:"#0e8a8a",
  lessons:[
-  {tag:"球桿",h:"球住在網袋裡",p:"球桿前端的網袋（Pocket）是球的家。傳球像甩鞭子一樣把球送出，接球要<b>順勢後引卸力</b>。Sixes 全員用短桿（男子約 100–110 公分、女子約 90–110 公分），守門員的桿頭比較寬，方便擋球。",fact:"短桿",factText:"Sixes 沒有十人制守方用的長桿，全員短桿拚速度"},
+  {tag:"球桿",h:"球住在網袋裡",p:"球桿前端的網袋（Pocket）是球的家。傳球像甩鞭子一樣把球送出，接球要<b>順勢後引卸力</b>。Sixes 全員用短桿（男子約 100–110 公分、女子約 90–110 公分），守門員桿頭內寬可達 15.24–38.10 公分、總長男子 100–140 公分／女子 90–140 公分，方便擋球。",fact:"短桿",factText:"Sixes 沒有十人制守方用的長桿，全員短桿拚速度"},
   {tag:"護球",h:"Cradling 運球護球",p:"跑動時輕輕轉動球桿，讓球靠離心力穩穩待在網袋深處，這叫 <b>Cradling</b>。同時把桿護在身體外側、遠離防守者，才不會被一敲就掉球。左右手都要能傳接，是基本功中的基本功。",fact:"雙手",factText:"高手左右手都能傳、接、射，防守者很難預測"},
-  {tag:"地滾球",h:"Scoop：貼地撈起",p:"球掉到地上叫地滾球（Ground Ball）。撈球時<b>壓低身體、桿頭貼地</b>往前推，像鏟子一樣把球鏟進網袋，再立刻護球加速。搶下地滾球，往往就是一次進攻的開始。",fact:"Ground Ball",factText:"教練常說：地滾球搶得贏，比賽就贏一半"}],
+  {tag:"地面球",h:"Scoop：貼地撈起",p:"球掉到地上叫地面球（Ground Ball）。撈球時<b>壓低身體、桿頭貼地</b>往前推，像鏟子一樣把球鏟進網袋，再立刻護球加速。搶下地面球，往往就是一次進攻的開始。",fact:"Ground Ball",factText:"教練常說：地面球搶得贏，比賽就贏一半"}],
  questions:[
-  {scen:"情境：球掉在你腳邊，兩名對手衝過來",q:"正確的撈球方式是？",opts:["用手直接撿起來","壓低身體、桿頭貼地把球鏟進網袋","用腳把球踢給隊友","等裁判吹哨"],a:1,ex:"球員不能用手撿球（守門員在守門區內也只能用手撥地滾球）。用桿頭貼地 Scoop 撈起最快也最安全。"},
-  {q:"跑動中輕輕轉動球桿護球，英文叫什麼？",opts:["Draw","Clear","Cradling","Check"],a:2,ex:"Cradling 是運球護球，讓球穩穩留在網袋裡。Draw 是爭球、Clear 是清球、Check 是敲桿。"},
+  {scen:"情境：球掉在你腳邊，兩名對手衝過來",q:"正確的撈球方式是？",opts:["用手直接撿起來","壓低身體、桿頭貼地把球鏟進網袋","用腳把球踢給隊友","等裁判吹哨"],a:1,ex:"球員不能用手撿球（守門員在守門圈內也只能用手撥地面球）。用桿頭貼地 Scoop 撈起最快也最安全。"},
+  {q:"跑動中輕輕轉動球桿護球，英文叫什麼？",opts:["Draw","Clear","Cradling","Check"],a:2,ex:"Cradling 是運球護球，讓球穩穩留在網袋裡。Draw 是開球、Clear 是清場、Check 是敲桿。"},
   {scen:"情境：你持球被兩人包夾，右邊隊友完全空檔",q:"最好的選擇是？",opts:["硬切過人拚射門","把球傳給空檔隊友","把球往地上丟","抱著球等支援"],a:1,ex:"袋棍球是傳球的運動。吸引防守後分球給空檔，是最有效率的進攻方式。"}]},
 
-{title:"射門得分",sub:"30 秒射門計時、射偏出界的例外",color:"#f26a1b",
+{title:"射門得分",sub:"30 秒進攻時間計時、射偏出界的例外",color:"#f26a1b",
  lessons:[
-  {tag:"得分",h:"把球射進橘色球門",p:"球<b>完全越過門線</b>進入球門得 1 分。球門只有 1.83 公尺見方，守門員還站在前面，所以射手會瞄準<b>球門角落與空檔</b>，守門員移位時中路也會露出空檔，用假動作騙守門員先動，或等隊友傳出空檔再快速出手。",fact:"1 分",factText:"每一球都是 1 分，沒有三分球，拚的是進攻次數與效率"},
-  {tag:"計時",h:"30 秒射門計時",p:"取得球權的瞬間，<b>30 秒射門計時</b>開始倒數。時間到還沒射門，球權判給對手。射門碰到<b>門柱／橫桿</b>，或被守門員<b>在守門區內</b>撲救碰到，計時會重置，進攻可以繼續；守門員在區外碰到不算重置。這條規則讓比賽幾乎沒有拖時間的空間。",fact:"30 秒",factText:"從拿到球到出手，只有半分鐘組織進攻"},
-  {tag:"重啟",h:"進球後，守門員快速重啟",p:"Sixes 進球後<b>不重新爭球</b>：失分方守門員在 5 秒內撿球，裁判鳴笛後 5 秒內要把球傳出守門區，攻防立刻反轉。射偏出界要分兩種：<b>直接射偏出界，球權給對手</b>；但射門<b>先碰到門柱／橫桿或守門員再出界，進攻方保留球權，還重置 30 秒射門計時</b>。",fact:"5 秒",factText:"守門員撿球、傳出都要快，慢了就違例"}],
+  {tag:"得分",h:"把球射進橘色球門",p:"球<b>完全越過球門線</b>進入球門得 1 分。球門只有 1.83 公尺見方，守門員還站在前面，所以射手會瞄準<b>球門角落與空檔</b>，守門員移位時中路也會露出空檔，用假動作騙守門員先動，或等隊友傳出空檔再快速出手。",fact:"1 分",factText:"每一球都是 1 分，沒有三分球，拚的是進攻次數與效率"},
+  {tag:"計時",h:"30 秒進攻時間計時（Shot Clock）",p:"取得球權的瞬間，<b>30 秒進攻時間計時</b>開始倒數。時間到還沒完成有效射門，球權判給對手。射門碰到<b>門柱／門楣</b>，或被守門員<b>在守門圈內</b>擋下，計時會重置，進攻可以繼續；守門員在圈外碰到不算重置，有效射門並須桿頭在球門線延伸（GLE）以上出手。這條規則讓比賽幾乎沒有拖時間的空間。",fact:"30 秒",factText:"從拿到球到出手，只有半分鐘組織進攻"},
+  {tag:"重啟",h:"進球後，守門員快速重啟",p:"Sixes 進球後<b>不重新開球</b>：失分方守門員在 5 秒內撿球就位，裁判鳴笛後 5 秒內要把球傳出守門圈，攻防立刻反轉。射偏出界要分兩種：<b>直接射偏出界，球權給對手</b>；但射門<b>先碰到門柱／門楣或守門員再出界，進攻方保留球權，還重置 30 秒進攻時間計時</b>。",fact:"5 秒",factText:"守門員撿球、傳出都要快，慢了就違例"}],
  questions:[
-  {q:"取得球權後，幾秒內必須射門？",opts:["10 秒","24 秒","30 秒","60 秒"],a:2,ex:"Sixes 是 30 秒射門計時，比籃球的 24 秒稍長，但球場攻防更快。"},
-  {scen:"情境（Sixes）：你持桿射門，球直接飛出底線，沒碰到門柱、橫桿或任何人",q:"依 Sixes 規則，接下來球權歸誰？",opts:["還是你們，誰離出界點最近誰拿球","對手：直接射偏出界，球權判給防守方","重新爭球（Draw）","你們保留球權，並重置 30 秒"],a:1,ex:"Sixes 直接射偏出界（沒碰到門柱／橫桿／守門員），球權判給對手，不看誰離球最近——「離出界點最近者拿球」是十人制射門出界的備援（backup）判法，Sixes 不適用。例外是射門先碰到門柱／橫桿或守門員再直接出界，進攻方才保留球權並重置 30 秒射門計時。"},
-  {q:"進球之後，比賽如何繼續？",opts:["在爭球圈重新爭球","失分方守門員撿球快速傳出重啟","得分方在原地開球","休息 1 分鐘"],a:1,ex:"不爭球、守門員快速重啟，是 Sixes 節奏飛快的關鍵設計。"}]},
+  {q:"取得球權後，幾秒內必須射門？",opts:["10 秒","24 秒","30 秒","60 秒"],a:2,ex:"Sixes 是 30 秒進攻時間計時，比籃球的 24 秒稍長，但球場攻防更快。"},
+  {scen:"情境（Sixes）：你持桿射門，球直接飛出底線，沒碰到門柱、門楣或任何人",q:"依 Sixes 規則，接下來球權歸誰？",opts:["還是你們，誰離出界點最近誰拿球","對手：直接射偏出界，球權判給防守方","重新開球（Draw）","你們保留球權，並重置 30 秒"],a:1,ex:"Sixes 直接射偏出界（沒碰到門柱／門楣／守門員），球權判給對手，不看誰離球最近——「離出界點最近者拿球」是十人制射門出界的備援（backup）判法，Sixes 不適用。例外是射門先碰到門柱／門楣或守門員再直接出界，進攻方才保留球權並重置 30 秒進攻時間計時。"},
+  {q:"進球之後，比賽如何繼續？",opts:["在開球圈重新開球","失分方守門員撿球快速傳出重啟","得分方在原地開球","休息 1 分鐘"],a:1,ex:"不開球、守門員快速重啟，是 Sixes 節奏飛快的關鍵設計。"}]},
 
-{title:"爭球與清球",sub:"Draw、10 秒過中線、攻防轉換",color:"#7c4dff",
+{title:"開球與清場",sub:"Draw、10 秒倒計時、攻防轉換",color:"#7c4dff",
  lessons:[
-  {tag:"爭球",h:"Draw：每節開始才爭球",p:"每節（與延長賽）開始，兩名球員在爭球圈爭球——女子是<b>空中爭球</b>：桿頭背面對背面、右側牆向下、球夾在桿頭上半部，哨音響起向上拋球；男子是<b>地面爭球</b>：桿與手套貼地、桿頭垂直地面、背面相對——這叫 <b>Draw</b>，男女方式不同。Sixes 全場只有這幾次爭球，進球後不爭，所以每一節的開局球權特別珍貴。",fact:"每節 1 次",factText:"爭球次數少，搶到開局球權等於先攻優勢"},
-  {tag:"推進",h:"10 秒過中線",p:"在自己半場拿到球（例如守門員撲救後），全隊要在 <b>10 秒內把球送過中線</b>。傳球推進比自己帶球快，這也是為什麼 Sixes 球員拿到球第一件事是抬頭找隊友。過了中線就不能回頭：球進攻過中線後<b>不能再回到自己半場（Over and Back）</b>，違例就換對手球權——觀眾最常看不懂的吹判就是這條。",fact:"10 秒",factText:"清球拖太久會違例，球權直接交換"},
-  {tag:"清球",h:"Clear 與 Ride 的對決",p:"把球從防守半場安全送到前場叫 <b>Clear（清球）</b>；對手則會就地壓迫搶球，叫 <b>Ride（反清球）</b>。守門員撲救後的快速傳出（Outlet Pass）、後場球員的跑位接應，決定一支球隊的轉換速度。守門員本人不能越過中線。",fact:"轉換",factText:"Sixes 很多進球來自清球成功後的快速反擊"}],
+  {tag:"開球",h:"Draw：每節開始才開球",p:"每節（與延長賽）開始，兩名球員在開球圈開球——女子是<b>空中開球</b>：桿頭背面對背面、右側牆向下、球夾在桿頭上方三分之一處，哨音響起向上拋球；男子是<b>地面開球</b>：桿與手套貼地、桿頭垂直地面、背面相對、球夾桿頭上方二分之一處——這叫 <b>Draw</b>，男女方式不同。就位放球後裁判喊「準備（Set）」，靜止等哨音。Sixes 全場只有這幾次開球，進球後不爭，所以每一節的開局球權特別珍貴。",fact:"每節 1 次",factText:"開球次數少，搶到開局球權等於先攻優勢"},
+  {tag:"推進",h:"10 秒倒計時：過中場線",p:"在防守半場取得球權（例如守門員撲救後），全隊要在 <b>10 秒內把球送過中場線</b>。傳球推進比自己帶球快，這也是為什麼 Sixes 球員拿到球第一件事是抬頭找隊友。過了中場線就不能回頭：球進攻過中場線後<b>不能再回到防守半場，這叫<b>回場（Over and Back）</b></b>，違例就換對手球權——觀眾最常看不懂的吹判就是這條。",fact:"10 秒",factText:"清場拖太久會違例，球權直接交換"},
+  {tag:"清場",h:"Clear 與 Ride 的對決",p:"把球從防守半場安全送到進攻半場叫 <b>Clear（清場）</b>；對手則會就地壓迫搶球，叫 <b>Ride（抓人壓迫）</b>。守門員撲救後的快速傳出（Outlet Pass）、防守半場球員的跑位接應，決定一支球隊的轉換速度。守門員本人觸及或越過中場線判越位。",fact:"轉換",factText:"Sixes 很多進球來自清場成功後的快速反擊"}],
  questions:[
-  {q:"Sixes 什麼時候會在爭球圈爭球（Draw）？",opts:["每次進球後","每節與延長賽開始時","每次犯規後","球出界時"],a:1,ex:"只有每節開始爭球。進球後由守門員重啟，犯規與出界則判給一方球權。"},
-  {scen:"情境：守門員撲救成功，你在後場接到球",q:"你接下來最該做什麼？",opts:["慢慢帶球散步過中線","10 秒內把球傳或帶過中線發動反擊","把球傳回守門員","站在原地等隊友集合"],a:1,ex:"10 秒過中線的規則逼你快速清球，趁對手還沒退防完成打反擊。"},
-  {scen:"情境：你們已帶球過中線進攻，被壓迫後把球傳回自己半場",q:"裁判吹哨，原因是？",opts:["射門計時到了","Over and Back：球過中線後不能再回自己半場，球權換給對手","守門員越過中線","爭球違例"],a:1,ex:"Over and Back 違例，球權換給對手。順帶一提，守門員也不能越過中線，他的武器是撲救後快速傳出（Outlet Pass）發動清球。"}]},
+  {q:"Sixes 什麼時候會在開球圈開球（Draw）？",opts:["每次進球後","每節與延長賽開始時","每次犯規後","球出界時"],a:1,ex:"只有每節開始開球。進球後由守門員重啟，犯規與出界則判給一方球權。"},
+  {scen:"情境：守門員撲救成功，你在防守半場接到球",q:"你接下來最該做什麼？",opts:["慢慢帶球散步過中場線","10 秒內把球傳或帶過中場線發動反擊","把球傳回守門員","站在原地等隊友集合"],a:1,ex:"10 秒倒計時逼你快速清場，趁對手還沒退防完成打反擊。"},
+  {scen:"情境：你們已帶球過中場線進攻，被壓迫後把球傳回防守半場",q:"裁判吹哨，原因是？",opts:["進攻時間計時到了","回場（Over and Back）：球過中場線後不能再回防守半場，球權換給對手","守門員越位","開球違例"],a:1,ex:"Over and Back 違例，球權換給對手。順帶一提，守門員越過中場線判越位，他的武器是撲救後快速傳出（Outlet Pass）發動清場。"}]},
 
-{title:"犯規與人數優勢",sub:"不能衝撞身體、輕微先判球權、重大罰下 1 分鐘",color:"#d64545",
+{title:"犯規與人數優勢",sub:"禁止身體碰撞、輕微先判球權、嚴重停賽 1 分鐘",color:"#d64545",
  lessons:[
-  {tag:"身體接觸",h:"Sixes 禁止身體衝撞",p:"和男子十人制不同，Sixes <b>男女都不准身體衝撞（Body Check）</b>，撞人是重大犯規。防守靠的是腳步、站位與<b>敲桿（Check）</b>——用桿敲對手持球的桿或手套把球敲掉，但敲到頭、亂揮桿同樣犯規。",fact:"零衝撞",factText:"拚速度與技巧，不拚體格，男女規則幾乎一致"},
-  {tag:"罰則",h:"輕微先判球權、重大 1 分鐘",p:"推人、阻擋、非法掩護等<b>輕微犯規先判球權給對手，只有犯規當下對手原本持球時，才罰下 30 秒</b>；揮桿打人、衝撞身體等<b>重大犯規罰下 1 分鐘</b>，累計 <b>3 次重大犯規直接退場</b>。被罰下期間球隊少打一人應戰（Man-Down）。",fact:"球權 / 30s / 1min",factText:"輕微犯規先換球權，對手原本持球才罰下 30 秒；重大犯規罰下 1 分鐘"},
-  {tag:"人數優勢",h:"Man-Up：6 打 5 的黃金時刻",p:"對手有人被罰下時形成 <b>6 打 5 人數優勢</b>。進攻方快速傳導、拉開防守找空檔；少打一人的防守方（Man-Down）則縮小防線、拖時間等隊友回來。看懂人數優勢，是看懂比賽戰術的第一步。",fact:"6 打 5",factText:"人數優勢的得分率，是強隊與弱隊的分水嶺"}],
+  {tag:"身體接觸",h:"Sixes 禁止身體碰撞",p:"和男子十人制不同，Sixes <b>男女都不准違規身體碰撞（Illegal Body Check）</b>，屬嚴重犯規。防守靠的是腳步、站位與<b>敲桿（Check）</b>——合法敲擊對手持球的桿或握桿手套把球敲掉，但揮擊、敲到頭頸同樣犯規。",fact:"零衝撞",factText:"拚速度與技巧，不拚體格，男女規則幾乎一致"},
+  {tag:"罰則",h:"輕微先判球權、嚴重停賽 1 分鐘",p:"阻擾、違規掩護、頂人等<b>輕微犯規先判球權給對手，只有犯規當下對手原本持球時，才停賽 30 秒</b>；揮擊、違規身體碰撞等<b>嚴重犯規停賽 1 分鐘</b>，累計 <b>3 次嚴重犯規直接退場</b>。罰時停賽期間球隊少打一人應戰（Man-Down）。",fact:"球權 / 30s / 1min",factText:"輕微犯規先換球權，對手原本持球才停賽 30 秒；嚴重犯規停賽 1 分鐘"},
+  {tag:"人數優勢",h:"Man-Up：6 打 5 的黃金時刻",p:"對手有人罰時停賽時形成 <b>6 打 5 人數優勢</b>。進攻方快速傳導、拉開防守找空檔；少打一人的防守方（Man-Down）則縮小防線、拖時間等隊友回來。看懂人數優勢，是看懂比賽戰術的第一步。",fact:"6 打 5",factText:"人數優勢的得分率，是強隊與弱隊的分水嶺"}],
  questions:[
-  {scen:"情境：防守者用肩膀把持球者撞倒在地",q:"在 Sixes 這是什麼判決？",opts:["合法防守，繼續比賽","重大犯規，罰下 1 分鐘","輕微犯規，口頭警告","持球者犯規"],a:1,ex:"Sixes 禁止身體衝撞，男女都一樣。撞人屬重大犯規，罰下 1 分鐘。"},
-  {q:"推人、非法掩護這類輕微犯規，罰則是？",opts:["直接退場","先判球權給對手；對手原本持球時才罰下 30 秒","一律罰下 30 秒","全隊警告"],a:1,ex:"輕微犯規不是一律罰下：先判球權給對手，只有對手原本持球時才罰下 30 秒。重大犯規罰下 1 分鐘，累計 3 次退場。"},
-  {scen:"情境：對手一人被罰下，你們 6 打 5",q:"進攻最好的打法是？",opts:["一人持球慢慢拖時間","快速傳導拉開防守，找空檔射門","全部人擠在門前","直接把球丟出界休息"],a:1,ex:"人數優勢要靠快速傳球製造空檔，趁對手少一人時得分。"}]},
+  {scen:"情境：防守者用肩膀把持球者撞倒在地",q:"在 Sixes 這是什麼判決？",opts:["合法防守，繼續比賽","嚴重犯規，停賽 1 分鐘","輕微犯規，口頭警告","持球者犯規"],a:1,ex:"Sixes 禁止身體碰撞，男女都一樣。撞人屬嚴重犯規，停賽 1 分鐘。"},
+  {q:"阻擾、違規掩護這類輕微犯規，罰則是？",opts:["直接退場","先判球權給對手；對手原本持球時才停賽 30 秒","一律停賽 30 秒","全隊警告"],a:1,ex:"輕微犯規不是一律停賽：先判球權給對手，只有對手原本持球時才停賽 30 秒。嚴重犯規停賽 1 分鐘，累計 3 次退場。"},
+  {scen:"情境：對手一人罰時停賽，你們 6 打 5",q:"進攻最好的打法是？",opts:["一人持球慢慢拖時間","快速傳導拉開防守，找空檔射門","全部人擠在門前","直接把球丟出界休息"],a:1,ex:"人數優勢要靠快速傳球製造空檔，趁對手少一人時得分。"}]},
 
 {title:"裝備與三大賽制",sub:"頭盔、護目鏡，以及十人制差在哪",color:"#0b2a4a",
  lessons:[
-  {tag:"裝備",h:"男女裝備大不同",p:"男子球員戴<b>頭盔（附面罩）＋手套＋護齒套</b>，從 <b>2027 年世界六人制錦標賽起，頭盔與護肩都須通過認證</b>；女子球員<b>護齒套必備、護目鏡從 2027 年世錦賽起強制佩戴</b>，可選配符合標準的<b>軟式頭套</b>（戴頭套也要戴認證護目鏡），<b>硬式頭盔禁止</b>（守門員除外）。守門員裝備最齊全：頭盔、護喉、護胸、加厚手套，一樣都不能少。",fact:"護齒套",factText:"不分男女與位置，護齒套是所有人的必備裝備"},
-  {tag:"十人制",h:"傳統 Field：10 打 10",p:"傳統十人制球場<b>約 100 × 55 公尺</b>（規則範圍：長 91.4–100、寬 50–60），男子分攻、中、守專職，守方用長桿、允許規範內的身體衝撞，每次進球後重新 Faceoff 爭球；國際女子十人制同樣 10 人上場、不准衝撞，進球後 Draw 爭球。兩者射門計時都是 <b>80 秒</b>（男子 2026 年起、女子 2027 年起實施）。節奏比 Sixes 慢，戰術更複雜。",fact:"10 v 10",factText:"Sixes 就是把十人制濃縮、加速後的奧運版本"},
+  {tag:"裝備",h:"男女裝備大不同",p:"男子球員戴<b>頭盔（附面罩）＋手套＋護齒套</b>，從 <b>2027 年世界六人制錦標賽起，頭盔與護肩都須通過認證</b>；女子球員<b>護齒套必備、護目鏡從 2027 年世錦賽起強制佩戴</b>，可選配符合標準的<b>軟式頭套</b>（戴頭套也要戴認證護目鏡），<b>硬式頭盔禁止</b>（守門員除外）。守門員裝備最齊全：頭盔、護喉、護胸、加厚手套，一樣都不能少，2027 年起護胸與頭盔須通過認證。",fact:"護齒套",factText:"不分男女與位置，護齒套是所有人的必備裝備"},
+  {tag:"十人制",h:"傳統 Field：10 打 10",p:"傳統十人制球場<b>約 100 × 55 公尺</b>（規則範圍：長 91.4–100、寬 50–60），男子分攻、中、守專職，守方用長桿、允許規範內的身體碰撞，每次進球後重新 Faceoff 開球；國際女子十人制同樣 10 人上場、不准衝撞，進球後 Draw 開球。兩者進攻時間計時都是 <b>80 秒</b>（男子 2026 年起、女子 2027 年起實施）。節奏比 Sixes 慢，戰術更複雜。",fact:"10 v 10",factText:"Sixes 就是把十人制濃縮、加速後的奧運版本"},
   {tag:"Box",h:"Box：室內有牆壁的版本",p:"第三種賽制 <b>Box Lacrosse</b> 在室內冰球場大小的場地打，6 打 6、四周有牆壁，球打到牆會彈回來繼續打，接觸更激烈，在加拿大非常流行。看轉播時先分清楚是哪種賽制，規則就不會混淆。",fact:"3 種賽制",factText:"Sixes（奧運）／Field（十人制）／Box（室內）"}],
  questions:[
   {q:"Sixes 男子球員的必備裝備是？",opts:["護目鏡＋護齒套","頭盔（附面罩）＋手套＋護齒套","護肩＋長桿","什麼都不用戴"],a:1,ex:"男子戴頭盔與手套，2027 世錦賽起頭盔與護肩都須認證；女子護齒套必備、護目鏡 2027 年起強制，軟式頭套選配、硬式頭盔禁止；守門員另有護喉與護胸。"},
@@ -3748,51 +3755,51 @@ var QUIZ_PER_RUN=12;
 var QUIZ=[
 {q:"Sixes 每隊名單最多幾人？",opts:["6 人","10 人","12 人","18 人"],a:2,ex:"上場 6 人、名單 12 人，頻繁換人維持高速節奏。",
  no:["6 人是同時上場的人數，不是整隊名單。","10 人是傳統十人制的上場人數。","","18 人太多，Sixes 名單上限就是 12 人。"]},
-{q:"射門打中門柱彈回來，30 秒計時會怎樣？",opts:["繼續倒數","重置 30 秒","直接結束進攻","加 10 秒"],a:1,ex:"射門碰到門柱／橫桿，或被守門員在守門區內撲救碰到，計時會重置；守門員在區外碰到不算重置。若碰到後出界，進攻方也保留球權。",
+{q:"射門打中門柱彈回來，30 秒計時會怎樣？",opts:["繼續倒數","重置 30 秒","直接結束進攻","加 10 秒"],a:1,ex:"射門碰到門柱／門楣，或被守門員在守門圈內撲救碰到，計時會重置；守門員在圈外碰到不算重置。若碰到後出界，進攻方也保留球權。",
  no:["碰到門柱是少數會重置計時的情況，不是繼續倒數。","","進攻還沒結束，搶到球可以繼續打新的 30 秒。","沒有加 10 秒這種規則，是整段重置 30 秒。"]},
-{q:"在自己半場拿到球，幾秒內要過中線？",opts:["5 秒","10 秒","20 秒","不用過"],a:1,ex:"10 秒過中線，逼球隊快速清球推進。",
- no:["5 秒是守門員在守門區內持球的上限。","","20 秒太久，10 秒就必須把球送過中線。","一定要過，拖太久違例、球權交換。"]},
-{q:"進攻球員可以踏進對方守門區（Crease）搶球嗎？",opts:["可以，拚搶最重要","不行，踩線就算違例；只能在區外伸桿撈地滾球且不能碰守門員","只有球在地上時可以","只有最後一分鐘可以"],a:1,ex:"守門區是球門周圍半徑 3 公尺的圓圈，進攻球員不能踏進去，踩線就算違例。只能伸桿撈地滾球，且不能碰守門員。",
- no:["再拚也不能踩進去，踩線就違例。","","球在地上也只能在區外伸桿撈，腳不能進去。","沒有最後一分鐘的例外，任何時間都不能踏進去。"]},
-{q:"下列哪個動作在 Sixes 是重大犯規？",opts:["敲對手的球桿","用身體衝撞持球者","快速傳球","撈地滾球"],a:1,ex:"Sixes 禁止身體衝撞，男女都一樣，違者罰下 1 分鐘。",
- no:["敲對手持球的桿或手套（Check）是合法防守，敲到頭才犯規。","","快速傳球正是 Sixes 的進攻核心。","撈地滾球是基本功，完全合法。"]},
-{q:"累計幾次重大犯規會被退場？",opts:["2 次","3 次","5 次","不會退場"],a:1,ex:"3 次重大犯規退場，所以明星球員更要控制動作。",
- no:["2 次還不會退場，但已經很危險。","","5 次太多了，3 次就退場。","會退場，累計 3 次重大犯規就離場。"]},
-{q:"進球後比賽如何重啟？",opts:["在爭球圈爭球","失分方守門員快速傳出","裁判拋球","得分方開球"],a:1,ex:"守門員 5 秒內撿球、鳴笛後 5 秒內傳出守門區，攻防立刻反轉。",
- no:["爭球只在每節開始，進球後不爭球。","","裁判不拋球，由失分方守門員重啟。","是失分方守門員重啟，不是得分方。"]},
+{q:"在防守半場取得球權，幾秒內要過中場線？",opts:["5 秒","10 秒","20 秒","不用過"],a:1,ex:"10 秒倒計時逼球隊快速清場推進。",
+ no:["5 秒是守門員在守門圈內持球的上限。","","20 秒太久，10 秒就必須把球送過中場線。","一定要過，拖太久違例、球權交換。"]},
+{q:"進攻球員可以踏進對方守門圈（Crease）搶球嗎？",opts:["可以，拚搶最重要","不行，踩線就算違例；只能在圈外伸桿撈地面球且不能碰守門員","只有球在地上時可以","只有最後一分鐘可以"],a:1,ex:"守門圈是球門周圍半徑 3 公尺的圓圈，進攻球員不能踏進去，踩線就算違例。只能伸桿撈地面球，且不能碰守門員。",
+ no:["再拚也不能踩進去，踩線就違例。","","球在地上也只能在圈外伸桿撈，腳不能進去。","沒有最後一分鐘的例外，任何時間都不能踏進去。"]},
+{q:"下列哪個動作在 Sixes 是嚴重犯規？",opts:["敲對手的球桿","用身體碰撞持球者","快速傳球","撈地面球"],a:1,ex:"Sixes 禁止身體碰撞，男女都一樣，違者停賽 1 分鐘。",
+ no:["敲對手持球的桿或手套（Check）是合法防守，敲到頭才犯規。","","快速傳球正是 Sixes 的進攻核心。","撈地面球是基本功，完全合法。"]},
+{q:"累計幾次嚴重犯規會被退場？",opts:["2 次","3 次","5 次","不會退場"],a:1,ex:"3 次嚴重犯規退場，所以明星球員更要控制動作。",
+ no:["2 次還不會退場，但已經很危險。","","5 次太多了，3 次就退場。","會退場，累計 3 次嚴重犯規就離場。"]},
+{q:"進球後比賽如何重啟？",opts:["在開球圈開球","失分方守門員快速傳出","裁判拋球","得分方開球"],a:1,ex:"守門員 5 秒內撿球、鳴笛後 5 秒內傳出守門圈，攻防立刻反轉。",
+ no:["開球只在每節與延長賽開始，進球後不開球。","","裁判不拋球，由失分方守門員重啟。","是失分方守門員重啟，不是得分方。"]},
 {q:"球門的尺寸是？",opts:["1 × 1 公尺","1.83 × 1.83 公尺","2.44 × 7.32 公尺","3 × 2 公尺"],a:1,ex:"1.83 公尺見方、橘色門框，約一人高（足球門是 7.32 公尺寬）。",
- no:["1 公尺太小，球門約一人高。","","那是足球門的尺寸，比袋棍球門大得多。","3 公尺是守門區的半徑，不是球門寬。"]},
+ no:["1 公尺太小，球門約一人高。","","那是足球門的尺寸，比袋棍球門大得多。","3 公尺是守門圈的半徑，不是球門寬。"]},
 {q:"女子 Sixes 球員主要裝備是？",opts:["全套護肩與頭盔","護目鏡＋護齒套","長桿＋護膝","面罩＋護胸"],a:1,ex:"女子護齒套必備、護目鏡 2027 年起強制，軟式頭套選配、硬式頭盔禁止（守門員除外）；男子頭盔＋手套，2027 世錦賽起頭盔與護肩須認證；守門員裝備最齊全。",
  no:["女子一般球員禁止硬式頭盔（守門員除外），以護目鏡＋護齒套為主，軟式頭套是選配。","","Sixes 全員用短桿，沒有長桿。","面罩與護胸是守門員的裝備，不是一般女子球員。"]},
 {q:"袋棍球將以哪種形式重返 2028 洛杉磯奧運？",opts:["男子十人制","Box 室內","Sixes 六人制","女子十二人制"],a:2,ex:"Sixes 六人制男女都打，是袋棍球重返奧運的版本。",
  no:["十人制人多、場大，不是奧運版本。","Box 是室內有牆壁的版本，不是奧運項目。","","奧運打的是男女都有的 Sixes 六人制。"]},
-{q:"球已過中線進攻，又被傳回自己半場，會怎樣？",opts:["沒事，繼續進攻","Over and Back 違例，球權換給對手","重新爭球","射門計時重置"],a:1,ex:"Over and Back：球過中線後不能再回自己半場，違例換球權。",
- no:["有事，這正是 Over and Back 違例。","","不會重新爭球，直接判對手球權。","計時不會因此重置，球權直接交換。"]},
-{q:"輕微犯規（如推人）的罰則是？",opts:["一律罰下 30 秒","先判球權給對手；對手原本持球時才罰下 30 秒","直接退場","只口頭警告"],a:1,ex:"輕微犯規先判球權給對手，只有對手原本持球時才罰下 30 秒；重大犯規才罰下 1 分鐘。",
- no:["不是一律罰下：先判球權，對手原本持球時才罰下 30 秒。","","直接退場是累計 3 次重大犯規的罰則。","不只口頭警告，至少球權會判給對手。"]},
-{q:"Sixes 一場比賽怎麼打？",opts:["2 節 × 20 分鐘","4 節 × 8 分鐘","4 節 × 15 分鐘","3 節 × 20 分鐘"],a:1,ex:"4 節、每節 8 分鐘，節間休息 2 分鐘、中場 5 分鐘，整場約 45 分鐘打完。",
+{q:"球已過中場線進攻，又被傳回防守半場，會怎樣？",opts:["沒事，繼續進攻","回場（Over and Back）違例，球權換給對手","重新開球","進攻時間計時重置"],a:1,ex:"回場（Over and Back）：球過中場線後不能再回防守半場，違例換球權。",
+ no:["有事，這正是回場（Over and Back）違例。","","不會重新開球，直接判對手球權。","計時不會因此重置，球權直接交換。"]},
+{q:"輕微犯規（如阻擾、違規掩護）的罰則是？",opts:["一律停賽 30 秒","先判球權給對手；對手原本持球時才停賽 30 秒","直接退場","只口頭警告"],a:1,ex:"輕微犯規先判球權給對手，只有對手原本持球時才停賽 30 秒；嚴重犯規才停賽 1 分鐘。",
+ no:["不是一律停賽：先判球權，對手原本持球時才停賽 30 秒。","","累計 3 次嚴重犯規才犯滿退場。","不只口頭警告，至少球權會判給對手。"]},
+{q:"Sixes 一場比賽怎麼打？",opts:["2 節 × 20 分鐘","4 節 × 8 分鐘","4 節 × 15 分鐘","3 節 × 20 分鐘"],a:1,ex:"國際賽 4 節、每節 8 分鐘，節間休息 2 分鐘、中場休息 5 分鐘，整場約 45 分鐘打完（台灣國內賽事依協會譯本註記為每節 6 分鐘）。",
  no:["那是其他球類的節制，Sixes 是 4 節。","","4 節 × 15 分鐘是傳統十人制國際賽，Sixes 每節只有 8 分鐘。","Sixes 打 4 節，不是 3 節。"]},
 {q:"正規時間平手，接下來怎麼分勝負？",opts:["直接算和局","打滿 3 分鐘延長賽，時間到領先者勝；仍平手再打一節","先進球者立刻獲勝（驟死）","射門決勝"],a:1,ex:"延長賽打滿 3 分鐘，時間到領先者獲勝；不是先進球就結束，也不用射門決勝。若仍平手，再打下一節 3 分鐘。",
  no:["Sixes 要分出勝負，不算和局。","","不是驟死制：延長賽要打滿 3 分鐘，領先者勝。","不用射門決勝，繼續打延長賽。"]},
-{q:"球場中央的爭球圈，半徑是多少？",opts:["3 公尺","5 公尺","1.83 公尺","10 公尺"],a:1,ex:"爭球圈半徑 5 公尺，每節開始兩名球員在此爭球（Draw）。",
- no:["3 公尺是守門區的半徑。","","1.83 公尺是球門的邊長。","10 公尺是球門到端線（底線，End Line）的距離。"]},
-{q:"守門區（Crease）的半徑是多少？",opts:["5 公尺","3 公尺","1.83 公尺","7 公尺"],a:1,ex:"守門區是球門周圍半徑 3 公尺的圓圈，進攻球員不能踏進去。",
- no:["5 公尺是爭球圈的半徑。","","1.83 公尺是球門邊長，不是守門區。","守門區沒那麼大，半徑只有 3 公尺。"]},
-{q:"球門位在球場的哪裡？",opts:["貼著底線","距底線 10 公尺，門後還有空間可以繞","在中線上","貼著邊線"],a:1,ex:"球門距中線 25 公尺、距底線 10 公尺，門後有空間，進攻可以繞到門後組織。",
- no:["球門不貼底線，門後還留了 10 公尺。","","中線是爭球圈的位置，球門在兩端。","球門在球場兩端中央，不貼邊線。"]},
-{q:"守門員在守門區內持球，最多可以停留幾秒？",opts:["10 秒","5 秒","30 秒","不限時間"],a:1,ex:"持球者在守門區內最多 5 秒就要把球送出去，逼守門員快速發動反擊。",
- no:["10 秒是全隊把球送過中線的時限。","","30 秒是射門計時，不是區內持球時限。","有限制，5 秒內必須把球傳出去。"]},
-{q:"守門員可以帶球越過中線進攻嗎？",opts:["可以，守門員也能射門得分","不可以，守門員不能越過中線","只有最後一分鐘可以","只要沒人防守就可以"],a:1,ex:"守門員不能越過中線，他的武器是撲救後快速傳出（Outlet Pass），由隊友完成反擊。",
- no:["守門員不能越過中線，不能親自帶球進攻。","","沒有最後一分鐘的例外。","跟有沒有人防守無關，守門員就是不能過中線。"]},
-{q:"Clear（清球）指的是什麼？",opts:["每節開始的爭球","防守成功後把球從自己半場安全送到前場","敲掉對手的球","把球射進球門"],a:1,ex:"Clear 是把球從防守半場送到前場發動進攻；對手就地壓迫搶球則叫 Ride。",
- no:["爭球叫 Draw，只在每節開始。","","敲掉對手的球叫 Check，是防守動作。","射門得分是進攻的最後一步，清球是把球送到前場。"]},
-{q:"Ride（反清球）指的是什麼？",opts:["騎在對手身上防守","進攻失手後就地壓迫對手清球，逼對方失誤","換人上場的方式","守門員的撲救動作"],a:1,ex:"Ride 是進攻失手後立刻壓迫對手清球，逼對方傳球失誤、搶回球權。",
- no:["Sixes 禁止身體衝撞，不能騎人防守。","","換人跟 Ride 無關，Ride 是壓迫清球的戰術。","撲救是守門員的工作，Ride 是全隊的壓迫。"]},
-{q:"下列哪種防守動作是合法的？",opts:["用球桿敲對手持球的桿，把球敲掉","敲對手的頭盔嚇他","用肩膀把持球者撞倒","拉住對手的球衣"],a:0,ex:"Check 敲桿合法：敲對手持球的桿或手套把球敲掉；敲到頭、亂揮桿、身體衝撞都是犯規。",
- no:["","敲到頭是犯規，Check 只能敲桿或手套。","身體衝撞是重大犯規，罰下 1 分鐘。","拉球衣是犯規，防守靠腳步與敲桿。"]},
+{q:"球場中央的開球圈，半徑是多少？",opts:["3 公尺","5 公尺","1.83 公尺","10 公尺"],a:1,ex:"開球圈半徑 5 公尺，每節開始兩名球員在此開球（Draw）。",
+ no:["3 公尺是守門圈的半徑。","","1.83 公尺是球門的邊長。","10 公尺是球門到端線（底線，End Line）的距離。"]},
+{q:"守門圈（Crease）的半徑是多少？",opts:["5 公尺","3 公尺","1.83 公尺","7 公尺"],a:1,ex:"守門圈是球門周圍半徑 3 公尺的圓圈，進攻球員不能踏進去。",
+ no:["5 公尺是開球圈的半徑。","","1.83 公尺是球門邊長，不是守門圈。","守門圈沒那麼大，半徑只有 3 公尺。"]},
+{q:"球門位在球場的哪裡？",opts:["貼著底線","距底線 10 公尺，門後還有空間可以繞","在中場線上","貼著邊線"],a:1,ex:"球門距中場線 25 公尺、距底線 10 公尺，門後有空間，進攻可以繞到門後組織。",
+ no:["球門不貼底線，門後還留了 10 公尺。","","中場線是開球圈的位置，球門在兩端。","球門在球場兩端中央，不貼邊線。"]},
+{q:"守門員在守門圈內持球，最多可以停留幾秒？",opts:["10 秒","5 秒","30 秒","不限時間"],a:1,ex:"持球者在守門圈內最多 5 秒就要把球送出去，逼守門員快速發動反擊。",
+ no:["10 秒是全隊把球送過中場線的時限。","","30 秒是進攻時間計時，不是區內持球時限。","有限制，5 秒內必須把球傳出去。"]},
+{q:"守門員可以帶球越過中場線進攻嗎？",opts:["可以，守門員也能射門得分","不可以，守門員觸及或越過中場線判越位","只有最後一分鐘可以","只要沒人防守就可以"],a:1,ex:"守門員身體（含握桿的手套）觸及或越過中場線判越位，他的武器是撲救後快速傳出（Outlet Pass），由隊友完成反擊。",
+ no:["守門員越過中場線判越位，不能親自帶球進攻。","","沒有最後一分鐘的例外。","跟有沒有人防守無關，守門員過中場線就是越位。"]},
+{q:"Clear（清場）指的是什麼？",opts:["每節開始的開球","防守成功後把球從防守半場安全送到進攻半場","敲掉對手的球","把球射進球門"],a:1,ex:"Clear 是把球從防守半場送到進攻半場發動進攻；對手就地壓迫搶球則叫 Ride。",
+ no:["開球叫 Draw，只在每節與延長賽開始。","","敲掉對手的球叫 Check，是防守動作。","射門得分是進攻的最後一步，清場是把球送到進攻半場。"]},
+{q:"Ride（抓人壓迫）指的是什麼？",opts:["騎在對手身上防守","進攻失手後就地壓迫對手清場，逼對方失誤","換人上場的方式","守門員的撲救動作"],a:1,ex:"Ride 是進攻失手後立刻壓迫對手清場，逼對方傳球失誤、搶回球權。",
+ no:["Sixes 禁止身體碰撞，不能騎人防守。","","換人跟 Ride 無關，Ride 是壓迫清場的戰術。","撲救是守門員的工作，Ride 是全隊的壓迫。"]},
+{q:"下列哪種防守動作是合法的？",opts:["用球桿敲對手持球的桿，把球敲掉","敲對手的頭盔嚇他","用肩膀把持球者撞倒","拉住對手的球衣"],a:0,ex:"Check 敲桿合法：敲對手持球的桿或手套把球敲掉；敲到頭、亂揮桿、身體碰撞都是犯規。",
+ no:["","敲到頭是犯規，Check 只能敲桿或手套。","違規身體碰撞是嚴重犯規，停賽 1 分鐘。","拉住對手屬頂人犯規，防守靠腳步與敲桿。"]},
 {q:"Cradling（運球護球）的目的是什麼？",opts:["把球拍在地上運球","輕輕轉動球桿，讓球靠離心力穩穩留在網袋裡","把球夾在腋下保護","用手扶住球不讓它掉"],a:1,ex:"跑動時小弧搖桿，球靠離心力貼住網袋深處；同時把桿護在身體外側，遠離防守者。",
- no:["袋棍球不是拍球，球住在網袋裡。","","球不能夾在腋下，要留在網袋裡搖桿護球。","球員不能用手扶球；守門員在區內也只能用手撥地滾球，不能撿球。"]},
-{scen:"情境：對手一人被罰下，你們 6 打 5",q:"人數優勢時進攻最好的打法是？",opts:["一人持球慢慢拖時間","快速傳導拉開防守，找空檔射門","全部人擠在門前","把球丟出界休息"],a:1,ex:"Man-Up 人數優勢要靠快速傳球製造空檔，趁對手少一人時得分；少一人的防守方會縮小防線拖時間。",
+ no:["袋棍球不是拍球，球住在網袋裡。","","球不能夾在腋下，要留在網袋裡搖桿護球。","球員不能用手扶球；守門員在區內也只能用手撥地面球，不能撿球。"]},
+{scen:"情境：對手一人罰時停賽，你們 6 打 5",q:"人數優勢時進攻最好的打法是？",opts:["一人持球慢慢拖時間","快速傳導拉開防守，找空檔射門","全部人擠在門前","把球丟出界休息"],a:1,ex:"Man-Up 人數優勢要靠快速傳球製造空檔，趁對手少一人時得分；少一人的防守方會縮小防線拖時間。",
  no:["拖時間正中少一人防守方的下懷，要趁人多進攻。","","擠在一起反而沒有傳球空間，要拉開防守。","把球丟出界等於放棄人數優勢。"]},
 {q:"男子 Sixes 裝備在 2027 年有什麼新規定？",opts:["改用長桿","頭盔與護肩須通過認證","不用戴頭盔了","改戴護目鏡"],a:1,ex:"男子原本戴頭盔＋手套＋護齒套，從 2027 年世界六人制錦標賽起，頭盔與護肩都須通過認證。",
  no:["Sixes 全員短桿，2027 年也一樣。","","頭盔照戴，而且頭盔與護肩都要通過認證。","護目鏡是女子裝備，男子戴頭盔。"]},
@@ -3802,22 +3809,22 @@ var QUIZ=[
  no:["Sixes 在戶外球場，沒有牆壁，球出界就判球權。","","女子十人制在戶外大球場，沒有牆壁。","男子十人制也在戶外，沒有牆壁。"]},
 {q:"傳統男子十人制和 Sixes 最大的差別是？",opts:["十人制不用球桿","十人制有攻中守專職、守方用長桿、允許規範內衝撞","十人制在室內打","十人制沒有守門員"],a:1,ex:"十人制 10 打 10、球場約 100×55 公尺、有專職位置；Sixes 沒有專職、全員短桿、禁止衝撞。",
  no:["十人制一樣用球桿，守方還用長桿。","","室內有牆壁的是 Box，不是十人制。","十人制也有守門員。"]},
-{scen:"情境：對手正持球進攻，你伸手推了他一把（輕微犯規）",q:"判決是？",opts:["只判球權給對手，不罰下","罰下 30 秒，因為犯規當下對手原本持球","罰下 1 分鐘","口頭警告而已"],a:1,ex:"輕微犯規先判球權給對手；只有犯規當下對手原本持球時，才罰下 30 秒——這題對手正持球，所以罰下。",
- no:["如果對手沒持球才是只判球權；這題他正持球，要罰下 30 秒。","","罰下 1 分鐘是重大犯規，推人是輕微犯規。","不只警告，對手持球被推要罰下 30 秒。"]},
-{scen:"情境：你射門打中門柱，球彈出底線",q:"接下來怎麼判？",opts:["球權給對手，你把球弄出界了","你們保留球權，30 秒射門計時重置","重新爭球","進攻結束，換對手射門"],a:1,ex:"射門先碰到門柱／橫桿或守門員再出界，進攻方保留球權並重置 30 秒；直接射偏出界才判對手。",
- no:["直接射偏出界才判對手；先碰到門柱／橫桿或守門員再出界，進攻方保留球權。","","不會重新爭球，進攻方保留球權繼續打。","進攻還沒結束，你們還有新的 30 秒。"]}
+{scen:"情境：對手正持球進攻，你違規掩護擋住防守者（輕微犯規）",q:"判決是？",opts:["只判球權給對手，不停賽","停賽 30 秒，因為犯規當下對手原本持球","停賽 1 分鐘","口頭警告而已"],a:1,ex:"輕微犯規先判球權給對手；只有犯規當下對手原本持球時，才停賽 30 秒——這題對手正持球，所以罰時停賽。",
+ no:["如果對手沒持球才是只判球權；這題他正持球，要停賽 30 秒。","","停賽 1 分鐘是嚴重犯規，違規掩護是輕微犯規。","不只警告，對手持球時犯規要停賽 30 秒。"]},
+{scen:"情境：你射門打中門柱，球彈出底線",q:"接下來怎麼判？",opts:["球權給對手，你把球弄出界了","你們保留球權，30 秒進攻時間計時重置","重新開球","進攻結束，換對手射門"],a:1,ex:"射門先碰到門柱／門楣或守門員再出界，進攻方保留球權並重置 30 秒；直接射偏出界才判對手。",
+ no:["直接射偏出界才判對手；先碰到門柱／門楣或守門員再出界，進攻方保留球權。","","不會重新開球，進攻方保留球權繼續打。","進攻還沒結束，你們還有新的 30 秒。"]}
 ];
 
 var FIELD_SPOTS=[
-{id:"gk",label:"守門員",h:"守門員 Goalkeeper（金色 GK，兩端各 1 人）",p:"全隊唯一專職位置，站在自己球門前的守門區裡。他的工作不只是撲救——撲救後<b>快速傳出（Outlet Pass）</b>的快慢，直接決定反擊能不能打起來。他不能越過中線，持球在區內最多 5 秒。"},
+{id:"gk",label:"守門員",h:"守門員 Goalkeeper（金色 GK，兩端各 1 人）",p:"全隊唯一專職位置，站在自己球門前的守門圈裡。他的工作不只是撲救——撲救後<b>快速傳出（Outlet Pass）</b>的快慢，直接決定反擊能不能打起來。他身體觸及或越過中場線判越位，在守門圈內持球最多 5 秒。"},
 {id:"player",label:"球員",h:"球員 Field Player（每隊 5 人，編號 1–5）",p:"深藍隊與白隊各 5 名球員，<b>沒有專職攻守</b>，英文常叫 <b>Runners</b>。圖中站位只是示意：進攻時全員壓上、防守時全員退回，換人像冰球一樣頻繁。體能、雙手傳接、快速決策缺一不可。"},
-{id:"ref",label:"裁判",h:"裁判 Officials（條紋圓圈，場上 3 人）",p:"場上 <b>3 名裁判</b>執法，含 1 名<b>主裁判</b>（爭議以他為準），判犯規、進球、出界與球權。站位呈<b>三角形</b>包住攻勢：<b>Lead</b> 在球門旁門線延長線判進球；<b>Single Side</b> 在守門區上方顧遠側；<b>Trail</b> 在中線附近顧回場。攻守轉換時三人慢跑輪換角色、提早落位，不必跟著球員衝刺。罰牌：<b>綠牌</b> 30 秒、<b>黃牌</b> 1 分鐘、<b>紅牌</b>驅逐。按「攻防流動」看他們跑位。"},
-{id:"crease",label:"守門區",h:"守門區 Crease（兩端球門前各一個圓圈）",p:"球門周圍<b>半徑 3 公尺</b>的圓圈。<b>進攻球員不能踏進對方守門區，踩線就算違例</b>；只能站在區外伸桿撈地滾球，且不能碰守門員。持球者在區內最多停留 <b>5 秒</b>就要把球送出去。"},
-{id:"goal",label:"球門",h:"球門 Goal（兩端各一座橘色門框）",p:"<b>1.83 × 1.83 公尺</b>的橘色門框，位於距中線 25 公尺、距底線 10 公尺處，門後還有空間可以繞。球完全越過門線得 1 分。"},
-{id:"draw",label:"爭球圈",h:"爭球圈 Draw Circle（球場正中央）",p:"球場中央半徑 <b>5 公尺</b>的圓圈。<b>每節開始</b>兩名球員在此爭球（Draw）：女子空中背面對背面夾球、哨音向上拋，男子地面爭球、桿與手套貼地。進球後不爭球，這是 Sixes 和十人制很大的不同。"},
-{id:"midline",label:"中線",h:"中線 Center Line",p:"把球場分成左右對稱的兩半。在自己半場拿到球，<b>10 秒內</b>要把球送過中線；守門員則<b>不能越過中線</b>。球過中線進攻後<b>不能再回到自己半場（Over and Back）</b>，違例換球權。"},
-{id:"clock",label:"射門計時器",h:"射門計時器 Shot Clock（場外設備）",p:"計時器裝在<b>場外</b>（球門後方），不在球場裡面。取得球權就開始 <b>30 秒</b>倒數，時間到沒射門就交換球權；射門碰到門柱／橫桿，或被守門員<b>在守門區內</b>撲救碰到，計時會重置。按「<b>攻防流動</b>」看模擬比賽：上方計時器跟著倒數，<b>撲救／進球就重置</b>、換邊進攻。"},
-{id:"oob",label:"邊線出界",h:"邊線與出界（球場最外框）",p:"一般出界、或射門<b>直接</b>射偏出界，球權給對手。但射門先碰到<b>門柱／橫桿</b>或<b>守門員</b>再出界，進攻方保留球權並重置 30 秒射門計時。"}
+{id:"ref",label:"裁判",h:"裁判 Officials（條紋圓圈，場上 3 人）",p:"場上 <b>3 名裁判</b>執法，含 1 名<b>主裁判</b>（爭議以他為準），判犯規、進球、出界與球權。站位呈<b>三角形</b>包住攻勢：<b>Lead</b> 在球門旁球門線延伸（GLE）判進球；<b>Single Side</b> 在守門圈上方顧遠側；<b>Trail</b> 在中場線附近顧回場與 10 秒倒計時。攻守轉換時三人慢跑輪換角色、提早落位，不必跟著球員衝刺。罰牌：<b>綠牌</b> 30 秒、<b>黃牌</b> 1 分鐘、<b>紅牌</b>驅逐。按「攻防流動」看他們跑位。"},
+{id:"crease",label:"守門圈",h:"守門圈 Crease（兩端球門前各一個圓圈）",p:"球門周圍<b>半徑 3 公尺</b>的圓圈。<b>進攻球員不能踏進對方守門圈，踩線就算違例</b>；只能站在圈外伸桿撈地面球，且不能碰守門員。防守球員（含守門員）在守門圈內持球最多 <b>5 秒</b>就要把球送出去。"},
+{id:"goal",label:"球門",h:"球門 Goal（兩端各一座橘色門框）",p:"<b>1.83 × 1.83 公尺</b>的橘色門框，位於距中場線 25 公尺、距底線 10 公尺處，門後還有空間可以繞。球完全越過球門線得 1 分。"},
+{id:"draw",label:"開球圈",h:"開球圈 Draw Circle（球場正中央）",p:"球場中央半徑 <b>5 公尺</b>的圓圈。<b>每節開始</b>兩名球員在此開球（Draw）：女子空中背面對背面夾球、哨音向上拋，男子地面開球、桿與手套貼地。進球後不開球，這是 Sixes 和十人制很大的不同。"},
+{id:"midline",label:"中場線",h:"中場線 Center Line",p:"把球場分成左右對稱的兩半。在防守半場取得球權，<b>10 秒內</b>要把球送過中場線；守門員身體觸及或越過中場線判<b>越位</b>。球過中場線進攻後<b>不能再回到防守半場，這叫<b>回場（Over and Back）</b></b>，違例換球權。"},
+{id:"clock",label:"進攻時間計時器",h:"進攻時間計時器 Shot Clock（場外設備）",p:"兩座計時器裝在<b>兩端底線外</b>，不在球場裡面。取得球權就開始 <b>30 秒</b>倒數，時間到沒射門就交換球權；射門碰到門柱／門楣，或被守門員<b>在守門圈內</b>撲救碰到，計時會重置。按「<b>攻防流動</b>」看模擬比賽：上方計時器跟著倒數，<b>撲救／進球就重置</b>、換邊進攻。"},
+{id:"oob",label:"邊線出界",h:"邊線與出界（球場最外框）",p:"持球者踩線或出界、一般無人控球出界、或射門<b>直接</b>射偏出界，球權給對手。但無人控球的射門先碰到<b>門柱／門楣</b>或<b>守門員</b>再出界，進攻方保留球權並重置 30 秒進攻時間計時。"}
 ];
 
 /* ---------- state ---------- */
@@ -4205,9 +4212,9 @@ function cardStick(x,cx,cy,len,angle,color,withBall,goalie){
   x.restore();
 }
 function cardGoal(x,gx,gy,side){
-  /* 真實場地比例：球門正方形 1.83×1.83 公尺，守門區（Crease）是以
+  /* 真實場地比例：球門正方形 1.83×1.83 公尺，守門圈（Crease）是以
      球門為中心的圓、半徑 3 公尺（＝邊長×3/1.83），球門在圓心。
-     主圖面板會裁切圓的上下，左右弧線完整呈現守門區範圍。 */
+     主圖面板會裁切圓的上下，左右弧線完整呈現守門圈範圍。 */
   var cx=gx+side/2,cy=gy+side/2,cr=side*3/1.83;
   x.fillStyle="rgba(255,255,255,.05)";
   x.beginPath();x.arc(cx,cy,cr,0,Math.PI*2);x.fill();
@@ -4383,7 +4390,7 @@ function drawCardScene(x,d){
     x.beginPath();x.arc(515,290,88,Math.PI*.88,Math.PI*1.38);x.stroke();
     x.beginPath();x.arc(515,290,88,-Math.PI*.38,Math.PI*.12);x.stroke();
   }else if(d.kind==="draw"){
-    /* 爭球：兩桿水平背面對背面、球夾在中間（同遊戲爭球姿勢） */
+    /* 開球：兩桿水平背面對背面、球夾在中間（同遊戲開球姿勢） */
     x.strokeStyle="rgba(255,255,255,.5)";x.lineWidth=4;
     x.beginPath();x.arc(540,364,104,0,Math.PI*2);x.stroke();
     x.beginPath();x.moveTo(540,260);x.lineTo(540,468);x.stroke();
@@ -5029,9 +5036,9 @@ function selectSpot(id){
   $("#field-info").innerHTML="<h3>"+s.h+"</h3><p>"+s.p+"</p>";
 }
 /* 攻防流動示意：30.4 秒逐人跑位劇本循環——
-   深藍推進落位 → 擋拆後 Roll 向門前射門被撲 → 白隊 Outlet 快攻進球 →
-   深藍重啟清球 → 切入分球吸引補防 → 繞到球門後方 X 位置餵球被撲 →
-   白隊清球落位、傳切射門被撲 → 淡出回到起點。
+   深藍推進落位 → 掩護後 Roll 向門前射門被撲 → 白隊 Outlet 快攻進球 →
+   深藍重啟清場 → 切入分球吸引補防 → 繞到球門後方 X 位置餵球被撲 →
+   白隊清場落位、傳切射門被撲 → 淡出回到起點。
    守方盯人跟跑、站球門側，掩護後換防、突破時補防輪轉；
    進攻用假動作、貼掩護與切入甩開盯人。球員衝刺峰值約 9–10 m/s，
    裁判只慢跑輪換 Lead／Single Side／Trail 角色（峰值約 5 m/s），
@@ -5058,29 +5065,29 @@ trail:[[0,384,354],[1.4,382,354],[2.6,384,352],[3.4,386,348],[4.6,388,342],[5.8,
 var FLOW_BALL=[[0,288,188],[1.4,386,174],[2.6,456,168],[3.4,470,160],[4.2,480,132],[5,516,110],[5.5,550,118],[5.8,568,170],[6.4,576,176],[6.75,594,188],[7.2,590,198],[7.6,576,158],[8,556,104],[9.4,440,90],[9.9,385,68],[10.6,334,76],[11.4,288,84],[11.8,252,188],[12.4,220,194],[12.75,162,194],[13.2,130,194],[13.8,142,200],[14.4,214,292],[15.2,318,300],[15.8,408,198],[16.4,442,188],[17.6,512,84],[18.4,502,70],[19.4,548,112],[19.9,488,126],[20.4,580,264],[21.2,636,232],[21.6,662,202],[21.95,600,172],[22.2,580,176],[22.5,594,190],[23,588,200],[23.6,558,276],[24.4,452,290],[25.2,348,198],[26.2,300,190],[27.4,254,170],[28,288,78],[28.6,230,184],[29.05,194,192],[29.35,150,194],[29.7,142,196],[30.4,142,196]];
 var FLOW_PASSES=[[5.5, 5.8], [7.6, 8], [9.4, 9.9], [11.4, 11.8], [14.4, 15.2], [15.2, 15.8], [19.4, 19.9], [19.9, 20.4], [21.95, 22.2], [23.6, 24.4], [24.4, 25.2], [27.4, 28], [28, 28.6]];
 var FLOW_SHOTS=[[6.4, 6.75], [12.4, 12.75], [22.2, 22.5], [29.05, 29.35]];
-var FLOW_EVENTS=[[0.7,2,360,66,"10 秒過半場","#7CFC9A",25],
- [3.4,4.8,360,66,"擋拆 Pick & Roll","#ffd94d",25],[6.4,7.1,596,148,"撲救！","#ffd94d",27],
- [7.6,9.2,360,66,"快攻 Fast Break","#7CFC9A",25],[9.9,11.1,360,66,"10 秒過半場","#7CFC9A",25],
- [12.4,13.1,124,150,"進球！","#7CFC9A",27],[15.2,16.4,360,66,"10 秒過半場","#7CFC9A",25],
+var FLOW_EVENTS=[[0.7,2,360,66,"10 秒過中場線","#7CFC9A",25],
+ [3.4,4.8,360,66,"掩護 Pick & Roll","#ffd94d",25],[6.4,7.1,596,148,"撲救！","#ffd94d",27],
+ [7.6,9.2,360,66,"快攻 Fast Break","#7CFC9A",25],[9.9,11.1,360,66,"10 秒過中場線","#7CFC9A",25],
+ [12.4,13.1,124,150,"進球！","#7CFC9A",27],[15.2,16.4,360,66,"10 秒過中場線","#7CFC9A",25],
  [18.4,19.8,360,66,"切入分球 Dodge & Feed","#ffd94d",24],[20.6,21.9,638,148,"X 位置","#7CFC9A",24],
- [22.2,22.9,596,148,"撲救！","#ffd94d",27],[24.8,26,360,66,"10 秒過半場","#7CFC9A",25],
+ [22.2,22.9,596,148,"撲救！","#ffd94d",27],[24.8,26,360,66,"10 秒過中場線","#7CFC9A",25],
  [27.4,28.6,360,66,"傳切 Give & Go","#ffd94d",24],
  [29.05,29.7,124,150,"撲救！","#ffd94d",27]];
 var FLOW_PHASES=[
- [0,"深藍在自己半場得球，10 秒內過半場，兩翼拉開貼邊線"],
- [3.4,"擋拆＋無球 V 字切入：1 號掩護，3 號貼著掩護甩開盯人"],
+ [0,"深藍在防守半場得球，10 秒內過中場線，兩翼拉開貼邊線"],
+ [3.4,"掩護＋無球 V 字切入：1 號掩護，3 號貼著掩護甩開盯人"],
  [5,"白隊換防跟住 Roll 向門前的人，5 號長距離補防——射門被撲"],
- [7.2,"快攻：守門員 Outlet，兩翼全速拉開，10 秒內過半場"],
- [10.6,"已過半場，快攻三線跟進，深藍先護門前再盯人"],
- [13.2,"進球後守門員重啟，深藍清球、10 秒內過半場"],
+ [7.2,"快攻：守門員 Outlet，兩翼全速拉開，10 秒內過中場線"],
+ [10.6,"已過中場線，快攻三線跟進，深藍先護門前再盯人"],
+ [13.2,"進球後守門員重啟，深藍清場、10 秒內過中場線"],
  [17.6,"落位拉開間距、弱邊留空，守方站球門側盯人跟跑"],
  [18.4,"切入分球：4 號假動作突破，吸引補防"],
  [19.9,"分球外圍再多傳一次，2 號繞到球門後方"],
  [21,"X 位置餵球給門前切入的 1 號——被撲下"],
- [23,"白隊清球，10 秒內過半場，兩翼拉開，深藍盯人跟跑回防"],
+ [23,"白隊清場，10 秒內過中場線，兩翼拉開，深藍盯人跟跑回防"],
  [27.4,"傳切＋V 字切入：傳球後切入甩開盯人——再被撲下"],
  [29.7,"回到起點再看一次"]];
-/* 射門計時器連動：跟攻防流動同一條時間軸倒數（動畫是即時速度，
+/* 進攻時間計時器連動：跟攻防流動同一條時間軸倒數（動畫是即時速度，
    每波進攻約 6–10 秒就出手，計時還沒走完就重置）。
    重置點＝射門抵達球門的瞬間：撲救（6.75／22.5／29.35）與進球（12.75），
    重置後換另一隊進攻、重新 30 秒。最後一次撲救重置後停在 30 秒，
@@ -5242,24 +5249,24 @@ function startFlow(){
   $("#clock-banner").classList.add("clock-live");
   flowClockKey="";updateFlowClock(0);
   $("#field-info").innerHTML="<h3>攻防流動：模擬比賽四波攻守</h3><p>"
-    +"連續看四波：<b>深藍擋拆被撲 → 白隊快攻進球 → 深藍繞球門後方 X 位置被撲 → "
+    +"連續看四波：<b>深藍掩護被撲 → 白隊快攻進球 → 深藍繞球門後方 X 位置被撲 → "
     +"白隊傳切被撲</b>，下方字幕有比分。進攻方先把<b>間距拉開</b>：兩翼貼近邊線、"
     +"弱邊留空，無球者用 <b>V 字切入</b>與假裝空切甩開盯人；守方<b>站在球門側盯人跟跑</b>，"
-    +"被拉開後補防要跑更遠。進攻再用<b>擋拆</b>與<b>切入分球</b>吸引補防；"
+    +"被拉開後補防要跑更遠。進攻再用<b>掩護</b>與<b>切入分球</b>吸引補防；"
     +"撲救後 <b>Outlet 快攻</b>三線全速拉開。"
     +"條紋裁判只慢跑輪換角色、提早落位，不跟球員拚速度。"
-    +"每次在<b>自己半場取得球權</b>（撲救、進球後重啟都算），全隊要在 "
-    +"<b>10 秒內把球帶或傳過半場（過中線）</b>，逾時就違例、球權換給對手；"
-    +"動畫裡每次清球、快攻過中線時，球場上方會跳出「<b>10 秒過半場</b>」。"
-    +"過了半場就<b>不能再把球帶回自己半場（Over and Back）</b>。"
-    +"這 10 秒<b>包含在 30 秒射門計時裡</b>，不是另外加的時間。"
-    +"上方<b>射門計時器跟著倒數</b>：每次<b>撲救／進球就重置 30 秒</b>、換邊進攻——"
+    +"每次在<b>防守半場取得球權</b>（撲救、進球後重啟都算），全隊要在 "
+    +"<b>10 秒內把球帶或傳過中場線（過中場線）</b>，逾時就違例、球權換給對手；"
+    +"動畫裡每次清場、快攻過中場線時，球場上方會跳出「<b>10 秒倒計時：過中場線</b>」。"
+    +"過了半場就<b>不能再把球帶回防守半場（回場 Over and Back）</b>。"
+    +"這 10 秒<b>包含在 30 秒進攻時間計時裡</b>，不是另外加的時間。"
+    +"上方<b>進攻時間計時器跟著倒數</b>：每次<b>撲救／進球就重置 30 秒</b>、換邊進攻——"
     +"每波進攻都在計時走完前就出手，這就是 Sixes 的快。"
     +"點下方任一位置可停下看說明。</p>";
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced){
     $("#clock-sub").textContent="攻防流動中：撲救／進球重置 30 秒";
-    $("#flow-caption").textContent="攻防流動：自己半場得球 10 秒內過半場 → 擋拆 → 快攻 → 切入分球 → X 位置餵球，裁判慢跑輪換（系統已減少動態）";
+    $("#flow-caption").textContent="攻防流動：防守半場得球 10 秒內過中場線 → 掩護 → 快攻 → 切入分球 → X 位置餵球，裁判慢跑輪換（系統已減少動態）";
     return;
   }
   cancelAnimationFrame(flowRAF);
@@ -5365,7 +5372,7 @@ function setDifficulty(d){
     b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on?"true":"false")});
   $("#sb-diff").textContent=DIFF[d].label;
   $("#cb-diff").textContent=DIFF[d].label;
-  if(typeof ds!=="undefined"&&ds&&typeof dsSyncSetup==="function")dsSyncSetup(); /* 爭球對手難度同一個偏好，兩邊同步 */
+  if(typeof ds!=="undefined"&&ds&&typeof dsSyncSetup==="function")dsSyncSetup(); /* 開球對手難度同一個偏好，兩邊同步 */
   refreshStartOverlay(); /* 開始按鈕文案跟著難度/操作更新 */
   saveProgress();
 }
@@ -5652,14 +5659,14 @@ function setupMode(){
     shoot.left=10;shoot.goals=0;shoot.streak=0;updateShootBoard();
     $("#shoot-msg").textContent="遊戲挑戰：射 10 球進 1.83 公尺球門，守門員站好就擋住大半！";
     $("#shoot-tip").textContent=controlMode==="motion"
-      ?"遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依揮速換算的遊戲估算。本遊戲參考射門距離約 9.1 公尺（約 10 碼）；正式比賽沒有固定射門距離，看場上位置出手。球先坐在你的桿網裡，瞄準時桿頭帶著球微動，揮桿瞬間球才離網飛出。體感射門（統一握法：右手握下半部、手機上端是桿頭）：先瞄準——手機往右十字就往右、往左就往左、抬高往上、壓低往下（同方向、不相反），十字移到想打的點（四角、上下左右、中央，亮起的就是最近的點）後，往那個方向握緊輕揮。揮速決定力量，揮得越穩落點越準。角落最刁鑽，中路有身體和桿子守著，等他移位再打；輕揮就好，不要甩出手機。"
-      :"遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒射門計時 Shot Clock），球速數字是依力量換算的遊戲估算。本遊戲參考射門距離約 9.1 公尺（約 10 碼）；正式比賽沒有固定射門距離，看場上位置出手。球先坐在你的桿網裡，選好瞄準點桿頭會帶著球往那邊偏，出手瞬間球才離網飛出。九個瞄準點：四角、上中下中左中右中與中央。先選一個點，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回瞄準點時點按出手。角落最刁鑽；中路有身體和桿子守著，等守門員移位或桿子換邊時再打。"+(isNoMotion()?"鍵盤也可以：按 1–9 照九宮格選瞄準點，空白鍵鎖力量、再按一次出手。":"");
+      ?"遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒進攻時間計時 Shot Clock），球速數字是依揮速換算的遊戲估算。本遊戲參考射門距離約 9.1 公尺（約 10 碼）；正式比賽沒有固定射門距離，看場上位置出手。球先坐在你的桿網裡，瞄準時桿頭帶著球微動，揮桿瞬間球才離網飛出。體感射門（統一握法：右手握下半部、手機上端是桿頭）：先瞄準——手機往右十字就往右、往左就往左、抬高往上、壓低往下（同方向、不相反），十字移到想打的點（四角、上下左右、中央，亮起的就是最近的點）後，往那個方向握緊輕揮。揮速決定力量，揮得越穩落點越準。角落最刁鑽，中路有身體和桿子守著，等他移位再打；輕揮就好，不要甩出手機。"
+      :"遊戲挑戰：共射 10 球，每球 6 秒出手（遊戲設定；正式 Sixes 是 30 秒進攻時間計時 Shot Clock），球速數字是依力量換算的遊戲估算。本遊戲參考射門距離約 9.1 公尺（約 10 碼）；正式比賽沒有固定射門距離，看場上位置出手。球先坐在你的桿網裡，選好瞄準點桿頭會帶著球往那邊偏，出手瞬間球才離網飛出。九個瞄準點：四角、上中下中左中右中與中央。先選一個點，再點按鎖定力量游標（白色甜蜜區球速快又穩，太弱會被輕鬆撲下、太強準度會飄），最後等準度十字晃回瞄準點時點按出手。角落最刁鑽；中路有身體和桿子守著，等守門員移位或桿子換邊時再打。"+(isNoMotion()?"鍵盤也可以：按 1–9 照九宮格選瞄準點，空白鍵鎖力量、再按一次出手。":"");
     $("#aim-title").textContent=controlMode==="motion"?"體感瞄準＋揮桿":"力量";
     $("#aim-hint").textContent=controlMode==="motion"?"手機往哪傾，十字就往哪移，再輕揮":"游標到白色甜蜜區時點按鎖定";
     $("#power-track").style.visibility=controlMode==="motion"?"hidden":"visible";$("#power-cursor").style.left="0%";
     $("#shoot-start").textContent="開始 10 球射門挑戰";
     $(".goal-dim").innerHTML='球門 <span class="num">1.83 m × 1.83 m</span>（正方形）';
-    $("#scale-note").innerHTML="<b>先看比例：球門只有 1.83 × 1.83 公尺見方</b>，守門員身高約 1.8 公尺、幾乎跟球門同高。他的守門員桿（goalie stick）桿頭常見約 30 公分寬（規則內寬上限 38.1 公分）、比一般球桿寬，但不是網球拍；身體、護具加上桿子護住一側，站好就擋住超過一半門寬。注意看：他的桿子會左右換邊、高低換位，桿子在哪一側，那一側就更難打。進攻球員不能踏進半徑 3 公尺的守門區（Crease），只能在區外射門。";
+    $("#scale-note").innerHTML="<b>先看比例：球門只有 1.83 × 1.83 公尺見方</b>，守門員身高約 1.8 公尺、幾乎跟球門同高。他的守門員桿（goalie stick）桿頭常見約 30 公分寬（規則內寬上限 38.1 公分）、比一般球桿寬，但不是網球拍；身體、護具加上桿子護住一側，站好就擋住超過一半門寬。注意看：他的桿子會左右換邊、高低換位，桿子在哪一側，那一側就更難打。進攻球員不能踏進半徑 3 公尺的守門圈（Crease），只能在區外射門。";
   }else{
     $("#sb-shots-label").textContent="剩餘射門";
     $("#sb-goals-label").textContent="擋下";
@@ -5675,7 +5682,7 @@ function setupMode(){
     $("#power-track").style.visibility="hidden";
     $("#shoot-start").textContent="開始 10 球守門挑戰";
     $(".goal-dim").innerHTML='守住左右高低 · 球門 <span class="num">1.83 m × 1.83 m</span> 在你身後';
-    $("#scale-note").innerHTML="<b>你站在 1.83 × 1.83 公尺球門的正中央往外看</b>，球門框在你身旁和身後，理論上你看不到框——所以畫面裡沒有框。腳下的白弧是守門區（crease），射手不能踏進來；地面左右兩端的短線和橘點提示你要守到的左右邊界，剩下的就是守住左右高低。你的守門員桿桿頭寬約 30 公分、比一般球桿寬，前景這支大桿就是你的——身體先站中央，大桿護住一側，看球出手再往那邊撲。撲下或進球後不重新爭球：守門員快速重啟，5 秒內撿球、鳴笛後 5 秒內傳出守門區，且不能越過中線。";
+    $("#scale-note").innerHTML="<b>你站在 1.83 × 1.83 公尺球門的正中央往外看</b>，球門框在你身旁和身後，理論上你看不到框——所以畫面裡沒有框。腳下的白弧是守門圈（crease），射手不能踏進來；地面左右兩端的短線和橘點提示你要守到的左右邊界，剩下的就是守住左右高低。你的守門員桿桿頭寬約 30 公分、比一般球桿寬，前景這支大桿就是你的——身體先站中央，大桿護住一側，看球出手再往那邊撲。撲下或進球後不重新開球：守門員快速重啟，5 秒內撿球、鳴笛後 5 秒內傳出守門圈，且不能越過中場線。";
   }
   ensureFoldCloses();
   showStartOverlay();
@@ -6888,7 +6895,7 @@ window.addEventListener("deviceorientation",function(e){
                    y:pkClamp(.5+relBeta()*1.7*sensGain()/100,.14,.86)});
   }
 });
-/* ---------- 爭球體感判定（單人挑戰＋射門對決共用）----------
+/* ---------- 開球體感判定（單人挑戰＋射門對決共用）----------
    舊版只看單一瞬間峰值（總量>13 且上下分量>7.5），揮得輕一點完全沒反應、
    揮的方向斜一點就漏判，而且沒套校正學到的加速度正負號（accelSign），
    回報相反的裝置上下會反過來。新版改看「方向衝量」：把上下分量平滑後
@@ -7017,7 +7024,7 @@ window.addEventListener("devicemotion",function(e){
     }
     return;
   }
-  /* 爭球挑戰（單人）體感：共用 drawMotionFeed——女子往上揮、男子先壓後撥，
+  /* 開球挑戰（單人）體感：共用 drawMotionFeed——女子往上揮、男子先壓後撥，
      哨音前撥＝違例（判定在 dsAttempt，反應時間以動作起點計） */
   if(typeof ds!=="undefined"&&ds.playing&&controlMode==="motion"&&calib.done
     &&(ds.stage==="armed"||ds.stage==="go")){
@@ -7039,7 +7046,7 @@ window.addEventListener("devicemotion",function(e){
     }else if(sev&&sev.type==="attempt")dsAttempt(sev.at);
     return;
   }
-  /* 射門對決 爭球體感：共用 drawMotionFeed——女子往上揮、男子先壓後撥；
+  /* 射門對決 開球體感：共用 drawMotionFeed——女子往上揮、男子先壓後撥；
      哨音前撥＝違例（判定在 pkDrawAttempt，反應時間以動作起點計） */
   if(typeof pk!=="undefined"&&pk.mode==="online"&&pk.H&&pk.H.phase==="draw"
     &&controlMode==="motion"&&calib.done
@@ -7536,7 +7543,7 @@ bindCradleTap("#cradle-right",function(){cradleLane(1)});
    流程：一個人開始一場 射門對決（開賽者先參賽），產生進場邀請/QR/球場碼，
    大家進到同一個球場後選參賽或觀賽；參賽兩人滿額，第三人起觀賽。
    兩位參賽者到齊、就緒（體感須校正完成）後由開賽者開始比賽，先中圈
-   爭球（Draw）決定先攻，兩人同意自由選擇先後可跳過爭球。選手一裝置
+   開球（Draw）決定先攻，兩人同意自由選擇先後可跳過開球。選手一裝置
    作權威判定並廣播觀賽賽況，選手二只送輸入、收狀態；觀賽唯讀，
    瞄準期不露射門角落與守門站位，出手後才揭曉。
    連線：球場名單/配對訊息以球場碼加密，經免費公開 MQTT 信令轉交
@@ -7641,7 +7648,7 @@ function pkApplyColorVars(el,h,g){
     el.style.setProperty("--"+k+"-grip",c.grip);
   });
 }
-function dsColorPair(){ /* 爭球挑戰：你用選的顏色，對手自動用對比色 */
+function dsColorPair(){ /* 開球挑戰：你用選的顏色，對手自動用對比色 */
   return pkResolveColors(pk.myColor,pk.myColor==="orange"?"blue":"orange");
 }
 function pkApplyAllColors(){
@@ -7766,8 +7773,8 @@ var pk={mode:null,side:null,pc:null,dc:null,mqtt:null,mqttClients:[],code:"",sid
   myColor:pkColorId(prefs.myColor),colorH:"blue",colorG:"orange",colorShifted:false,
   peerColor:"",localColorH:pkColorId(prefs.myColor),
   localColorG:pkColorId(prefs.myColor)==="orange"?"blue":"orange",
-  /* 中圈爭球本機狀態：哨音時刻以本機計時，搶球反應時間送權威端判定 */
-  drawRule:"women", /* 爭球規則：創建比賽的人選 women 女子空中／men 男子地面，觀賽同步 */
+  /* 中圈開球本機狀態：哨音時刻以本機計時，搶球反應時間送權威端判定 */
+  drawRule:"women", /* 開球規則：創建比賽的人選 women 女子空中／men 男子地面，觀賽同步 */
   rematchChoice:null, /* 再戰選擇：women／men／free（自選先後），開打時套用 */
   drawLocal:{armId:0,whistleAt:0,grabbed:false,timer:null,goShown:false,lastSwingAt:0,pressedAt:0}};
   /* watchCode 就是球場碼：同一個球場，觀賽不另給碼 */
@@ -7824,7 +7831,7 @@ function pkFailBeforeConnect(msg){
 function pkResumeFromLoss(){
   var now=performance.now();
   if(pk.side==="host"&&pk.H&&pk.pausedAt){
-    var d=now-pk.pausedAt; /* 暫停多久，射門時鐘/飛行/結果就順延多久，不偷時間 */
+    var d=now-pk.pausedAt; /* 暫停多久，進攻時間計時器/飛行/結果就順延多久，不偷時間 */
     pk.H.deadline+=d;
     if(pk.H.flightAt)pk.H.flightAt+=d;
     if(pk.H.resultUntil)pk.H.resultUntil+=d;
@@ -7835,7 +7842,7 @@ function pkResumeFromLoss(){
   if(pk.side==="host"&&pk.H&&pk.H.phase==="draw"
     &&(pk.H.draw.stage==="armed"||pk.H.draw.stage==="go")){
     pk.drawLocal.grabbed=false;
-    pkDrawArm(pk.H,"連線恢復，重新爭球！聽哨音…");
+    pkDrawArm(pk.H,"連線恢復，重新開球！聽哨音…");
     pkBroadcast(true);pkHostRender();
     if(pk.viaMqtt)pkWatchPublish(true);
     return;
@@ -8172,7 +8179,7 @@ function pkApplyGoalie(p){ /* 滑動與體感傾斜共用同一個守門移桿�
   return false;
 }
 function pkClamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
-function pkShooterOf(shot,first){ /* 每球交換攻守；先攻由中圈爭球或兩人同意決定 */
+function pkShooterOf(shot,first){ /* 每球交換攻守；先攻由中圈開球或兩人同意決定 */
   var f=first==="guest"?"guest":"host";
   return shot%2===1?f:(f==="host"?"guest":"host");
 }
@@ -8191,15 +8198,15 @@ function pkSyncDrawRuleUI(){
   });
   var hint=$("#pk-rule-hint");
   if(hint)hint.textContent=pk.drawRule==="men"
-    ?"男子地面爭球：桿頭垂直貼地、背面相對夾球，哨音夾球撥球。點按快速點／向自己滑、體感先往下壓再往上撥。裁判喊 Down 就位、Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）"
-    :"女子空中爭球：桿頭背面對背面夾球，哨音向上撥球。點按向上滑、體感整支手機往上揮。就位後裁判放球喊 Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）";
+    ?"男子地面開球：桿頭垂直貼地、背面相對夾球，哨音夾球撥球。點按快速點／向自己滑、體感先往下壓再往上撥。裁判示意就位、放球喊「準備（Set）」 靜止等哨音。（創建比賽的人選，觀賽同步顯示）"
+    :"女子空中開球：桿頭背面對背面夾球，哨音向上撥球。點按向上滑、體感整支手機往上揮。就位後裁判放球喊「準備（Set）」 靜止等哨音。（創建比賽的人選，觀賽同步顯示）";
 }
 function pkSetDrawRule(rule){
   pk.drawRule=rule==="men"?"men":"women";
   pkSyncDrawRuleUI();
   if(pkRoomActive()&&pkIsCoordinator())pkPublishRoster();
 }
-/* 再戰一場三選一：女子爭球／男子爭球／自選先後（跳過爭球，兩人選同一人先攻）。
+/* 再戰一場三選一：女子開球／男子開球／自選先後（跳過開球，兩人選同一人先攻）。
    線上由選手一裝置開打：選手二按了把選擇送過去；同機直接開新局。 */
 function pkRematch(choice){
   if(choice!=="women"&&choice!=="men"&&choice!=="free")choice=pk.drawRule;
@@ -8213,11 +8220,11 @@ function pkRematch(choice){
   }else{
     pkSend({t:"rematch",choice:choice});
     toast("已送出再戰選擇（"
-      +(choice==="free"?"自選先後":choice==="men"?"男子爭球":"女子爭球")
+      +(choice==="free"?"自選先後":choice==="men"?"男子開球":"女子開球")
       +"），等對方開打…");
   }
 }
-function pkDrawRuleLabel(rule){return rule==="men"?"男子規則・地面爭球":"女子規則・空中爭球"}
+function pkDrawRuleLabel(rule){return rule==="men"?"男子規則・地面開球":"女子規則・空中開球"}
 function pkShotLabel(shot){
   return shot<=10?shot+" / 10":"遊戲驟死輪 "+Math.ceil((shot-10)/2);
 }
@@ -8234,14 +8241,14 @@ function pkDecided(H){
   return null;
 }
 function pkNewMatch(){
-  /* 開打前先中圈爭球（Draw）決定先攻；自由選擇先後兩人同意可跳過 */
+  /* 開打前先中圈開球（Draw）決定先攻；自由選擇先後兩人同意可跳過 */
   return{phase:"draw",first:null,draw:pkNewDraw(pk.drawRule),
     shot:1,scoreH:0,scoreG:0,history:[],goalie:{x:.5,y:.5},
     ball:{x:.5,y:1.04,scale:.55},target:null,power:null,flightMs:700,
     msg:"",winner:null,
     deadline:performance.now()+15000,flightAt:0,resultUntil:0,leftSec:15};
 }
-/* ----- 中圈爭球判定（權威端：參賽者一的裝置）-----
+/* ----- 中圈開球判定（權威端：參賽者一的裝置）-----
    兩人準備好後隨機時機哨音；各裝置以自己聽到哨音的時刻計反應時間，
    搶球時間送回權威端比較。太早動（哨音前出手）判違例，對方先攻；
    反應太接近（30ms 內）再爭一次；都沒搶到也再爭一次。 */
@@ -8272,7 +8279,7 @@ function pkDrawDecide(H,first,how,earlySide){
 function pkDrawMaybeArm(H){
   var D=H.draw;
   if(D.stage==="ready"&&D.readyH&&D.readyG){
-    pkDrawArm(H,H.draw.rule==="men"?"Down 就位完成，Set 靜止等哨音…":"就位放球完成，Set 靜止等哨音…");
+    pkDrawArm(H,H.draw.rule==="men"?"就位完成，「準備（Set）」後靜止等哨音…":"就位放球完成，「準備（Set）」後靜止等哨音…");
     pkBroadcast(true);pkHostRender();
     if(pk.viaMqtt)pkWatchPublish(true);
   }
@@ -8292,9 +8299,9 @@ function pkHostDrawPick(side,target){
   if(D.pickH&&D.pickG&&D.pickH===D.pickG){pkDrawDecide(H,D.pickH,"free");return}
   D.msg=D.pickH&&D.pickG
     ?(D.freeOnly?"自由選擇先後意見不同：改選到兩人一致為止。"
-      :"自由選擇先後意見不同：改選，或兩人按準備好用爭球決定。")
+      :"自由選擇先後意見不同：改選，或兩人按準備好用開球決定。")
     :pkNameOf(side)+"提議"+pkNameOf(target)+"先攻，等對方同意"
-      +(D.freeOnly?"。":"（或按準備好爭球）。");
+      +(D.freeOnly?"。":"（或按準備好開球）。");
   H.msg=D.msg;
   pkBroadcast(true);pkHostRender();
   if(pk.viaMqtt)pkWatchPublish(true);
@@ -8304,11 +8311,11 @@ function pkHostDrawGrab(side,ms){
   var D=H.draw;
   if(D.stage!=="armed"&&D.stage!=="go")return;
   ms=Math.round(+ms||0);
-  if(ms<0){ /* Set 後哨音前先動＝違例；先記下，短暫等看對方是否也違例（兩人都違例重新爭球） */
+  if(ms<0){ /* 「準備（Set）」後哨音前先動＝違例；先記下，短暫等看對方是否也違例（兩人都違例重新開球） */
     if(side==="host")D.earlyH=true;else D.earlyG=true;
     if(!D.earlyAt)D.earlyAt=performance.now();
     if(D.earlyH&&D.earlyG){
-      pkDrawArm(H,H.draw.rule==="men"?"兩人都提早動了，重新爭球！Down 就位、Set 靜止等哨音…":"兩人都提早動了，重新爭球！就位放球、Set 靜止等哨音…");
+      pkDrawArm(H,H.draw.rule==="men"?"兩人都提早動了，重新開球！就位、「準備（Set）」後靜止等哨音…":"兩人都提早動了，重新開球！就位放球、「準備（Set）」後靜止等哨音…");
       pkBroadcast(true);pkHostRender();
       if(pk.viaMqtt)pkWatchPublish(true);
       return;
@@ -8322,7 +8329,7 @@ function pkHostDrawGrab(side,ms){
   else{if(D.grabG!==null)return;D.grabG=ms;D.grabAtG=performance.now()}
   if(D.grabH!==null&&D.grabG!==null){
     if(Math.abs(D.grabH-D.grabG)<=30){
-      pkDrawArm(H,H.draw.rule==="men"?"幾乎同時、判不出來，重新爭球！Down 就位、Set 靜止等哨音…":"幾乎同時、判不出來，重新爭球！就位放球、Set 靜止等哨音…");
+      pkDrawArm(H,H.draw.rule==="men"?"幾乎同時、判不出來，重新開球！就位、「準備（Set）」後靜止等哨音…":"幾乎同時、判不出來，重新開球！就位放球、「準備（Set）」後靜止等哨音…");
       pkBroadcast(true);pkHostRender();
       if(pk.viaMqtt)pkWatchPublish(true);
       return;
@@ -8347,7 +8354,7 @@ function pkHostDrawTick(H,now){
     if(oneGrab&&now-grabAt>1400){
       pkDrawDecide(H,D.grabH!==null?"host":"guest","grab");
     }else if(!oneGrab&&now-D.goAt>3000){
-      pkDrawArm(H,H.draw.rule==="men"?"沒人搶到，重新爭球！Down 就位、Set 靜止等哨音…":"沒人搶到，重新爭球！就位放球、Set 靜止等哨音…");
+      pkDrawArm(H,H.draw.rule==="men"?"沒人搶到，重新開球！就位、「準備（Set）」後靜止等哨音…":"沒人搶到，重新開球！就位放球、「準備（Set）」後靜止等哨音…");
       pkBroadcast(true);pkHostRender();
       if(pk.viaMqtt)pkWatchPublish(true);
     }
@@ -8632,7 +8639,7 @@ function sndSave(){ /* 撲下：手套悶響＋掌聲 */
    主頻約 2.7kHz＋第二腔體＋二倍泛音，哨內小球以約 34Hz 顫動，
    同一顫動同時調幅（音量忽大忽小）與調頻（音高上下抖），
    再疊窄頻呼吸噪聲；起音 8ms 爆發、音高先微微上衝、收尾俐落切斷。
-   爭球＝一聲短哨；超時＝同音色雙哨，靠聲數區分，不換音色。 */
+   開球＝一聲短哨；超時＝同音色雙哨，靠聲數區分，不換音色。 */
 function sndWhistleBlast(delay,dur){
   var ctx=ensureAudio();if(!ctx)return;
   var t=ctx.currentTime+(delay||0);
@@ -8676,7 +8683,7 @@ function sndWhistleBlast(delay,dur){
   });
   lfo.start(t);lfo.stop(t+dur+0.05);
 }
-function sndWhistle(){ /* 爭球哨音：一聲短促爆發；畫面同時閃「搶球！」＋震動，不靠聲音 */
+function sndWhistle(){ /* 開球哨音：一聲短促爆發；畫面同時閃「搶球！」＋震動，不靠聲音 */
   sndWhistleBlast(0,0.38);
 }
 function sndTimeout(){ /* 超時：同音色雙哨 */
@@ -8803,7 +8810,7 @@ function pkRender(v){
   $("#pk-role").textContent=v.roleText;
   $("#pk-msg").textContent=v.msg;
   pkSceneRender(v); /* 依攻守切換射門/守門視角（每球自動交換） */
-  pkDrawRender(v); /* 中圈爭球 overlay（非爭球階段自動隱藏） */
+  pkDrawRender(v); /* 中圈開球 overlay（非開球階段自動隱藏） */
   pkResultFx(v);
   pkResultSound(v);
   $$(".pk-corner").forEach(function(b){b.disabled=!v.cornersOn});
@@ -8832,10 +8839,10 @@ function pkOnlineView(H,side){
   var roleText,msg=H.msg;
   if(H.phase==="draw"){
     var D=H.draw||{};
-    roleText=D.stage==="done"?"爭球結果"
-      :D.freeOnly?"自由選擇先後":"中圈爭球（Draw）決定先攻";
+    roleText=D.stage==="done"?"開球結果"
+      :D.freeOnly?"自由選擇先後":"中圈開球（Draw）決定先攻";
     if(!msg)msg=D.stage==="done"?(D.msg||"")
-      :D.freeOnly?"兩人選同一人先攻，跳過爭球直接開打。"
+      :D.freeOnly?"兩人選同一人先攻，跳過開球直接開打。"
       :"兩人準備好後聽哨音搶球，也可以自由選擇先後。";
   }else if(H.phase==="done"){
     roleText="比賽結束";
@@ -8860,7 +8867,7 @@ function pkOnlineView(H,side){
     roleText=mine?"射門結果":"守門結果";
   }
   var last=H.history&&H.history[H.history.length-1];
-  return{roundLabel:H.phase==="draw"?"爭球":pkShotLabel(H.shot),
+  return{roundLabel:H.phase==="draw"?"開球":pkShotLabel(H.shot),
     scoreH:H.scoreH,scoreG:H.scoreG,
     scoreLabel:pkScoreLabel(),clock:H.phase==="aim"?H.leftSec:"—",
     roleText:roleText,msg:msg,goalie:H.goalie,ball:H.ball,
@@ -8870,7 +8877,7 @@ function pkOnlineView(H,side){
     cornersOn:mine&&H.phase==="aim",coverText:null,confirmText:null,
     rematch:H.phase==="done"};
 }
-/* ----- 中圈爭球畫面：一屏一個重點（兩桿夾球、哨音、搶球）-----
+/* ----- 中圈開球畫面：一屏一個重點（兩桿夾球、哨音、搶球）-----
    哨音同時三重訊號：大字「搶球！」閃現、球向上彈起、手機震動（支援時），
    沒開聲音也看得到。反應時間以各裝置自己的哨音時刻起算，判定公平。 */
 function pkDrawWhistleFx(armId){
@@ -8892,7 +8899,7 @@ function pkDrawInstruction(rule){
     return pose+(men?"哨音響起，點自己的名字快速點／向自己滑。"
       :"哨音響起，點自己的名字向上滑搶球。")+early;
   if(controlMode==="motion"){
-    if(!calib.done)return "體感未校正：先完成校正，或切回點按再爭球。";
+    if(!calib.done)return "體感未校正：先完成校正，或切回點按再開球。";
     return pose+(men?"哨音響起：①整支手機往下壓，②馬上往上撥回來。"
       :"哨音響起，整支手機往上揮，像把球往上撥。")
       +"輕揮就好、小晃動不算。"+early;
@@ -8919,7 +8926,7 @@ function pkDrawRender(v){
   ov.classList.toggle("rule-men",D.rule==="men"&&!D.freeOnly);
   $("#pk-draw-title").innerHTML=D.freeOnly&&D.stage!=="done"
     ?"自由選擇先後"
-    :(D.rule==="men"?"男子地面爭球":"女子空中爭球")+" <span>DRAW</span>";
+    :(D.rule==="men"?"男子地面開球":"女子空中開球")+" <span>DRAW</span>";
   $("#pk-draw-name-h").textContent=pkNameOf("host");
   $("#pk-draw-name-g").textContent=pkNameOf("guest");
   /* 進入 armed：排本機哨音（同一隨機時機，各裝置以自己哨音計時） */
@@ -8944,14 +8951,14 @@ function pkDrawRender(v){
     signal.textContent="搶球！";
     hint.textContent=pkDrawInstruction(D.rule);
   }else if(D.stage==="armed"||D.stage==="go"){
-    signal.textContent="Set 靜止";
+    signal.textContent="「準備（Set）」後靜止";
     hint.textContent=pkDrawInstruction(D.rule);
   }else if(D.freeOnly){
     signal.textContent="誰先攻？";
-    hint.textContent=D.msg||(local?"點先攻的人，跳過爭球直接開打。"
-      :"兩人選同一人先攻，跳過爭球直接開打。");
+    hint.textContent=D.msg||(local?"點先攻的人，跳過開球直接開打。"
+      :"兩人選同一人先攻，跳過開球直接開打。");
   }else{
-    signal.textContent=D.rule==="men"?"Down 就位":"就位放球";
+    signal.textContent=D.rule==="men"?"就位":"就位放球";
     var readyTxt=local?""
       :"你"+((pk.side==="host"?D.readyH:D.readyG)||DL.readyClicked?"已準備":"還沒準備")
         +"・對方"+((pk.side==="host"?D.readyG:D.readyH)?"已準備":"還沒準備")+"。";
@@ -8960,13 +8967,13 @@ function pkDrawRender(v){
   /* 準備好＋自由選擇先後：只在 ready 階段出現，哨音階段畫面只剩搶球 */
   var actions=$("#pk-draw-actions"),readyBtn=$("#pk-draw-ready");
   actions.hidden=D.stage!=="ready";
-  readyBtn.hidden=!!D.freeOnly; /* 自選先後不爭球，只選先攻的人 */
+  readyBtn.hidden=!!D.freeOnly; /* 自選先後不開球，只選先攻的人 */
   var freeLabel=document.querySelector("#pk-draw-free > span");
   if(freeLabel)freeLabel.textContent=D.freeOnly?"選先攻的人":"或自由選擇先後";
   if(D.stage==="ready"){
     if(local){
       readyBtn.disabled=false;
-      readyBtn.textContent="兩人都準備好了，開始爭球";
+      readyBtn.textContent="兩人都準備好了，開始開球";
     }else{
       var mineReady=(pk.side==="host"?D.readyH:D.readyG)||DL.readyClicked;
       readyBtn.disabled=!!mineReady;
@@ -8988,7 +8995,7 @@ function pkDrawRender(v){
       }
     });
   }
-  /* 同機爭球：左右搶球區（各點自己的名字） */
+  /* 同機開球：左右搶球區（各點自己的名字） */
   [["#pk-draw-zone-h","host"],["#pk-draw-zone-g","guest"]].forEach(function(pair){
     var z=$(pair[0]);
     z.hidden=!(local&&(D.stage==="armed"||D.stage==="go"));
@@ -9014,9 +9021,9 @@ function pkDrawAttempt(localSide,atTime){
   else pkSend({t:"grab",ms:ms});
 }
 
-/* ----- 爭球挑戰（單人）：聽哨音搶球 10 次 -----
-   左桿＝你、右桿＝對手。裁判用語同正式爭球：Down／就位放球 → Set 靜止 →
-   哨音搶球；Set 後哨音前先動判違例（該次失敗）。
+/* ----- 開球挑戰（單人）：聽哨音搶球 10 次 -----
+   左桿＝你、右桿＝對手。裁判用語同正式開球：就位放球 → 「準備（Set）」後靜止 →
+   哨音搶球；「準備（Set）」後哨音前先動判違例（該次失敗）。
    對手難度同其他模式共用偏好（新手／進階／菁英）：成功反應門檻不同，
    新手 0.65 秒、進階 0.50 秒（原門檻）、菁英 0.38 秒，超過算被對手搶走；
    評級門檻也依難度不同（越難的對手，同樣成功次數評級越高，同射門／守門）。
@@ -9060,12 +9067,12 @@ function dsRenderIdle(){
   pkApplyAllColors();
   ov.classList.toggle("rule-men",ds.rule==="men");
   ov.classList.remove("go","done","win-host","win-guest");
-  $("#ds-title").innerHTML=(ds.rule==="men"?"男子地面爭球":"女子空中爭球")
+  $("#ds-title").innerHTML=(ds.rule==="men"?"男子地面開球":"女子空中開球")
     +" <span>DRAW</span>";
   $("#ds-vs").innerHTML='<span class="draw-name host">你</span><span class="draw-vs-sep">vs</span>'
     +'<span class="draw-name guest">對手・'+dsDiffOf(difficulty).label+'</span>'
     +'<span class="draw-vs-info">共 '+DS_TOTAL+' 次・'+dsOkSec(difficulty)+' 秒內搶到成功</span>';
-  $("#ds-signal").textContent=ds.rule==="men"?"Down 就位":"就位放球";
+  $("#ds-signal").textContent=ds.rule==="men"?"就位":"就位放球";
   $("#ds-hint").textContent=dsInstruction();
   var start=$("#ds-start");
   start.hidden=false;
@@ -9095,11 +9102,11 @@ function dsNextRound(){
   var ov=$("#ds-draw");
   ov.classList.toggle("rule-men",ds.rule==="men");
   ov.classList.remove("go","done","win-host","win-guest");
-  $("#ds-title").innerHTML=(ds.rule==="men"?"男子地面爭球":"女子空中爭球")
+  $("#ds-title").innerHTML=(ds.rule==="men"?"男子地面開球":"女子空中開球")
     +" <span>DRAW</span>";
   $("#ds-vs").textContent="第 "+ds.round+" / "+DS_TOTAL+" 次・成功 "+ds.ok
     +"・"+dsDiffOf(ds.diff).label+"對手";
-  $("#ds-signal").textContent="Set 靜止";
+  $("#ds-signal").textContent="「準備（Set）」後靜止";
   $("#ds-hint").textContent=dsInstruction();
   var delay=1100+Math.random()*1700;
   ds.whistleAt=performance.now()+delay;
@@ -9136,7 +9143,7 @@ function dsResolve(ms){
   }else if(ms<0){
     ov.classList.add("done","win-guest");
     signal.textContent="違例！";
-    hint.textContent="提早動了，違例！Set 後靜止，等哨音響起再搶。";
+    hint.textContent="提早動了，違例！「準備（Set）」後靜止，等哨音響起再搶。";
   }else if(ms<=dsDiffOf(ds.diff).okMs){
     ds.ok++;ds.times.push(ms);
     ov.classList.add("done","win-host");
@@ -9162,7 +9169,7 @@ function dsFinish(){
   var ok=ds.ok;
   var diff=dsDiffOf(ds.diff),th=diff.th; /* 評級標準依對手難度：越難，同次數評級越高 */
   var grade=ok>=th[0]?"S":ok>=th[1]?"A":ok>=th[2]?"B":"C";
-  var rank=ok>=th[0]?"中圈霸主":ok>=th[1]?"搶球高手":ok>=th[2]?"反應新星":"爭球學員";
+  var rank=ok>=th[0]?"中圈霸主":ok>=th[1]?"搶球高手":ok>=th[2]?"反應新星":"開球學員";
   var diffGrade=diff.label+"・"+grade; /* 結算與分享卡統一標示，如「菁英・S」「進階・A」 */
   var fastest=ds.times.length?Math.min.apply(null,ds.times):null;
   var avg=ds.times.length
@@ -9176,31 +9183,31 @@ function dsFinish(){
   $("#ds-signal").textContent=rank;
   $("#ds-vs").textContent="成功 "+ok+" / "+DS_TOTAL+" 次・"+diffGrade+" 級";
   $("#ds-hint").textContent="挑戰完成，分享成績卡或再挑戰一次。";
-  $("#ds-result").innerHTML='<div class="result-card"><h3>爭球 '+DS_TOTAL
+  $("#ds-result").innerHTML='<div class="result-card"><h3>開球 '+DS_TOTAL
     +' 次，成功搶到 '+ok+' 次</h3>'
-    +'<p>'+ruleLabel+'爭球・'+ctrlLabel+'操作・對手難度：<b>'+diff.label
+    +'<p>'+ruleLabel+'開球・'+ctrlLabel+'操作・對手難度：<b>'+diff.label
     +'</b>（'+dsOkSec(ds.diff)+' 秒內搶到算成功）'
     +(fastest!==null?"・最快反應 <b>"+(fastest/1000).toFixed(2)+" 秒</b>":"")
     +(avg!==null?"・平均反應 "+(avg/1000).toFixed(2)+" 秒":"")+'</p>'
-    +'<p>'+(ok>=th[1]?"哨音一響就出手、Set 又忍得住，這正是爭球員最值錢的兩件事：靜止的紀律與第一步的爆發。"
-      :ok>=th[2]?"不錯的反應。訣竅是 Set 後全身放鬆盯著球，哨音一響只做一個動作，不要先想。"
-      :"爭球最難的是忍住不提早動。Set 後靜止、聽哨音再動，成功次數就會上來。")+'</p>'
+    +'<p>'+(ok>=th[1]?"哨音一響就出手、Set 又忍得住，這正是開球員最值錢的兩件事：靜止的紀律與第一步的爆發。"
+      :ok>=th[2]?"不錯的反應。訣竅是 「準備（Set）」後全身放鬆盯著球，哨音一響只做一個動作，不要先想。"
+      :"開球最難的是忍住不提早動。「準備（Set）」後靜止、聽哨音再動，成功次數就會上來。")+'</p>'
     +'<span class="rank-badge" style="background:'
     +pkColorById(pk.myColor).dark+';color:#fff">'+diffGrade+' 級稱號：'+rank+'</span></div>';
-  setLastResult("爭球挑戰・"+ruleLabel+"・"+diff.label+"對手",
-    "爭球 "+DS_TOTAL+" 次，成功 "+ok+" 次",
+  setLastResult("開球挑戰・"+ruleLabel+"・"+diff.label+"對手",
+    "開球 "+DS_TOTAL+" 次，成功 "+ok+" 次",
     fastest!==null?"最快反應 "+(fastest/1000).toFixed(2)+" 秒":"",
     rank,
     {big:ok,unit:"/ "+DS_TOTAL+" 次",kind:"draw",grade:grade,
-     scenario:"我在爭球挑戰拿下『"+rank+"』",
-     share:"我在爭球挑戰拿下『"+rank+"』（"+diffGrade+" 級），成功 "+ok+" / "+DS_TOTAL+" 次"
+     scenario:"我在開球挑戰拿下『"+rank+"』",
+     share:"我在開球挑戰拿下『"+rank+"』（"+diffGrade+" 級），成功 "+ok+" / "+DS_TOTAL+" 次"
        +(fastest!==null?"，最快反應 "+(fastest/1000).toFixed(2)+" 秒":"")
        +"，你能贏我嗎？",
      colorH:dsColorPair().host,colorG:dsColorPair().guest,
      accent:pkColorById(pk.myColor).main,
      lines:[diffGrade+" 級・"+(fastest!==null
        ?"最快反應 "+(fastest/1000).toFixed(2)+" 秒（"+ruleLabel+"・"+ctrlLabel+"）"
-       :ruleLabel+"爭球・"+ctrlLabel+"操作")]});
+       :ruleLabel+"開球・"+ctrlLabel+"操作")]});
   var start=$("#ds-start");
   start.hidden=false;start.textContent="再挑戰一次";
   $("#ds-share").hidden=false;
@@ -9339,7 +9346,7 @@ function pkStartHostGame(){
   pk.H=pkNewMatch();
   if(choice==="free"){
     pk.H.draw.freeOnly=true;
-    pk.H.draw.msg="自由選擇先後：兩人選同一人先攻，跳過爭球。";
+    pk.H.draw.msg="自由選擇先後：兩人選同一人先攻，跳過開球。";
     pk.H.msg=pk.H.draw.msg;
   }
   clearInterval(pk.hostTimer);
@@ -9498,7 +9505,7 @@ function pkWireDC(dc){
         pkBroadcast(true);pkHostRender();
         pkStatus("已重新連線，比賽繼續。");
       }else{
-        pkStatus("兩位參賽者已連線，確認兩邊就緒後先爭球決定先攻…");
+        pkStatus("兩位參賽者已連線，確認兩邊就緒後先開球決定先攻…");
         if(!pkTryStartHostGame()&&pk.peerReady===null){
           var gen=pk.gen;
           clearTimeout(pk.readyFallbackTimer);
@@ -9510,12 +9517,12 @@ function pkWireDC(dc){
               "還沒收到對手的就緒回報。請對手重新整理到最新版，"
               +"選體感的先校正完成（或切回點按），收到就緒會自動開打。");
             pkSend({t:"hold",msg:"請重新整理到最新版，選體感的先校正完成"
-              +"（或切回點按），兩位參賽者都就緒才開始爭球。"});
+              +"（或切回點按），兩位參賽者都就緒才開始開球。"});
           },5000);
         }
       }
       if(pk.viaMqtt)pkPublishRoster();
-    }else pkStatus(resumed?"已重新連線，等待同步…":"已連線，準備中圈爭球…");
+    }else pkStatus(resumed?"已重新連線，等待同步…":"已連線，準備中圈開球…");
   };
   dc.onmessage=function(e){if(pk.dc===dc)pkOnMessage(e.data)};
   dc.onclose=function(){
@@ -10129,7 +10136,7 @@ function pkRenderRoom(){
   playBtn.classList.toggle("sel",iPlay);
   playBtn.setAttribute("aria-pressed",iPlay?"true":"false");
   $("#pk-slot-play-desc").textContent=players.length>=2
-    ?"已滿額（2 / 2）・爭球決定先攻":"兩人上場・爭球決定先攻";
+    ?"已滿額（2 / 2）・開球決定先攻":"兩人上場・開球決定先攻";
   $("#pk-slot-play").textContent=players.length
     ?players.map(function(m){
         var label=m.id===pk.myId
@@ -10181,14 +10188,14 @@ function pkRenderRoom(){
   if(pk.started){
     hint.textContent=!pk.guestId
       ?"比賽進行中：選參賽接替上場，或選觀賽。"
-      :"比賽進行中：參賽已滿額，選觀賽看爭球與賽況。";
+      :"比賽進行中：參賽已滿額，選觀賽看開球與賽況。";
   }else if(!pk.myTeam){
     hint.textContent=players.length>=2
       ?"參賽已滿額（兩人），你可以選觀賽。"
       :"選參賽上場，或選觀賽。";
   }else if(pk.isCreator){
     hint.textContent=ready
-      ?pkNameOf("home")+" vs "+pkNameOf("guest")+"都到齊了，按開始比賽先爭球決定先攻！"
+      ?pkNameOf("home")+" vs "+pkNameOf("guest")+"都到齊了，按開始比賽先開球決定先攻！"
       :present&&calibWaiting.length
       ?"等"+calibWaiting.join("和")+"體感校正完成。"
         +((iPlay&&!pkMyReady())?"點上方「體感校正」，或切回點按。":"")
@@ -10203,7 +10210,7 @@ function pkRenderRoom(){
   }else if(iPlay){
     hint.textContent="你已參賽，等開賽者開始。";
   }else{
-    hint.textContent="你選了觀賽，等開賽者開始，觀賽會同步看爭球結果與比分。";
+    hint.textContent="你選了觀賽，等開賽者開始，觀賽會同步看開球結果與比分。";
   }
   if(pk.colorShifted&&home&&guest)
     hint.textContent+=" 兩人同色，選手二已自動換成"
@@ -10301,7 +10308,7 @@ function pkCoordinatorHandleMember(m){
   if(changed)pkPublishRoster();
   if(becameGuest){
     pkStatus("新參賽者已進場，連線中…");
-    if(pk.H&&pk.H.phase==="draw"){ /* 爭球還沒分出先攻：新參賽者重新準備 */
+    if(pk.H&&pk.H.phase==="draw"){ /* 開球還沒分出先攻：新參賽者重新準備 */
       pk.H.draw.readyG=false;pk.H.draw.pickG=null;pk.H.draw.grabG=null;
       if(pk.H.draw.stage!=="done")pk.H.draw.stage="ready";
     }
@@ -10450,7 +10457,7 @@ function pkEnterStartedRole(){
     if(!pk.isCreator){pk.rosterEpoch=1;pk.rosterSeq=0}
     pkSyncNames();
     pkWaitingRender("你已參賽（"+pkTeamLabel("host")+"），等待"+pkNameOf("guest")+"連線…",
-      "連上後先中圈爭球決定先攻，也可以兩人同意自由選擇先後；觀賽同步看爭球結果與比分。");
+      "連上後先中圈開球決定先攻，也可以兩人同意自由選擇先後；觀賽同步看開球結果與比分。");
     pkPublishRoster();
     pkWatchPublish(true);
     clearInterval(pk.watchPubTimer);
@@ -10460,7 +10467,7 @@ function pkEnterStartedRole(){
     pk.side="guest";
     pkSyncNames();
     pkWaitingRender("你已參賽（"+pkTeamLabel("guest")+"），等待"+pkNameOf("host")+"連線…",
-      "連上後先中圈爭球決定先攻，也可以兩人同意自由選擇先後；觀賽同步看爭球結果與比分。");
+      "連上後先中圈開球決定先攻，也可以兩人同意自由選擇先後；觀賽同步看開球結果與比分。");
     pkPublishMember();
   }
   pkConnectionTimeout();
@@ -10492,7 +10499,7 @@ function pkStartRoomGame(){
   pkPublishRoster({coordinatorId:pk.homeId,started:true,drawRule:pk.drawRule,
     homeId:pk.homeId,guestId:pk.guestId});
   pk.coordinatorId=pk.homeId;
-  pkStatus("比賽開始！兩位參賽者連線中，先中圈爭球決定先攻，觀賽同步看爭球。");
+  pkStatus("比賽開始！兩位參賽者連線中，先中圈開球決定先攻，觀賽同步看開球。");
   if(pk.myTeam)pkEnterStartedRole();
   else pkRenderRoom();
 }
@@ -10603,7 +10610,7 @@ function pkJoinRoom(code,autoWatch){
   pkShowInvite(code);
   pkRenderRoom();
   pkStatus(autoWatch
-    ?"正在進球場觀賽…比賽開始後，這裡會自動變成觀賽畫面，看爭球結果與比分。"
+    ?"正在進球場觀賽…比賽開始後，這裡會自動變成觀賽畫面，看開球結果與比分。"
     :"正在進球場…進來後選參賽或觀賽（參賽兩人滿額）。");
   pkSetConn("waiting","正在進球場");
   pkHideWaitActions();
@@ -10707,7 +10714,7 @@ function pkManualGuestStart(){
   pk.manualTeam=team;pkSyncManualTeamUI();
   pk.mode="online";pk.manualSide="joiner";pk.viaMqtt=false;
   pk.myTeam=team;pk.side=team==="home"?"host":"guest";pkSyncNames();
-  pkStatus("掃開賽者的邀請 QR，或把長配對碼貼到下方，再按「確認長配對碼」。你已參賽，連上後先中圈爭球決定先攻。");
+  pkStatus("掃開賽者的邀請 QR，或把長配對碼貼到下方，再按「確認長配對碼」。你已參賽，連上後先中圈開球決定先攻。");
   pkSetConn("waiting","等待開賽者");
   pkShowWaitActions(null,null);
   $("#pk-manual-in").focus();
@@ -10724,7 +10731,7 @@ function pkManualApply(){
         ||payload.team===pk.manualTeam)
         throw new Error("not-answer");
       pkSetPeerName(payload.name,payload.color);
-      pkStatus("回覆碼正確，連線中…兩位參賽者就緒後先爭球決定先攻。");
+      pkStatus("回覆碼正確，連線中…兩位參賽者就緒後先開球決定先攻。");
       return pkAcceptAnswer(payload);
     }
     if(payload.kind!=="offer")throw new Error("not-offer");
@@ -10739,14 +10746,14 @@ function pkManualApply(){
     pkReadMyName();pkSyncNames();pkSetPeerName(payload.name,payload.color);
     pkSyncManualTeamUI();
     pk.sid=payload.sid;
-    pkStatus("邀請正確，產生回覆 QR 中…兩人都是參賽者，連上後先爭球決定先攻。");
+    pkStatus("邀請正確，產生回覆 QR 中…兩人都是參賽者，連上後先開球決定先攻。");
     return pkAcceptOffer(payload).then(function(ans){
       ans.team=myTeam;ans.name=pk.myName;ans.color=pk.myColor;
       return pkEncodePayload(ans);
     }).then(function(ans){
       if(gen!==pk.gen)return;
       pkShowManualCode(ans);
-      pkStatus("回覆 QR 已產生：給開賽者掃 QR，開賽者確認後就連線爭球。");
+      pkStatus("回覆 QR 已產生：給開賽者掃 QR，開賽者確認後就連線開球。");
       pkSetConn("waiting","等待開賽者");
       pkShowWaitActions(null,null);
       pkPairTimeout("等待開賽者確認回覆碼");
@@ -10798,7 +10805,7 @@ function pkLocalView(L){
   var shooter=pkShooterOf(L.shot,L.first);
   var shooterName=pkNameOf(shooter);
   var goalieName=pkNameOf(shooter==="host"?"guest":"host");
-  var v={roundLabel:L.phase==="draw"?"爭球":pkShotLabel(L.shot),
+  var v={roundLabel:L.phase==="draw"?"開球":pkShotLabel(L.shot),
     scoreH:L.scoreH,scoreG:L.scoreG,first:L.first,draw:L.draw,
     scoreLabel:pkScoreLabel(),clock:"—",goalie:L.goalie,ball:L.ball,
     view:(L.phase==="cover-goalie"||L.phase==="goalie")?"goalie":"shoot",shooter:shooter,
@@ -10806,10 +10813,10 @@ function pkLocalView(L){
     cornersOn:false,coverText:null,confirmText:null,rematch:false,
     roleText:"",msg:""};
   if(L.phase==="draw"){
-    v.roleText=L.draw&&L.draw.stage==="done"?"爭球結果"
-      :L.draw&&L.draw.freeOnly?"自由選擇先後":"中圈爭球（Draw）決定先攻";
+    v.roleText=L.draw&&L.draw.stage==="done"?"開球結果"
+      :L.draw&&L.draw.freeOnly?"自由選擇先後":"中圈開球（Draw）決定先攻";
     v.msg=L.draw&&L.draw.msg?L.draw.msg
-      :L.draw&&L.draw.freeOnly?"點先攻的人，跳過爭球直接開打。"
+      :L.draw&&L.draw.freeOnly?"點先攻的人，跳過開球直接開打。"
       :"兩人準備好後聽哨音搶球，也可以自由選擇先後。";
   }else if(L.phase==="cover-shooter"){
     v.roleText="回合制射門對決";
@@ -10891,7 +10898,7 @@ function pkStartLocal(freeOnly){
     flightMs:700,msg:"",winner:null,lastResult:null};
   if(freeOnly){
     pk.local.draw.freeOnly=true;
-    pk.local.draw.msg="自由選擇先後：點先攻的人，跳過爭球。";
+    pk.local.draw.msg="自由選擇先後：點先攻的人，跳過開球。";
   }
   pkStatus("");pkLocalRender();
 }
@@ -10969,7 +10976,7 @@ function pkWatchState(phaseOverride){
   var reveal=phase==="flight"||phase==="result"||phase==="done"||phase==="ended";
   return{v:1,seq:++pk.watchSeq,ts:Date.now(),
     phase:phase,first:H?H.first:null,
-    /* 爭球全同步給觀賽：Down 準備狀態、Set 哨音倒數（goIn）、兩桿出手、違例與結果 */
+    /* 開球全同步給觀賽：Down 準備狀態、Set 哨音倒數（goIn）、兩桿出手、違例與結果 */
     draw:H&&H.draw?{stage:H.draw.stage,winner:H.draw.winner,rule:H.draw.rule,
       freeOnly:!!H.draw.freeOnly,
       early:H.draw.early,how:H.draw.how,msg:H.draw.msg,armId:H.draw.armId||0,
@@ -11040,8 +11047,8 @@ function watchDots(el,team,history){
   }
   el.innerHTML=html;
 }
-/* 觀賽爭球動畫：與選手同一套兩桿場景，依廣播狀態同步
-   Down 就位（誰準備好）→ Set 靜止 → 哨音「搶球！」兩桿撥球 →
+/* 觀賽開球動畫：與選手同一套兩桿場景，依廣播狀態同步
+   就位（誰準備好）→ 「準備（Set）」後靜止 → 哨音「搶球！」兩桿撥球 →
    先出手那支桿帶球／提早動違例 → 結果球進贏家 pocket。
    哨音時刻用廣播的 goIn 在觀賽端排程，與選手同一時機響（去重：同一 armId 只響一次）。 */
 function watchDrawStop(){
@@ -11073,7 +11080,7 @@ function watchDrawRender(s,nameH,nameG){
   ov.classList.toggle("rule-men",men&&!D.freeOnly);
   $("#watch-draw-title").innerHTML=D.freeOnly&&D.stage!=="done"
     ?"自由選擇先後"
-    :(men?"男子地面爭球":"女子空中爭球")+" <span>DRAW</span>";
+    :(men?"男子地面開球":"女子空中開球")+" <span>DRAW</span>";
   var chipH=$("#watch-draw-name-h"),chipG=$("#watch-draw-name-g");
   chipH.textContent=nameH;chipG.textContent=nameG;
   chipH.classList.toggle("not-ready",!D.freeOnly&&D.stage==="ready"&&D.readyH===false);
@@ -11117,24 +11124,24 @@ function watchDrawRender(s,nameH,nameG){
   }else if(violated){
     signal.textContent="違例！";
     hint.textContent=(earlyH&&earlyG?"兩人都提早動了"
-      :(earlyH?nameH:nameG)+"提早動了")+"，Set 後哨音前先動判違例，球權給對方…";
+      :(earlyH?nameH:nameG)+"提早動了")+"，「準備（Set）」後哨音前先動判違例，球權給對方…";
   }else if(goShown){
     signal.textContent="搶球！";
     hint.textContent=grabH&&!grabG?nameH+"已出手，等判定…"
       :grabG&&!grabH?nameG+"已出手，等判定…"
       :men?"哨音響起，兩桿貼地夾球撥球！":"哨音響起，兩桿向上撥球！";
   }else if(D.stage==="armed"||D.stage==="go"){
-    signal.textContent="Set 靜止";
+    signal.textContent="「準備（Set）」後靜止";
     hint.textContent=D.msg||(men?"桿頭垂直地面、背面相對夾球，靜止等哨音…"
       :"背面對背面夾球，靜止等哨音…");
   }else if(D.freeOnly){
     signal.textContent="誰先攻？";
     hint.textContent=D.msg||"兩人自由選擇先後，選同一人先攻。";
   }else{
-    signal.textContent=men?"Down 就位":"就位放球";
+    signal.textContent=men?"就位":"就位放球";
     hint.textContent=D.msg||(nameH+(D.readyH?"已準備":"準備中")+"・"
       +nameG+(D.readyG?"已準備":"準備中")
-      +(men?"。Down 就位後 Set 靜止等哨音。":"。就位放球後 Set 靜止等哨音。"));
+      +(men?"。就位後 「準備（Set）」後靜止等哨音。":"。就位放球後 「準備（Set）」後靜止等哨音。"));
   }
 }
 /* 觀賽補間：賽況約每 50ms 到一次，球路與守門員在本機以 rAF 補到 60fps，
@@ -11198,7 +11205,7 @@ function watchRender(s){
     $("#watch-name-h").textContent=nameH;
     $("#watch-name-g").textContent=nameG;
   }
-  watchDrawRender(s,nameH,nameG); /* 爭球階段蓋上兩桿動畫，非爭球自動隱藏 */
+  watchDrawRender(s,nameH,nameG); /* 開球階段蓋上兩桿動畫，非開球自動隱藏 */
   var shooter=pkShooterOf(s.shot,s.first),shooterName=shooter==="host"?nameH:nameG;
   var keeperName=shooter==="host"?nameG:nameH;
   function scoreText(){return nameH+" "+s.scoreH+" : "+s.scoreG+" "+nameG}
@@ -11325,8 +11332,8 @@ function watchRender(s){
     setRoles("參賽","","參賽","");
     phase.textContent=s.started?nameH+"、"+nameG+"連線中…":"等待開賽者開始比賽…";
     sub.textContent=s.started
-      ?"兩位參賽者連上後，先中圈爭球決定先攻。"
-      :"參賽兩人滿額、第三人起觀賽；開始後先爭球決定先攻。";
+      ?"兩位參賽者連上後，先中圈開球決定先攻。"
+      :"參賽兩人滿額、第三人起觀賽；開始後先開球決定先攻。";
     watchSetLive("waiting","等待開賽");
   }else if(s.phase==="draw"){
     var D=s.draw||{};
@@ -11334,20 +11341,20 @@ function watchRender(s){
       var drawWinner=D.winner==="host"?nameH:nameG;
       setRoles(D.winner==="host"?"先攻":"後攻",D.winner==="host"?"shooting":"",
         D.winner==="guest"?"先攻":"後攻",D.winner==="guest"?"shooting":"");
-      phase.textContent="爭球結果（"+pkDrawRuleLabel(D.rule)+"）："+drawWinner+"先攻";
+      phase.textContent="開球結果（"+pkDrawRuleLabel(D.rule)+"）："+drawWinner+"先攻";
       phase.style.color=pkColorById(D.winner==="host"?s.colorH:s.colorG).light;
       sub.textContent=D.msg||"";
-      /* 結果由爭球動畫呈現（球進贏家 pocket），不再用橫幅蓋住 */
+      /* 結果由開球動畫呈現（球進贏家 pocket），不再用橫幅蓋住 */
     }else{
-      setRoles("爭球中","","爭球中","");
+      setRoles("開球中","","開球中","");
       phase.textContent=D.freeOnly?"自由選擇先後"
-        :"中圈爭球（Draw）・"+pkDrawRuleLabel(D.rule);
-      sub.textContent=D.freeOnly?(D.msg||"兩人選同一人先攻，跳過爭球。")
+        :"中圈開球（Draw）・"+pkDrawRuleLabel(D.rule);
+      sub.textContent=D.freeOnly?(D.msg||"兩人選同一人先攻，跳過開球。")
         :(D.earlyH||D.earlyG)&&(D.stage==="armed"||D.stage==="go")
         ?"提早動了，違例！球權給對方…"
         :D.stage==="go"?"搶球！兩桿撥球中…"
-        :D.stage==="armed"?"Set 靜止，等哨音…"
-        :(D.rule==="men"?"Down 就位，兩位參賽者準備爭球，也可以自由選擇先後。":"就位放球，兩位參賽者準備爭球，也可以自由選擇先後。");
+        :D.stage==="armed"?"「準備（Set）」後靜止，等哨音…"
+        :(D.rule==="men"?"就位，兩位參賽者準備開球，也可以自由選擇先後。":"就位放球，兩位參賽者準備開球，也可以自由選擇先後。");
     }
     watchSetLive("ok","直播中");
   }else if(s.phase==="aim"){
@@ -11454,7 +11461,7 @@ function pkEnterWatch(code){
     nameH:pk.nameH,nameG:pk.nameG,
     goalie:{x:.5,y:.5},ball:{x:.5,y:1.04,scale:.55},leftSec:15});
   $("#watch-phase").textContent="連線中，等待賽況…";
-  $("#watch-sub").textContent="兩位參賽者連上後，這裡會即時顯示爭球與每一球。";
+  $("#watch-sub").textContent="兩位參賽者連上後，這裡會即時顯示開球與每一球。";
   watchRequestWakeLock();
   clearInterval(watch.timer);
   watch.timer=setInterval(function(){
@@ -11626,7 +11633,7 @@ $$(".pk-rule-btn").forEach(function(btn){
 $$(".pk-slot").forEach(function(btn){
   btn.addEventListener("click",function(){pkClaimTeam(btn.dataset.role)});
 });
-/* 中圈爭球操作：準備好／自由選擇先後／點球搶球（體感向上揮桿在 devicemotion） */
+/* 中圈開球操作：準備好／自由選擇先後／點球搶球（體感向上揮桿在 devicemotion） */
 $("#pk-draw-ready").addEventListener("click",function(){
   if(pk.mode==="local"){pkLocalDrawArm("");return}
   if(pk.mode!=="online"||!pk.H||pk.H.phase!=="draw")return;
