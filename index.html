@@ -1906,6 +1906,26 @@ body.watch-on .bottom-nav{display:none}
 .pk-draw-scene .men-glove.glove-r{fill:var(--guest-dark)}
 .pk-draw-scene .women-air .arrow-l{stroke:var(--host)}
 .pk-draw-scene .women-air .arrow-r{stroke:var(--guest)}
+/* 觀賽爭球：唯讀同步同一場景（Down／Set／搶球／違例／結果），不接受操作 */
+.watch-draw{pointer-events:none;touch-action:auto}
+.draw-name.not-ready{opacity:.5}
+.pk-draw.violation .pk-draw-signal{color:#ffb59d;background:rgba(122,24,10,.72)}
+/* 違例：提早動的那支桿先撥開、球還留在中間，一眼看出誰先動 */
+.pk-draw.early-host .pk-draw-scene .stick-l{transform:translate(182px,146px) rotate(58deg) scale(1.3)}
+.pk-draw.early-guest .pk-draw-scene .stick-r{transform:translate(338px,146px) rotate(-58deg) scale(-1.3,1.3)}
+.pk-draw.rule-men.early-host .pk-draw-scene .stick-l{transform:translate(156px,130px) rotate(90deg) scale(1.35)}
+.pk-draw.rule-men.early-guest .pk-draw-scene .stick-r{transform:translate(364px,174px) rotate(-90deg) scale(-1.35,1.35)}
+.pk-draw.early-host .pk-draw-scene .draw-ball,
+.pk-draw.early-guest .pk-draw-scene .draw-ball{transform:translate(260px,168px) scale(1)}
+/* 搶球出手：先出手那支桿把球往自己這邊帶（判定出來前不宣布贏家） */
+.pk-draw.go.grab-host .pk-draw-scene .stick-l{transform:translate(166px,126px) rotate(36deg) scale(1.28)}
+.pk-draw.go.grab-guest .pk-draw-scene .stick-r{transform:translate(354px,126px) rotate(-36deg) scale(-1.28,1.28)}
+.pk-draw.go.grab-host .pk-draw-scene .draw-ball{transform:translate(216px,84px) scale(1)}
+.pk-draw.go.grab-guest .pk-draw-scene .draw-ball{transform:translate(304px,84px) scale(1)}
+.pk-draw.rule-men.go.grab-host .pk-draw-scene .stick-l{transform:translate(136px,130px) rotate(90deg) scale(1.35)}
+.pk-draw.rule-men.go.grab-guest .pk-draw-scene .stick-r{transform:translate(384px,174px) rotate(-90deg) scale(-1.35,1.35)}
+.pk-draw.rule-men.go.grab-host .pk-draw-scene .draw-ball{transform:translate(220px,98px) scale(1)}
+.pk-draw.rule-men.go.grab-guest .pk-draw-scene .draw-ball{transform:translate(300px,98px) scale(1)}
 /* 結果字與贏家桿同色 */
 .pk-draw.done.win-host .pk-draw-signal{color:var(--host-light)}
 .pk-draw.done.win-guest .pk-draw-signal{color:var(--guest-light)}
@@ -3387,6 +3407,54 @@ body.watch-on .bottom-nav{display:none}
         <div class="pk-ball" id="watch-ball" aria-hidden="true"></div>
         <div class="confetti" id="watch-confetti" aria-hidden="true"></div>
         <div class="watch-banner" id="watch-banner"></div>
+        <!-- 觀賽爭球：與選手同一套場景同步播放 Down／Set／搶球、兩桿動作、違例與結果 -->
+        <div class="pk-draw watch-draw" id="watch-draw" hidden role="group" aria-label="觀賽中圈爭球">
+          <div class="pk-draw-title" id="watch-draw-title">女子空中爭球 <span>DRAW</span></div>
+          <div class="pk-draw-vs"><span class="draw-name host" id="watch-draw-name-h">選手一</span><span class="draw-vs-sep">vs</span><span class="draw-name guest" id="watch-draw-name-g">選手二</span></div>
+          <div class="pk-draw-field">
+            <svg class="pk-draw-scene" id="watch-draw-scene" viewBox="0 0 520 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <circle cx="260" cy="152" r="94" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+                <line x1="260" y1="58" x2="260" y2="246" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+                <g class="men-ground">
+                  <!-- 地面平面：草皮鋪滿兩桿下方，桿與手套直接貼在草皮上（陰影緊貼桿身） -->
+                  <rect x="0" y="86" width="520" height="214" fill="rgba(20,154,78,.30)"/>
+                  <rect x="0" y="86" width="520" height="54" fill="rgba(255,255,255,.05)"/>
+                  <rect x="0" y="194" width="520" height="54" fill="rgba(255,255,255,.05)"/>
+                  <line x1="0" y1="86" x2="520" y2="86" stroke="rgba(255,255,255,.5)" stroke-width="2.5"/>
+                  <ellipse cx="150" cy="147" rx="132" ry="11" fill="rgba(0,0,0,.28)"/>
+                  <ellipse cx="370" cy="191" rx="132" ry="11" fill="rgba(0,0,0,.28)"/>
+                  <ellipse class="men-glove glove-l" cx="110" cy="130" rx="18" ry="11" fill="#f26a1b" stroke="rgba(11,42,63,.5)" stroke-width="1.4"/>
+                  <ellipse class="men-glove glove-r" cx="410" cy="174" rx="18" ry="11" fill="#f26a1b" stroke="rgba(11,42,63,.5)" stroke-width="1.4"/>
+                </g>
+                <g class="women-air" fill="none" stroke="#f5b301" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="arrow-l" d="M202 100 V66 M188 82 L202 64 L216 82"/>
+                  <path class="arrow-r" d="M318 100 V66 M304 82 L318 64 L332 82"/>
+                </g>
+                <g class="stick-l">
+                  <path class="draw-shaft" d="M-3.8 46 L3.8 46 L3 118 Q0 122 -3 118 Z" fill="url(#lax-shaft)" stroke="rgba(11,42,63,.55)" stroke-width="1"/>
+                  <path class="draw-grip" d="M-3.3 84 L3.3 84 L3 118 Q0 122 -3 118 Z" fill="#16324a"/>
+                  <path d="M-3.25 93h6.5M-3.15 103h6.3" stroke="rgba(255,255,255,.35)" stroke-width="1.7"/>
+                  <rect class="draw-butt" x="-3.6" y="113" width="7.2" height="8" rx="2" fill="#f5b301"/>
+                  <use href="#lax-draw-back" x="-32" y="-54" width="64" height="108"/>
+                </g>
+                <g class="stick-r">
+                  <path class="draw-shaft" d="M-3.8 46 L3.8 46 L3 118 Q0 122 -3 118 Z" fill="url(#lax-shaft)" stroke="rgba(11,42,63,.55)" stroke-width="1"/>
+                  <path class="draw-grip" d="M-3.3 84 L3.3 84 L3 118 Q0 122 -3 118 Z" fill="#16324a"/>
+                  <path d="M-3.25 93h6.5M-3.15 103h6.3" stroke="rgba(255,255,255,.35)" stroke-width="1.7"/>
+                  <rect class="draw-butt" x="-3.6" y="113" width="7.2" height="8" rx="2" fill="#f5b301"/>
+                  <use href="#lax-draw-back" x="-32" y="-54" width="64" height="108"/>
+                </g>
+                <g class="draw-ball">
+                  <circle cx="0" cy="0" r="16" fill="url(#lax-ball)" stroke="rgba(11,42,63,.45)" stroke-width="1.4"/>
+                  <circle cx="-5.5" cy="-5.5" r="4.5" fill="rgba(255,255,255,.9)"/>
+                </g>
+                <g class="stick-l stick-front"><use href="#lax-draw-front" x="-32" y="-54" width="64" height="108"/></g>
+                <g class="stick-r stick-front"><use href="#lax-draw-front" x="-32" y="-54" width="64" height="108"/></g>
+              </svg>
+            <div class="pk-draw-signal" id="watch-draw-signal" aria-live="polite"></div>
+          </div>
+          <p class="pk-draw-hint" id="watch-draw-hint"></p>
+        </div>
       </div>
     </div>
     <div class="watch-team guest">
@@ -4311,17 +4379,20 @@ function drawShareCard(){
   x.fillText(urlShow,540,1258);
   return cv;
 }
-function shareText(){
+function shareBodyText(){ /* 分享文字本體（不含連結）：連結只走 url 欄位一次 */
   var r=lastResult||{mode:"挑戰",headline:"來玩袋棍球",rank:"",card:null};
   /* 每模式專屬分享句（稱號＋比分），原生分享與複製文字共用同一份 */
-  if(r.card&&r.card.share)return r.card.share+"\n"+publicGameUrl();
+  if(r.card&&r.card.share)return r.card.share;
   var scenario=r.card&&r.card.scenario;
   var lead=scenario
     ?scenario+"（"+r.headline+"）"
     :"我在「來玩袋棍球 Let's Lacrosse」"+r.mode+"："+r.headline
       +(r.rank?"，稱號「"+r.rank+"」":"");
   return lead+"！"+SHARE_CHALLENGE
-    +"\nSixes 六人制，2028 洛杉磯奧運項目，點進來挑戰我："+publicGameUrl();
+    +"\nSixes 六人制，2028 洛杉磯奧運項目，點進來挑戰我";
+}
+function shareText(){ /* 複製用：文字＋連結（連結只出現一次） */
+  return shareBodyText()+"\n"+publicGameUrl();
 }
 var shareBlob=null,shareFile=null,shareNative=false;
 function detectNativeShare(){
@@ -4337,7 +4408,7 @@ function shareResult(){ /* 結算按「分享成績卡」：先預覽直式卡�
   $("#share-img").src=cv.toDataURL("image/png");
   $("#share-go").textContent=shareNative?"分享到 LINE 等 App":"下載成績卡圖片";
   $("#share-hint").textContent=shareNative
-    ?"圖片、挑戰文字與連結會一起分享，選 LINE 或其他 App 傳給朋友。"
+    ?"圖片、挑戰文字與連結會一起分享（連結只出現一次），選 LINE 或其他 App 傳給朋友。按分享時也會先複製文字與連結，若 App 只收到圖片，貼上即可補上。"
     :"這個瀏覽器不支援直接分享圖片：先下載圖片，再複製文字與連結一起傳。";
   $("#share-download").style.display=shareNative?"":"none";
   $("#share-sheet").hidden=false;
@@ -4381,15 +4452,27 @@ function copyShareText(){
 $("#share-go").addEventListener("click",function(){
   if(!shareNative){downloadShare();return}
   if(!shareFile){toast("成績卡還在產生，再按一次");return}
-  /* 連結只放 text 裡一次（shareText 已含）：再傳 url 欄位，LINE 會把
-     url 接在文字後面，連結就重複兩次。PK 邀請／觀賽分享的 text 不含
-     連結、只靠 url 欄位帶一次，維持原樣。 */
+  /* 圖片＋文字＋連結一次分享，連結只出現一次：
+     text 不含連結、連結只放 url 欄位。實測 LINE 收到圖片＋text＋url 時
+     會把 url 接在文字後面送出（之前 text 內含連結又傳 url 才重複兩次；
+     只傳 text 不傳 url，LINE 會把文字整段丟掉、只剩圖片）。
+     保險：分享前先把文字＋連結複製好，萬一目標 App 只收圖片，
+     使用者貼上就能補齊，不用回來重按。 */
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(shareText()).catch(function(){});
   navigator.share({files:[shareFile],title:"來玩袋棍球 Let's Lacrosse",
-    text:shareText()})
+    text:shareBodyText(),url:publicGameUrl()})
     .then(function(){closeShareSheet()})
     .catch(function(err){
       if(err&&err.name==="AbortError")return; /* 使用者取消，留在預覽 */
-      toast("分享沒成功，可以改下載圖片＋複製文字");
+      /* 少數瀏覽器不接受 files＋url 組合：退回圖片＋含連結文字再試一次 */
+      navigator.share({files:[shareFile],title:"來玩袋棍球 Let's Lacrosse",
+        text:shareText()})
+        .then(function(){closeShareSheet()})
+        .catch(function(err2){
+          if(err2&&err2.name==="AbortError")return;
+          toast("分享沒成功，可以改下載圖片＋複製文字");
+        });
     });
 });
 $("#share-download").addEventListener("click",downloadShare);
@@ -7543,7 +7626,8 @@ function pkHostDrawReady(side){
   var H=pk.H;if(!H||H.phase!=="draw")return;
   if(side==="host")H.draw.readyH=true;else H.draw.readyG=true;
   pkBroadcast(true);pkHostRender();
-  pkDrawMaybeArm(H);
+  pkDrawMaybeArm(H); /* 兩人都準備好會在裡面廣播 armed 給觀賽 */
+  if(H.draw.stage==="ready"&&pk.viaMqtt)pkWatchPublish(true); /* 一人先準備好，觀賽 Down 畫面也要更新 */
 }
 function pkHostDrawPick(side,target){
   var H=pk.H;if(!H||H.phase!=="draw"||H.draw.stage!=="ready")return;
@@ -7572,7 +7656,9 @@ function pkHostDrawGrab(side,ms){
       if(pk.viaMqtt)pkWatchPublish(true);
       return;
     }
-    pkBroadcast(true);pkHostRender();return;
+    pkBroadcast(true);pkHostRender();
+    if(pk.viaMqtt)pkWatchPublish(true); /* 觀賽立刻看到誰提早動了（違例動畫） */
+    return;
   }
   if(D.earlyH||D.earlyG)return; /* 已有人違例，等判定，不接受搶球 */
   if(side==="host"){if(D.grabH!==null)return;D.grabH=ms;D.grabAtH=performance.now()}
@@ -7588,6 +7674,7 @@ function pkHostDrawGrab(side,ms){
     return;
   }
   pkBroadcast(true);pkHostRender();
+  if(pk.viaMqtt)pkWatchPublish(true); /* 觀賽看到先出手那支桿把球帶走，等判定 */
 }
 function pkHostDrawTick(H,now){
   var D=H.draw;
@@ -10141,8 +10228,17 @@ function pkWatchState(phaseOverride){
   var reveal=phase==="flight"||phase==="result"||phase==="done"||phase==="ended";
   return{v:1,seq:++pk.watchSeq,ts:Date.now(),
     phase:phase,first:H?H.first:null,
+    /* 爭球全同步給觀賽：Down 準備狀態、Set 哨音倒數（goIn）、兩桿出手、違例與結果 */
     draw:H&&H.draw?{stage:H.draw.stage,winner:H.draw.winner,rule:H.draw.rule,
-      early:H.draw.early,how:H.draw.how,msg:H.draw.msg}:null,
+      early:H.draw.early,how:H.draw.how,msg:H.draw.msg,armId:H.draw.armId||0,
+      readyH:!!H.draw.readyH,readyG:!!H.draw.readyG,
+      pickH:H.draw.pickH||null,pickG:H.draw.pickG||null,
+      earlyH:!!H.draw.earlyH,earlyG:!!H.draw.earlyG,
+      grabH:typeof H.draw.grabH==="number"?H.draw.grabH:null,
+      grabG:typeof H.draw.grabG==="number"?H.draw.grabG:null,
+      goIn:H.draw.stage==="armed"
+        ?Math.max(0,Math.round((H.draw.goAt||0)-performance.now()))
+        :H.draw.stage==="go"?0:null}:null,
     shot:H?H.shot:1,scoreH:H?H.scoreH:0,scoreG:H?H.scoreG:0,
     history:H?(H.history||[]):[],
     goalie:reveal&&H?H.goalie:{x:.5,y:.5},
@@ -10160,15 +10256,20 @@ function pkWatchPublish(force,phaseOverride){
   if(!clients.length)return;
   var now=performance.now();
   if(!force&&now-pk.watchLastPub<120)return; /* 球飛行約每 120ms 更新一次 */
-  if(pk.watchBusy&&phaseOverride!=="ended")return;
+  if(pk.watchBusy&&phaseOverride!=="ended"){pk.watchPubPending=true;return} /* 加密中又有新狀態：排隊補發最新版，不丟棄 */
   pk.watchLastPub=now;pk.watchBusy=true;
   var gen=pk.gen,topic=pk.watchTopicBase+"watch";
   pkWatchSeal(pkWatchState(phaseOverride),pk.watchCode).then(function(sealed){
     pk.watchBusy=false;
-    if(gen!==pk.gen&&phaseOverride!=="ended")return;
-    clients.forEach(function(c){
-      try{c.publish(topic,sealed,{qos:1})}catch(e){}});
-  }).catch(function(){pk.watchBusy=false});
+    if(gen===pk.gen||phaseOverride==="ended"){
+      clients.forEach(function(c){
+        try{c.publish(topic,sealed,{qos:1})}catch(e){}});
+    }
+    if(pk.watchPubPending){pk.watchPubPending=false;
+      if(gen===pk.gen)pkWatchPublish(true)}
+  }).catch(function(){pk.watchBusy=false;
+    if(pk.watchPubPending){pk.watchPubPending=false;
+      if(gen===pk.gen)pkWatchPublish(true)}});
 }
 /* 觀賽端狀態 */
 var watch={code:"",clients:[],lastSeq:0,lastSeen:0,enteredAt:0,
@@ -10193,6 +10294,98 @@ function watchDots(el,team,history){
   }
   el.innerHTML=html;
 }
+/* 觀賽爭球動畫：與選手同一套兩桿場景，依廣播狀態同步
+   Down 就位（誰準備好）→ Set 靜止 → 哨音「搶球！」兩桿撥球 →
+   先出手那支桿帶球／提早動違例 → 結果球進贏家 pocket。
+   哨音時刻用廣播的 goIn 在觀賽端排程，與選手同一時機響（去重：同一 armId 只響一次）。 */
+function watchDrawStop(){
+  clearTimeout(watch._drawTimer);watch._drawTimer=null;
+}
+function watchDrawGo(armId){
+  if(watch._drawGoArm===armId&&watch._drawGoShown)return;
+  watch._drawGoArm=armId;watch._drawGoShown=true;
+  var ov=$("#watch-draw");if(!ov||ov.hidden)return;
+  ov.classList.add("go");
+  $("#watch-draw-signal").textContent="搶球！";
+  sndWhistle();
+}
+function watchDrawRender(s,nameH,nameG){
+  var ov=$("#watch-draw");if(!ov)return;
+  var D=s.phase==="draw"?s.draw:null;
+  if(!D||typeof D!=="object"){
+    ov.hidden=true;
+    ov.classList.remove("go","done","win-host","win-guest","rule-men",
+      "violation","early-host","early-guest","grab-host","grab-guest");
+    watchDrawStop();watch._drawArmId=null;watch._drawGoShown=false;
+    return;
+  }
+  var men=D.rule==="men",armId=D.armId||0;
+  var earlyH=!!D.earlyH,earlyG=!!D.earlyG;
+  var violated=(earlyH||earlyG)&&(D.stage==="armed"||D.stage==="go");
+  ov.hidden=false;
+  pkApplyColorVars(ov,s.colorH,s.colorG); /* 桿身與選手同色、桿頭白色（同選手畫面） */
+  ov.classList.toggle("rule-men",men);
+  $("#watch-draw-title").innerHTML=(men?"男子地面爭球":"女子空中爭球")+" <span>DRAW</span>";
+  var chipH=$("#watch-draw-name-h"),chipG=$("#watch-draw-name-g");
+  chipH.textContent=nameH;chipG.textContent=nameG;
+  chipH.classList.toggle("not-ready",D.stage==="ready"&&D.readyH===false);
+  chipG.classList.toggle("not-ready",D.stage==="ready"&&D.readyG===false);
+  /* 哨音排程：進入 armed 且是新一輪才排；重發賽況（每 2 秒）不重排、不重響 */
+  if(D.stage==="ready"){
+    watchDrawStop();watch._drawArmId=null;watch._drawGoShown=false;
+  }else if(D.stage==="armed"&&armId!==watch._drawArmId){
+    watch._drawArmId=armId;watch._drawGoShown=false;
+    watchDrawStop();
+    if(typeof D.goIn==="number"){
+      var wait=Math.max(0,Math.min(5000,D.goIn));
+      watch._drawTimer=setTimeout(function(){
+        var cur=watch.state;
+        if(cur&&cur.phase==="draw"&&cur.draw&&(cur.draw.armId||0)===armId
+          &&(cur.draw.stage==="armed"||cur.draw.stage==="go")
+          &&!cur.draw.earlyH&&!cur.draw.earlyG)watchDrawGo(armId);
+      },wait);
+    }
+  }
+  if(violated||D.stage==="done")watchDrawStop(); /* 違例／結果出來就不再響哨音 */
+  var goShown=watch._drawGoShown&&watch._drawArmId===armId;
+  if(D.stage==="go"&&!violated&&!goShown){
+    /* go 廣播先到（或晚進場直接看到搶球）：立刻撥球＋哨音，排程取消不重響 */
+    watchDrawStop();watch._drawArmId=armId;watchDrawGo(armId);goShown=true;
+  }
+  ov.classList.toggle("go",!!goShown&&D.stage!=="done"&&!violated);
+  ov.classList.toggle("done",D.stage==="done");
+  ov.classList.toggle("win-host",D.stage==="done"&&D.winner==="host");
+  ov.classList.toggle("win-guest",D.stage==="done"&&D.winner==="guest");
+  ov.classList.toggle("violation",violated);
+  ov.classList.toggle("early-host",violated&&earlyH);
+  ov.classList.toggle("early-guest",violated&&earlyG);
+  var grabH=typeof D.grabH==="number",grabG=typeof D.grabG==="number";
+  ov.classList.toggle("grab-host",!!goShown&&grabH&&D.stage!=="done"&&!violated);
+  ov.classList.toggle("grab-guest",!!goShown&&grabG&&D.stage!=="done"&&!violated);
+  var signal=$("#watch-draw-signal"),hint=$("#watch-draw-hint");
+  if(D.stage==="done"){
+    signal.textContent=(D.winner==="host"?nameH:nameG)+"先攻！";
+    hint.textContent=D.msg||"";
+  }else if(violated){
+    signal.textContent="違例！";
+    hint.textContent=(earlyH&&earlyG?"兩人都提早動了"
+      :(earlyH?nameH:nameG)+"提早動了")+"，Set 後哨音前先動判違例，球權給對方…";
+  }else if(goShown){
+    signal.textContent="搶球！";
+    hint.textContent=grabH&&!grabG?nameH+"已出手，等判定…"
+      :grabG&&!grabH?nameG+"已出手，等判定…"
+      :men?"哨音響起，兩桿貼地夾球撥球！":"哨音響起，兩桿向上撥球！";
+  }else if(D.stage==="armed"||D.stage==="go"){
+    signal.textContent="Set 靜止";
+    hint.textContent=D.msg||(men?"桿頭垂直地面、背面相對夾球，靜止等哨音…"
+      :"背面對背面夾球，靜止等哨音…");
+  }else{
+    signal.textContent=men?"Down 就位":"就位放球";
+    hint.textContent=D.msg||(nameH+(D.readyH?"已準備":"準備中")+"・"
+      +nameG+(D.readyG?"已準備":"準備中")
+      +(men?"。Down 就位後 Set 靜止等哨音。":"。就位放球後 Set 靜止等哨音。"));
+  }
+}
 function watchRender(s){
   s.shot=Math.max(1,parseInt(s.shot,10)||1);
   s.scoreH=Math.max(0,parseInt(s.scoreH,10)||0);
@@ -10211,6 +10404,7 @@ function watchRender(s){
   pkApplyColorVars($("#watch-screen"),s.colorH,s.colorG);
   $("#watch-name-h").textContent=nameH;
   $("#watch-name-g").textContent=nameG;
+  watchDrawRender(s,nameH,nameG); /* 爭球階段蓋上兩桿動畫，非爭球自動隱藏 */
   var shooter=pkShooterOf(s.shot,s.first),shooterName=shooter==="host"?nameH:nameG;
   var keeperName=shooter==="host"?nameG:nameH;
   function scoreText(){return nameH+" "+s.scoreH+" : "+s.scoreG+" "+nameG}
@@ -10316,13 +10510,14 @@ function watchRender(s){
       phase.textContent="爭球結果（"+pkDrawRuleLabel(D.rule)+"）："+drawWinner+"先攻";
       phase.style.color=pkColorById(D.winner==="host"?s.colorH:s.colorG).light;
       sub.textContent=D.msg||"";
-      setBanner(drawWinner+"先攻！");
+      /* 結果由爭球動畫呈現（球進贏家 pocket），不再用橫幅蓋住 */
     }else{
       setRoles("爭球中","","爭球中","");
       phase.textContent="中圈爭球（Draw）・"+pkDrawRuleLabel(D.rule);
-      sub.textContent=D.stage==="armed"||D.stage==="go"
-        ?(D.rule==="men"?"地面爭球，桿頭貼地夾球，Set 靜止聽哨音撥球…"
-          :"空中背面對背面夾球，Set 靜止聽哨音向上撥球…")
+      sub.textContent=(D.earlyH||D.earlyG)&&(D.stage==="armed"||D.stage==="go")
+        ?"提早動了，違例！球權給對方…"
+        :D.stage==="go"?"搶球！兩桿撥球中…"
+        :D.stage==="armed"?"Set 靜止，等哨音…"
         :(D.rule==="men"?"Down 就位，兩位參賽者準備爭球，也可以自由選擇先後。":"就位放球，兩位參賽者準備爭球，也可以自由選擇先後。");
     }
     watchSetLive("ok","直播中");
@@ -10394,6 +10589,7 @@ function watchRender(s){
   }else watch._shareKey=null;
 }
 function watchCleanup(){
+  watchDrawStop();watch._drawArmId=null;watch._drawGoShown=false;
   watch.gen++;
   watch.clients.forEach(function(c){try{c.end(true)}catch(e){}});
   watch.clients=[];
