@@ -4351,8 +4351,11 @@ function copyShareText(){
 $("#share-go").addEventListener("click",function(){
   if(!shareNative){downloadShare();return}
   if(!shareFile){toast("成績卡還在產生，再按一次");return}
+  /* 連結只放 text 裡一次（shareText 已含）：再傳 url 欄位，LINE 會把
+     url 接在文字後面，連結就重複兩次。PK 邀請／觀賽分享的 text 不含
+     連結、只靠 url 欄位帶一次，維持原樣。 */
   navigator.share({files:[shareFile],title:"來玩袋棍球 Let's Lacrosse",
-    text:shareText(),url:publicGameUrl()})
+    text:shareText()})
     .then(function(){closeShareSheet()})
     .catch(function(err){
       if(err&&err.name==="AbortError")return; /* 使用者取消，留在預覽 */
