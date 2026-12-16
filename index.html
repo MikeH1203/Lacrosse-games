@@ -1808,14 +1808,21 @@ body.watch-on .bottom-nav{display:none}
 .pk-lobby:has(#pk-setup:not([hidden])) .pk-ctrl-row,
 .pk-lobby:has(#pk-setup:not([hidden])) #pk-ctrl-hint{display:none}
 .pk-room{gap:10px;margin-top:12px}
-.pk-invite-head{justify-content:center}
+.pk-invite-head{justify-content:center;gap:16px}
 .pk-invite-head span{font-weight:900;color:var(--muted)}
+.pk-qr-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 0 auto}
+.pk-qr-cap{font-size:13px;color:var(--green)!important}
+.pk-invite-side{display:flex;flex-direction:column;gap:9px;align-items:flex-start;min-width:0}
+.pk-code-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #pk-start{width:100%;padding:14px 18px;font-size:17px}
-.pk-invite-box{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 #pk-invite-qr{width:132px;height:132px;margin:0}
 #pk-invite-link{display:none}
-.pk-invite-btns{display:flex;flex-direction:column;gap:8px}
-.pk-invite-btns .btn{min-width:150px}
+.pk-invite-btns{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:420px){
+  #pk-invite-qr{width:112px;height:112px}
+  .pk-invite-head{gap:12px}
+  .pk-room b{font-size:22px}
+}
 .pk-members{justify-content:center;margin-top:0}
 .pk-room-secondary{justify-content:center}
 .pk-room-secondary .btn{color:var(--muted)}
@@ -2460,7 +2467,8 @@ body.watch-on .bottom-nav{display:none}
           <p><b>握法：</b>右手握手機下半部、手機直立螢幕朝自己、上端是桿頭，左手輔助可選。校正和射門、守門、運球、射門對決都用這個握法，不要換。</p>
           <p><b>方向：</b>手機往右十字往右、往左往左、抬高往上、壓低往下，同方向不相反；裝置感應正負號相反會在方向測試自動補償。方向測試還會記住你四個方向舒服的最大角度，自動配好每個方向的靈敏度，傾多少十字就走多少，不用拚命傾到底。</p>
           <p><b>反向開關：</b>覺得方向相反就打開，例如往右傾十字卻往左，開「左右反向」馬上對調；校正中途也能切換，不用重校，三模式共用。</p>
-          <p><b>敏感度：</b>預設中低，十字移動較穩、容易停在角落附近；覺得要傾很多才動，再往右調高。</p>
+          <p><b>敏感度：</b>預設中低，十字移動較穩、容易停在角落附近；覺得要傾很多才動，再往右調高。爭球門檻只跟著微調，不會變得神經質。</p>
+          <p><b>爭球動作：</b>女子哨音響起整支手機<b>往上揮</b>（像把球往上撥）；男子哨音響起先<b>往下壓</b>、壓住（畫面會提示）再<b>往上撥回來</b>。輕揮就好、不用甩，手抖和小晃動不算，Set 後提早撥才判違例。</p>
         </div></details>
       </div>
       <div class="calib-dots" aria-hidden="true">
@@ -2486,7 +2494,7 @@ body.watch-on .bottom-nav{display:none}
         <path d="M62 122h34M62 134h30" stroke="rgba(11,42,63,.45)" stroke-width="3" stroke-linecap="round"/>
       </svg>
           <p class="calib-big">右手握住手機下半部</p>
-          <p class="calib-sub">手機直立、螢幕朝自己，<b>手機上端就是桿頭</b>。握緊就好，不要甩。</p>
+          <p class="calib-sub">手機直立、螢幕朝自己，<b>手機上端就是桿頭</b>。握緊就好，不要甩。爭球也用這個握法：女子往上揮、男子先往下壓再往上撥。</p>
         </section>
         <section class="calib-step" data-cstep="2">
           <div class="ring-wrap" aria-hidden="true">
@@ -2506,7 +2514,7 @@ body.watch-on .bottom-nav{display:none}
         </section>
         <section class="calib-step" data-cstep="4">
           <p class="calib-big">設定（可跳過）</p>
-          <p class="calib-sub">預設<b>同方向、敏感度中低</b>，不用改也可以直接開始。覺得方向相反或太鈍，再調下面。</p>
+          <p class="calib-sub">預設<b>同方向、敏感度中低</b>，不用改也可以直接開始。爭球輕揮就好，小晃動不算；覺得方向相反或太鈍，再調下面。</p>
           <div class="calib-settings">
             <div class="invert-row">
               <button type="button" class="invert-toggle" id="invert-x" aria-pressed="false">
@@ -2825,7 +2833,7 @@ body.watch-on .bottom-nav{display:none}
               <button type="button" class="pk-rule-btn" data-rule="men" aria-pressed="false">男子規則</button>
             </div>
           </div>
-          <p class="pk-note" id="pk-rule-hint">女子空中爭球：桿頭背面對背面夾球，哨音向上撥球。點按向上滑、體感向上揮桿。就位後裁判放球喊 Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）</p>
+          <p class="pk-note" id="pk-rule-hint">女子空中爭球：桿頭背面對背面夾球，哨音向上撥球。點按向上滑、體感整支手機往上揮。就位後裁判放球喊 Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）</p>
           <div class="pk-name-row">
             <label for="pk-my-name">代號</label>
             <input id="pk-my-name" class="pk-name-input" type="text" maxlength="10"
@@ -2856,8 +2864,20 @@ body.watch-on .bottom-nav{display:none}
           </div>
           <div class="pk-room" id="pk-room" hidden>
             <div class="pk-invite-head">
-              <span>球場碼</span><b class="num" id="pk-room-code"></b>
-              <button class="btn ghost pk-small" id="pk-copy-code" type="button">複製球場碼</button>
+              <div class="pk-qr-wrap">
+                <canvas id="pk-invite-qr" width="180" height="180" hidden role="img" aria-label="進場邀請 QR code，掃描後進同一個球場選參賽或觀賽"></canvas>
+                <span class="pk-qr-cap">掃 QR 直接進場</span>
+              </div>
+              <div class="pk-invite-side">
+                <div class="pk-code-row">
+                  <span>球場碼</span><b class="num" id="pk-room-code"></b>
+                </div>
+                <div class="pk-invite-btns">
+                  <button class="btn green pk-small" id="pk-share-invite" type="button">分享邀請</button>
+                  <button class="btn ghost pk-small" id="pk-copy-code" type="button">複製球場碼</button>
+                  <button class="btn ghost pk-small" id="pk-copy-link" type="button">複製邀請連結</button>
+                </div>
+              </div>
             </div>
             <div class="pk-slots" role="group" aria-label="選擇參賽或觀賽">
               <button type="button" class="pk-slot" data-role="play" aria-pressed="false">
@@ -2871,13 +2891,6 @@ body.watch-on .bottom-nav{display:none}
             </div>
             <p class="pk-note pk-invite-note" id="pk-room-hint">選參賽或觀賽。</p>
             <button class="btn" id="pk-start" type="button" hidden disabled>開始比賽</button>
-            <div class="pk-invite-box">
-              <canvas id="pk-invite-qr" width="180" height="180" hidden role="img" aria-label="進場邀請 QR code，掃描後進同一個球場選參賽或觀賽"></canvas>
-              <div class="pk-invite-btns">
-                <button class="btn green pk-small" id="pk-share-invite" type="button">分享邀請</button>
-                <button class="btn ghost pk-small" id="pk-copy-link" type="button">複製邀請連結</button>
-              </div>
-            </div>
             <p class="pk-invite-link" id="pk-invite-link"></p>
             <div class="pk-members" id="pk-members"></div>
             <div class="pk-actions pk-room-secondary">
@@ -2891,7 +2904,7 @@ body.watch-on .bottom-nav{display:none}
             <ul>
               <li><b>開賽：</b>一人開始射門對決（開賽者先參賽），分享邀請或 QR；大家進場後選「參賽」或「觀賽」。</li>
               <li><b>上場：</b>參賽兩人滿額，第三人起觀賽，觀賽不限人數。</li>
-              <li><b>中圈爭球（Draw）決定先攻（遊戲簡化呈現）：</b>創建比賽的人選「女子規則」或「男子規則」，觀賽同步顯示所選規則。<b>女子空中爭球：</b>桿頭背面對背面、右側牆向下、球夾在桿頭上半部，哨音向上撥球；點按向上滑、體感向上揮桿。<b>男子地面爭球：</b>桿與手套貼地、桿頭垂直地面、背面相對夾球，哨音夾球撥球；點按快速點／向自己方向滑、體感向下壓桿後撥。裁判用語：<b>Down＝就位</b>（男子裁判喊 Down 就位；女子就位後裁判放球），<b>Set＝靜止等哨音</b>，哨音響起搶球。男女都一樣：Set 後靜止，哨音前先動判違例、球權給對方（畫面顯示「提早動了，違例！對方先攻」）；兩人都違例或判不出來，重新爭球。也可以<b>自由選擇先後</b>：兩人同意同一人先攻，就跳過爭球直接開打。</li>
+              <li><b>中圈爭球（Draw）決定先攻（遊戲簡化呈現）：</b>創建比賽的人選「女子規則」或「男子規則」，觀賽同步顯示所選規則。<b>女子空中爭球：</b>桿頭背面對背面、右側牆向下、球夾在桿頭上半部，哨音向上撥球；點按向上滑、體感整支手機往上揮。<b>男子地面爭球：</b>桿與手套貼地、桿頭垂直地面、背面相對夾球，哨音夾球撥球；點按快速點／向自己方向滑、體感先整支手機往下壓、再往上撥回來（壓住畫面會提示）。裁判用語：<b>Down＝就位</b>（男子裁判喊 Down 就位；女子就位後裁判放球），<b>Set＝靜止等哨音</b>，哨音響起搶球。男女都一樣：Set 後靜止，哨音前先動判違例、球權給對方（畫面顯示「提早動了，違例！對方先攻」）；兩人都違例或判不出來，重新爭球。也可以<b>自由選擇先後</b>：兩人同意同一人先攻，就跳過爭球直接開打。</li>
               <li><b>每球交換攻守</b>（遊戲對決規則），視角跟著換：射門看球門，守門是第一人稱看射手。</li>
               <li><b>體感</b>要先校正完成才能開始比賽；點按直接就緒，觀賽不擋開始。爭球是遊戲簡化呈現：正式 Sixes 每節開始在中圈爭球，男女方式不同（女子空中、男子地面），進球後不爭球、由守門員快速重啟。</li>
               <li><b>代號與顏色：</b>填代號時選你的顏色，爭球桿、代號標籤、比分、結算與分享卡都用同一色；兩人選同色會自動錯開區分。沒辦法使用的代號要換一個才能開始或進場。</li>
@@ -5986,7 +5999,8 @@ $("#calib-play").addEventListener("click",function(){
   }
   if($("#screen-challenge").dataset.tab==="draw"){
     dsSyncSetup();
-    toast("體感校正完成：聽哨音揮桿搶球");
+    toast(ds.rule==="men"?"體感校正完成：哨音先往下壓、再往上撥"
+      :"體感校正完成：哨音整支手機往上揮");
     return;
   }
   if(playMode==="cradle")$("#cradle-start").click();
@@ -6359,6 +6373,85 @@ window.addEventListener("deviceorientation",function(e){
                    y:pkClamp(.5+relBeta()*1.7*sensGain()/100,.14,.86)});
   }
 });
+/* ---------- 爭球體感判定（單人挑戰＋射門對決共用）----------
+   舊版只看單一瞬間峰值（總量>13 且上下分量>7.5），揮得輕一點完全沒反應、
+   揮的方向斜一點就漏判，而且沒套校正學到的加速度正負號（accelSign），
+   回報相反的裝置上下會反過來。新版改看「方向衝量」：把上下分量平滑後
+   累積一段時間，輕揮、斜揮都算；死區＋快速洩漏讓手抖與小晃動累積不起來，
+   不會太敏感。反應時間以動作起點（分量首次越過死區）計，不因累積判定變慢。
+   女子：哨音整支手機往上揮。男子：哨音先往下壓（壓住有提示），再往上撥
+   （往自己方向撥也算）；壓的動作沒被抓到時，很明確的大撥仍算，不白揮。 */
+function drawMotionNew(){
+  return{lastT:0,upF:0,pullF:0,pressedAt:0,pressOnset:0,coolUntil:0,hintAt:-9999,
+    up:{imp:0,onset:0},down:{imp:0,onset:0},pull:{imp:0,onset:0}};
+}
+function drawChanFeed(ch,val,dead,dt,now){
+  if(val>dead){
+    if(!ch.imp)ch.onset=now-35; /* 平滑濾波延遲補償：起點接近實際開始動的時刻 */
+    ch.imp+=(val-dead)*dt/1000;
+  }else{
+    ch.imp=Math.max(0,ch.imp-dt/1000*2.4); /* 洩漏比累積快：斷續小晃動歸零 */
+    if(!ch.imp)ch.onset=0;
+  }
+}
+function drawMotionFeed(st,ax,ay,az,rule,go,now){
+  if(now<st.coolUntil)return null;
+  var dt=st.lastT?clampNum(now-st.lastT,1,50):16;
+  if(st.lastT&&now-st.lastT>300){ /* 訊號中斷過：舊衝量不跨段累積 */
+    st.up.imp=st.down.imp=st.pull.imp=0;st.upF=st.pullF=0;
+  }
+  st.lastT=now;
+  /* 上下判讀套 accelSign＋上下反向，與射門揮向同一套校正補償 */
+  var u=ay*calib.accelSign*(invertY?-1:1);
+  var pull=az*calib.accelSign; /* 往自己方向撥：螢幕法線朝自己 */
+  var mag=Math.hypot(ax,ay,az);
+  /* 方向不要求正上：斜揮只打折不漏判；純橫移不會冒充上下 */
+  if(Math.abs(u)<mag*0.32)u*=0.4;
+  if(Math.abs(pull)<mag*0.32)pull*=0.4;
+  var aF=1-Math.exp(-dt/40); /* 平滑掉單點尖峰，判定不被一瞬間雜訊觸發 */
+  st.upF+=(u-st.upF)*aF;
+  st.pullF+=(pull-st.pullF)*aF;
+  var dead=clampNum(2.2+calib.noise,2.6,4.2); /* 死區：手抖與握姿微調不算 */
+  var k=clampNum(1.12-sensVal/250,0.8,1.12); /* 敏感度只微調門檻，預設中低最穩 */
+  drawChanFeed(st.up,st.upF,dead,dt,now);
+  drawChanFeed(st.down,-st.upF,dead,dt,now);
+  drawChanFeed(st.pull,st.pullF,dead,dt,now);
+  var flick=st.up.imp>=0.15*k||(st.upF>=6.5*k&&st.up.imp>=0.08*k);
+  if(rule!=="men"){
+    if(flick){st.coolUntil=now+700;return{type:"attempt",at:st.up.onset||now}}
+    return null;
+  }
+  /* 男子地面：①壓 ②撥 */
+  if(st.pressedAt&&now-st.pressedAt>1400){st.pressedAt=0;st.pressOnset=0}
+  var press=st.down.imp>=0.11*k||(st.upF<=-4.8*k&&st.down.imp>=0.05*k);
+  if(press){
+    var pOnset=st.down.onset||now;
+    st.down.imp=0;st.down.onset=0;
+    if(go&&!st.pressedAt){
+      st.pressedAt=now;st.pressOnset=pOnset;
+      return{type:"pressed"};
+    }
+    return null; /* 哨音前壓不判違例、也不算數，哨音後重新壓 */
+  }
+  var pullFlick=st.pull.imp>=0.18*k||(st.pullF>=6.5*k&&st.pull.imp>=0.1*k);
+  if(flick||(go&&st.pressedAt&&pullFlick)){
+    if(!go){ /* 哨音前就往上撥＝提早動 */
+      if(flick){st.coolUntil=now+700;return{type:"attempt",at:st.up.onset||now}}
+      return null;
+    }
+    if(st.pressedAt){
+      var at=st.pressOnset||st.up.onset||now; /* 反應時間從壓桿起點算 */
+      st.pressedAt=0;st.pressOnset=0;st.coolUntil=now+700;
+      return{type:"attempt",at:at};
+    }
+    /* 沒抓到壓桿但撥得很明確：照算，不讓玩家白揮；輕撥先提示補壓 */
+    if(st.upF>=9.5*k||st.up.imp>=0.6*k){
+      st.coolUntil=now+700;return{type:"attempt",at:st.up.onset||now};
+    }
+    if(now-st.hintAt>900){st.hintAt=now;return{type:"needPress"}}
+  }
+  return null;
+}
 window.addEventListener("devicemotion",function(e){
   if(controlMode!=="motion")return;
   motionSeen=true;
@@ -6409,8 +6502,8 @@ window.addEventListener("devicemotion",function(e){
     }
     return;
   }
-  /* 爭球挑戰（單人）體感：同射門對決爭球判讀——女子向上揮桿、男子先壓桿後撥，
-     哨音前揮＝違例（判定在 dsAttempt） */
+  /* 爭球挑戰（單人）體感：共用 drawMotionFeed——女子往上揮、男子先壓後撥，
+     哨音前撥＝違例（判定在 dsAttempt，反應時間以動作起點計） */
   if(typeof ds!=="undefined"&&ds.playing&&controlMode==="motion"&&calib.done
     &&(ds.stage==="armed"||ds.stage==="go")){
     var sa=e.acceleration,sax,say,saz;
@@ -6420,21 +6513,19 @@ window.addEventListener("devicemotion",function(e){
       if(!sg||sg.x===null)return;
       sax=sg.x-calib.ax;say=sg.y-calib.ay;saz=sg.z-calib.az;
     }
-    var smag=Math.max(0,Math.hypot(sax,say,saz)-calib.noise*1.5);
-    var sup=say*(invertY?-1:1);
-    var snow=performance.now();
-    if(ds.rule==="men"){
-      if(smag>13&&sup<-7.5&&ds.stage==="go")ds.pressedAt=snow;
-      else if(smag>13&&sup>7.5&&snow-ds.lastSwingAt>700
-        &&(ds.stage!=="go"||snow-ds.pressedAt<900)){
-        ds.lastSwingAt=snow;ds.pressedAt=0;dsAttempt();
-      }
-    }else if(smag>13&&sup>7.5&&snow-ds.lastSwingAt>700){
-      ds.lastSwingAt=snow;dsAttempt();
-    }
+    if(!ds.motion)ds.motion=drawMotionNew();
+    var sev=drawMotionFeed(ds.motion,sax,say,saz,ds.rule,ds.stage==="go",
+      performance.now());
+    if(sev&&sev.type==="pressed"){
+      $("#ds-hint").textContent="壓住了！②馬上往上撥回來（往自己方向撥也可以）。";
+      if(navigator.vibrate)try{navigator.vibrate(25)}catch(err){}
+    }else if(sev&&sev.type==="needPress"){
+      $("#ds-hint").textContent="先①整支手機往下壓，壓住再②往上撥。";
+    }else if(sev&&sev.type==="attempt")dsAttempt(sev.at);
     return;
   }
-  /* 射門對決 爭球體感：哨音響起向上揮桿撈球；哨音前揮＝違例（判定在 pkDrawAttempt） */
+  /* 射門對決 爭球體感：共用 drawMotionFeed——女子往上揮、男子先壓後撥；
+     哨音前撥＝違例（判定在 pkDrawAttempt，反應時間以動作起點計） */
   if(typeof pk!=="undefined"&&pk.mode==="online"&&pk.H&&pk.H.phase==="draw"
     &&controlMode==="motion"&&calib.done
     &&(pk.H.draw.stage==="armed"||pk.H.draw.stage==="go")){
@@ -6445,22 +6536,16 @@ window.addEventListener("devicemotion",function(e){
       if(!dg||dg.x===null)return;
       dax=dg.x-calib.ax;day=dg.y-calib.ay;daz=dg.z-calib.az;
     }
-    var dmag=Math.max(0,Math.hypot(dax,day,daz)-calib.noise*1.5);
-    var up=day*(invertY?-1:1); /* ay 正＝往上揮（同射門揮向判讀） */
-    var dnow=performance.now();
-    if(pk.H.draw.rule==="men"){
-      /* 男子地面爭球體感：哨音後先向下壓桿，再撥球；哨音前撥＝違例 */
-      if(dmag>13&&up<-7.5&&pk.drawLocal.goShown)pk.drawLocal.pressedAt=dnow;
-      else if(dmag>13&&up>7.5&&dnow-pk.drawLocal.lastSwingAt>700
-        &&(!pk.drawLocal.goShown||dnow-pk.drawLocal.pressedAt<900)){
-        pk.drawLocal.lastSwingAt=dnow;pk.drawLocal.pressedAt=0;
-        pkDrawAttempt();
-      }
-    }else if(dmag>13&&up>7.5&&dnow-pk.drawLocal.lastSwingAt>700){
-      /* 女子空中爭球體感：向上揮桿撈球 */
-      pk.drawLocal.lastSwingAt=dnow;
-      pkDrawAttempt();
-    }
+    var DLm=pk.drawLocal;
+    if(!DLm.motion)DLm.motion=drawMotionNew();
+    var dev=drawMotionFeed(DLm.motion,dax,day,daz,pk.H.draw.rule,DLm.goShown,
+      performance.now());
+    if(dev&&dev.type==="pressed"){
+      $("#pk-draw-hint").textContent="壓住了！②馬上往上撥回來（往自己方向撥也可以）。";
+      if(navigator.vibrate)try{navigator.vibrate(25)}catch(err){}
+    }else if(dev&&dev.type==="needPress"){
+      $("#pk-draw-hint").textContent="先①整支手機往下壓，壓住再②往上撥。";
+    }else if(dev&&dev.type==="attempt")pkDrawAttempt(null,dev.at);
     return;
   }
   /* 射門對決 體感射門：傾斜瞄準的角落亮起後，往那邊握緊輕揮出手；
@@ -8048,7 +8133,9 @@ function pkDrawInstruction(rule){
       :"哨音響起，點自己的名字向上滑搶球。")+early;
   if(controlMode==="motion"){
     if(!calib.done)return "體感未校正：先完成校正，或切回點按再爭球。";
-    return pose+(men?"哨音響起，向下壓桿後撥球。":"哨音響起，向上揮桿撈球。")+early;
+    return pose+(men?"哨音響起：①整支手機往下壓，②馬上往上撥回來。"
+      :"哨音響起，整支手機往上揮，像把球往上撥。")
+      +"輕揮就好、小晃動不算。"+early;
   }
   return pose+(men?"哨音響起，快速點球／向自己滑撥球。"
     :"哨音響起，向上滑搶球。")+early;
@@ -8066,7 +8153,7 @@ function pkDrawRender(v){
   ov.hidden=false;
   if(D.stage==="ready"){
     clearTimeout(DL.timer);DL.timer=null;
-    DL.armId=0;DL.whistleAt=0;DL.goShown=false;DL.grabbed=false;
+    DL.armId=0;DL.whistleAt=0;DL.goShown=false;DL.grabbed=false;DL.motion=null;
     ov.classList.remove("go");
   }
   ov.classList.toggle("rule-men",D.rule==="men");
@@ -8076,7 +8163,7 @@ function pkDrawRender(v){
   $("#pk-draw-name-g").textContent=pkNameOf("guest");
   /* 進入 armed：排本機哨音（同一隨機時機，各裝置以自己哨音計時） */
   if(D.stage==="armed"&&D.armId!==DL.armId){
-    DL.armId=D.armId;DL.grabbed=false;DL.goShown=false;
+    DL.armId=D.armId;DL.grabbed=false;DL.goShown=false;DL.motion=drawMotionNew();
     DL.whistleAt=performance.now()+(D.delay||1800);
     clearTimeout(DL.timer);
     DL.timer=setTimeout(function(){pkDrawWhistleFx(D.armId)},D.delay||1800);
@@ -8148,7 +8235,9 @@ function pkDrawAttempt(localSide,atTime){
     :pk.mode==="online"&&pk.H?pk.H.draw:null;
   if(!D||(D.stage!=="armed"&&D.stage!=="go"))return;
   var ms=Math.round((atTime||performance.now())-DL.whistleAt);
-  if(DL.goShown&&ms<1)ms=1; /* 哨音訊號已顯示就不算太早動 */
+  /* 體感反應時間以動作起點計：起點在哨音前 60ms 內算判定誤差、不判違例；
+     更早就開始揮就是提早動，照判違例 */
+  if(DL.goShown&&ms<1&&ms>=-60)ms=1;
   DL.grabbed=true;
   if(pk.mode==="local"){
     if(ms<0)pkLocalDrawDecide(localSide==="host"?"guest":"host","early",localSide);
@@ -8179,8 +8268,9 @@ function dsInstruction(){
   var pose=men?"桿頭垂直地面、背面相對夾球。":"背面對背面夾球。";
   if(controlMode==="motion"){
     if(!calib.done)return pose+"體感未校正：按下方先校正，或切回點按。";
-    return pose+(men?"哨音響起，向下壓桿後撥球。":"哨音響起，向上揮桿撈球。")
-      +"提早動判違例。";
+    return pose+(men?"哨音響起：①整支手機往下壓，②馬上往上撥回來。"
+      :"哨音響起，整支手機往上揮，像把球往上撥。")
+      +"輕揮就好、小晃動不算，提早撥判違例。";
   }
   return pose+(men?"哨音響起，立刻點畫面撥球。":"哨音響起，立刻點畫面搶球。")
     +"提早點判違例。";
@@ -8233,7 +8323,7 @@ function dsStart(){
 function dsNextRound(){
   if(!ds.playing)return;
   ds.round++;
-  ds.stage="armed";ds.pressedAt=0;
+  ds.stage="armed";ds.pressedAt=0;ds.motion=drawMotionNew();
   var ov=$("#ds-draw");
   ov.classList.toggle("rule-men",ds.rule==="men");
   ov.classList.remove("go","done","win-host","win-guest");
@@ -8256,12 +8346,14 @@ function dsNextRound(){
     ds.timeout=setTimeout(function(){dsResolve(null)},DS_TIMEOUT_MS);
   },delay);
 }
-function dsAttempt(){
+function dsAttempt(atTime){
   if(!ds.playing)return;
   if(ds.stage==="armed"){dsResolve(-1);return} /* 哨音前先動＝違例 */
   if(ds.stage!=="go")return;
-  var ms=Math.round(performance.now()-ds.whistleAt);
-  dsResolve(ms<80?-1:ms); /* 快到不合常理＝哨音前就先動了，判違例 */
+  /* 體感以動作起點計反應時間；起點在哨音前 60ms 內算判定誤差、不判違例 */
+  var ms=Math.round((atTime||performance.now())-ds.whistleAt);
+  if(ms<0&&ms>=-60)ms=60;
+  dsResolve(ms<40?-1:ms); /* 快到不合常理＝哨音前就先動了，判違例 */
 }
 function dsResolve(ms){
   if(!ds.playing||(ds.stage!=="armed"&&ds.stage!=="go"))return;
@@ -10504,8 +10596,8 @@ $$(".pk-rule-btn").forEach(function(btn){
       b.setAttribute("aria-pressed",on?"true":"false");
     });
     $("#pk-rule-hint").textContent=pk.drawRule==="men"
-      ?"男子地面爭球：桿頭垂直貼地、背面相對夾球，哨音夾球撥球。點按快速點／向自己滑、體感向下壓桿後撥。裁判喊 Down 就位、Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）"
-      :"女子空中爭球：桿頭背面對背面夾球，哨音向上撥球。點按向上滑、體感向上揮桿。就位後裁判放球喊 Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）";
+      ?"男子地面爭球：桿頭垂直貼地、背面相對夾球，哨音夾球撥球。點按快速點／向自己滑、體感先往下壓再往上撥。裁判喊 Down 就位、Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）"
+      :"女子空中爭球：桿頭背面對背面夾球，哨音向上撥球。點按向上滑、體感整支手機往上揮。就位後裁判放球喊 Set 靜止等哨音。（創建比賽的人選，觀賽同步顯示）";
     if(pkRoomActive()&&pkIsCoordinator())pkPublishRoster();
   });
 });
