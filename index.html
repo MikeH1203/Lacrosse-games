@@ -1388,19 +1388,27 @@ details.fold[open] .rhythm-beats i:nth-child(4){animation-delay:1.95s}
 #screen-challenge[data-tab="draw"] .start-bar{display:none!important}
 #panel-pk{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-/* ===== 爭球挑戰（單人）：選規則＋操作，聽哨音搶球 10 次 ===== */
+/* ===== 爭球挑戰（單人）：選規則＋操作＋對手難度，聽哨音搶球 10 次 ===== */
 #panel-draw{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch;gap:8px;padding-bottom:6px}
 .draw-solo-setup{flex:none;display:flex;align-items:center;justify-content:center;
   gap:8px;flex-wrap:wrap}
 .draw-solo-setup .control-switch{padding:3px}
 .draw-solo-setup .control-switch button{padding:7px 16px;min-height:36px;font-size:14px}
+.draw-diff-group{display:flex;align-items:center;gap:8px}
+.draw-setup-label{font-weight:900;font-size:13.5px;color:var(--muted);white-space:nowrap}
+/* 對手難度選中用金色，同開始條難度語意，與規則／操作的綠色分開 */
+.draw-solo-setup .draw-diff-btn.sel{background:var(--gold);color:#0b2a3f}
 html.no-motion .draw-ctrl-btn[data-ctrl="motion"]{display:none}
 .draw-solo-stage{position:relative;flex:none;margin:0 auto;aspect-ratio:20/21;
   width:min(100%,520px,calc((var(--app-h) - 270px)*.952));min-width:min(240px,100%);
   border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#07253f,#0a3d28);
   box-shadow:0 8px 24px rgba(11,42,63,.13);touch-action:none;
   -webkit-user-select:none;user-select:none}
+@media(max-width:640px){
+  /* 手機設定列折成兩行（規則＋操作／對手難度），舞台預留跟著加高，維持一屏 */
+  .draw-solo-stage{width:min(100%,520px,calc((var(--app-h) - 322px)*.952))}
+}
 #ds-result:empty{display:none}
 #ds-result .result-card{margin:0}
 #screen-challenge .tabs button{padding-left:1px;padding-right:1px}
@@ -3124,8 +3132,9 @@ body.watch-on .bottom-nav{display:none}
       </div>
     </div>
 
-    <!-- 爭球挑戰（單人）：選男子／女子規則與點按／體感，聽哨音搶球 10 次，
-         計成功次數與反應時間，提早動判違例，結算評級稱號＋分享卡。
+    <!-- 爭球挑戰（單人）：選男子／女子規則、點按／體感與對手難度
+         （新手／進階／菁英，成功反應門檻不同），聽哨音搶球 10 次，
+         計成功次數與反應時間，提早動判違例，結算評級稱號＋分享卡標示難度・評級。
          舞台沿用射門對決爭球場景（同一套桿與姿勢），左桿＝你、右桿＝對手。 -->
     <div id="panel-draw" role="tabpanel" aria-label="爭球挑戰" style="display:none">
       <div class="draw-solo-setup">
@@ -3136,6 +3145,14 @@ body.watch-on .bottom-nav{display:none}
         <div class="control-switch" role="group" aria-label="操作方式選擇">
           <button type="button" class="draw-ctrl-btn sel" data-ctrl="tap" aria-pressed="true">點按</button>
           <button type="button" class="draw-ctrl-btn" data-ctrl="motion" aria-pressed="false">體感</button>
+        </div>
+        <div class="draw-diff-group">
+          <span class="draw-setup-label" id="ds-diff-label">對手難度</span>
+          <div class="control-switch" role="group" aria-labelledby="ds-diff-label">
+            <button type="button" class="draw-diff-btn sel" data-diff="rookie" aria-pressed="true" aria-label="新手對手：0.65 秒內搶到算成功">新手</button>
+            <button type="button" class="draw-diff-btn" data-diff="advanced" aria-pressed="false" aria-label="進階對手：0.50 秒內搶到算成功">進階</button>
+            <button type="button" class="draw-diff-btn" data-diff="elite" aria-pressed="false" aria-label="菁英對手：0.38 秒內搶到算成功">菁英</button>
+          </div>
         </div>
       </div>
       <div class="draw-solo-stage" id="ds-stage">
@@ -3192,7 +3209,7 @@ body.watch-on .bottom-nav{display:none}
       </div>
       <div id="ds-result" aria-live="polite"></div>
       <div class="fold-row"><details class="fold"><summary>爭球規則學習點</summary>
-        <p class="scale-note fold-body"><b>正式 Sixes 只在每節開始（與延長賽）於中圈爭球圈爭球（Draw）</b>，進球後不爭球、由守門員快速重啟。<b>女子空中爭球：</b>桿頭背面對背面、右側牆向下、球夾在桿頭上半部，哨音向上撥球。<b>男子地面爭球：</b>桿與手套貼地、桿頭垂直地面、背面相對夾球，哨音夾球撥球。裁判用語：<b>Down＝就位</b>（男子裁判喊 Down；女子就位後裁判放球）、<b>Set＝靜止等哨音</b>，哨音響起搶球；Set 後提早動判違例、球權給對方。本挑戰 10 次與 0.50 秒成功門檻是遊戲設定。</p>
+        <p class="scale-note fold-body"><b>正式 Sixes 只在每節開始（與延長賽）於中圈爭球圈爭球（Draw）</b>，進球後不爭球、由守門員快速重啟。<b>女子空中爭球：</b>桿頭背面對背面、右側牆向下、球夾在桿頭上半部，哨音向上撥球。<b>男子地面爭球：</b>桿與手套貼地、桿頭垂直地面、背面相對夾球，哨音夾球撥球。裁判用語：<b>Down＝就位</b>（男子裁判喊 Down；女子就位後裁判放球）、<b>Set＝靜止等哨音</b>，哨音響起搶球；Set 後提早動判違例、球權給對方。本挑戰 10 次與成功門檻是遊戲設定：對手難度新手 0.65 秒、進階 0.50 秒、菁英 0.38 秒內搶到算成功，評級標準也依難度不同。</p>
       </details></div>
     </div>
 
@@ -4858,6 +4875,7 @@ function setDifficulty(d){
     b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on?"true":"false")});
   $("#sb-diff").textContent=DIFF[d].label;
   $("#cb-diff").textContent=DIFF[d].label;
+  if(typeof ds!=="undefined"&&ds&&typeof dsSyncSetup==="function")dsSyncSetup(); /* 爭球對手難度同一個偏好，兩邊同步 */
   refreshStartOverlay(); /* 開始按鈕文案跟著難度/操作更新 */
   saveProgress();
 }
@@ -8141,11 +8159,21 @@ function pkDrawAttempt(localSide,atTime){
 
 /* ----- 爭球挑戰（單人）：聽哨音搶球 10 次 -----
    左桿＝你、右桿＝對手。裁判用語同正式爭球：Down／就位放球 → Set 靜止 →
-   哨音搶球；Set 後哨音前先動判違例（該次失敗），哨音後 0.50 秒內搶到算成功，
-   超過算被對手搶走。結算依成功次數給評級稱號＋分享卡。 */
-var ds={rule:"women",playing:false,round:0,ok:0,times:[],stage:"idle",
+   哨音搶球；Set 後哨音前先動判違例（該次失敗）。
+   對手難度同其他模式共用偏好（新手／進階／菁英）：成功反應門檻不同，
+   新手 0.65 秒、進階 0.50 秒（原門檻）、菁英 0.38 秒，超過算被對手搶走；
+   評級門檻也依難度不同（越難的對手，同樣成功次數評級越高，同射門／守門）。
+   開打時把難度快照進 ds.diff，本局門檻與結算／分享卡標示不被中途改選影響。 */
+var ds={rule:"women",diff:"rookie",playing:false,round:0,ok:0,times:[],stage:"idle",
   whistleAt:0,timer:null,timeout:null,lastSwingAt:0,pressedAt:0};
-var DS_TOTAL=10,DS_OK_MS=500,DS_TIMEOUT_MS=1400;
+var DS_TOTAL=10,DS_TIMEOUT_MS=1400;
+var DS_DIFF={
+  rookie:{label:"新手",okMs:650,th:[10,8,6]},
+  advanced:{label:"進階",okMs:500,th:[9,7,5]},
+  elite:{label:"菁英",okMs:380,th:[8,6,4]}
+};
+function dsDiffOf(key){return DS_DIFF[key]||DS_DIFF.rookie}
+function dsOkSec(key){return (dsDiffOf(key).okMs/1000).toFixed(2)}
 function dsInstruction(){
   var men=ds.rule==="men";
   var pose=men?"桿頭垂直地面、背面相對夾球。":"背面對背面夾球。";
@@ -8164,6 +8192,9 @@ function dsSyncSetup(){
   $$(".draw-ctrl-btn").forEach(function(b){
     var on=b.dataset.ctrl===controlMode;
     b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on?"true":"false")});
+  $$(".draw-diff-btn").forEach(function(b){
+    var on=b.dataset.diff===difficulty;
+    b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on?"true":"false")});
   if(!ds.playing)dsRenderIdle();
 }
 function dsRenderIdle(){
@@ -8174,7 +8205,8 @@ function dsRenderIdle(){
   $("#ds-title").innerHTML=(ds.rule==="men"?"男子地面爭球":"女子空中爭球")
     +" <span>DRAW</span>";
   $("#ds-vs").innerHTML='<span class="draw-name host">你</span><span class="draw-vs-sep">vs</span>'
-    +'<span class="draw-name guest">對手</span><span class="draw-vs-info">聽哨音搶球・共 '+DS_TOTAL+' 次・0.50 秒內搶到算成功</span>';
+    +'<span class="draw-name guest">對手・'+dsDiffOf(difficulty).label+'</span>'
+    +'<span class="draw-vs-info">共 '+DS_TOTAL+' 次・'+dsOkSec(difficulty)+' 秒內搶到成功</span>';
   $("#ds-signal").textContent=ds.rule==="men"?"Down 就位":"就位放球";
   $("#ds-hint").textContent=dsInstruction();
   var start=$("#ds-start");
@@ -8191,6 +8223,7 @@ function dsStart(){
   if(controlMode==="motion"&&!motionReady){chooseControl("motion",false);return}
   if(controlMode==="motion"&&!calib.done){openCalibration();return}
   dsStop();
+  ds.diff=difficulty; /* 本局對手難度快照：門檻、評級、分享卡都用這一份 */
   ds.playing=true;ds.round=0;ds.ok=0;ds.times=[];
   $("#ds-result").innerHTML="";
   $("#ds-share").hidden=true;
@@ -8206,7 +8239,8 @@ function dsNextRound(){
   ov.classList.remove("go","done","win-host","win-guest");
   $("#ds-title").innerHTML=(ds.rule==="men"?"男子地面爭球":"女子空中爭球")
     +" <span>DRAW</span>";
-  $("#ds-vs").textContent="第 "+ds.round+" / "+DS_TOTAL+" 次・成功 "+ds.ok;
+  $("#ds-vs").textContent="第 "+ds.round+" / "+DS_TOTAL+" 次・成功 "+ds.ok
+    +"・"+dsDiffOf(ds.diff).label+"對手";
   $("#ds-signal").textContent="Set 靜止";
   $("#ds-hint").textContent=dsInstruction();
   var delay=1100+Math.random()*1700;
@@ -8243,18 +8277,20 @@ function dsResolve(ms){
     ov.classList.add("done","win-guest");
     signal.textContent="違例！";
     hint.textContent="提早動了，違例！Set 後靜止，等哨音響起再搶。";
-  }else if(ms<=DS_OK_MS){
+  }else if(ms<=dsDiffOf(ds.diff).okMs){
     ds.ok++;ds.times.push(ms);
     ov.classList.add("done","win-host");
     signal.textContent="搶到了！";
-    hint.textContent="反應 "+(ms/1000).toFixed(2)+" 秒，球進你的桿頭。";
+    hint.textContent="反應 "+(ms/1000).toFixed(2)+" 秒，搶贏"+dsDiffOf(ds.diff).label+"對手，球進你的桿頭。";
   }else{
     ds.times.push(ms);
     ov.classList.add("done","win-guest");
     signal.textContent="慢了一步";
-    hint.textContent="反應 "+(ms/1000).toFixed(2)+" 秒，超過 0.50 秒被對手先搶走。";
+    hint.textContent="反應 "+(ms/1000).toFixed(2)+" 秒，超過 "+dsOkSec(ds.diff)
+      +" 秒被"+dsDiffOf(ds.diff).label+"對手先搶走。";
   }
-  $("#ds-vs").textContent="第 "+ds.round+" / "+DS_TOTAL+" 次・成功 "+ds.ok;
+  $("#ds-vs").textContent="第 "+ds.round+" / "+DS_TOTAL+" 次・成功 "+ds.ok
+    +"・"+dsDiffOf(ds.diff).label+"對手";
   ds.timer=setTimeout(function(){
     if(!ds.playing)return;
     if(ds.round>=DS_TOTAL)dsFinish();
@@ -8264,8 +8300,10 @@ function dsResolve(ms){
 function dsFinish(){
   ds.playing=false;ds.stage="done";
   var ok=ds.ok;
-  var grade=ok>=9?"S":ok>=7?"A":ok>=5?"B":"C";
-  var rank=ok>=9?"中圈霸主":ok>=7?"搶球高手":ok>=5?"反應新星":"爭球學員";
+  var diff=dsDiffOf(ds.diff),th=diff.th; /* 評級標準依對手難度：越難，同次數評級越高 */
+  var grade=ok>=th[0]?"S":ok>=th[1]?"A":ok>=th[2]?"B":"C";
+  var rank=ok>=th[0]?"中圈霸主":ok>=th[1]?"搶球高手":ok>=th[2]?"反應新星":"爭球學員";
+  var diffGrade=diff.label+"・"+grade; /* 結算與分享卡統一標示，如「菁英・S」「進階・A」 */
   var fastest=ds.times.length?Math.min.apply(null,ds.times):null;
   var avg=ds.times.length
     ?Math.round(ds.times.reduce(function(a,b){return a+b},0)/ds.times.length):null;
@@ -8273,35 +8311,36 @@ function dsFinish(){
   var ctrlLabel=controlMode==="motion"?"體感":"點按";
   var ov=$("#ds-draw");
   ov.classList.add("done");
-  ov.classList.toggle("win-host",ok>=5);
-  ov.classList.toggle("win-guest",ok<5);
+  ov.classList.toggle("win-host",ok>=th[2]);
+  ov.classList.toggle("win-guest",ok<th[2]);
   $("#ds-signal").textContent=rank;
-  $("#ds-vs").textContent="成功 "+ok+" / "+DS_TOTAL+" 次";
+  $("#ds-vs").textContent="成功 "+ok+" / "+DS_TOTAL+" 次・"+diffGrade+" 級";
   $("#ds-hint").textContent="挑戰完成，分享成績卡或再挑戰一次。";
   $("#ds-result").innerHTML='<div class="result-card"><h3>爭球 '+DS_TOTAL
     +' 次，成功搶到 '+ok+' 次</h3>'
-    +'<p>'+ruleLabel+'爭球・'+ctrlLabel+'操作'
+    +'<p>'+ruleLabel+'爭球・'+ctrlLabel+'操作・對手難度：<b>'+diff.label
+    +'</b>（'+dsOkSec(ds.diff)+' 秒內搶到算成功）'
     +(fastest!==null?"・最快反應 <b>"+(fastest/1000).toFixed(2)+" 秒</b>":"")
     +(avg!==null?"・平均反應 "+(avg/1000).toFixed(2)+" 秒":"")+'</p>'
-    +'<p>'+(ok>=7?"哨音一響就出手、Set 又忍得住，這正是爭球員最值錢的兩件事：靜止的紀律與第一步的爆發。"
-      :ok>=5?"不錯的反應。訣竅是 Set 後全身放鬆盯著球，哨音一響只做一個動作，不要先想。"
+    +'<p>'+(ok>=th[1]?"哨音一響就出手、Set 又忍得住，這正是爭球員最值錢的兩件事：靜止的紀律與第一步的爆發。"
+      :ok>=th[2]?"不錯的反應。訣竅是 Set 後全身放鬆盯著球，哨音一響只做一個動作，不要先想。"
       :"爭球最難的是忍住不提早動。Set 後靜止、聽哨音再動，成功次數就會上來。")+'</p>'
     +'<span class="rank-badge" style="background:'
-    +pkColorById(pk.myColor).dark+';color:#fff">'+grade+' 級稱號：'+rank+'</span></div>';
-  setLastResult("爭球挑戰・"+ruleLabel,
+    +pkColorById(pk.myColor).dark+';color:#fff">'+diffGrade+' 級稱號：'+rank+'</span></div>';
+  setLastResult("爭球挑戰・"+ruleLabel+"・"+diff.label+"對手",
     "爭球 "+DS_TOTAL+" 次，成功 "+ok+" 次",
     fastest!==null?"最快反應 "+(fastest/1000).toFixed(2)+" 秒":"",
     rank,
     {big:ok,unit:"/ "+DS_TOTAL+" 次",kind:"draw",grade:grade,
      scenario:"我在爭球挑戰拿下『"+rank+"』",
-     share:"我在爭球挑戰拿下『"+rank+"』，成功 "+ok+" / "+DS_TOTAL+" 次"
+     share:"我在爭球挑戰拿下『"+rank+"』（"+diffGrade+" 級），成功 "+ok+" / "+DS_TOTAL+" 次"
        +(fastest!==null?"，最快反應 "+(fastest/1000).toFixed(2)+" 秒":"")
        +"，你能贏我嗎？",
      colorH:dsColorPair().host,colorG:dsColorPair().guest,
      accent:pkColorById(pk.myColor).main,
-     lines:[fastest!==null
+     lines:[diffGrade+" 級・"+(fastest!==null
        ?"最快反應 "+(fastest/1000).toFixed(2)+" 秒（"+ruleLabel+"・"+ctrlLabel+"）"
-       :ruleLabel+"爭球・"+ctrlLabel+"操作"]});
+       :ruleLabel+"爭球・"+ctrlLabel+"操作")]});
   var start=$("#ds-start");
   start.hidden=false;start.textContent="再挑戰一次";
   $("#ds-share").hidden=false;
@@ -8312,6 +8351,12 @@ $$(".draw-rule-btn").forEach(function(b){
   b.addEventListener("click",function(){
     if(ds.playing)return;
     ds.rule=b.dataset.rule;dsSyncSetup();
+  });
+});
+$$(".draw-diff-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(ds.playing)return; /* 本局門檻已快照，開打中不改對手難度 */
+    setDifficulty(b.dataset.diff); /* 共用偏好：其他模式與開始條同步，dsSyncSetup 在內 */
   });
 });
 $$(".draw-ctrl-btn").forEach(function(b){
