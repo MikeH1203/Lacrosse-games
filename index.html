@@ -1541,15 +1541,27 @@ html.no-motion .draw-ctrl-btn[data-ctrl="motion"]{display:none}
 .pk-aim::before,.pk-aim::after{content:"";position:absolute;background:#ffd94d}
 .pk-aim::before{left:50%;top:2px;bottom:2px;width:3px;margin-left:-1.5px}
 .pk-aim::after{top:50%;left:2px;right:2px;height:3px;margin-top:-1.5px}
-/* 最後勝負特效：贏家彩帶＋大字恭喜，輸家安慰再接再厲；不擋下方再戰／離場按鈕 */
+/* 最後勝負特效：贏家彩帶＋大字恭喜，輸家安慰再接再厲；不擋下方再戰／離場按鈕。
+   結束畫面只留三層：恭喜大字（不折行）→ 比分牌（全屏只出現這一次）→ 一句短話。 */
 .pk-result-fx{position:absolute;inset:0;z-index:11;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;padding:20px;pointer-events:none;
-  background:rgba(7,25,45,.45)}
+  align-items:center;justify-content:center;text-align:center;padding:20px 14px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,25,45,.42),rgba(7,25,45,.62))}
 .pk-result-fx[hidden]{display:none}
-.pk-result-fx .fx-big{font-size:clamp(34px,9vw,54px);font-weight:900;line-height:1.2;color:#fff;
-  text-shadow:0 6px 24px rgba(0,0,0,.65);animation:watchPop .45s ease}
-.pk-result-fx .fx-sub{margin-top:10px;font-size:clamp(15px,4vw,19px);font-weight:900;color:#eaf6ef;
-  background:rgba(11,42,63,.72);border-radius:18px;padding:7px 18px;line-height:1.5}
+.pk-result-fx .fx-big{font-size:clamp(28px,7.4vw,42px);font-weight:900;line-height:1.15;color:#fff;
+  white-space:nowrap;max-width:100%;letter-spacing:.01em;
+  text-shadow:0 4px 20px rgba(0,0,0,.65);animation:watchPop .45s ease}
+/* 本地輪流贏家代號較長時自動縮一級，維持一行 */
+.pk-result-fx .fx-big.fx-long{font-size:clamp(21px,5.6vw,32px)}
+.pk-result-fx .fx-score{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:12px;
+  max-width:100%;white-space:nowrap;background:rgba(11,42,63,.78);border-radius:999px;
+  padding:8px 22px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.pk-result-fx .fx-name{font-size:15px;font-weight:900;max-width:27vw;overflow:hidden;
+  text-overflow:ellipsis}
+.pk-result-fx .fx-num{font-family:"Archivo","Noto Sans TC",sans-serif;font-size:32px;
+  font-weight:900;line-height:1;color:#fff;letter-spacing:.04em}
+.pk-result-fx .fx-sub{margin-top:12px;font-size:15px;font-weight:800;color:#eaf6ef;
+  line-height:1.5;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.pk-result-fx .fx-sub:empty{display:none}
 .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:10}
 .confetti i{position:absolute;top:-4%;width:9px;height:14px;border-radius:2px;
   animation-name:confettiFall;animation-timing-function:linear;animation-fill-mode:forwards}
@@ -1578,6 +1590,33 @@ html.no-motion .draw-ctrl-btn[data-ctrl="motion"]{display:none}
 .pk-setup .ctrl-seg-btn.sel{color:#fff}
 #screen-challenge .pk-ctrl-row .control-label{display:inline;font-weight:900;font-size:14.5px}
 .pk-game-actions .control-switch button{padding:6px 14px;min-height:34px;font-size:13.5px}
+/* ===== 射門對決 結束畫面（pk-done）：手機一屏、層級乾淨 =====
+   結束後收起計分列／角色列／球門尺寸／角落鈕（比分只留在舞台比分牌，
+   不再三處重複），省下的高度還給舞台與按鈕；判定訊息只留給螢幕閱讀器播報。
+   按鈕分兩列：主列「再戰一場／分享成績卡」等寬大鈕，
+   次列「點按|體感／觀賽／音效／離場」等分一列，不再擠成一團被底欄切掉。 */
+#pk-game.pk-done{justify-content:center}
+#pk-game.pk-done .scoreboard,#pk-game.pk-done .pk-role-row{display:none}
+#pk-game.pk-done .pk-goal-dim,#pk-game.pk-done .pk-corner{display:none}
+#pk-game.pk-done #pk-msg{position:absolute;width:1px;height:1px;margin:0;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#pk-game.pk-done .pk-stage{width:min(100%,520px,calc((var(--app-h) - 252px)*.952))}
+#pk-game.pk-done .pk-game-actions{width:min(100%,520px);margin:12px auto 0;gap:10px;
+  flex-wrap:wrap;align-items:stretch}
+#pk-game.pk-done #pk-rematch,#pk-game.pk-done #pk-share-result{
+  flex:1 1 calc(50% - 5px);min-width:0;min-height:52px;padding:13px 8px;
+  font-size:16.5px;white-space:nowrap}
+#pk-game.pk-done .pk-game-actions .control-switch{flex:1.45 1 0;min-width:0}
+#pk-game.pk-done .pk-game-actions .control-switch button{flex:1;min-width:0;
+  padding:6px 4px;min-height:42px;font-size:13.5px;white-space:nowrap}
+#pk-game.pk-done #pk-watch-open,#pk-game.pk-done #pk-sound,#pk-game.pk-done #pk-leave{
+  flex:1 1 0;min-width:0;min-height:42px;padding:8px 4px;font-size:13.5px;white-space:nowrap}
+#pk-game.pk-done #pk-reconnect,#pk-game.pk-done #pk-game-local{flex:1 1 100%;order:9}
+@media(max-height:640px){
+  #pk-game.pk-done .pk-stage{width:min(100%,520px,calc((var(--app-h) - 236px)*.952))}
+  #pk-game.pk-done .pk-game-actions{margin-top:9px;gap:8px}
+  #pk-game.pk-done #pk-rematch,#pk-game.pk-done #pk-share-result{min-height:48px;font-size:16px}
+}
 html.no-motion .pk-ctrl-btn[data-ctrl="motion"]{display:none}
 /* 射門對決 面板內部可捲（開賽表單），舞台拖曳不捲頁 */
 #panel-pk,#panel-pk *{touch-action:pan-y;overscroll-behavior:contain;
@@ -1715,6 +1754,15 @@ body.watch-on .bottom-nav{display:none}
 .watch-keeper-label.team-guest,.watch-shooter-label.team-guest{background:var(--guest-dark)}
 .watch-stage[data-phase="waiting"] .watch-corner,
 .watch-stage[data-phase="aim"] .watch-corner{display:none} /* 揭曉前不顯示角落 */
+/* 觀賽結束：中央舞台只留球門與彩帶，不再疊獲勝橫幅／比分／攻守標籤
+   （比分看左右大字、獲勝看下方一行），畫面乾淨不重複 */
+.watch-stage[data-phase="done"] .watch-corner,
+.watch-stage[data-phase="ended"] .watch-corner,
+.watch-stage[data-phase="done"] .watch-keeper-label,
+.watch-stage[data-phase="ended"] .watch-keeper-label,
+.watch-stage[data-phase="done"] .watch-shooter-label,
+.watch-stage[data-phase="ended"] .watch-shooter-label{display:none}
+.watch-sub:empty{display:none}
 .watch-corner.target{background:rgba(255,217,77,.55);border-style:solid;border-color:#ffd94d;
   box-shadow:0 0 0 5px rgba(255,217,77,.35)}
 @media(max-width:760px){
@@ -3080,6 +3128,7 @@ body.watch-on .bottom-nav{display:none}
           <div class="pk-result-fx" id="pk-result-fx" hidden>
             <div class="confetti" id="pk-confetti" aria-hidden="true"></div>
             <div class="fx-big" id="pk-fx-big"></div>
+            <div class="fx-score" id="pk-fx-score"></div>
             <div class="fx-sub" id="pk-fx-sub"></div>
           </div>
           <div class="pk-cover" id="pk-cover" hidden>
@@ -8079,22 +8128,32 @@ function pkResultFx(v){
   if(v.phase!=="done"||!v.winner){fx.hidden=true;return}
   var wasHidden=fx.hidden;
   fx.hidden=false;
-  var score=pkScoreText(v.scoreH,v.scoreG);
-  var loser=v.winner==="host"?"guest":"host";
+  /* 結束畫面三層：恭喜大字一行 → 比分牌（全屏唯一比分）→ 一句短話，
+     不再把比分與恭喜在副標、下方訊息重複出現。 */
   var win,big,sub;
   if(pk.mode==="local"){
     win=true;
-    big="🎉 "+pkNameOf(v.winner)+"獲勝！";
-    sub=score+" · 恭喜"+pkNameOf(v.winner)+"，"+pkNameOf(loser)+"再接再厲，下一場討回來！";
+    big=pkNameOf(v.winner)+"獲勝！";
+    sub="再接再厲，下一場討回來！";
   }else if(v.winner===pk.side){
-    win=true;big="🎉 恭喜你獲勝！";
-    sub=score+" · 恭喜"+pkNameOf(v.winner)+"，"+pkNameOf(loser)+"再接再厲！";
+    win=true;big="恭喜你獲勝！";
+    sub="";
   }else{
     win=false;big="再接再厲";
-    sub=score+" · "+pkNameOf(v.winner)+"獲勝，這次惜敗，下一場討回來！";
+    sub=pkNameOf(v.winner)+"獲勝，下一場討回來！";
   }
-  $("#pk-fx-big").textContent=big;
-  $("#pk-fx-big").style.color=pkColorById(v.winner==="host"?pk.colorH:pk.colorG).light;
+  var bigEl=$("#pk-fx-big");
+  bigEl.textContent=big;
+  bigEl.classList.toggle("fx-long",big.length>8);
+  bigEl.style.color=pkColorById(v.winner==="host"?pk.colorH:pk.colorG).light;
+  var scoreEl=$("#pk-fx-score");scoreEl.innerHTML="";
+  [["fx-name",pkNameOf("host"),pkColorById(pk.colorH).light],
+   ["fx-num",v.scoreH+" : "+v.scoreG,""],
+   ["fx-name",pkNameOf("guest"),pkColorById(pk.colorG).light]].forEach(function(part){
+    var sp=document.createElement("span");sp.className=part[0];
+    sp.textContent=part[1];if(part[2])sp.style.color=part[2];
+    scoreEl.appendChild(sp);
+  });
   $("#pk-fx-sub").textContent=sub;
   if(win&&wasHidden)pkConfetti($("#pk-confetti"));
   if(!win)$("#pk-confetti").innerHTML="";
@@ -8127,6 +8186,8 @@ function pkResultSound(v){
 function pkRender(v){
   pk.lastView=v;
   $("#pk-lobby").hidden=true;$("#pk-game").hidden=false;
+  /* 結束狀態切換專屬版面：收起計分列等重複資訊，按鈕兩列一屏 */
+  $("#pk-game").classList.toggle("pk-done",v.phase==="done"&&!!v.winner);
   pkHideWaitActions();
   if(pk.mode==="local")pkSetConn("local","回合制");
   $("#pk-round").textContent=v.roundLabel;
@@ -10585,15 +10646,12 @@ function watchRender(s){
     watchSetLive("ok","直播中");
   }else if(s.phase==="done"){
     var winnerName=s.winner==="host"?nameH:nameG;
-    var loserName=s.winner==="host"?nameG:nameH;
     setRoles(s.winner==="host"?"獲勝":"惜敗",s.winner==="host"?"shooting":"",
       s.winner==="guest"?"獲勝":"惜敗",s.winner==="guest"?"shooting":"");
-    phase.textContent="🏆 "+winnerName+"獲勝！恭喜贏家，"
-      +loserName+"再接再厲。";
+    /* 結束只宣布一次：下方一行贏家，中央不疊橫幅、比分只看左右大字 */
+    phase.textContent="🏆 "+winnerName+"獲勝！";
     phase.style.color=pkColorById(s.winner==="host"?s.colorH:s.colorG).light;
-    sub.textContent="最終比分 "+scoreText();
-    /* 觀賽顯示誰贏：大字贏家＋比分＋彩帶，與選手兩邊同步 */
-    setBanner("🏆 "+winnerName+"獲勝！");
+    sub.textContent="";
     if(!watch._fxShown){watch._fxShown=true;pkConfetti($("#watch-confetti"))}
     watchSetLive("ended","比賽結束");
   }else{ /* ended */
@@ -10601,9 +10659,9 @@ function watchRender(s){
     if(s.winner==="host"||s.winner==="guest"){
       var endWinner=s.winner==="host"?nameH:nameG;
       phase.textContent="🏆 "+endWinner+"獲勝！";
-      setBanner("🏆 "+endWinner+"獲勝！");
+      phase.style.color=pkColorById(s.winner==="host"?s.colorH:s.colorG).light;
     }else phase.textContent="比賽結束";
-    sub.textContent="參賽者已離場。最終比分 "+scoreText();
+    sub.textContent="參賽者已離場。";
     watchSetLive("ended","比賽結束");
   }
   if(s.phase!=="done"&&s.phase!=="ended"){
