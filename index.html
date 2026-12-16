@@ -1790,7 +1790,8 @@ body.watch-on .bottom-nav{display:none}
 .watch-top .spacer{flex:1}
 .watch-top button{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4);
   border-radius:999px;padding:8px 18px;font-weight:900;font-size:14px;min-height:40px}
-.watch-main{flex:1;min-height:0;display:grid;align-items:center;gap:14px;
+/* flex:1 0 auto：內容比畫面高時整頁捲動，不縮到重疊（手機觀賽曾疊到頂欄） */
+.watch-main{flex:1 0 auto;display:grid;align-items:center;align-content:center;gap:14px;
   grid-template-columns:1fr auto 1fr;grid-template-areas:"home stage guest";
   max-width:1500px;width:100%;margin:0 auto}
 .watch-team{text-align:center;min-width:0}
@@ -1867,9 +1868,26 @@ body.watch-on .bottom-nav{display:none}
 .watch-corner.target{background:rgba(255,217,77,.55);border-style:solid;border-color:#ffd94d;
   box-shadow:0 0 0 5px rgba(255,217,77,.35)}
 @media(max-width:760px){
-  .watch-main{grid-template-columns:1fr 1fr;grid-template-areas:"home guest" "stage stage";align-content:center}
-  .watch-stage{width:min(92vw,50vh)}
-  .watch-score{font-size:clamp(64px,20vw,110px)}
+  /* 手機觀賽一屏排版：頂欄刻意兩列（直播＋球場碼／三顆按鈕等分），
+     比分列與舞台依 dvh 預算縮放，全部不重疊、不用捲就看得到賽況行 */
+  .watch-screen{padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .watch-top{gap:8px}
+  .watch-live{font-size:13px;padding:5px 12px}
+  .watch-code{font-size:13px}
+  .watch-top .spacer{flex:1 1 100%;height:0}
+  .watch-top button{flex:1;padding:7px 8px;font-size:13.5px;min-height:38px;white-space:nowrap}
+  .watch-main{grid-template-columns:1fr 1fr;grid-template-areas:"home guest" "stage stage";
+    gap:10px 8px;padding-top:8px}
+  .watch-team .tname{font-size:clamp(20px,6vw,28px)}
+  .watch-score{font-size:clamp(52px,16vw,84px)}
+  .watch-role{font-size:14px;padding:4px 16px;margin-top:2px}
+  .watch-dots{margin-top:9px;gap:6px}
+  .watch-dot{width:19px;border-width:2px}
+  .watch-stats{margin-top:6px;font-size:13.5px}
+  .watch-stage{width:min(94vw,42vh);width:min(94vw,42dvh)}
+  .watch-bottom{padding-top:8px}
+  .watch-phase{font-size:clamp(19px,5.4vw,26px)}
+  .watch-sub{font-size:14px}
 }
 
 /* ===== 第一批：LINE/FB 提示、射門對決 名字、連線備案 ===== */
@@ -4804,6 +4822,9 @@ function show(name){
     /* 先瞬間捲到頂再鎖定，body top=0，舞台不位移 */
     if(!document.body.classList.contains("game-lock"))scrollTopInstant(0);
     syncScrollLock();
+    /* 進挑戰頁就背景預載信令函式庫：之後點射門對決開賽不用再等下載 */
+    if(window.requestIdleCallback)requestIdleCallback(ensurePkLibs,{timeout:2500});
+    else setTimeout(ensurePkLibs,800);
     maybeShowPkSetup(); /* 停在 射門對決頁籤回來：首次 射門對決 設定同理 */
   }else{
     syncScrollLock(); /* 先解鎖還原位置，再捲到新頁面頂部 */
@@ -5311,10 +5332,19 @@ var pkLibsRequested=false;
 function ensurePkLibs(){
   if(pkLibsRequested||typeof mqtt!=="undefined")return;
   pkLibsRequested=true;
-  var sc=document.createElement("script");
-  sc.src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js";sc.async=true;
-  sc.onerror=function(){pkLibsRequested=false;sc.remove()};
-  document.head.appendChild(sc);
+  /* jsDelivr 在亞洲通常比 unpkg 快，先用它；失敗自動換 unpkg 再試 */
+  var urls=["https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js",
+    "https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"];
+  (function load(i){
+    var sc=document.createElement("script");
+    sc.src=urls[i];sc.async=true;
+    sc.onerror=function(){
+      sc.remove();
+      if(i+1<urls.length)load(i+1);
+      else pkLibsRequested=false; /* 兩邊都失敗：清旗標讓重試入口能再載 */
+    };
+    document.head.appendChild(sc);
+  })(0);
 }
 /* 射門對決 比賽進行中（線上已開球未結束／本機輪流未結束）：切走時提醒，不中斷連線 */
 function pkGameInProgress(){
@@ -7887,6 +7917,7 @@ var pk={mode:null,side:null,pc:null,dc:null,mqtt:null,mqttClients:[],code:"",sid
   started:false,roomState:"idle",coordinatorId:"",homeId:"",guestId:"",
   rosterEpoch:-1,rosterSeq:0,lastRosterAt:0,roomTimer:null,memberCounter:0,
   offerPayload:null,answerPayload:null,lastOfferAt:0,offerMaking:false,seenMids:{},autoWatch:false,
+  pendingIce:[], /* trickle 候選比 offer/answer 先到時排隊 */
   enteredStarted:false,roomEnteredAt:0,
   /* 體感校正把關：peerReady＝對手是否就緒（null＝還沒收到回報，不自動放行） */
   peerReady:null,peerCtrl:null,pendingStart:false,_readyKey:"",readyFallbackTimer:null,
@@ -9656,6 +9687,7 @@ function pkLeave(toLobby,suppressNotify){
   pk.viaMqtt=false;pk.topicBase="";pk.everConnected=false;pk.reconnecting=false;
   pk.connLost=false;pk.pausedAt=0;pk.lastSeen=0;pk.answeredSid="";
   pk.acceptedAnswerSid="";pk.offerPayload=null;pk.answerPayload=null;pk.offerMaking=false;
+  pk.pendingIce=[];
   pk.isCreator=false;pk.creatorId="";pk.myId="";pk.myTeam=null;pk.desiredTeam=null;
   pk.members=[];pk.started=false;pk.roomState="idle";pk.coordinatorId="";
   pk.homeId="";pk.guestId="";pk.rosterEpoch=-1;pk.rosterSeq=0;pk.lastRosterAt=0;
@@ -9769,7 +9801,10 @@ function pkStartReconnect(){
   }
 }
 function pkCreatePC(){
-  var pc=new RTCPeerConnection({iceServers:[
+  /* 免費 STUN 多備幾台（Google＋Cloudflare anycast，台灣連 Cloudflare 通常較近）；
+     不加 TURN。iceCandidatePoolSize 讓候選先預收集，配對時更快送出第一批 */
+  var pc=new RTCPeerConnection({iceCandidatePoolSize:2,iceServers:[
+    {urls:"stun:stun.cloudflare.com:3478"},
     {urls:"stun:stun.l.google.com:19302"},
     {urls:"stun:stun1.l.google.com:19302"}]});
   pk.pc=pc;
@@ -9803,26 +9838,78 @@ function pkWaitIce(pc){
     setTimeout(fin,4500);
   });
 }
-function pkMakeOffer(){
+/* Trickle ICE（免費加速，不加 TURN）：經 MQTT 配對時 SDP 立刻送出、
+   候選邊收集邊逐一送，對方邊收邊連，不再雙方各等收集完（最久 4.5 秒×2）
+   才開始連。收集完成後再補送一次含完整候選的 SDP：舊版對手（不認 ice
+   訊息）與漏收 trickle 的情況都靠它接上。手動 QR 配對沒有信令可 trickle，
+   維持等收集完、把候選全塞進 QR 的原做法。 */
+function pkWireTrickle(pc,onIce,onGathered){
+  pc.onicecandidate=function(e){
+    if(onIce)onIce(e.candidate?e.candidate.toJSON():null)};
+  pc.onicegatheringstatechange=function(){
+    if(pc.iceGatheringState==="complete"&&onGathered&&pc.localDescription)
+      onGathered({type:pc.localDescription.type,sdp:pc.localDescription.sdp})};
+}
+function pkOnRemoteIce(m){
+  var cand=m.candidate||null;
+  if(pk.pc&&pk.pc.remoteDescription&&m.sid===pk.sid){
+    try{pk.pc.addIceCandidate(cand).catch(function(){})}catch(e){}
+    return;
+  }
+  /* 候選比 offer/answer 先到（不同 broker 順序不一）：先排隊，遠端描述設好再補 */
+  pk.pendingIce.push({sid:m.sid,candidate:cand});
+  if(pk.pendingIce.length>80)pk.pendingIce.splice(0,pk.pendingIce.length-80);
+}
+function pkFlushPendingIce(sid){
+  var keep=[];
+  pk.pendingIce.forEach(function(it){
+    if(it.sid===sid&&pk.pc&&pk.pc.remoteDescription){
+      try{pk.pc.addIceCandidate(it.candidate).catch(function(){})}catch(e){}
+    }else if(it.sid===sid)keep.push(it);
+    /* 其他 sid 是舊一輪配對的候選，直接丟掉 */
+  });
+  pk.pendingIce=keep;
+}
+/* trickle 的 SDP 不裸送：等第一個 srflx 候選進 SDP 再送（通常幾百毫秒，
+   最久等 1 秒），其餘候選繼續 trickle。這樣舊版對手（不認 ice 訊息、
+   同 sid 重送又會被擋）光靠 SDP 裡的候選也連得上，新版則照樣快。 */
+function pkTrickleGrace(pc,onIce,onGathered){
+  var resolveGrace;
+  var grace=new Promise(function(r){resolveGrace=r});
+  pkWireTrickle(pc,function(cand){
+    if(onIce)onIce(cand);
+    if(cand&&cand.candidate&&cand.candidate.indexOf(" typ srflx")>=0)
+      resolveGrace();
+  },function(fullSdp){
+    if(onGathered)onGathered(fullSdp);
+    resolveGrace();
+  });
+  setTimeout(resolveGrace,1000);
+  return grace;
+}
+function pkMakeOffer(trickle,onIce,onGathered){
   var pc=pkCreatePC();
+  var grace=trickle?pkTrickleGrace(pc,onIce,onGathered):null;
   pkWireDC(pc.createDataChannel("pk"));
   return pc.createOffer().then(function(o){return pc.setLocalDescription(o)})
-    .then(function(){return pkWaitIce(pc)})
+    .then(function(){return trickle?grace:pkWaitIce(pc)})
     .then(function(){return{v:1,kind:"offer",sid:pk.sid,ts:Date.now(),
       sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}}});
 }
-function pkAcceptOffer(payload){
+function pkAcceptOffer(payload,trickle,onIce,onGathered){
   var pc=pkCreatePC();
+  var grace=trickle?pkTrickleGrace(pc,onIce,onGathered):null;
   pc.ondatachannel=function(e){pkWireDC(e.channel)};
   return pc.setRemoteDescription(payload.sdp)
-    .then(function(){return pc.createAnswer()})
+    .then(function(){pkFlushPendingIce(payload.sid);return pc.createAnswer()})
     .then(function(a){return pc.setLocalDescription(a)})
-    .then(function(){return pkWaitIce(pc)})
+    .then(function(){return trickle?grace:pkWaitIce(pc)})
     .then(function(){return{v:1,kind:"answer",sid:payload.sid,ts:Date.now(),
       sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}}});
 }
 function pkAcceptAnswer(payload){
-  return pk.pc.setRemoteDescription(payload.sdp);
+  return pk.pc.setRemoteDescription(payload.sdp)
+    .then(function(){pkFlushPendingIce(payload.sid)});
 }
 function pkGenCode(){
   var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",out="";
@@ -10171,6 +10258,8 @@ function pkHandleRoomRaw(topic,text){
       if(pk.side==="host"&&pk.started&&m.id===pk.guestId)pkHomeSendOffer(false);
     }else if(m.kind==="offer"){
       if(m.target===pk.myId)pkGuestAcceptOffer(m);
+    }else if(m.kind==="ice"){
+      if(m.target===pk.myId)pkOnRemoteIce(m);
     }else if(m.kind==="answer"){
       if(pk.side==="host"&&m.target===pk.myId&&m.sid===pk.sid
         &&pk.acceptedAnswerSid!==m.sid){
@@ -10709,7 +10798,20 @@ function pkHomeSendOffer(force){
   pk.lastOfferAt=now;pk.offerMaking=true;
   var gen=pk.gen;
   pk.sid=pkRandId();pk.acceptedAnswerSid="";
-  pkMakeOffer().then(function(offer){
+  var sid=pk.sid,guestId=pk.guestId;
+  /* trickle：SDP 先送、候選逐一送；收集完補送完整 SDP（舊版對手/漏收備援） */
+  pkMakeOffer(true,
+    function(cand){
+      if(gen!==pk.gen||pk.everConnected&&!pk.reconnecting)return;
+      pkMqttPublish("lobby",{kind:"ice",from:pk.myId,target:guestId,
+        sid:sid,candidate:cand});
+    },
+    function(fullSdp){
+      if(gen!==pk.gen||pk.sid!==sid||!pk.offerPayload)return;
+      if(pk.everConnected&&!pk.reconnecting)return;
+      pk.offerPayload.sdp=fullSdp;
+      pkMqttPublish("lobby",pk.offerPayload);
+    }).then(function(offer){
     pk.offerMaking=false;
     if(gen!==pk.gen||pk.side!=="host")return;
     pk.offerPayload={kind:"offer",from:pk.myId,target:pk.guestId,
@@ -10737,7 +10839,19 @@ function pkGuestAcceptOffer(m){
   pk.answeredSid=m.sid;pk.sid=m.sid;
   var gen=pk.gen;
   pkSetConn("connecting",pk.reconnecting?"重新連線中…":"連線中…");
-  pkAcceptOffer(m).then(function(ans){
+  var sid=m.sid,homeId=m.from||pk.homeId;
+  pkAcceptOffer(m,true,
+    function(cand){
+      if(gen!==pk.gen||pk.everConnected&&!pk.reconnecting)return;
+      pkMqttPublish("member",{kind:"ice",from:pk.myId,target:homeId,
+        sid:sid,candidate:cand});
+    },
+    function(fullSdp){
+      if(gen!==pk.gen||pk.sid!==sid||!pk.answerPayload)return;
+      if(pk.everConnected&&!pk.reconnecting)return;
+      pk.answerPayload.sdp=fullSdp;
+      pkMqttPublish("member",pk.answerPayload);
+    }).then(function(ans){
     if(gen!==pk.gen)return;
     pk.answerPayload={kind:"answer",from:pk.myId,target:pk.homeId,
       sid:m.sid,sdp:ans.sdp};
