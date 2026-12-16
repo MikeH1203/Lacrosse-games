@@ -2709,7 +2709,7 @@ body.watch-on .bottom-nav{display:none}
       </div>
       <div class="calib-live" id="calib-live" aria-live="polite" style="display:none"></div>
       <div class="calib-row">
-        <button class="btn green" id="calib-next1">握好了，下一步</button>
+        <button class="btn green" id="calib-next1">握好了，下一步直接靜止校正</button>
         <button class="btn green" id="calib-start" style="display:none">開始靜止 2 秒</button>
         <button class="btn ghost" id="calib-again" style="display:none">重新校正</button>
         <button class="btn" id="calib-play" style="display:none">開始遊戲</button>
@@ -6477,19 +6477,28 @@ function calibFail(msg){
   $("#calib-status").textContent=msg+"握緊保持靜止再試，或按上方「改用點按」。";
   pkSyncReadiness();
 }
-$("#calib-next1").addEventListener("click",function(){setCalibStep(2)});
+function cancelCalibTimers(){ /* 校正中改用點按／退回點按：停掉取樣與方向測試計時，不在背景偷跑 */
+  if(calibTimer)clearInterval(calibTimer);
+  if(calibTestTimer)clearTimeout(calibTestTimer);
+  if(calibWrongTimer)clearTimeout(calibWrongTimer);
+  if(calibState==="sampling"||calibState==="test")calibState="idle";
+}
+$("#calib-next1").addEventListener("click",function(){
+  setCalibStep(2);
+  startStillCalibration(); /* 下一步直接開始靜止校正，不用再按一次 */
+});
 $("#calib-wrong").addEventListener("click",function(){
   /* 做錯提示：方向相反就一鍵反向（左右步反左右、上下步反上下），不用重校 */
   if(calibTestStep<2)setInvert("x",!invertX);else setInvert("y",!invertY);
   this.classList.remove("on");
   $("#calib-status").textContent="已反向。再跟著箭頭做一次，十字應該跟著你動了。";
 });
-$("#calib-start").addEventListener("click",function(){
-  if(controlMode!=="motion")return;
+function startStillCalibration(){
+  if(controlMode!=="motion"||calibState==="sampling")return;
   calibState="sampling";
   calibSampleStart=performance.now(); /* 前 350ms 是按按鈕的晃動，不列入基準取樣 */
   calibSamples={gamma:[],beta:[],ax:[],ay:[],az:[],mag:[]};
-  this.disabled=true;this.textContent="校正中…不要晃";
+  var b=$("#calib-start");b.disabled=true;b.textContent="校正中…不要晃";
   $("#calib-status").textContent="保持靜止，進度環跑完就好。";
   var t0=performance.now();
   if(calibTimer)clearInterval(calibTimer);
@@ -6499,7 +6508,9 @@ $("#calib-start").addEventListener("click",function(){
     $("#calib-ring-num").textContent=el>=2000?"✓":String(Math.max(1,Math.ceil((2000-el)/1000)));
     if(pct>=100){clearInterval(calibTimer);finishSampling()}
   },50);
-});
+}
+/* 靜止校正失敗後的重試鈕：按一次直接重跑（正常流程已由「下一步」自動開始） */
+$("#calib-start").addEventListener("click",startStillCalibration);
 $("#calib-again").addEventListener("click",function(){
   calib.done=false;calibState="idle";resetCalibRing();setCalibStep(1);
   pkSyncReadiness();
@@ -6770,6 +6781,7 @@ function markCtrlChosen(){
   saveProgress();
 }
 function motionFallback(msg){
+  cancelCalibTimers();
   controlMode="tap";setControlUI();saveProgress();
   $("#calib-panel").classList.remove("on");
   $("#calib-reopen").classList.remove("on");
@@ -6783,6 +6795,7 @@ function motionFallback(msg){
 function chooseControl(mode,fromStartCard){
   markCtrlChosen();
   if(mode==="tap"){
+    cancelCalibTimers();
     if(controlMode==="tap"){
       $("#calib-panel").classList.remove("on");
       refreshStartOverlay();pkRefreshView();return;
