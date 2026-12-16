@@ -7778,9 +7778,59 @@ function sndSave(){ /* 撲下：手套悶響＋掌聲 */
   sndNoise(0.14,0.22,0,480,"lowpass");
   sndNoise(0.7,0.1,0.12,1800,"bandpass");
 }
-function sndTimeout(){sndTone(196,0.4,"square",0.08,0)}
-function sndWhistle(){ /* 爭球哨音：短促兩聲；畫面同時閃「搶球！」＋震動，不靠聲音 */
-  sndTone(2350,0.16,"square",0.07,0);sndTone(2350,0.22,"square",0.07,0.2);
+/* 真哨音合成（裁判豌豆哨，全站統一用這一支）：不是電子 Bee。
+   主頻約 2.7kHz＋第二腔體＋二倍泛音，哨內小球以約 34Hz 顫動，
+   同一顫動同時調幅（音量忽大忽小）與調頻（音高上下抖），
+   再疊窄頻呼吸噪聲；起音 8ms 爆發、音高先微微上衝、收尾俐落切斷。
+   爭球＝一聲短哨；超時＝同音色雙哨，靠聲數區分，不換音色。 */
+function sndWhistleBlast(delay,dur){
+  var ctx=ensureAudio();if(!ctx)return;
+  var t=ctx.currentTime+(delay||0);
+  var base=2650*(0.99+Math.random()*0.02); /* 每聲微差，避免電子感 */
+  var trill=32+Math.random()*4;
+  /* 包絡：爆發起音、微衰、俐落切斷 */
+  var env=ctx.createGain();
+  env.gain.setValueAtTime(0.0001,t);
+  env.gain.exponentialRampToValueAtTime(0.85,t+0.008);
+  env.gain.exponentialRampToValueAtTime(0.68,t+dur*0.7);
+  env.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  env.connect(audioMaster);
+  /* 小球顫動：同一 LFO 同步調幅＋調頻 */
+  var am=ctx.createGain();am.gain.value=0.62;am.connect(env);
+  var lfo=ctx.createOscillator();lfo.type="sine";lfo.frequency.value=trill;
+  var amDepth=ctx.createGain();amDepth.gain.value=0.38;
+  lfo.connect(amDepth);amDepth.connect(am.gain);
+  /* 三個腔體／泛音：起吹時音高上衝到位 */
+  [[base,0.16,150],[base*1.25,0.07,185],[base*2,0.045,300]].forEach(function(part){
+    var o=ctx.createOscillator();o.type="sine";
+    o.frequency.setValueAtTime(part[0]*0.9,t);
+    o.frequency.exponentialRampToValueAtTime(part[0],t+0.035);
+    var fm=ctx.createGain();fm.gain.value=part[2];
+    lfo.connect(fm);fm.connect(o.frequency);
+    var g=ctx.createGain();g.gain.value=part[1];
+    o.connect(g);g.connect(am);
+    o.start(t);o.stop(t+dur+0.05);
+  });
+  /* 呼吸噪聲：窄頻貼著主頻＋一點高頻氣聲，同樣被顫動調幅 */
+  var len=Math.max(1,Math.floor(ctx.sampleRate*dur));
+  var buf=ctx.createBuffer(1,len,ctx.sampleRate);
+  var d=buf.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  [[base,7,0.11,"bandpass"],[5200,0.7,0.028,"highpass"]].forEach(function(nz){
+    var src=ctx.createBufferSource();src.buffer=buf;
+    var f=ctx.createBiquadFilter();f.type=nz[3];
+    f.frequency.value=nz[0];f.Q.value=nz[1];
+    var g=ctx.createGain();g.gain.value=nz[2];
+    src.connect(f);f.connect(g);g.connect(am);
+    src.start(t);src.stop(t+dur+0.05);
+  });
+  lfo.start(t);lfo.stop(t+dur+0.05);
+}
+function sndWhistle(){ /* 爭球哨音：一聲短促爆發；畫面同時閃「搶球！」＋震動，不靠聲音 */
+  sndWhistleBlast(0,0.38);
+}
+function sndTimeout(){ /* 超時：同音色雙哨 */
+  sndWhistleBlast(0,0.17);sndWhistleBlast(0.24,0.24);
 }
 function sndWin(watchMode){
   [523.25,659.25,783.99,1046.5].forEach(function(f,i){
