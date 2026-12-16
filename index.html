@@ -4953,14 +4953,16 @@ function switchTab(t){
 
 /* ---------- 難度：新手／進階／菁英（預設新手，本次遊玩記住） ----------
    守門：來球速度與反應時間、假動作頻率與逼真度。
-   射門：守門員移動／撲救速度、換桿速度、判定嚴格度。運球：防守者速度。 */
+   射門：守門員移動／撲救速度、換桿速度、判定嚴格度。運球：防守者速度。
+   守門來球球速校準（遊戲估算，分享數字不誇張）：新手 70–120、進階 85–140、
+   菁英 100–160 km/h，160 封頂；飛行時間另外放慢呈現，讓玩家來得及反應。 */
 var difficulty="rookie";
 var DIFF={
-  rookie:{label:"新手",goalieFlight:1.20,goalieKmh:0.84,windup:1.12,feintFrom:5,feintRate:0.30,feintReal:0.55,lowRate:0.30,highRate:0.40,
+  rookie:{label:"新手",goalieFlight:1.20,goalieKmhMin:70,goalieKmhMax:120,windup:1.12,feintFrom:5,feintRate:0.30,feintReal:0.55,lowRate:0.30,highRate:0.40,
     gkSpeed:0.72,stickMul:1.55,saveAdj:-0.13,diveReach:0.75,defSpeed:0.78},
-  advanced:{label:"進階",goalieFlight:1.00,goalieKmh:1.00,windup:1.00,feintFrom:4,feintRate:0.55,feintReal:0.82,lowRate:0.42,highRate:0.34,
+  advanced:{label:"進階",goalieFlight:1.00,goalieKmhMin:85,goalieKmhMax:140,windup:1.00,feintFrom:4,feintRate:0.55,feintReal:0.82,lowRate:0.42,highRate:0.34,
     gkSpeed:1.00,stickMul:1.00,saveAdj:0,diveReach:1.00,defSpeed:1.00},
-  elite:{label:"菁英",goalieFlight:0.78,goalieKmh:1.18,windup:0.88,feintFrom:2,feintRate:0.80,feintReal:1.00,lowRate:0.52,highRate:0.30,
+  elite:{label:"菁英",goalieFlight:0.78,goalieKmhMin:100,goalieKmhMax:160,windup:0.88,feintFrom:2,feintRate:0.80,feintReal:1.00,lowRate:0.52,highRate:0.30,
     gkSpeed:1.38,stickMul:0.60,saveAdj:0.13,diveReach:1.30,defSpeed:1.32}
 };
 function setDifficulty(d){
@@ -5259,8 +5261,8 @@ function setupMode(){
     updateGoalieBoard();
     $("#shoot-msg").textContent="遊戲挑戰：你就是守門員！射手在正前方，擋下他的 10 球。";
     $("#shoot-tip").textContent=controlMode==="motion"
-      ?"遊戲挑戰：面對 10 球，來球速度數字是遊戲估算。這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向。體感守門（統一握法）：傾斜手機移動你的大桿——手機往右大桿往你的右邊、往左往左邊、抬高護上角；低球把手機壓低，桿頭會翻朝下貼地封住低角（同方向、不相反）。越後面球速越快，低球也越多。"
-      :"遊戲挑戰：面對 10 球，來球速度數字是遊戲估算。這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向，不要被假晃騙。用手指或滑鼠在畫面上滑動／點選，你的大桿就移到那裡：球往你的左邊來就往左擋、上角舉高；低球往那一側往下滑，桿頭會翻朝下貼地封住低角。越後面球速越快，低球也越多。"+(isNoMotion()?"鍵盤也可以：方向鍵或 WASD 移桿，往下壓封低角。":"");
+      ?"遊戲挑戰：面對 10 球，來球球速依難度校準（新手 70–120、進階 85–140、菁英 100–160 km/h，遊戲估算），飛行時間放慢呈現讓你來得及反應，真實比賽快得多。這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向。體感守門（統一握法）：傾斜手機移動你的大桿——手機往右大桿往你的右邊、往左往左邊、抬高護上角；低球把手機壓低，桿頭會翻朝下貼地封住低角（同方向、不相反）。越後面球速越快，低球也越多。"
+      :"遊戲挑戰：面對 10 球，來球球速依難度校準（新手 70–120、進階 85–140、菁英 100–160 km/h，遊戲估算），飛行時間放慢呈現讓你來得及反應，真實比賽快得多。這是守門員的視角：射手在你正前方，球在他桿網裡，假動作時跟著桿頭晃——看球離網的方向，不要被假晃騙。用手指或滑鼠在畫面上滑動／點選，你的大桿就移到那裡：球往你的左邊來就往左擋、上角舉高；低球往那一側往下滑，桿頭會翻朝下貼地封住低角。越後面球速越快，低球也越多。"+(isNoMotion()?"鍵盤也可以：方向鍵或 WASD 移桿，往下壓封低角。":"");
     $("#aim-title").textContent="守門";
     $("#aim-hint").textContent=controlMode==="motion"?"傾斜移大桿，低球壓低手機桿頭朝下封角":"滑動移大桿，低球往下滑桿頭朝下封角";
     $("#power-track").style.visibility="hidden";
@@ -5491,7 +5493,7 @@ $$(".corner").forEach(function(btn){
 function lockPower(){
   shoot.phase="accuracy";shoot.phaseAt=performance.now();
   if(aimRaf)cancelAnimationFrame(aimRaf);
-  var kmh=Math.round(55+shoot.power*1.05); /* 力量換算球速約 55–160 km/h */
+  var kmh=Math.min(160,Math.round(55+shoot.power*1.05)); /* 力量換算球速約 55–160 km/h，160 封頂 */
   shoot.speedKmh=kmh;
   $("#aim-title").textContent="準度 · 遊戲估算約 "+kmh+" km/h";
   $("#aim-hint").textContent="十字回角落中央時點按出手";
@@ -5696,7 +5698,11 @@ function nextGoalieShot(){
   var fakeSide=target.x<50?1:-1;
   /* 低球多給一點飛行時間，讓桿頭下壓封角來得及完成（下壓動畫約 170 毫秒） */
   var flight=Math.round(Math.max(600,960-round*36)*D.goalieFlight)+(target.y>62?70:0);
-  var speedKmh=Math.round((52+round*9+Math.random()*14)*D.goalieKmh);
+  /* 球速在該難度校準區間內隨球數漸進（首球近下限、末球近上限）＋小幅隨機，
+     並硬夾在區間與 160 km/h 封頂內，結算與分享卡不會出現誇張數字 */
+  var kmhSpan=D.goalieKmhMax-D.goalieKmhMin;
+  var kmhRaw=D.goalieKmhMin+kmhSpan*(0.08+0.84*(round-1)/9)+(Math.random()*2-1)*kmhSpan*0.08;
+  var speedKmh=Math.min(160,Math.max(D.goalieKmhMin,Math.min(D.goalieKmhMax,Math.round(kmhRaw))));
   var windup=Math.round(Math.max(650,1050-round*40)*D.windup);
   goalie.shot={target:target,flight:flight,speedKmh:speedKmh};
   var ball=$("#ball");
@@ -5728,7 +5734,7 @@ function nextGoalieShot(){
 function releaseGoalieShot(){
   if(!goalie.playing||goalie.phase!=="windup")return;
   goalie.phase="flight";goalie.releaseAt=performance.now();
-  $("#shoot-msg").innerHTML='來了！<span class="speed-tag">約 <span class="num">'+goalie.shot.speedKmh+'</span> km/h（遊戲估算）</span> 看方向撲救！';
+  $("#shoot-msg").innerHTML='來了！<span class="speed-tag">約 <span class="num">'+goalie.shot.speedKmh+'</span> km/h（遊戲估算・放慢呈現）</span> 看方向撲救！';
   var t=goalie.shot.target,flight=goalie.shot.flight;
   var ball=$("#ball");
   /* 出手 follow-through：身體解旋、桿頭甩向落點那一側，球在這一瞬間離網朝你飛來 */
@@ -5782,7 +5788,7 @@ function judgeGoalieShot(){
     }else reactText="（站位早就對了）";
     if(goalie.shot.speedKmh>goalie.fastestSave)goalie.fastestSave=goalie.shot.speedKmh;
     $("#shoot-msg").innerHTML=(goalie.streak>=3?"連續撲救 "+goalie.streak+" 球！":"擋下了！")
-      +'攔下往你'+dirLabel+'來的 <span class="speed-tag">約 <span class="num">'+goalie.shot.speedKmh+'</span> km/h（遊戲估算）</span> 射門，'
+      +'攔下往你'+dirLabel+'來的 <span class="speed-tag">約 <span class="num">'+goalie.shot.speedKmh+'</span> km/h（遊戲估算・放慢呈現）</span> 射門，'
       +(lowShot&&pressEff>0.5&&!bodyCover?"桿頭下壓貼地封住低角，把球撥出去。"
         :dStick<=coverR&&!bodyCover?"大桿正擋在那裡，把球撥出去。"
         :"身體站位正確，球打在護具上。")+reactText;
@@ -5791,7 +5797,7 @@ function judgeGoalieShot(){
     /* 球從你身邊飛進門：越過鏡頭放大消失 */
     ball.style.transition="width .3s ease-in, opacity .3s";
     ball.style.width="19%";ball.style.opacity="0";
-    $("#shoot-msg").innerHTML='這球約 '+goalie.shot.speedKmh+' km/h（遊戲估算）往你的'+dirLabel+'進了——'
+    $("#shoot-msg").innerHTML='這球約 '+goalie.shot.speedKmh+' km/h（遊戲估算・放慢呈現）往你的'+dirLabel+'進了——'
       +(t.y<30?"上角要把大桿舉高到那一側，提早看射手拉桿方向。"
       :t.y>62?"低角要往那一側往下壓桿頭貼地封角（滑到低角／壓低手機），只平移或只舉高都來不及。"
       :"先守中央，看球離網方向再往那邊撲，別被假動作帶走。");
@@ -5814,7 +5820,7 @@ function endGoalie(){
   $("#shoot-msg").textContent="挑戰結束！";
   $("#shoot-result").innerHTML='<div class="result-card"><h3>面對 10 球，擋下 '+goalie.saves+' 球</h3>'
     +'<p>難度：<b>'+DIFF[difficulty].label+'</b></p>'
-    +'<p>'+(goalie.fastestSave?"來球速度是遊戲估算：你攔下最快的射門約 "+goalie.fastestSave+" km/h"
+    +'<p>'+(goalie.fastestSave?"來球速度是遊戲估算、飛行放慢呈現：你攔下最快的射門約 "+goalie.fastestSave+" km/h"
       +(goalie.shotsFaced?"，面對的平均球速約 "+Math.round(goalie.speedSum/goalie.shotsFaced)+" km/h":"")+"。"
       :"")
     +(avg!==null?"平均反應時間約 "+avg+" 毫秒（遊戲內計時）。":"")
@@ -5825,12 +5831,12 @@ function endGoalie(){
     +pkColorById(pk.myColor).dark+';color:#fff">'+grade+' 級稱號：'+rank+'</span></div>';
   setLastResult("守門挑戰・"+DIFF[difficulty].label+"難度",
     "面對 10 球，擋下 "+goalie.saves+" 球",
-    "最佳紀錄擋下 "+state.goalieBest+" 球"+(goalie.fastestSave?"　攔下最快約 "+goalie.fastestSave+" km/h（遊戲估算）":""),
+    "最佳紀錄擋下 "+state.goalieBest+" 球"+(goalie.fastestSave?"　攔下最快約 "+goalie.fastestSave+" km/h（遊戲估算・放慢呈現）":""),
     rank,
     {big:goalie.saves,unit:"/ 10 球",kind:"goalie",grade:grade,
      scenario:"我在守門挑戰拿下「"+rank+"」稱號",
      share:"我在來玩袋棍球守門挑戰面對 10 球擋下 "+goalie.saves+" 球，拿下「"+grade+" 級"+rank+"」稱號，你能贏我嗎？",
-     lines:[goalie.fastestSave?"攔下最快射門約 "+goalie.fastestSave+" km/h（遊戲估算）"
+     lines:[goalie.fastestSave?"攔下最快射門約 "+goalie.fastestSave+" km/h（遊戲估算・放慢呈現）"
             :avg!==null?"平均反應約 "+avg+" 毫秒（遊戲內計時）"
             :state.goalieBest>goalie.saves?"最佳紀錄擋下 "+state.goalieBest+" 球"
             :"球門 1.83 公尺見方"]});
@@ -6693,7 +6699,7 @@ window.addEventListener("devicemotion",function(e){
 function motionShoot(sw){
   /* 加速度峰值換算力量與球速，封頂避免鼓勵猛甩 */
   shoot.power=Math.max(8,Math.min(92,(sw.peak-10)/(38-10)*100));
-  shoot.speedKmh=Math.round(55+shoot.power*1.05);
+  shoot.speedKmh=Math.min(160,Math.round(55+shoot.power*1.05)); /* 同點按：160 km/h 封頂 */
   /* 落點＝揮桿前傾斜瞄準的十字位置（不再用加速度方向，避免煞車段與
      揮桿旋轉把球系統性帶往左上）；揮速只決定力量 */
   var offX=sw.aimX-50,offY=43-sw.aimY;
