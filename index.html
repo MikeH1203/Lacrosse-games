@@ -272,6 +272,7 @@ h2{font-size:clamp(23px,5vw,32px);font-weight:900;margin:14px 0 6px}
   box-shadow:0 1px 5px rgba(11,42,63,.35);display:inline-grid;place-items:center;
   font-size:10px;font-weight:900;font-family:"Archivo",sans-serif}
 .legend-goal{width:15px;height:19px;border:3.5px solid var(--orange);border-radius:2px;display:inline-block}
+.legend-ref{background:repeating-linear-gradient(90deg,#14202e 0 3px,#fff 3px 6px);border-color:#0b2a4a}
 .field-note{font-size:13px;color:var(--muted);line-height:1.65;margin:8px 2px 0}
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .chip{background:var(--surface);border:2px solid var(--line);color:var(--ink);border-radius:999px;
@@ -2395,14 +2396,19 @@ body.watch-on .bottom-nav{display:none}
 <section class="screen" id="screen-field">
   <div class="wrap section">
     <h2>認識球場</h2>
-    <p class="lead">Sixes 球場 <b>70 × 36 公尺</b>，比傳統十人制球場（約 100 × 55 公尺）小得多，左右完全對稱：兩端各一個球門與守門員。點下方按鈕（或直接點球場），對應的位置會發光標示。</p>
+    <p class="lead">Sixes 球場 <b>70 × 36 公尺</b>，比傳統十人制球場（約 100 × 55 公尺）小得多，左右完全對稱：兩端各一個球門與守門員，場上另有 3 名裁判。點下方按鈕（或直接點球場），對應的位置會發光標示。</p>
     <button class="clock-banner" id="clock-banner" aria-label="射門計時器說明">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6M12 2.5V5"/></svg>
       <span><b>射門計時器</b><br>裝在場外（球門後方），不在場內</span>
       <span class="clock-num">30s</span>
     </button>
     <div class="field-box" id="field-box">
-      <svg viewBox="0 0 720 402" role="img" aria-label="六人制袋棍球場俯視圖：左右對稱，兩端各有球門、守門區與守門員，中間是中線與爭球圈，兩隊各 5 名球員">
+      <svg viewBox="0 0 720 402" role="img" aria-label="六人制袋棍球場俯視圖：左右對稱，兩端各有球門、守門區與守門員，中間是中線與爭球圈，兩隊各 5 名球員，3 名裁判呈三角形站位">
+        <defs>
+          <pattern id="refStripes" width="7" height="7" patternUnits="userSpaceOnUse">
+            <rect width="7" height="7" fill="#fff"/><rect width="3.5" height="7" fill="#14202e"/>
+          </pattern>
+        </defs>
         <rect width="720" height="402" fill="#1d8a4c"/>
         <rect x="30" width="82.5" height="402" fill="#1a7f45"/><rect x="195" width="82.5" height="402" fill="#1a7f45"/>
         <rect x="360" width="82.5" height="402" fill="#1a7f45"/><rect x="525" width="82.5" height="402" fill="#1a7f45"/>
@@ -2451,6 +2457,15 @@ body.watch-on .bottom-nav{display:none}
             <circle cx="147" cy="194" r="15" fill="#f5b301" stroke="#0b2a4a" stroke-width="3"/><text x="147" y="199" fill="#0b2a4a" font-size="12">GK</text></g>
           <g class="fp" data-spot="gk" style="--ax:-6px;--ay:-6px;--bx:0px;--by:0px">
             <circle cx="573" cy="194" r="15" fill="#f5b301" stroke="#0b2a4a" stroke-width="3"/><text x="573" y="199" fill="#0b2a4a" font-size="12">GK</text></g>
+          <!-- 裁判 3 人（條紋）：三角形包住右門攻勢——Lead 在門線延長線、
+               Single Side 在守門區上方、Trail 在中線附近；攻防流動反擊左門時
+               三人鏡像跑到左端，角色互換（--bx 為鏡像位移） -->
+          <g class="fp" data-spot="ref" style="--ax:0px;--ay:0px;--bx:-472px;--by:0px">
+            <circle cx="596" cy="258" r="12.5" fill="url(#refStripes)" stroke="#0b2a4a" stroke-width="3"/></g>
+          <g class="fp" data-spot="ref" style="--ax:0px;--ay:0px;--bx:-376px;--by:0px">
+            <circle cx="548" cy="138" r="12.5" fill="url(#refStripes)" stroke="#0b2a4a" stroke-width="3"/></g>
+          <g class="fp" data-spot="ref" style="--ax:0px;--ay:0px;--bx:-24px;--by:0px">
+            <circle cx="372" cy="318" r="12.5" fill="url(#refStripes)" stroke="#0b2a4a" stroke-width="3"/></g>
         </g>
         <circle class="flow-ball" cx="160" cy="194" r="9" fill="#fff" stroke="#f26a1b" stroke-width="3.5"/>
         <!-- highlight overlays, shown only when selected -->
@@ -2462,6 +2477,7 @@ body.watch-on .bottom-nav{display:none}
             <circle cx="520" cy="105" r="23"/><circle cx="520" cy="283" r="23"/><circle cx="450" cy="194" r="23"/>
             <circle cx="390" cy="112" r="23"/><circle cx="390" cy="276" r="23"/>
           </g>
+          <g class="hl" data-hl="ref"><circle cx="596" cy="258" r="21"/><circle cx="548" cy="138" r="21"/><circle cx="372" cy="318" r="21"/></g>
           <g class="hl" data-hl="crease"><circle cx="124" cy="194" r="36"/><circle cx="596" cy="194" r="36"/></g>
           <g class="hl" data-hl="goal"><rect x="104" y="164" width="40" height="60" rx="8"/><rect x="576" y="164" width="40" height="60" rx="8"/></g>
           <g class="hl" data-hl="draw"><circle cx="360" cy="194" r="56"/></g>
@@ -2478,8 +2494,9 @@ body.watch-on .bottom-nav{display:none}
       <span class="li"><span class="legend-dot" style="background:#fff;color:#123a6d;border-color:#123a6d">1</span>白隊球員（1–5 號）</span>
       <span class="li"><span class="legend-dot" style="background:#f5b301;color:#0b2a4a;border-color:#0b2a4a">GK</span>守門員（兩端各 1 人）</span>
       <span class="li"><span class="legend-goal"></span>球門（兩端各 1 座）</span>
+      <span class="li"><span class="legend-dot legend-ref"></span>裁判（場上 3 人）</span>
     </div>
-    <p class="field-note">圖中站位只是示意：Sixes 沒有固定位置，5 名球員進攻、防守都要跑全場。</p>
+    <p class="field-note">圖中站位只是示意：Sixes 沒有固定位置，5 名球員進攻、防守都要跑全場；3 名裁判呈三角形包住攻勢，跟著攻守轉換移動。</p>
     <div class="chip-row" id="field-chips"></div>
     <div class="info-panel" id="field-info"></div>
   </div>
@@ -3739,6 +3756,7 @@ var QUIZ=[
 var FIELD_SPOTS=[
 {id:"gk",label:"守門員",h:"守門員 Goalkeeper（金色 GK，兩端各 1 人）",p:"全隊唯一專職位置，站在自己球門前的守門區裡。他的工作不只是撲救——撲救後<b>快速傳出（Outlet Pass）</b>的快慢，直接決定反擊能不能打起來。他不能越過中線，持球在區內最多 5 秒。"},
 {id:"player",label:"球員",h:"球員 Field Player（每隊 5 人，編號 1–5）",p:"深藍隊與白隊各 5 名球員，<b>沒有專職攻守</b>，英文常叫 <b>Runners</b>。圖中站位只是示意：進攻時全員壓上、防守時全員退回，換人像冰球一樣頻繁。體能、雙手傳接、快速決策缺一不可。"},
+{id:"ref",label:"裁判",h:"裁判 Officials（條紋圓圈，場上 3 人）",p:"依 World Lacrosse Sixes 規則，場上由 <b>3 名裁判</b>執法，其中 1 人是<b>主裁判（Head Official）</b>，有爭議時以他的判決為準；三人共同判犯規、進球、出界與球權歸屬。站位呈<b>三角形</b>包住攻勢：<b>Lead</b> 站球門旁的門線延長線上，判進球與底線出界；<b>Single Side</b> 在守門區上方，顧遠側邊線與無球犯規；<b>Trail</b> 在中線附近，顧近側邊線與回場（Over and Back）。攻守轉換時三人跟著跑、角色互換。罰下犯規舉牌示意：<b>綠牌</b>（輕微）30 秒、<b>黃牌</b>（重大）1 分鐘、<b>紅牌</b>驅逐出場。場邊紀錄台另有計時員、罰時員、紀錄員與 30 秒計時操作員配合。"},
 {id:"crease",label:"守門區",h:"守門區 Crease（兩端球門前各一個圓圈）",p:"球門周圍<b>半徑 3 公尺</b>的圓圈。<b>進攻球員不能踏進對方守門區，踩線就算違例</b>；只能站在區外伸桿撈地滾球，且不能碰守門員。持球者在區內最多停留 <b>5 秒</b>就要把球送出去。"},
 {id:"goal",label:"球門",h:"球門 Goal（兩端各一座橘色門框）",p:"<b>1.83 × 1.83 公尺</b>的橘色門框，位於距中線 25 公尺、距底線 10 公尺處，門後還有空間可以繞。球完全越過門線得 1 分。"},
 {id:"draw",label:"爭球圈",h:"爭球圈 Draw Circle（球場正中央）",p:"球場中央半徑 <b>5 公尺</b>的圓圈。<b>每節開始</b>兩名球員在此爭球（Draw）：女子空中背面對背面夾球、哨音向上拋，男子地面爭球、桿與手套貼地。進球後不爭球，這是 Sixes 和十人制很大的不同。"},
